@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Rebuild site and confirm committed output matches
+        run: |
+          python3 generate.py
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Committed site differs from a fresh generate.py run:"
+            git status --porcelain
+            git diff --stat
+            exit 1
+          fi
+          echo "Committed site matches a fresh build."
+
+      - name: Internal link check
+        run: python3 .github/scripts/check_links.py
+
+      - name: Palette check
+        run: python3 .github/scripts/check_palette.py
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Render smoke test
+        run: |
+          python3 -m http.server 8077 --bind 127.0.0.1 &
+          for i in $(seq 1 20); do
+            curl -s -o /dev/null http://127.0.0.1:8077/index.html && break
+            sleep 0.5
+          done
+          python3 .github/scripts/smoke_test.py
