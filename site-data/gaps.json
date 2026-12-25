@@ -1,0 +1,2557 @@
+[
+  {
+    "team": "Texas Southern",
+    "as_played": -12.5,
+    "full_strength": -7.5,
+    "gap": 5.0,
+    "story": "Major Freeman (missed 8 of 12 games)"
+  },
+  {
+    "team": "South Alabama",
+    "as_played": -8.9,
+    "full_strength": -4.3,
+    "gap": 4.5,
+    "story": "Aaron Goldstein (missed 7 of 11 games)"
+  },
+  {
+    "team": "Mercyhurst",
+    "as_played": -10.2,
+    "full_strength": -6.4,
+    "gap": 3.8,
+    "story": "Cameron Johnson (missed 1 of 13 games); Marcus Jackson (missed 5 of 13 games)"
+  },
+  {
+    "team": "Missouri St.",
+    "as_played": -7.5,
+    "full_strength": -3.9,
+    "gap": 3.6,
+    "story": "Trey Williams Jr. (missed 5 of 8 games); Andrej Acimovic (missed 1 of 8 games)"
+  },
+  {
+    "team": "FIU",
+    "as_played": 6.1,
+    "full_strength": 9.5,
+    "gap": 3.5,
+    "story": "Jerald Colonel (missed 9 of 11 games)"
+  },
+  {
+    "team": "Morgan St.",
+    "as_played": -19.6,
+    "full_strength": -16.3,
+    "gap": 3.3,
+    "story": "Keith Richard (missed 1 of 12 games); Ibrahima Traore (missed 1 of 12 games)"
+  },
+  {
+    "team": "Tarleton St.",
+    "as_played": -5.7,
+    "full_strength": -2.7,
+    "gap": 3.0,
+    "story": "Franck Emmou (missed 1 of 10 games); Caleb Blackwell (missed 7 of 10 games); Adrian Shackleton (missed 1 of 10 games)"
+  },
+  {
+    "team": "Cal Baptist",
+    "as_played": -15.6,
+    "full_strength": -12.6,
+    "gap": 3.0,
+    "story": "Aleksa Milenkovic (missed 5 of 12 games)"
+  },
+  {
+    "team": "Northern Colorado",
+    "as_played": -10.9,
+    "full_strength": -8.6,
+    "gap": 2.3,
+    "story": "Jeremiah Hammond (missed 1 of 10 games)"
+  },
+  {
+    "team": "Central Michigan",
+    "as_played": -6.5,
+    "full_strength": -4.2,
+    "gap": 2.3,
+    "story": "Conrad Luczynski (missed 5 of 11 games)"
+  },
+  {
+    "team": "Southern Indiana",
+    "as_played": -6.1,
+    "full_strength": -3.8,
+    "gap": 2.3,
+    "story": ""
+  },
+  {
+    "team": "Mississippi Valley St.",
+    "as_played": -11.7,
+    "full_strength": -9.5,
+    "gap": 2.2,
+    "story": ""
+  },
+  {
+    "team": "UC San Diego",
+    "as_played": -10.2,
+    "full_strength": -8.0,
+    "gap": 2.2,
+    "story": ""
+  },
+  {
+    "team": "Wofford",
+    "as_played": -9.5,
+    "full_strength": -7.3,
+    "gap": 2.2,
+    "story": ""
+  },
+  {
+    "team": "Le Moyne",
+    "as_played": -7.6,
+    "full_strength": -5.5,
+    "gap": 2.1,
+    "story": ""
+  },
+  {
+    "team": "UC Davis",
+    "as_played": 1.1,
+    "full_strength": 3.1,
+    "gap": 2.1,
+    "story": ""
+  },
+  {
+    "team": "Sacramento St.",
+    "as_played": -3.7,
+    "full_strength": -1.7,
+    "gap": 2.0,
+    "story": ""
+  },
+  {
+    "team": "Harvard",
+    "as_played": -5.0,
+    "full_strength": -3.1,
+    "gap": 1.9,
+    "story": ""
+  },
+  {
+    "team": "Charleston",
+    "as_played": 0.9,
+    "full_strength": 2.7,
+    "gap": 1.8,
+    "story": ""
+  },
+  {
+    "team": "Detroit Mercy",
+    "as_played": -25.1,
+    "full_strength": -23.4,
+    "gap": 1.8,
+    "story": ""
+  },
+  {
+    "team": "Jacksonville St.",
+    "as_played": -1.4,
+    "full_strength": 0.3,
+    "gap": 1.7,
+    "story": ""
+  },
+  {
+    "team": "Furman",
+    "as_played": 7.2,
+    "full_strength": 8.9,
+    "gap": 1.7,
+    "story": ""
+  },
+  {
+    "team": "West Florida",
+    "as_played": -14.6,
+    "full_strength": -12.9,
+    "gap": 1.7,
+    "story": ""
+  },
+  {
+    "team": "Alabama A&M",
+    "as_played": -14.9,
+    "full_strength": -13.2,
+    "gap": 1.7,
+    "story": ""
+  },
+  {
+    "team": "West Georgia",
+    "as_played": -10.9,
+    "full_strength": -9.3,
+    "gap": 1.7,
+    "story": ""
+  },
+  {
+    "team": "Canisius",
+    "as_played": -25.5,
+    "full_strength": -23.9,
+    "gap": 1.6,
+    "story": ""
+  },
+  {
+    "team": "Holy Cross",
+    "as_played": -16.9,
+    "full_strength": -15.3,
+    "gap": 1.6,
+    "story": ""
+  },
+  {
+    "team": "Portland",
+    "as_played": -4.1,
+    "full_strength": -2.5,
+    "gap": 1.6,
+    "story": ""
+  },
+  {
+    "team": "Cleveland St.",
+    "as_played": -17.3,
+    "full_strength": -15.8,
+    "gap": 1.5,
+    "story": ""
+  },
+  {
+    "team": "Loyola MD",
+    "as_played": -16.8,
+    "full_strength": -15.3,
+    "gap": 1.5,
+    "story": ""
+  },
+  {
+    "team": "Florida A&M",
+    "as_played": -30.5,
+    "full_strength": -29.0,
+    "gap": 1.5,
+    "story": ""
+  },
+  {
+    "team": "Lindenwood",
+    "as_played": -9.4,
+    "full_strength": -8.0,
+    "gap": 1.5,
+    "story": ""
+  },
+  {
+    "team": "Arkansas Pine Bluff",
+    "as_played": -35.2,
+    "full_strength": -33.8,
+    "gap": 1.4,
+    "story": ""
+  },
+  {
+    "team": "Northwestern St.",
+    "as_played": -1.3,
+    "full_strength": -0.0,
+    "gap": 1.3,
+    "story": ""
+  },
+  {
+    "team": "North Dakota",
+    "as_played": -8.3,
+    "full_strength": -7.2,
+    "gap": 1.1,
+    "story": ""
+  },
+  {
+    "team": "Southeastern Louisiana",
+    "as_played": -5.4,
+    "full_strength": -4.3,
+    "gap": 1.1,
+    "story": ""
+  },
+  {
+    "team": "Southern Miss",
+    "as_played": -9.0,
+    "full_strength": -7.9,
+    "gap": 1.1,
+    "story": ""
+  },
+  {
+    "team": "Vermont",
+    "as_played": -1.0,
+    "full_strength": 0.1,
+    "gap": 1.1,
+    "story": ""
+  },
+  {
+    "team": "Delaware St.",
+    "as_played": -8.7,
+    "full_strength": -7.7,
+    "gap": 1.0,
+    "story": ""
+  },
+  {
+    "team": "SMU",
+    "as_played": 19.9,
+    "full_strength": 20.9,
+    "gap": 1.0,
+    "story": ""
+  },
+  {
+    "team": "Jackson St.",
+    "as_played": -14.4,
+    "full_strength": -13.4,
+    "gap": 1.0,
+    "story": ""
+  },
+  {
+    "team": "Loyola Marymount",
+    "as_played": -0.0,
+    "full_strength": 0.9,
+    "gap": 1.0,
+    "story": ""
+  },
+  {
+    "team": "Navy",
+    "as_played": -16.3,
+    "full_strength": -15.4,
+    "gap": 1.0,
+    "story": ""
+  },
+  {
+    "team": "Gardner Webb",
+    "as_played": -14.0,
+    "full_strength": -13.0,
+    "gap": 0.9,
+    "story": ""
+  },
+  {
+    "team": "Coppin St.",
+    "as_played": -11.3,
+    "full_strength": -10.4,
+    "gap": 0.9,
+    "story": ""
+  },
+  {
+    "team": "Loyola Chicago",
+    "as_played": 11.1,
+    "full_strength": 12.0,
+    "gap": 0.9,
+    "story": ""
+  },
+  {
+    "team": "North Dakota St.",
+    "as_played": -8.3,
+    "full_strength": -7.4,
+    "gap": 0.8,
+    "story": ""
+  },
+  {
+    "team": "Air Force",
+    "as_played": -4.9,
+    "full_strength": -4.1,
+    "gap": 0.8,
+    "story": ""
+  },
+  {
+    "team": "Western Carolina",
+    "as_played": -2.9,
+    "full_strength": -2.1,
+    "gap": 0.8,
+    "story": ""
+  },
+  {
+    "team": "East Texas A&M",
+    "as_played": -7.2,
+    "full_strength": -6.4,
+    "gap": 0.8,
+    "story": ""
+  },
+  {
+    "team": "Toledo",
+    "as_played": -1.4,
+    "full_strength": -0.6,
+    "gap": 0.8,
+    "story": ""
+  },
+  {
+    "team": "Purdue Fort Wayne",
+    "as_played": -15.4,
+    "full_strength": -14.6,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Maryland Eastern Shore",
+    "as_played": -25.3,
+    "full_strength": -24.6,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Saint Peter's",
+    "as_played": -11.5,
+    "full_strength": -10.8,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Lipscomb",
+    "as_played": -9.2,
+    "full_strength": -8.4,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Army",
+    "as_played": -10.0,
+    "full_strength": -9.3,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Fresno St.",
+    "as_played": -3.3,
+    "full_strength": -2.6,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Norfolk St.",
+    "as_played": -15.9,
+    "full_strength": -15.2,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "Cal St. Bakersfield",
+    "as_played": 3.9,
+    "full_strength": 4.5,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "New Haven",
+    "as_played": -16.0,
+    "full_strength": -15.3,
+    "gap": 0.7,
+    "story": ""
+  },
+  {
+    "team": "UTSA",
+    "as_played": -10.3,
+    "full_strength": -9.6,
+    "gap": 0.6,
+    "story": ""
+  },
+  {
+    "team": "Bryant",
+    "as_played": -4.4,
+    "full_strength": -3.8,
+    "gap": 0.6,
+    "story": ""
+  },
+  {
+    "team": "Florida Atlantic",
+    "as_played": 2.2,
+    "full_strength": 2.8,
+    "gap": 0.6,
+    "story": ""
+  },
+  {
+    "team": "Incarnate Word",
+    "as_played": -12.8,
+    "full_strength": -12.2,
+    "gap": 0.6,
+    "story": ""
+  },
+  {
+    "team": "UMBC",
+    "as_played": -14.9,
+    "full_strength": -14.3,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "Buffalo",
+    "as_played": 0.9,
+    "full_strength": 1.4,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "Belmont",
+    "as_played": 2.4,
+    "full_strength": 2.9,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "Towson",
+    "as_played": 5.2,
+    "full_strength": 5.7,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "Michigan St.",
+    "as_played": 24.6,
+    "full_strength": 25.1,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "Mount St. Mary's",
+    "as_played": -19.3,
+    "full_strength": -18.9,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "Hofstra",
+    "as_played": -3.2,
+    "full_strength": -2.7,
+    "gap": 0.5,
+    "story": ""
+  },
+  {
+    "team": "La Salle",
+    "as_played": -4.7,
+    "full_strength": -4.2,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Youngstown St.",
+    "as_played": -2.4,
+    "full_strength": -2.0,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Bucknell",
+    "as_played": -8.7,
+    "full_strength": -8.3,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Merrimack",
+    "as_played": 1.9,
+    "full_strength": 2.4,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Utah Valley",
+    "as_played": -1.2,
+    "full_strength": -0.8,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Idaho St.",
+    "as_played": -9.2,
+    "full_strength": -8.7,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "New Mexico St.",
+    "as_played": -1.1,
+    "full_strength": -0.7,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Washington St.",
+    "as_played": 5.7,
+    "full_strength": 6.1,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Troy",
+    "as_played": -7.7,
+    "full_strength": -7.3,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "East Carolina",
+    "as_played": -4.8,
+    "full_strength": -4.4,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "South Carolina St.",
+    "as_played": -9.7,
+    "full_strength": -9.3,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Utah Tech",
+    "as_played": -5.1,
+    "full_strength": -4.7,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Louisiana Monroe",
+    "as_played": -8.9,
+    "full_strength": -8.5,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Rider",
+    "as_played": -21.4,
+    "full_strength": -21.0,
+    "gap": 0.4,
+    "story": ""
+  },
+  {
+    "team": "Central Connecticut",
+    "as_played": -12.3,
+    "full_strength": -12.0,
+    "gap": 0.3,
+    "story": ""
+  },
+  {
+    "team": "Texas A&M Corpus Chris",
+    "as_played": 2.9,
+    "full_strength": 3.2,
+    "gap": 0.3,
+    "story": ""
+  },
+  {
+    "team": "Manhattan",
+    "as_played": -9.4,
+    "full_strength": -9.1,
+    "gap": 0.3,
+    "story": ""
+  },
+  {
+    "team": "Stonehill",
+    "as_played": -6.8,
+    "full_strength": -6.5,
+    "gap": 0.3,
+    "story": ""
+  },
+  {
+    "team": "North Texas",
+    "as_played": 4.7,
+    "full_strength": 4.9,
+    "gap": 0.3,
+    "story": ""
+  },
+  {
+    "team": "Chicago St.",
+    "as_played": -13.7,
+    "full_strength": -13.4,
+    "gap": 0.3,
+    "story": ""
+  },
+  {
+    "team": "Nicholls St.",
+    "as_played": -11.3,
+    "full_strength": -11.0,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Illinois Chicago",
+    "as_played": 4.9,
+    "full_strength": 5.2,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Stetson",
+    "as_played": -10.1,
+    "full_strength": -9.8,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Dartmouth",
+    "as_played": 0.6,
+    "full_strength": 0.8,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Michigan",
+    "as_played": 17.4,
+    "full_strength": 17.6,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Albany",
+    "as_played": -15.0,
+    "full_strength": -14.8,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Yale",
+    "as_played": 0.2,
+    "full_strength": 0.4,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Central Arkansas",
+    "as_played": 6.8,
+    "full_strength": 7.0,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Stephen F. Austin",
+    "as_played": 2.4,
+    "full_strength": 2.6,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Idaho",
+    "as_played": 0.9,
+    "full_strength": 1.1,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Northern Iowa",
+    "as_played": -4.7,
+    "full_strength": -4.5,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "VMI",
+    "as_played": -2.3,
+    "full_strength": -2.2,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "Binghamton",
+    "as_played": -7.9,
+    "full_strength": -7.7,
+    "gap": 0.2,
+    "story": ""
+  },
+  {
+    "team": "South Dakota",
+    "as_played": -2.4,
+    "full_strength": -2.2,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "George Mason",
+    "as_played": 13.7,
+    "full_strength": 13.8,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "NJIT",
+    "as_played": -15.4,
+    "full_strength": -15.3,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "Quinnipiac",
+    "as_played": -12.0,
+    "full_strength": -11.9,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "USC Upstate",
+    "as_played": -12.6,
+    "full_strength": -12.5,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "Alcorn St.",
+    "as_played": -28.8,
+    "full_strength": -28.7,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "Robert Morris",
+    "as_played": -13.7,
+    "full_strength": -13.6,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "Hampton",
+    "as_played": -12.0,
+    "full_strength": -11.9,
+    "gap": 0.1,
+    "story": ""
+  },
+  {
+    "team": "Southeast Missouri St.",
+    "as_played": -10.4,
+    "full_strength": -10.3,
+    "gap": 0.0,
+    "story": ""
+  },
+  {
+    "team": "UT Arlington",
+    "as_played": -2.9,
+    "full_strength": -2.9,
+    "gap": 0.0,
+    "story": ""
+  },
+  {
+    "team": "North Carolina Central",
+    "as_played": -16.6,
+    "full_strength": -16.6,
+    "gap": 0.0,
+    "story": ""
+  },
+  {
+    "team": "Eastern Kentucky",
+    "as_played": -5.5,
+    "full_strength": -5.5,
+    "gap": 0.0,
+    "story": ""
+  },
+  {
+    "team": "North Carolina A&T",
+    "as_played": -4.0,
+    "full_strength": -4.0,
+    "gap": 0.0,
+    "story": ""
+  },
+  {
+    "team": "Brown",
+    "as_played": -3.2,
+    "full_strength": -3.2,
+    "gap": 0.0,
+    "story": ""
+  },
+  {
+    "team": "Nebraska Omaha",
+    "as_played": -5.3,
+    "full_strength": -5.3,
+    "gap": -0.0,
+    "story": ""
+  },
+  {
+    "team": "Drake",
+    "as_played": 2.0,
+    "full_strength": 2.0,
+    "gap": -0.0,
+    "story": ""
+  },
+  {
+    "team": "Rhode Island",
+    "as_played": 11.8,
+    "full_strength": 11.8,
+    "gap": -0.0,
+    "story": ""
+  },
+  {
+    "team": "Coastal Carolina",
+    "as_played": -1.1,
+    "full_strength": -1.2,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Bethune Cookman",
+    "as_played": 2.3,
+    "full_strength": 2.2,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Iona",
+    "as_played": -1.7,
+    "full_strength": -1.8,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Cal St. Northridge",
+    "as_played": 0.0,
+    "full_strength": -0.0,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Georgia Tech",
+    "as_played": 3.0,
+    "full_strength": 2.9,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "SIU Edwardsville",
+    "as_played": -3.8,
+    "full_strength": -3.9,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Denver",
+    "as_played": -0.8,
+    "full_strength": -0.9,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Drexel",
+    "as_played": -2.5,
+    "full_strength": -2.6,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Abilene Christian",
+    "as_played": -0.8,
+    "full_strength": -0.9,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Montana",
+    "as_played": -4.7,
+    "full_strength": -4.8,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Northern Kentucky",
+    "as_played": -10.7,
+    "full_strength": -10.8,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Valparaiso",
+    "as_played": 3.3,
+    "full_strength": 3.1,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Niagara",
+    "as_played": -11.6,
+    "full_strength": -11.7,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Eastern Illinois",
+    "as_played": -16.9,
+    "full_strength": -17.1,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Alabama St.",
+    "as_played": -17.2,
+    "full_strength": -17.4,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Florida Gulf Coast",
+    "as_played": 1.2,
+    "full_strength": 1.1,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Duke",
+    "as_played": 32.6,
+    "full_strength": 32.4,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Mercer",
+    "as_played": 1.4,
+    "full_strength": 1.2,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Little Rock",
+    "as_played": -3.2,
+    "full_strength": -3.4,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Austin Peay",
+    "as_played": -0.9,
+    "full_strength": -1.2,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Portland St.",
+    "as_played": 3.9,
+    "full_strength": 3.6,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Presbyterian",
+    "as_played": 1.2,
+    "full_strength": 0.9,
+    "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Cornell",
+    "as_played": 4.4,
+    "full_strength": 4.1,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Ball St.",
+    "as_played": -6.5,
+    "full_strength": -6.8,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Prairie View A&M",
+    "as_played": -11.0,
+    "full_strength": -11.3,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Bellarmine",
+    "as_played": -0.9,
+    "full_strength": -1.2,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "New Hampshire",
+    "as_played": -9.4,
+    "full_strength": -9.7,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Maine",
+    "as_played": -12.1,
+    "full_strength": -12.4,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Duquesne",
+    "as_played": 1.5,
+    "full_strength": 1.2,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Rice",
+    "as_played": 8.1,
+    "full_strength": 7.7,
+    "gap": -0.3,
+    "story": ""
+  },
+  {
+    "team": "Jacksonville",
+    "as_played": -8.2,
+    "full_strength": -8.6,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "San Diego",
+    "as_played": 9.5,
+    "full_strength": 9.1,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "East Tennessee St.",
+    "as_played": 4.0,
+    "full_strength": 3.6,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "LIU",
+    "as_played": -6.0,
+    "full_strength": -6.4,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Kentucky",
+    "as_played": 24.8,
+    "full_strength": 24.5,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Utah",
+    "as_played": 0.1,
+    "full_strength": -0.3,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Weber St.",
+    "as_played": -12.8,
+    "full_strength": -13.2,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "UC Riverside",
+    "as_played": -2.7,
+    "full_strength": -3.1,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Tulane",
+    "as_played": 0.9,
+    "full_strength": 0.5,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "UMass Lowell",
+    "as_played": -0.5,
+    "full_strength": -0.9,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Marist",
+    "as_played": -8.4,
+    "full_strength": -8.9,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Arkansas",
+    "as_played": 23.9,
+    "full_strength": 23.4,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Sam Houston St.",
+    "as_played": 14.5,
+    "full_strength": 14.0,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Middle Tennessee",
+    "as_played": -0.1,
+    "full_strength": -0.6,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Charleston Southern",
+    "as_played": -5.7,
+    "full_strength": -6.2,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Colorado St.",
+    "as_played": 9.8,
+    "full_strength": 9.4,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Southern Utah",
+    "as_played": -9.3,
+    "full_strength": -9.8,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Eastern Michigan",
+    "as_played": 4.6,
+    "full_strength": 4.1,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Texas A&M",
+    "as_played": 22.5,
+    "full_strength": 22.0,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "North Florida",
+    "as_played": -1.5,
+    "full_strength": -2.0,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Princeton",
+    "as_played": 5.0,
+    "full_strength": 4.5,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Southern",
+    "as_played": -15.5,
+    "full_strength": -16.0,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Florida St.",
+    "as_played": 14.3,
+    "full_strength": 13.8,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "Bowling Green",
+    "as_played": 4.2,
+    "full_strength": 3.7,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "St. Thomas",
+    "as_played": 6.7,
+    "full_strength": 6.1,
+    "gap": -0.5,
+    "story": ""
+  },
+  {
+    "team": "St. Bonaventure",
+    "as_played": 9.4,
+    "full_strength": 8.9,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Houston Christian",
+    "as_played": 4.2,
+    "full_strength": 3.6,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "DePaul",
+    "as_played": 20.5,
+    "full_strength": 20.0,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Western Illinois",
+    "as_played": -13.4,
+    "full_strength": -14.0,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Ohio St.",
+    "as_played": 21.0,
+    "full_strength": 20.4,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Lafayette",
+    "as_played": -3.8,
+    "full_strength": -4.3,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Appalachian St.",
+    "as_played": 7.8,
+    "full_strength": 7.3,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Western Michigan",
+    "as_played": 10.0,
+    "full_strength": 9.4,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "New Orleans",
+    "as_played": -14.6,
+    "full_strength": -15.2,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "TCU",
+    "as_played": 21.4,
+    "full_strength": 20.8,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "New Mexico",
+    "as_played": 19.2,
+    "full_strength": 18.6,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Longwood",
+    "as_played": -1.6,
+    "full_strength": -2.2,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "High Point",
+    "as_played": 13.8,
+    "full_strength": 13.2,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Indiana St.",
+    "as_played": -5.4,
+    "full_strength": -6.0,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Pepperdine",
+    "as_played": 7.0,
+    "full_strength": 6.4,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
+    "team": "Oral Roberts",
+    "as_played": 2.6,
+    "full_strength": 1.9,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Hawaii",
+    "as_played": 2.4,
+    "full_strength": 1.8,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Auburn",
+    "as_played": 25.7,
+    "full_strength": 25.0,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Massachusetts",
+    "as_played": 4.7,
+    "full_strength": 4.1,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Northwestern",
+    "as_played": 3.9,
+    "full_strength": 3.2,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "LSU",
+    "as_played": 30.3,
+    "full_strength": 29.6,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Marshall",
+    "as_played": 8.0,
+    "full_strength": 7.3,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "UT Rio Grande Valley",
+    "as_played": 0.1,
+    "full_strength": -0.6,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "South Florida",
+    "as_played": 13.9,
+    "full_strength": 13.2,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Ohio",
+    "as_played": 4.4,
+    "full_strength": 3.6,
+    "gap": -0.7,
+    "story": ""
+  },
+  {
+    "team": "Virginia Tech",
+    "as_played": 20.4,
+    "full_strength": 19.7,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Lehigh",
+    "as_played": -5.1,
+    "full_strength": -5.9,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "The Citadel",
+    "as_played": -12.2,
+    "full_strength": -13.0,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Cal Poly",
+    "as_played": 0.6,
+    "full_strength": -0.2,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Northeastern",
+    "as_played": 1.8,
+    "full_strength": 1.0,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Richmond",
+    "as_played": 12.4,
+    "full_strength": 11.6,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "North Alabama",
+    "as_played": -4.0,
+    "full_strength": -4.8,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Penn",
+    "as_played": 6.4,
+    "full_strength": 5.6,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Fordham",
+    "as_played": 9.3,
+    "full_strength": 8.5,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Kansas St.",
+    "as_played": 7.3,
+    "full_strength": 6.5,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Texas St.",
+    "as_played": 20.6,
+    "full_strength": 19.7,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Elon",
+    "as_played": 1.3,
+    "full_strength": 0.5,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "James Madison",
+    "as_played": 10.3,
+    "full_strength": 9.5,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Fairfield",
+    "as_played": -4.1,
+    "full_strength": -5.0,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Oregon St.",
+    "as_played": 15.0,
+    "full_strength": 14.1,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Morehead St.",
+    "as_played": -7.4,
+    "full_strength": -8.3,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Green Bay",
+    "as_played": 1.0,
+    "full_strength": 0.1,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Georgia Southern",
+    "as_played": -7.6,
+    "full_strength": -8.5,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Boston College",
+    "as_played": 17.0,
+    "full_strength": 16.1,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Mississippi St.",
+    "as_played": 20.5,
+    "full_strength": 19.6,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Washington",
+    "as_played": 8.9,
+    "full_strength": 7.9,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Davidson",
+    "as_played": 13.9,
+    "full_strength": 13.0,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "Delaware",
+    "as_played": 6.9,
+    "full_strength": 5.9,
+    "gap": -0.9,
+    "story": ""
+  },
+  {
+    "team": "IU Indy",
+    "as_played": -1.8,
+    "full_strength": -2.8,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "McNeese St.",
+    "as_played": 11.8,
+    "full_strength": 10.9,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "UNLV",
+    "as_played": 7.5,
+    "full_strength": 6.5,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "Tennessee Tech",
+    "as_played": 16.7,
+    "full_strength": 15.7,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "Fairleigh Dickinson",
+    "as_played": -9.8,
+    "full_strength": -10.8,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "Columbia",
+    "as_played": 5.5,
+    "full_strength": 4.5,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "Nevada",
+    "as_played": 13.3,
+    "full_strength": 12.3,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "William & Mary",
+    "as_played": 5.8,
+    "full_strength": 4.8,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "Monmouth",
+    "as_played": -3.9,
+    "full_strength": -5.0,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "California",
+    "as_played": 17.8,
+    "full_strength": 16.8,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "BYU",
+    "as_played": 27.8,
+    "full_strength": 26.8,
+    "gap": -1.0,
+    "story": ""
+  },
+  {
+    "team": "Oakland",
+    "as_played": -11.8,
+    "full_strength": -12.8,
+    "gap": -1.1,
+    "story": ""
+  },
+  {
+    "team": "UNC Wilmington",
+    "as_played": 11.8,
+    "full_strength": 10.8,
+    "gap": -1.1,
+    "story": ""
+  },
+  {
+    "team": "Grambling St.",
+    "as_played": -2.0,
+    "full_strength": -3.1,
+    "gap": -1.1,
+    "story": ""
+  },
+  {
+    "team": "Boston University",
+    "as_played": 6.7,
+    "full_strength": 5.6,
+    "gap": -1.1,
+    "story": ""
+  },
+  {
+    "team": "Samford",
+    "as_played": 0.4,
+    "full_strength": -0.8,
+    "gap": -1.1,
+    "story": ""
+  },
+  {
+    "team": "UC Irvine",
+    "as_played": 8.7,
+    "full_strength": 7.6,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "Colgate",
+    "as_played": 4.6,
+    "full_strength": 3.4,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "UMKC",
+    "as_played": 1.2,
+    "full_strength": 0.1,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "USC",
+    "as_played": 30.3,
+    "full_strength": 29.1,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "Northern Arizona",
+    "as_played": 3.6,
+    "full_strength": 2.4,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "Georgia",
+    "as_played": 18.8,
+    "full_strength": 17.6,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "Wyoming",
+    "as_played": 13.7,
+    "full_strength": 12.5,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "UC Santa Barbara",
+    "as_played": 13.6,
+    "full_strength": 12.4,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
+    "team": "Maryland",
+    "as_played": 13.6,
+    "full_strength": 12.3,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Siena",
+    "as_played": 5.7,
+    "full_strength": 4.4,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Nebraska",
+    "as_played": 31.8,
+    "full_strength": 30.5,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Winthrop",
+    "as_played": -8.8,
+    "full_strength": -10.1,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "South Dakota St.",
+    "as_played": 6.7,
+    "full_strength": 5.5,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Georgetown",
+    "as_played": 12.0,
+    "full_strength": 10.7,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Montana St.",
+    "as_played": 8.9,
+    "full_strength": 7.6,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Wichita St.",
+    "as_played": 20.8,
+    "full_strength": 19.5,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "N.C. State",
+    "as_played": 20.6,
+    "full_strength": 19.3,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Baylor",
+    "as_played": 26.2,
+    "full_strength": 24.8,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Tennessee St.",
+    "as_played": 5.4,
+    "full_strength": 4.0,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Kent St.",
+    "as_played": 5.1,
+    "full_strength": 3.7,
+    "gap": -1.3,
+    "story": ""
+  },
+  {
+    "team": "Kennesaw St.",
+    "as_played": 6.5,
+    "full_strength": 5.2,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "Utah St.",
+    "as_played": 34.1,
+    "full_strength": 32.7,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "Saint Louis",
+    "as_played": 17.8,
+    "full_strength": 16.4,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "UCF",
+    "as_played": 17.1,
+    "full_strength": 15.7,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "Radford",
+    "as_played": -2.3,
+    "full_strength": -3.7,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "UTEP",
+    "as_played": 3.3,
+    "full_strength": 1.9,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "Miami OH",
+    "as_played": 11.1,
+    "full_strength": 9.7,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "Campbell",
+    "as_played": 5.0,
+    "full_strength": 3.6,
+    "gap": -1.4,
+    "story": ""
+  },
+  {
+    "team": "Colorado",
+    "as_played": 21.5,
+    "full_strength": 20.0,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "American",
+    "as_played": 0.8,
+    "full_strength": -0.6,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Murray St.",
+    "as_played": 20.2,
+    "full_strength": 18.7,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Purdue",
+    "as_played": 19.8,
+    "full_strength": 18.4,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Miami FL",
+    "as_played": 34.1,
+    "full_strength": 32.6,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Vanderbilt",
+    "as_played": 38.7,
+    "full_strength": 37.2,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Tulsa",
+    "as_played": 15.3,
+    "full_strength": 13.8,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Missouri",
+    "as_played": 17.0,
+    "full_strength": 15.5,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Stony Brook",
+    "as_played": 4.6,
+    "full_strength": 3.1,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "UNC Greensboro",
+    "as_played": -5.0,
+    "full_strength": -6.6,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Pittsburgh",
+    "as_played": 22.9,
+    "full_strength": 21.3,
+    "gap": -1.5,
+    "story": ""
+  },
+  {
+    "team": "Rutgers",
+    "as_played": 19.0,
+    "full_strength": 17.4,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "Howard",
+    "as_played": -2.2,
+    "full_strength": -3.8,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "Stanford",
+    "as_played": 15.3,
+    "full_strength": 13.7,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "Saint Mary's",
+    "as_played": 19.7,
+    "full_strength": 18.1,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "Bradley",
+    "as_played": -6.6,
+    "full_strength": -8.2,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "Milwaukee",
+    "as_played": -3.8,
+    "full_strength": -5.4,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "UNC Asheville",
+    "as_played": -7.9,
+    "full_strength": -9.5,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "VCU",
+    "as_played": 20.0,
+    "full_strength": 18.3,
+    "gap": -1.6,
+    "story": ""
+  },
+  {
+    "team": "West Virginia",
+    "as_played": 30.9,
+    "full_strength": 29.2,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "San Diego St.",
+    "as_played": 27.5,
+    "full_strength": 25.9,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Dayton",
+    "as_played": 8.5,
+    "full_strength": 6.8,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Western Kentucky",
+    "as_played": 15.1,
+    "full_strength": 13.4,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Wagner",
+    "as_played": -11.3,
+    "full_strength": -13.0,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Old Dominion",
+    "as_played": 10.3,
+    "full_strength": 8.6,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Temple",
+    "as_played": 6.6,
+    "full_strength": 4.8,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Queens",
+    "as_played": -0.6,
+    "full_strength": -2.3,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Louisiana",
+    "as_played": -1.7,
+    "full_strength": -3.4,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Creighton",
+    "as_played": 21.8,
+    "full_strength": 20.1,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Penn St.",
+    "as_played": 6.2,
+    "full_strength": 4.5,
+    "gap": -1.8,
+    "story": ""
+  },
+  {
+    "team": "Akron",
+    "as_played": 13.1,
+    "full_strength": 11.3,
+    "gap": -1.8,
+    "story": ""
+  },
+  {
+    "team": "Eastern Washington",
+    "as_played": -5.2,
+    "full_strength": -7.0,
+    "gap": -1.8,
+    "story": ""
+  },
+  {
+    "team": "Chattanooga",
+    "as_played": 1.8,
+    "full_strength": -0.1,
+    "gap": -1.8,
+    "story": ""
+  },
+  {
+    "team": "Wright St.",
+    "as_played": 14.4,
+    "full_strength": 12.6,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Houston",
+    "as_played": 36.2,
+    "full_strength": 34.4,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Texas Tech",
+    "as_played": 30.2,
+    "full_strength": 28.3,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Iowa",
+    "as_played": 24.3,
+    "full_strength": 22.4,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Northern Illinois",
+    "as_played": 7.5,
+    "full_strength": 5.5,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Iowa St.",
+    "as_played": 27.9,
+    "full_strength": 26.0,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Butler",
+    "as_played": 16.1,
+    "full_strength": 14.2,
+    "gap": -1.9,
+    "story": ""
+  },
+  {
+    "team": "Tennessee",
+    "as_played": 22.9,
+    "full_strength": 20.9,
+    "gap": -2.0,
+    "story": ""
+  },
+  {
+    "team": "Villanova",
+    "as_played": 17.8,
+    "full_strength": 15.9,
+    "gap": -2.0,
+    "story": ""
+  },
+  {
+    "team": "Virginia",
+    "as_played": 34.1,
+    "full_strength": 32.1,
+    "gap": -2.0,
+    "story": ""
+  },
+  {
+    "team": "Memphis",
+    "as_played": 23.4,
+    "full_strength": 21.4,
+    "gap": -2.0,
+    "story": ""
+  },
+  {
+    "team": "Saint Joseph's",
+    "as_played": 10.5,
+    "full_strength": 8.4,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Oklahoma St.",
+    "as_played": 27.2,
+    "full_strength": 25.1,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Cincinnati",
+    "as_played": 20.7,
+    "full_strength": 18.6,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Lamar",
+    "as_played": 3.4,
+    "full_strength": 1.3,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Minnesota",
+    "as_played": 22.6,
+    "full_strength": 20.5,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Georgia St.",
+    "as_played": 4.6,
+    "full_strength": 2.5,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Clemson",
+    "as_played": 9.3,
+    "full_strength": 7.2,
+    "gap": -2.1,
+    "story": ""
+  },
+  {
+    "team": "Tennessee Martin",
+    "as_played": 10.0,
+    "full_strength": 7.8,
+    "gap": -2.2,
+    "story": ""
+  },
+  {
+    "team": "South Carolina",
+    "as_played": 16.9,
+    "full_strength": 14.8,
+    "gap": -2.2,
+    "story": ""
+  },
+  {
+    "team": "Wake Forest",
+    "as_played": 22.9,
+    "full_strength": 20.7,
+    "gap": -2.2,
+    "story": ""
+  },
+  {
+    "team": "Texas",
+    "as_played": 32.4,
+    "full_strength": 30.1,
+    "gap": -2.2,
+    "story": ""
+  },
+  {
+    "team": "Providence",
+    "as_played": 19.5,
+    "full_strength": 17.2,
+    "gap": -2.3,
+    "story": ""
+  },
+  {
+    "team": "Alabama",
+    "as_played": 21.3,
+    "full_strength": 19.0,
+    "gap": -2.3,
+    "story": ""
+  },
+  {
+    "team": "North Carolina",
+    "as_played": 15.7,
+    "full_strength": 13.4,
+    "gap": -2.3,
+    "story": ""
+  },
+  {
+    "team": "Santa Clara",
+    "as_played": 15.5,
+    "full_strength": 13.2,
+    "gap": -2.3,
+    "story": ""
+  },
+  {
+    "team": "Seton Hall",
+    "as_played": 20.5,
+    "full_strength": 18.2,
+    "gap": -2.3,
+    "story": ""
+  },
+  {
+    "team": "Kansas",
+    "as_played": 35.4,
+    "full_strength": 33.1,
+    "gap": -2.3,
+    "story": ""
+  },
+  {
+    "team": "Xavier",
+    "as_played": 18.6,
+    "full_strength": 16.2,
+    "gap": -2.4,
+    "story": ""
+  },
+  {
+    "team": "Illinois St.",
+    "as_played": 10.8,
+    "full_strength": 8.4,
+    "gap": -2.4,
+    "story": ""
+  },
+  {
+    "team": "George Washington",
+    "as_played": 24.6,
+    "full_strength": 22.2,
+    "gap": -2.4,
+    "story": ""
+  },
+  {
+    "team": "Grand Canyon",
+    "as_played": 21.6,
+    "full_strength": 19.2,
+    "gap": -2.5,
+    "story": ""
+  },
+  {
+    "team": "San Francisco",
+    "as_played": 3.7,
+    "full_strength": 1.2,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "Oklahoma",
+    "as_played": 13.7,
+    "full_strength": 11.1,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "Wisconsin",
+    "as_played": 19.7,
+    "full_strength": 17.0,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "Sacred Heart",
+    "as_played": -9.7,
+    "full_strength": -12.3,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "Indiana",
+    "as_played": 31.4,
+    "full_strength": 28.7,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "Arkansas St.",
+    "as_played": 6.6,
+    "full_strength": 4.0,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "UCLA",
+    "as_played": 34.7,
+    "full_strength": 32.1,
+    "gap": -2.6,
+    "story": ""
+  },
+  {
+    "team": "Mississippi",
+    "as_played": 34.1,
+    "full_strength": 31.4,
+    "gap": -2.7,
+    "story": ""
+  },
+  {
+    "team": "Charlotte",
+    "as_played": 12.8,
+    "full_strength": 10.1,
+    "gap": -2.7,
+    "story": ""
+  },
+  {
+    "team": "Boise St.",
+    "as_played": 14.2,
+    "full_strength": 11.5,
+    "gap": -2.7,
+    "story": ""
+  },
+  {
+    "team": "Marquette",
+    "as_played": 33.2,
+    "full_strength": 30.3,
+    "gap": -2.8,
+    "story": ""
+  },
+  {
+    "team": "Notre Dame",
+    "as_played": 21.6,
+    "full_strength": 18.7,
+    "gap": -2.9,
+    "story": ""
+  },
+  {
+    "team": "Gonzaga",
+    "as_played": 26.3,
+    "full_strength": 23.5,
+    "gap": -2.9,
+    "story": ""
+  },
+  {
+    "team": "Arizona St.",
+    "as_played": 16.8,
+    "full_strength": 13.9,
+    "gap": -2.9,
+    "story": ""
+  },
+  {
+    "team": "Liberty",
+    "as_played": 8.1,
+    "full_strength": 5.2,
+    "gap": -3.0,
+    "story": ""
+  },
+  {
+    "team": "Long Beach St.",
+    "as_played": -2.1,
+    "full_strength": -5.1,
+    "gap": -3.0,
+    "story": ""
+  },
+  {
+    "team": "Cal St. Fullerton",
+    "as_played": 9.3,
+    "full_strength": 6.2,
+    "gap": -3.1,
+    "story": ""
+  },
+  {
+    "team": "Syracuse",
+    "as_played": 27.3,
+    "full_strength": 24.0,
+    "gap": -3.3,
+    "story": ""
+  },
+  {
+    "team": "Evansville",
+    "as_played": 1.4,
+    "full_strength": -1.9,
+    "gap": -3.3,
+    "story": ""
+  },
+  {
+    "team": "Pacific",
+    "as_played": 7.2,
+    "full_strength": 3.8,
+    "gap": -3.4,
+    "story": ""
+  },
+  {
+    "team": "Louisiana Tech",
+    "as_played": 1.8,
+    "full_strength": -1.6,
+    "gap": -3.4,
+    "story": ""
+  },
+  {
+    "team": "UAB",
+    "as_played": -2.2,
+    "full_strength": -5.9,
+    "gap": -3.7,
+    "story": ""
+  },
+  {
+    "team": "Southern Illinois",
+    "as_played": 7.6,
+    "full_strength": 3.8,
+    "gap": -3.8,
+    "story": ""
+  },
+  {
+    "team": "San Jose St.",
+    "as_played": 6.0,
+    "full_strength": 2.2,
+    "gap": -3.8,
+    "story": ""
+  },
+  {
+    "team": "Seattle",
+    "as_played": 13.1,
+    "full_strength": 9.2,
+    "gap": -4.0,
+    "story": ""
+  },
+  {
+    "team": "Illinois",
+    "as_played": 45.6,
+    "full_strength": 41.6,
+    "gap": -4.0,
+    "story": ""
+  },
+  {
+    "team": "Louisville",
+    "as_played": 24.4,
+    "full_strength": 20.1,
+    "gap": -4.3,
+    "story": ""
+  },
+  {
+    "team": "St. John's",
+    "as_played": 32.7,
+    "full_strength": 28.4,
+    "gap": -4.4,
+    "story": ""
+  },
+  {
+    "team": "Arizona",
+    "as_played": 36.3,
+    "full_strength": 31.8,
+    "gap": -4.5,
+    "story": ""
+  },
+  {
+    "team": "Oregon",
+    "as_played": 15.3,
+    "full_strength": 10.4,
+    "gap": -4.9,
+    "story": ""
+  },
+  {
+    "team": "Florida",
+    "as_played": 28.8,
+    "full_strength": 23.7,
+    "gap": -5.1,
+    "story": ""
+  },
+  {
+    "team": "Connecticut",
+    "as_played": 35.1,
+    "full_strength": 29.6,
+    "gap": -5.5,
+    "story": ""
+  }
+]
