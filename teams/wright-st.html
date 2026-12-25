@@ -35,37 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kellen Pickett</td><td>+10.1</td><td>643</td></tr>
-<tr><td class="name">Andrea Holden</td><td>+5.4</td><td>545</td></tr>
-<tr><td class="name">Chadlyn Traylor</td><td>+4.5</td><td>532</td></tr>
-<tr><td class="name">Ilija Milijasevic</td><td>+2.4</td><td>595</td></tr>
-<tr><td class="name">C.J. O&#x27;Hara</td><td>+0.7</td><td>525</td></tr>
-<tr><td class="name">Dominic Pangonis</td><td>+0.1</td><td>303</td></tr>
-<tr><td class="name">Terrence Hayes Jr.</td><td>-0.9</td><td>152</td></tr>
-<tr><td class="name">PJ Douglas</td><td>-0.9</td><td>10</td></tr>
-<tr><td class="name">Noah Lewis</td><td>-1.6</td><td>318</td></tr>
-<tr><td class="name">Sam Johnson</td><td>-2.2</td><td>19</td></tr>
-<tr><td class="name">Isaiah Williams</td><td>-3.3</td><td>265</td></tr>
-<tr><td class="name">Nikola Djapa</td><td>-5.0</td><td>103</td></tr>
+<tr data-jersey="4" data-name="Kellen Pickett" data-value="10.1" data-poss="643"><td>4</td><td class="name">Kellen Pickett</td><td>+10.1</td><td>643</td></tr>
+<tr data-jersey="20" data-name="Andrea Holden" data-value="5.4" data-poss="545"><td>20</td><td class="name">Andrea Holden</td><td>+5.4</td><td>545</td></tr>
+<tr data-jersey="1" data-name="Chadlyn Traylor" data-value="4.5" data-poss="532"><td>1</td><td class="name">Chadlyn Traylor</td><td>+4.5</td><td>532</td></tr>
+<tr data-jersey="6" data-name="Ilija Milijasevic" data-value="2.4" data-poss="595"><td>6</td><td class="name">Ilija Milijasevic</td><td>+2.4</td><td>595</td></tr>
+<tr data-jersey="10" data-name="C.J. O&#x27;Hara" data-value="0.7" data-poss="525"><td>10</td><td class="name">C.J. O&#x27;Hara</td><td>+0.7</td><td>525</td></tr>
+<tr data-jersey="3" data-name="Dominic Pangonis" data-value="0.1" data-poss="303"><td>3</td><td class="name">Dominic Pangonis</td><td>+0.1</td><td>303</td></tr>
+<tr data-jersey="0" data-name="Terrence Hayes Jr." data-value="-0.9" data-poss="152"><td>0</td><td class="name">Terrence Hayes Jr.</td><td>-0.9</td><td>152</td></tr>
+<tr data-jersey="12" data-name="PJ Douglas" data-value="-0.9" data-poss="10"><td>12</td><td class="name">PJ Douglas</td><td>-0.9</td><td>10</td></tr>
+<tr data-jersey="5" data-name="Noah Lewis" data-value="-1.6" data-poss="318"><td>5</td><td class="name">Noah Lewis</td><td>-1.6</td><td>318</td></tr>
+<tr data-jersey="2" data-name="Sam Johnson" data-value="-2.2" data-poss="19"><td>2</td><td class="name">Sam Johnson</td><td>-2.2</td><td>19</td></tr>
+<tr data-jersey="15" data-name="Isaiah Williams" data-value="-3.3" data-poss="265"><td>15</td><td class="name">Isaiah Williams</td><td>-3.3</td><td>265</td></tr>
+<tr data-jersey="23" data-name="Nikola Djapa" data-value="-5.0" data-poss="103"><td>23</td><td class="name">Nikola Djapa</td><td>-5.0</td><td>103</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Ilija Milijasevic, Andrea Holden, Chadlyn Traylor, Kellen Pickett, Noah Lewis<br><span class="meta">32 possessions &middot; net +47.3 per 100</span></p>
 <p class="lineup">Ilija Milijasevic, Andrea Holden, Dominic Pangonis, Chadlyn Traylor, Kellen Pickett<br><span class="meta">42 possessions &middot; net +45.5 per 100</span></p>
 <p class="lineup">C.J. O&#x27;Hara, Andrea Holden, Dominic Pangonis, Chadlyn Traylor, Kellen Pickett<br><span class="meta">44 possessions &middot; net +36.6 per 100</span></p>
-<p class="lineup">Ilija Milijasevic, C.J. O&#x27;Hara, Andrea Holden, Chadlyn Traylor, Kellen Pickett<br><span class="meta">167 possessions &middot; net +25.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Ilija Milijasevic, C.J. O&#x27;Hara, Andrea Holden, Chadlyn Traylor, Kellen Pickett<br><span class="meta">167 possessions &middot; net +25.7 per 100</span></p>
-<p class="lineup">C.J. O&#x27;Hara, Andrea Holden, Dominic Pangonis, Chadlyn Traylor, Kellen Pickett<br><span class="meta">44 possessions &middot; net +36.6 per 100</span></p>
-<p class="lineup">Ilija Milijasevic, Andrea Holden, Dominic Pangonis, Chadlyn Traylor, Kellen Pickett<br><span class="meta">42 possessions &middot; net +45.5 per 100</span></p>
-<p class="lineup">Ilija Milijasevic, Andrea Holden, Chadlyn Traylor, Kellen Pickett, Noah Lewis<br><span class="meta">32 possessions &middot; net +47.3 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -73,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

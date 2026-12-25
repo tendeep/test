@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Gavin Lowe</td><td>+2.3</td><td>617</td></tr>
-<tr><td class="name">ArDarius Grayson</td><td>-0.4</td><td>492</td></tr>
-<tr><td class="name">Dylan Warlick</td><td>-0.5</td><td>661</td></tr>
-<tr><td class="name">Sir Marius Jones</td><td>-0.9</td><td>94</td></tr>
-<tr><td class="name">Hunter Hansen</td><td>-1.6</td><td>36</td></tr>
-<tr><td class="name">Brock Felder</td><td>-1.7</td><td>204</td></tr>
-<tr><td class="name">Maximillian Russell</td><td>-3.3</td><td>19</td></tr>
-<tr><td class="name">Augustine Ekwe</td><td>-3.9</td><td>647</td></tr>
-<tr><td class="name">Chamberlain Burgess</td><td>-3.9</td><td>409</td></tr>
-<tr><td class="name">Mason Abittan</td><td>-5.1</td><td>502</td></tr>
-<tr><td class="name">Aaron Powell</td><td>-5.2</td><td>393</td></tr>
-<tr><td class="name">Declan Cutler</td><td>-6.5</td><td>62</td></tr>
-<tr><td class="name">Dyllan Thompson</td><td>-8.9</td><td>289</td></tr>
+<tr data-jersey="13" data-name="Gavin Lowe" data-value="2.3" data-poss="617"><td>13</td><td class="name">Gavin Lowe</td><td>+2.3</td><td>617</td></tr>
+<tr data-jersey="0" data-name="ArDarius Grayson" data-value="-0.4" data-poss="492"><td>0</td><td class="name">ArDarius Grayson</td><td>-0.4</td><td>492</td></tr>
+<tr data-jersey="23" data-name="Dylan Warlick" data-value="-0.5" data-poss="661"><td>23</td><td class="name">Dylan Warlick</td><td>-0.5</td><td>661</td></tr>
+<tr data-jersey="11" data-name="Sir Marius Jones" data-value="-0.9" data-poss="94"><td>11</td><td class="name">Sir Marius Jones</td><td>-0.9</td><td>94</td></tr>
+<tr data-jersey="10" data-name="Hunter Hansen" data-value="-1.6" data-poss="36"><td>10</td><td class="name">Hunter Hansen</td><td>-1.6</td><td>36</td></tr>
+<tr data-jersey="33" data-name="Brock Felder" data-value="-1.7" data-poss="204"><td>33</td><td class="name">Brock Felder</td><td>-1.7</td><td>204</td></tr>
+<tr data-jersey="32" data-name="Maximillian Russell" data-value="-3.3" data-poss="19"><td>32</td><td class="name">Maximillian Russell</td><td>-3.3</td><td>19</td></tr>
+<tr data-jersey="44" data-name="Augustine Ekwe" data-value="-3.9" data-poss="647"><td>44</td><td class="name">Augustine Ekwe</td><td>-3.9</td><td>647</td></tr>
+<tr data-jersey="4" data-name="Chamberlain Burgess" data-value="-3.9" data-poss="409"><td>4</td><td class="name">Chamberlain Burgess</td><td>-3.9</td><td>409</td></tr>
+<tr data-jersey="8" data-name="Mason Abittan" data-value="-5.1" data-poss="502"><td>8</td><td class="name">Mason Abittan</td><td>-5.1</td><td>502</td></tr>
+<tr data-jersey="5" data-name="Aaron Powell" data-value="-5.2" data-poss="393"><td>5</td><td class="name">Aaron Powell</td><td>-5.2</td><td>393</td></tr>
+<tr data-jersey="15" data-name="Declan Cutler" data-value="-6.5" data-poss="62"><td>15</td><td class="name">Declan Cutler</td><td>-6.5</td><td>62</td></tr>
+<tr data-jersey="21" data-name="Dyllan Thompson" data-value="-8.9" data-poss="289"><td>21</td><td class="name">Dyllan Thompson</td><td>-8.9</td><td>289</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,8 +111,6 @@
 <p class="lineup">Dylan Warlick, Dyllan Thompson, Mason Abittan, Augustine Ekwe, Gavin Lowe<br><span class="meta">68 possessions &middot; net -66.5 per 100</span></p>
 <p class="lineup">Aaron Powell, Dylan Warlick, Mason Abittan, Augustine Ekwe, ArDarius Grayson<br><span class="meta">33 possessions &middot; net -33.7 per 100</span></p>
 <p class="lineup">Dylan Warlick, Mason Abittan, Augustine Ekwe, Chamberlain Burgess, Gavin Lowe<br><span class="meta">131 possessions &middot; net -27.5 per 100</span></p>
-<p class="lineup">Dylan Warlick, Dyllan Thompson, Augustine Ekwe, ArDarius Grayson, Gavin Lowe<br><span class="meta">51 possessions &middot; net -23.6 per 100</span></p>
-<p class="lineup">Aaron Powell, Dylan Warlick, Augustine Ekwe, ArDarius Grayson, Chamberlain Burgess<br><span class="meta">50 possessions &middot; net -11.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

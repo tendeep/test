@@ -35,26 +35,70 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Garrett Sundra</td><td>+7.8</td><td>549</td></tr>
-<tr><td class="name">Gage Lattimore</td><td>+6.1</td><td>328</td></tr>
-<tr><td class="name">Adrian Myers</td><td>+5.3</td><td>552</td></tr>
-<tr><td class="name">Brandon Lee</td><td>+4.5</td><td>594</td></tr>
-<tr><td class="name">K.J. Windham</td><td>+1.5</td><td>496</td></tr>
-<tr><td class="name">Preston Fowler</td><td>+0.5</td><td>654</td></tr>
-<tr><td class="name">AJ Evans</td><td>-0.8</td><td>4</td></tr>
-<tr><td class="name">Paul Jones III</td><td>-1.8</td><td>449</td></tr>
-<tr><td class="name">Jacob Hogarth</td><td>-1.9</td><td>296</td></tr>
-<tr><td class="name">Emarquis Jones</td><td>-2.4</td><td>6</td></tr>
-<tr><td class="name">Marley Curtis</td><td>-3.3</td><td>26</td></tr>
-<tr><td class="name">Ace Meeks</td><td>-8.3</td><td>315</td></tr>
+<tr data-jersey="12" data-name="Garrett Sundra" data-value="7.8" data-poss="549"><td>12</td><td class="name">Garrett Sundra</td><td>+7.8</td><td>549</td></tr>
+<tr data-jersey="11" data-name="Gage Lattimore" data-value="6.1" data-poss="328"><td>11</td><td class="name">Gage Lattimore</td><td>+6.1</td><td>328</td></tr>
+<tr data-jersey="4" data-name="Adrian Myers" data-value="5.3" data-poss="552"><td>4</td><td class="name">Adrian Myers</td><td>+5.3</td><td>552</td></tr>
+<tr data-jersey="15" data-name="Brandon Lee" data-value="4.5" data-poss="594"><td>15</td><td class="name">Brandon Lee</td><td>+4.5</td><td>594</td></tr>
+<tr data-jersey="24" data-name="K.J. Windham" data-value="1.5" data-poss="496"><td>24</td><td class="name">K.J. Windham</td><td>+1.5</td><td>496</td></tr>
+<tr data-jersey="13" data-name="Preston Fowler" data-value="0.5" data-poss="654"><td>13</td><td class="name">Preston Fowler</td><td>+0.5</td><td>654</td></tr>
+<tr data-jersey="23" data-name="AJ Evans" data-value="-0.8" data-poss="4"><td>23</td><td class="name">AJ Evans</td><td>-0.8</td><td>4</td></tr>
+<tr data-jersey="1" data-name="Paul Jones III" data-value="-1.8" data-poss="449"><td>1</td><td class="name">Paul Jones III</td><td>-1.8</td><td>449</td></tr>
+<tr data-jersey="5" data-name="Jacob Hogarth" data-value="-1.9" data-poss="296"><td>5</td><td class="name">Jacob Hogarth</td><td>-1.9</td><td>296</td></tr>
+<tr data-jersey="2" data-name="Emarquis Jones" data-value="-2.4" data-poss="6"><td>2</td><td class="name">Emarquis Jones</td><td>-2.4</td><td>6</td></tr>
+<tr data-jersey="0" data-name="Marley Curtis" data-value="-3.3" data-poss="26"><td>0</td><td class="name">Marley Curtis</td><td>-3.3</td><td>26</td></tr>
+<tr data-jersey="6" data-name="Ace Meeks" data-value="-8.3" data-poss="315"><td>6</td><td class="name">Ace Meeks</td><td>-8.3</td><td>315</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,8 +110,6 @@
 <p class="lineup">K.J. Windham, Jacob Hogarth, Paul Jones III, Preston Fowler, Gage Lattimore<br><span class="meta">29 possessions &middot; net -10.3 per 100</span></p>
 <p class="lineup">Adrian Myers, Jacob Hogarth, Brandon Lee, Preston Fowler, Gage Lattimore<br><span class="meta">27 possessions &middot; net +3.7 per 100</span></p>
 <p class="lineup">Adrian Myers, Garrett Sundra, Brandon Lee, Preston Fowler, Ace Meeks<br><span class="meta">45 possessions &middot; net +4.4 per 100</span></p>
-<p class="lineup">K.J. Windham, Adrian Myers, Garrett Sundra, Brandon Lee, Preston Fowler<br><span class="meta">182 possessions &middot; net +17.0 per 100</span></p>
-<p class="lineup">K.J. Windham, Garrett Sundra, Paul Jones III, Brandon Lee, Preston Fowler<br><span class="meta">56 possessions &middot; net +21.3 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

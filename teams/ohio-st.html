@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">John Mobley Jr.</td><td>+13.3</td><td>783</td></tr>
-<tr><td class="name">Justin Pippen</td><td>+9.1</td><td>631</td></tr>
-<tr><td class="name">Andrija Jelavic</td><td>+5.3</td><td>556</td></tr>
-<tr><td class="name">Amare Bynum</td><td>+5.2</td><td>763</td></tr>
-<tr><td class="name">Lee Aaliya</td><td>+1.5</td><td>153</td></tr>
-<tr><td class="name">Vuk Lazarevic</td><td>+0.6</td><td>2</td></tr>
-<tr><td class="name">Ivan Njegovan</td><td>-0.2</td><td>109</td></tr>
-<tr><td class="name">LJ Smith</td><td>-0.9</td><td>390</td></tr>
-<tr><td class="name">Alex Smith</td><td>-0.9</td><td>10</td></tr>
-<tr><td class="name">Braylen Nash</td><td>-0.9</td><td>8</td></tr>
-<tr><td class="name">Curtis Givens III</td><td>-1.4</td><td>286</td></tr>
-<tr><td class="name">Anthony Thompson</td><td>-2.0</td><td>440</td></tr>
-<tr><td class="name">Jimmie Williams</td><td>-2.0</td><td>437</td></tr>
-<tr><td class="name">Josh Ojianwuna</td><td>-3.7</td><td>202</td></tr>
+<tr data-jersey="0" data-name="John Mobley Jr." data-value="13.3" data-poss="783"><td>0</td><td class="name">John Mobley Jr.</td><td>+13.3</td><td>783</td></tr>
+<tr data-jersey="10" data-name="Justin Pippen" data-value="9.1" data-poss="631"><td>10</td><td class="name">Justin Pippen</td><td>+9.1</td><td>631</td></tr>
+<tr data-jersey="4" data-name="Andrija Jelavic" data-value="5.3" data-poss="556"><td>4</td><td class="name">Andrija Jelavic</td><td>+5.3</td><td>556</td></tr>
+<tr data-jersey="1" data-name="Amare Bynum" data-value="5.2" data-poss="763"><td>1</td><td class="name">Amare Bynum</td><td>+5.2</td><td>763</td></tr>
+<tr data-jersey="23" data-name="Lee Aaliya" data-value="1.5" data-poss="153"><td>23</td><td class="name">Lee Aaliya</td><td>+1.5</td><td>153</td></tr>
+<tr data-jersey="88" data-name="Vuk Lazarevic" data-value="0.6" data-poss="2"><td>88</td><td class="name">Vuk Lazarevic</td><td>+0.6</td><td>2</td></tr>
+<tr data-jersey="7" data-name="Ivan Njegovan" data-value="-0.2" data-poss="109"><td>7</td><td class="name">Ivan Njegovan</td><td>-0.2</td><td>109</td></tr>
+<tr data-jersey="14" data-name="LJ Smith" data-value="-0.9" data-poss="390"><td>14</td><td class="name">LJ Smith</td><td>-0.9</td><td>390</td></tr>
+<tr data-jersey="9" data-name="Alex Smith" data-value="-0.9" data-poss="10"><td>9</td><td class="name">Alex Smith</td><td>-0.9</td><td>10</td></tr>
+<tr data-jersey="55" data-name="Braylen Nash" data-value="-0.9" data-poss="8"><td>55</td><td class="name">Braylen Nash</td><td>-0.9</td><td>8</td></tr>
+<tr data-jersey="2" data-name="Curtis Givens III" data-value="-1.4" data-poss="286"><td>2</td><td class="name">Curtis Givens III</td><td>-1.4</td><td>286</td></tr>
+<tr data-jersey="6" data-name="Anthony Thompson" data-value="-2.0" data-poss="440"><td>6</td><td class="name">Anthony Thompson</td><td>-2.0</td><td>440</td></tr>
+<tr data-jersey="3" data-name="Jimmie Williams" data-value="-2.0" data-poss="437"><td>3</td><td class="name">Jimmie Williams</td><td>-2.0</td><td>437</td></tr>
+<tr data-jersey="17" data-name="Josh Ojianwuna" data-value="-3.7" data-poss="202"><td>17</td><td class="name">Josh Ojianwuna</td><td>-3.7</td><td>202</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">Josh Ojianwuna, John Mobley Jr., Amare Bynum, LJ Smith, Jimmie Williams<br><span class="meta">34 possessions &middot; net +14.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Josh Ojianwuna, John Mobley Jr., Justin Pippen, Amare Bynum, Jimmie Williams<br><span class="meta">41 possessions &middot; net +9.8 per 100</span></p>
 <p class="lineup">John Mobley Jr., Justin Pippen, Amare Bynum, Anthony Thompson, Andrija Jelavic<br><span class="meta">131 possessions &middot; net +11.4 per 100</span></p>
-<p class="lineup">Josh Ojianwuna, John Mobley Jr., Amare Bynum, LJ Smith, Jimmie Williams<br><span class="meta">34 possessions &middot; net +14.8 per 100</span></p>
-<p class="lineup">John Mobley Jr., Justin Pippen, Amare Bynum, Jimmie Williams, Andrija Jelavic<br><span class="meta">67 possessions &middot; net +22.2 per 100</span></p>
-<p class="lineup">John Mobley Jr., Justin Pippen, Amare Bynum, LJ Smith, Andrija Jelavic<br><span class="meta">39 possessions &middot; net +30.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

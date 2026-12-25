@@ -35,35 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Troy Plumtree</td><td>+7.5</td><td>324</td></tr>
-<tr><td class="name">Hamad Mousa</td><td>+3.9</td><td>544</td></tr>
-<tr><td class="name">Jason Scott</td><td>+3.8</td><td>178</td></tr>
-<tr><td class="name">Braden Freeman</td><td>+3.0</td><td>72</td></tr>
-<tr><td class="name">Austin Goode</td><td>+1.3</td><td>397</td></tr>
-<tr><td class="name">Ali Assran</td><td>+0.8</td><td>301</td></tr>
-<tr><td class="name">Kieran Elliott</td><td>-0.2</td><td>44</td></tr>
-<tr><td class="name">Anthony Moore</td><td>-0.4</td><td>35</td></tr>
-<tr><td class="name">Jake Davis</td><td>-1.0</td><td>291</td></tr>
-<tr><td class="name">Jackson Mosley</td><td>-1.2</td><td>60</td></tr>
-<tr><td class="name">Jess Esso Essis</td><td>-1.4</td><td>535</td></tr>
-<tr><td class="name">Aaron Price Jr.</td><td>-2.1</td><td>47</td></tr>
-<tr><td class="name">Cayden Ward</td><td>-6.2</td><td>342</td></tr>
-<tr><td class="name">Guzman Vasilic</td><td>-6.7</td><td>361</td></tr>
+<tr data-jersey="13" data-name="Troy Plumtree" data-value="7.5" data-poss="324"><td>13</td><td class="name">Troy Plumtree</td><td>+7.5</td><td>324</td></tr>
+<tr data-jersey="10" data-name="Hamad Mousa" data-value="3.9" data-poss="544"><td>10</td><td class="name">Hamad Mousa</td><td>+3.9</td><td>544</td></tr>
+<tr data-jersey="00" data-name="Jason Scott" data-value="3.8" data-poss="178"><td>00</td><td class="name">Jason Scott</td><td>+3.8</td><td>178</td></tr>
+<tr data-jersey="2" data-name="Braden Freeman" data-value="3.0" data-poss="72"><td>2</td><td class="name">Braden Freeman</td><td>+3.0</td><td>72</td></tr>
+<tr data-jersey="11" data-name="Austin Goode" data-value="1.3" data-poss="397"><td>11</td><td class="name">Austin Goode</td><td>+1.3</td><td>397</td></tr>
+<tr data-jersey="7" data-name="Ali Assran" data-value="0.8" data-poss="301"><td>7</td><td class="name">Ali Assran</td><td>+0.8</td><td>301</td></tr>
+<tr data-jersey="4" data-name="Kieran Elliott" data-value="-0.2" data-poss="44"><td>4</td><td class="name">Kieran Elliott</td><td>-0.2</td><td>44</td></tr>
+<tr data-jersey="24" data-name="Anthony Moore" data-value="-0.4" data-poss="35"><td>24</td><td class="name">Anthony Moore</td><td>-0.4</td><td>35</td></tr>
+<tr data-jersey="3" data-name="Jake Davis" data-value="-1.0" data-poss="291"><td>3</td><td class="name">Jake Davis</td><td>-1.0</td><td>291</td></tr>
+<tr data-jersey="8" data-name="Jackson Mosley" data-value="-1.2" data-poss="60"><td>8</td><td class="name">Jackson Mosley</td><td>-1.2</td><td>60</td></tr>
+<tr data-jersey="1" data-name="Jess Esso Essis" data-value="-1.4" data-poss="535"><td>1</td><td class="name">Jess Esso Essis</td><td>-1.4</td><td>535</td></tr>
+<tr data-jersey="15" data-name="Aaron Price Jr." data-value="-2.1" data-poss="47"><td>15</td><td class="name">Aaron Price Jr.</td><td>-2.1</td><td>47</td></tr>
+<tr data-jersey="14" data-name="Cayden Ward" data-value="-6.2" data-poss="342"><td>14</td><td class="name">Cayden Ward</td><td>-6.2</td><td>342</td></tr>
+<tr data-jersey="5" data-name="Guzman Vasilic" data-value="-6.7" data-poss="361"><td>5</td><td class="name">Guzman Vasilic</td><td>-6.7</td><td>361</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Hamad Mousa, Guzman Vasilic, Cayden Ward, Jess Esso Essis, Austin Goode<br><span class="meta">80 possessions &middot; net -30.1 per 100</span></p>
-<p class="lineup">Hamad Mousa, Guzman Vasilic, Jess Esso Essis, Jake Davis, Austin Goode<br><span class="meta">32 possessions &middot; net -53.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Hamad Mousa, Guzman Vasilic, Jess Esso Essis, Jake Davis, Austin Goode<br><span class="meta">32 possessions &middot; net -53.7 per 100</span></p>
-<p class="lineup">Hamad Mousa, Guzman Vasilic, Cayden Ward, Jess Esso Essis, Austin Goode<br><span class="meta">80 possessions &middot; net -30.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -71,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Nick Janowski</td><td>+5.7</td><td>726</td></tr>
-<tr><td class="name">John Carter Jr.</td><td>+5.1</td><td>434</td></tr>
-<tr><td class="name">Josh Scovens</td><td>+4.1</td><td>757</td></tr>
-<tr><td class="name">Jackson Keith</td><td>+3.1</td><td>413</td></tr>
-<tr><td class="name">Sam Brown</td><td>+2.6</td><td>704</td></tr>
-<tr><td class="name">Ian Platteeuw</td><td>+2.2</td><td>593</td></tr>
-<tr><td class="name">Quadri Bashiru</td><td>+0.6</td><td>2</td></tr>
-<tr><td class="name">John Nowland</td><td>+0.0</td><td>2</td></tr>
-<tr><td class="name">Phillip Kavu</td><td>-0.0</td><td>1</td></tr>
-<tr><td class="name">Honor Withers Carello</td><td>-0.0</td><td>0</td></tr>
-<tr><td class="name">Malik Davis</td><td>-0.3</td><td>8</td></tr>
-<tr><td class="name">Eetu Heinonen</td><td>-0.4</td><td>234</td></tr>
-<tr><td class="name">JaQualon Roberts</td><td>-0.9</td><td>265</td></tr>
-<tr><td class="name">Tom Stoiber</td><td>-1.6</td><td>150</td></tr>
-<tr><td class="name">Nick Coval</td><td>-4.7</td><td>181</td></tr>
+<tr data-jersey="25" data-name="Nick Janowski" data-value="5.7" data-poss="726"><td>25</td><td class="name">Nick Janowski</td><td>+5.7</td><td>726</td></tr>
+<tr data-jersey="15" data-name="John Carter Jr." data-value="5.1" data-poss="434"><td>15</td><td class="name">John Carter Jr.</td><td>+5.1</td><td>434</td></tr>
+<tr data-jersey="4" data-name="Josh Scovens" data-value="4.1" data-poss="757"><td>4</td><td class="name">Josh Scovens</td><td>+4.1</td><td>757</td></tr>
+<tr data-jersey="5" data-name="Jackson Keith" data-value="3.1" data-poss="413"><td>5</td><td class="name">Jackson Keith</td><td>+3.1</td><td>413</td></tr>
+<tr data-jersey="11" data-name="Sam Brown" data-value="2.6" data-poss="704"><td>11</td><td class="name">Sam Brown</td><td>+2.6</td><td>704</td></tr>
+<tr data-jersey="16" data-name="Ian Platteeuw" data-value="2.2" data-poss="593"><td>16</td><td class="name">Ian Platteeuw</td><td>+2.2</td><td>593</td></tr>
+<tr data-jersey="35" data-name="Quadri Bashiru" data-value="0.6" data-poss="2"><td>35</td><td class="name">Quadri Bashiru</td><td>+0.6</td><td>2</td></tr>
+<tr data-jersey="50" data-name="John Nowland" data-value="0.0" data-poss="2"><td>50</td><td class="name">John Nowland</td><td>+0.0</td><td>2</td></tr>
+<tr data-jersey="14" data-name="Phillip Kavu" data-value="-0.0" data-poss="1"><td>14</td><td class="name">Phillip Kavu</td><td>-0.0</td><td>1</td></tr>
+<tr data-jersey="53" data-name="Honor Withers Carello" data-value="-0.0" data-poss="0"><td>53</td><td class="name">Honor Withers Carello</td><td>-0.0</td><td>0</td></tr>
+<tr data-jersey="10" data-name="Malik Davis" data-value="-0.3" data-poss="8"><td>10</td><td class="name">Malik Davis</td><td>-0.3</td><td>8</td></tr>
+<tr data-jersey="2" data-name="Eetu Heinonen" data-value="-0.4" data-poss="234"><td>2</td><td class="name">Eetu Heinonen</td><td>-0.4</td><td>234</td></tr>
+<tr data-jersey="24" data-name="JaQualon Roberts" data-value="-0.9" data-poss="265"><td>24</td><td class="name">JaQualon Roberts</td><td>-0.9</td><td>265</td></tr>
+<tr data-jersey="28" data-name="Tom Stoiber" data-value="-1.6" data-poss="150"><td>28</td><td class="name">Tom Stoiber</td><td>-1.6</td><td>150</td></tr>
+<tr data-jersey="3" data-name="Nick Coval" data-value="-4.7" data-poss="181"><td>3</td><td class="name">Nick Coval</td><td>-4.7</td><td>181</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,9 +112,6 @@
 <p class="lineup">John Carter Jr., Nick Janowski, Josh Scovens, Ian Platteeuw, Eetu Heinonen<br><span class="meta">26 possessions &middot; net +15.6 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">JaQualon Roberts, Nick Janowski, Jackson Keith, Josh Scovens, Sam Brown<br><span class="meta">26 possessions &middot; net -42.6 per 100</span></p>
 <p class="lineup">Nick Janowski, Josh Scovens, Sam Brown, Ian Platteeuw, Eetu Heinonen<br><span class="meta">26 possessions &middot; net -7.7 per 100</span></p>
-<p class="lineup">John Carter Jr., Nick Janowski, Josh Scovens, Ian Platteeuw, Eetu Heinonen<br><span class="meta">26 possessions &middot; net +15.6 per 100</span></p>
-<p class="lineup">Nick Janowski, Jackson Keith, Josh Scovens, Sam Brown, Ian Platteeuw<br><span class="meta">245 possessions &middot; net +22.0 per 100</span></p>
-<p class="lineup">John Carter Jr., JaQualon Roberts, Nick Janowski, Josh Scovens, Sam Brown<br><span class="meta">70 possessions &middot; net +25.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

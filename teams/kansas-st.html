@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Brock Vice</td><td>+6.6</td><td>539</td></tr>
-<tr><td class="name">Jaylen Alexander</td><td>+4.2</td><td>462</td></tr>
-<tr><td class="name">Andrej Kostic</td><td>+4.2</td><td>81</td></tr>
-<tr><td class="name">Timo Malovec</td><td>+4.0</td><td>456</td></tr>
-<tr><td class="name">Brandon Rechsteiner</td><td>+3.8</td><td>734</td></tr>
-<tr><td class="name">Dez Lindsay</td><td>+0.5</td><td>298</td></tr>
-<tr><td class="name">Isaiah Abraham</td><td>+0.2</td><td>514</td></tr>
-<tr><td class="name">Matt Gilhool</td><td>-0.4</td><td>91</td></tr>
-<tr><td class="name">JT Rock</td><td>-0.7</td><td>183</td></tr>
-<tr><td class="name">Nash Stark</td><td>-1.0</td><td>10</td></tr>
-<tr><td class="name">Montana Wheeler</td><td>-1.4</td><td>301</td></tr>
-<tr><td class="name">Devin Hutcherson</td><td>-2.3</td><td>41</td></tr>
-<tr><td class="name">Jaden Schutt</td><td>-2.7</td><td>709</td></tr>
-<tr><td class="name">Pape N&#x27;Diaye</td><td>-6.4</td><td>213</td></tr>
+<tr data-jersey="6" data-name="Brock Vice" data-value="6.6" data-poss="539"><td>6</td><td class="name">Brock Vice</td><td>+6.6</td><td>539</td></tr>
+<tr data-jersey="0" data-name="Jaylen Alexander" data-value="4.2" data-poss="462"><td>0</td><td class="name">Jaylen Alexander</td><td>+4.2</td><td>462</td></tr>
+<tr data-jersey="47" data-name="Andrej Kostic" data-value="4.2" data-poss="81"><td>47</td><td class="name">Andrej Kostic</td><td>+4.2</td><td>81</td></tr>
+<tr data-jersey="88" data-name="Timo Malovec" data-value="4.0" data-poss="456"><td>88</td><td class="name">Timo Malovec</td><td>+4.0</td><td>456</td></tr>
+<tr data-jersey="1" data-name="Brandon Rechsteiner" data-value="3.8" data-poss="734"><td>1</td><td class="name">Brandon Rechsteiner</td><td>+3.8</td><td>734</td></tr>
+<tr data-jersey="4" data-name="Dez Lindsay" data-value="0.5" data-poss="298"><td>4</td><td class="name">Dez Lindsay</td><td>+0.5</td><td>298</td></tr>
+<tr data-jersey="7" data-name="Isaiah Abraham" data-value="0.2" data-poss="514"><td>7</td><td class="name">Isaiah Abraham</td><td>+0.2</td><td>514</td></tr>
+<tr data-jersey="13" data-name="Matt Gilhool" data-value="-0.4" data-poss="91"><td>13</td><td class="name">Matt Gilhool</td><td>-0.4</td><td>91</td></tr>
+<tr data-jersey="35" data-name="JT Rock" data-value="-0.7" data-poss="183"><td>35</td><td class="name">JT Rock</td><td>-0.7</td><td>183</td></tr>
+<tr data-jersey="33" data-name="Nash Stark" data-value="-1.0" data-poss="10"><td>33</td><td class="name">Nash Stark</td><td>-1.0</td><td>10</td></tr>
+<tr data-jersey="11" data-name="Montana Wheeler" data-value="-1.4" data-poss="301"><td>11</td><td class="name">Montana Wheeler</td><td>-1.4</td><td>301</td></tr>
+<tr data-jersey="3" data-name="Devin Hutcherson" data-value="-2.3" data-poss="41"><td>3</td><td class="name">Devin Hutcherson</td><td>-2.3</td><td>41</td></tr>
+<tr data-jersey="2" data-name="Jaden Schutt" data-value="-2.7" data-poss="709"><td>2</td><td class="name">Jaden Schutt</td><td>-2.7</td><td>709</td></tr>
+<tr data-jersey="22" data-name="Pape N&#x27;Diaye" data-value="-6.4" data-poss="213"><td>22</td><td class="name">Pape N&#x27;Diaye</td><td>-6.4</td><td>213</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,12 +108,7 @@
 <p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Brock Vice, Timo Malovec<br><span class="meta">121 possessions &middot; net +19.8 per 100</span></p>
 <p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Brock Vice, Jaylen Alexander<br><span class="meta">35 possessions &middot; net +17.0 per 100</span></p>
 <p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Pape N&#x27;Diaye, Dez Lindsay<br><span class="meta">31 possessions &middot; net -19.3 per 100</span></p>
-<p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Brock Vice, Dez Lindsay<br><span class="meta">29 possessions &middot; net -30.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Brock Vice, Dez Lindsay<br><span class="meta">29 possessions &middot; net -30.9 per 100</span></p>
-<p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Pape N&#x27;Diaye, Dez Lindsay<br><span class="meta">31 possessions &middot; net -19.3 per 100</span></p>
-<p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Brock Vice, Jaylen Alexander<br><span class="meta">35 possessions &middot; net +17.0 per 100</span></p>
-<p class="lineup">Jaden Schutt, Isaiah Abraham, Brandon Rechsteiner, Brock Vice, Timo Malovec<br><span class="meta">121 possessions &middot; net +19.8 per 100</span></p>
-<p class="lineup">Jaden Schutt, Brandon Rechsteiner, Brock Vice, Timo Malovec, Jaylen Alexander<br><span class="meta">56 possessions &middot; net +25.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

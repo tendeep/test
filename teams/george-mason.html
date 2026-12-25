@@ -35,31 +35,75 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">James Nnaji</td><td>+9.6</td><td>166</td></tr>
-<tr><td class="name">Efeosa Oliogu-Elabor</td><td>+8.6</td><td>478</td></tr>
-<tr><td class="name">Lilian Marville</td><td>+5.7</td><td>98</td></tr>
-<tr><td class="name">Brayden O&#x27;Connor</td><td>+5.5</td><td>631</td></tr>
-<tr><td class="name">Baraka Okojie</td><td>+5.5</td><td>604</td></tr>
-<tr><td class="name">Malik Presley</td><td>+5.4</td><td>277</td></tr>
-<tr><td class="name">Emmanuel Kanga</td><td>+3.0</td><td>311</td></tr>
-<tr><td class="name">Michael Marcus Jr.</td><td>+1.5</td><td>202</td></tr>
-<tr><td class="name">Shane Pendergrass</td><td>+0.6</td><td>290</td></tr>
-<tr><td class="name">Ryan-Preston Mendy</td><td>+0.6</td><td>21</td></tr>
-<tr><td class="name">T.J. Prosise</td><td>+0.5</td><td>4</td></tr>
-<tr><td class="name">Bryton Barrett</td><td>+0.2</td><td>53</td></tr>
-<tr><td class="name">Elijah Jones</td><td>-1.0</td><td>403</td></tr>
-<tr><td class="name">Ben Woodward</td><td>-1.0</td><td>6</td></tr>
-<tr><td class="name">Peyton Miller</td><td>-4.8</td><td>59</td></tr>
-<tr><td class="name">Makhai Valentine</td><td>-5.6</td><td>508</td></tr>
-<tr><td class="name">Emmett Adair</td><td>-9.2</td><td>93</td></tr>
+<tr data-jersey="46" data-name="James Nnaji" data-value="9.6" data-poss="166"><td>46</td><td class="name">James Nnaji</td><td>+9.6</td><td>166</td></tr>
+<tr data-jersey="4" data-name="Efeosa Oliogu-Elabor" data-value="8.6" data-poss="478"><td>4</td><td class="name">Efeosa Oliogu-Elabor</td><td>+8.6</td><td>478</td></tr>
+<tr data-jersey="45" data-name="Lilian Marville" data-value="5.7" data-poss="98"><td>45</td><td class="name">Lilian Marville</td><td>+5.7</td><td>98</td></tr>
+<tr data-jersey="1" data-name="Brayden O&#x27;Connor" data-value="5.5" data-poss="631"><td>1</td><td class="name">Brayden O&#x27;Connor</td><td>+5.5</td><td>631</td></tr>
+<tr data-jersey="6" data-name="Baraka Okojie" data-value="5.5" data-poss="604"><td>6</td><td class="name">Baraka Okojie</td><td>+5.5</td><td>604</td></tr>
+<tr data-jersey="13" data-name="Malik Presley" data-value="5.4" data-poss="277"><td>13</td><td class="name">Malik Presley</td><td>+5.4</td><td>277</td></tr>
+<tr data-jersey="10" data-name="Emmanuel Kanga" data-value="3.0" data-poss="311"><td>10</td><td class="name">Emmanuel Kanga</td><td>+3.0</td><td>311</td></tr>
+<tr data-jersey="44" data-name="Michael Marcus Jr." data-value="1.5" data-poss="202"><td>44</td><td class="name">Michael Marcus Jr.</td><td>+1.5</td><td>202</td></tr>
+<tr data-jersey="5" data-name="Shane Pendergrass" data-value="0.6" data-poss="290"><td>5</td><td class="name">Shane Pendergrass</td><td>+0.6</td><td>290</td></tr>
+<tr data-jersey="31" data-name="Ryan-Preston Mendy" data-value="0.6" data-poss="21"><td>31</td><td class="name">Ryan-Preston Mendy</td><td>+0.6</td><td>21</td></tr>
+<tr data-jersey="14" data-name="T.J. Prosise" data-value="0.5" data-poss="4"><td>14</td><td class="name">T.J. Prosise</td><td>+0.5</td><td>4</td></tr>
+<tr data-jersey="11" data-name="Bryton Barrett" data-value="0.2" data-poss="53"><td>11</td><td class="name">Bryton Barrett</td><td>+0.2</td><td>53</td></tr>
+<tr data-jersey="33" data-name="Elijah Jones" data-value="-1.0" data-poss="403"><td>33</td><td class="name">Elijah Jones</td><td>-1.0</td><td>403</td></tr>
+<tr data-jersey="12" data-name="Ben Woodward" data-value="-1.0" data-poss="6"><td>12</td><td class="name">Ben Woodward</td><td>-1.0</td><td>6</td></tr>
+<tr data-jersey="3" data-name="Peyton Miller" data-value="-4.8" data-poss="59"><td>3</td><td class="name">Peyton Miller</td><td>-4.8</td><td>59</td></tr>
+<tr data-jersey="0" data-name="Makhai Valentine" data-value="-5.6" data-poss="508"><td>0</td><td class="name">Makhai Valentine</td><td>-5.6</td><td>508</td></tr>
+<tr data-jersey="18" data-name="Emmett Adair" data-value="-9.2" data-poss="93"><td>18</td><td class="name">Emmett Adair</td><td>-9.2</td><td>93</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,10 +113,6 @@
 <p class="lineup">Elijah Jones, Brayden O&#x27;Connor, Baraka Okojie, Emmanuel Kanga, Efeosa Oliogu-Elabor<br><span class="meta">75 possessions &middot; net +21.5 per 100</span></p>
 <p class="lineup">Brayden O&#x27;Connor, Baraka Okojie, Emmanuel Kanga, Makhai Valentine, Efeosa Oliogu-Elabor<br><span class="meta">37 possessions &middot; net +13.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Elijah Jones, Brayden O&#x27;Connor, Baraka Okojie, Emmanuel Kanga, Makhai Valentine<br><span class="meta">33 possessions &middot; net -6.0 per 100</span></p>
-<p class="lineup">Brayden O&#x27;Connor, Baraka Okojie, Emmanuel Kanga, Makhai Valentine, Efeosa Oliogu-Elabor<br><span class="meta">37 possessions &middot; net +13.5 per 100</span></p>
-<p class="lineup">Elijah Jones, Brayden O&#x27;Connor, Baraka Okojie, Emmanuel Kanga, Efeosa Oliogu-Elabor<br><span class="meta">75 possessions &middot; net +21.5 per 100</span></p>
-<p class="lineup">Brayden O&#x27;Connor, Baraka Okojie, Emmanuel Kanga, Makhai Valentine, Shane Pendergrass<br><span class="meta">26 possessions &middot; net +23.1 per 100</span></p>
-<p class="lineup">Brayden O&#x27;Connor, Baraka Okojie, Michael Marcus Jr., Makhai Valentine, Efeosa Oliogu-Elabor<br><span class="meta">59 possessions &middot; net +25.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -80,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

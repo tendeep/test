@@ -35,39 +35,79 @@
     <p><strong>The availability story:</strong> Aleksa Milenkovic (missed 5 of 12 games).</p>
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Aleksa Milenkovic</td><td>+7.3</td><td>238</td></tr>
-<tr><td class="name">Rene D&#x27;Amelio</td><td>+4.0</td><td>331</td></tr>
-<tr><td class="name">Daniel Hansen</td><td>+2.1</td><td>44</td></tr>
-<tr><td class="name">Jalen Dollar</td><td>+0.8</td><td>28</td></tr>
-<tr><td class="name">Brody Postorino</td><td>-0.4</td><td>19</td></tr>
-<tr><td class="name">Odartey Blankson</td><td>-0.8</td><td>126</td></tr>
-<tr><td class="name">Terry Coner Jr.</td><td>-3.2</td><td>622</td></tr>
-<tr><td class="name">Jonas Zilinskas</td><td>-3.2</td><td>269</td></tr>
-<tr><td class="name">Steven Reynolds III</td><td>-4.2</td><td>370</td></tr>
-<tr><td class="name">Ethan Duncan</td><td>-4.7</td><td>408</td></tr>
-<tr><td class="name">Jordan Muller</td><td>-5.1</td><td>566</td></tr>
-<tr><td class="name">Justas Stonkus</td><td>-5.7</td><td>503</td></tr>
-<tr><td class="name">Nick Richart</td><td>-6.2</td><td>253</td></tr>
-<tr><td class="name">Anton Safin</td><td>-9.3</td><td>186</td></tr>
+<tr data-jersey="10" data-name="Aleksa Milenkovic" data-value="7.3" data-poss="238"><td>10</td><td class="name">Aleksa Milenkovic</td><td>+7.3</td><td>238</td></tr>
+<tr data-jersey="6" data-name="Rene D&#x27;Amelio" data-value="4.0" data-poss="331"><td>6</td><td class="name">Rene D&#x27;Amelio</td><td>+4.0</td><td>331</td></tr>
+<tr data-jersey="4" data-name="Daniel Hansen" data-value="2.1" data-poss="44"><td>4</td><td class="name">Daniel Hansen</td><td>+2.1</td><td>44</td></tr>
+<tr data-jersey="0" data-name="Jalen Dollar" data-value="0.8" data-poss="28"><td>0</td><td class="name">Jalen Dollar</td><td>+0.8</td><td>28</td></tr>
+<tr data-jersey="2" data-name="Brody Postorino" data-value="-0.4" data-poss="19"><td>2</td><td class="name">Brody Postorino</td><td>-0.4</td><td>19</td></tr>
+<tr data-jersey="24" data-name="Odartey Blankson" data-value="-0.8" data-poss="126"><td>24</td><td class="name">Odartey Blankson</td><td>-0.8</td><td>126</td></tr>
+<tr data-jersey="1" data-name="Terry Coner Jr." data-value="-3.2" data-poss="622"><td>1</td><td class="name">Terry Coner Jr.</td><td>-3.2</td><td>622</td></tr>
+<tr data-jersey="12" data-name="Jonas Zilinskas" data-value="-3.2" data-poss="269"><td>12</td><td class="name">Jonas Zilinskas</td><td>-3.2</td><td>269</td></tr>
+<tr data-jersey="3" data-name="Steven Reynolds III" data-value="-4.2" data-poss="370"><td>3</td><td class="name">Steven Reynolds III</td><td>-4.2</td><td>370</td></tr>
+<tr data-jersey="7" data-name="Ethan Duncan" data-value="-4.7" data-poss="408"><td>7</td><td class="name">Ethan Duncan</td><td>-4.7</td><td>408</td></tr>
+<tr data-jersey="11" data-name="Jordan Muller" data-value="-5.1" data-poss="566"><td>11</td><td class="name">Jordan Muller</td><td>-5.1</td><td>566</td></tr>
+<tr data-jersey="8" data-name="Justas Stonkus" data-value="-5.7" data-poss="503"><td>8</td><td class="name">Justas Stonkus</td><td>-5.7</td><td>503</td></tr>
+<tr data-jersey="31" data-name="Nick Richart" data-value="-6.2" data-poss="253"><td>31</td><td class="name">Nick Richart</td><td>-6.2</td><td>253</td></tr>
+<tr data-jersey="22" data-name="Anton Safin" data-value="-9.3" data-poss="186"><td>22</td><td class="name">Anton Safin</td><td>-9.3</td><td>186</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Justas Stonkus, Rene D&#x27;Amelio, Jordan Muller, Terry Coner Jr., Aleksa Milenkovic<br><span class="meta">82 possessions &middot; net +28.0 per 100</span></p>
 <p class="lineup">Justas Stonkus, Jordan Muller, Terry Coner Jr., Steven Reynolds III, Aleksa Milenkovic<br><span class="meta">27 possessions &middot; net -18.8 per 100</span></p>
 <p class="lineup">Justas Stonkus, Rene D&#x27;Amelio, Jordan Muller, Terry Coner Jr., Jonas Zilinskas<br><span class="meta">30 possessions &middot; net -40.5 per 100</span></p>
-<p class="lineup">Nick Richart, Justas Stonkus, Jordan Muller, Terry Coner Jr., Anton Safin<br><span class="meta">26 possessions &middot; net -46.4 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Nick Richart, Justas Stonkus, Jordan Muller, Terry Coner Jr., Anton Safin<br><span class="meta">26 possessions &middot; net -46.4 per 100</span></p>
-<p class="lineup">Justas Stonkus, Rene D&#x27;Amelio, Jordan Muller, Terry Coner Jr., Jonas Zilinskas<br><span class="meta">30 possessions &middot; net -40.5 per 100</span></p>
-<p class="lineup">Justas Stonkus, Jordan Muller, Terry Coner Jr., Steven Reynolds III, Aleksa Milenkovic<br><span class="meta">27 possessions &middot; net -18.8 per 100</span></p>
-<p class="lineup">Justas Stonkus, Rene D&#x27;Amelio, Jordan Muller, Terry Coner Jr., Aleksa Milenkovic<br><span class="meta">82 possessions &middot; net +28.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

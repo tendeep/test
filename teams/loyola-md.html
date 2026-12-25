@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Leo Ricketts</td><td>+2.4</td><td>517</td></tr>
-<tr><td class="name">Robbie Long III</td><td>+1.7</td><td>381</td></tr>
-<tr><td class="name">Zeke Walker</td><td>+1.7</td><td>31</td></tr>
-<tr><td class="name">Goap Kodi</td><td>+1.6</td><td>34</td></tr>
-<tr><td class="name">Mason Hagedorn</td><td>+0.7</td><td>37</td></tr>
-<tr><td class="name">Seamus Bieg</td><td>+0.2</td><td>15</td></tr>
-<tr><td class="name">Gage Howard</td><td>-0.7</td><td>250</td></tr>
-<tr><td class="name">D&#x27;Andre Harrison</td><td>-1.4</td><td>354</td></tr>
-<tr><td class="name">Abdullah Amzil</td><td>-4.2</td><td>343</td></tr>
-<tr><td class="name">Carter Berg-McLean</td><td>-4.6</td><td>592</td></tr>
-<tr><td class="name">Sebastien Emenalo</td><td>-4.8</td><td>436</td></tr>
-<tr><td class="name">Troy Cicero Jr.</td><td>-8.3</td><td>126</td></tr>
-<tr><td class="name">Max Ortega</td><td>-9.6</td><td>208</td></tr>
-<tr><td class="name">Everett Barnes</td><td>-12.7</td><td>347</td></tr>
+<tr data-jersey="33" data-name="Leo Ricketts" data-value="2.4" data-poss="517"><td>33</td><td class="name">Leo Ricketts</td><td>+2.4</td><td>517</td></tr>
+<tr data-jersey="3" data-name="Robbie Long III" data-value="1.7" data-poss="381"><td>3</td><td class="name">Robbie Long III</td><td>+1.7</td><td>381</td></tr>
+<tr data-jersey="7" data-name="Zeke Walker" data-value="1.7" data-poss="31"><td>7</td><td class="name">Zeke Walker</td><td>+1.7</td><td>31</td></tr>
+<tr data-jersey="8" data-name="Goap Kodi" data-value="1.6" data-poss="34"><td>8</td><td class="name">Goap Kodi</td><td>+1.6</td><td>34</td></tr>
+<tr data-jersey="9" data-name="Mason Hagedorn" data-value="0.7" data-poss="37"><td>9</td><td class="name">Mason Hagedorn</td><td>+0.7</td><td>37</td></tr>
+<tr data-jersey="4" data-name="Seamus Bieg" data-value="0.2" data-poss="15"><td>4</td><td class="name">Seamus Bieg</td><td>+0.2</td><td>15</td></tr>
+<tr data-jersey="24" data-name="Gage Howard" data-value="-0.7" data-poss="250"><td>24</td><td class="name">Gage Howard</td><td>-0.7</td><td>250</td></tr>
+<tr data-jersey="0" data-name="D&#x27;Andre Harrison" data-value="-1.4" data-poss="354"><td>0</td><td class="name">D&#x27;Andre Harrison</td><td>-1.4</td><td>354</td></tr>
+<tr data-jersey="14" data-name="Abdullah Amzil" data-value="-4.2" data-poss="343"><td>14</td><td class="name">Abdullah Amzil</td><td>-4.2</td><td>343</td></tr>
+<tr data-jersey="5" data-name="Carter Berg-McLean" data-value="-4.6" data-poss="592"><td>5</td><td class="name">Carter Berg-McLean</td><td>-4.6</td><td>592</td></tr>
+<tr data-jersey="13" data-name="Sebastien Emenalo" data-value="-4.8" data-poss="436"><td>13</td><td class="name">Sebastien Emenalo</td><td>-4.8</td><td>436</td></tr>
+<tr data-jersey="2" data-name="Troy Cicero Jr." data-value="-8.3" data-poss="126"><td>2</td><td class="name">Troy Cicero Jr.</td><td>-8.3</td><td>126</td></tr>
+<tr data-jersey="1" data-name="Max Ortega" data-value="-9.6" data-poss="208"><td>1</td><td class="name">Max Ortega</td><td>-9.6</td><td>208</td></tr>
+<tr data-jersey="17" data-name="Everett Barnes" data-value="-12.7" data-poss="347"><td>17</td><td class="name">Everett Barnes</td><td>-12.7</td><td>347</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,12 +108,7 @@
 <p class="lineup">Leo Ricketts, Carter Berg-McLean, Everett Barnes, Sebastien Emenalo, Robbie Long III<br><span class="meta">43 possessions &middot; net -16.5 per 100</span></p>
 <p class="lineup">D&#x27;Andre Harrison, Leo Ricketts, Carter Berg-McLean, Everett Barnes, Sebastien Emenalo<br><span class="meta">67 possessions &middot; net -24.0 per 100</span></p>
 <p class="lineup">D&#x27;Andre Harrison, Leo Ricketts, Abdullah Amzil, Carter Berg-McLean, Everett Barnes<br><span class="meta">51 possessions &middot; net -41.2 per 100</span></p>
-<p class="lineup">Leo Ricketts, Abdullah Amzil, Carter Berg-McLean, Everett Barnes, Sebastien Emenalo<br><span class="meta">41 possessions &middot; net -51.4 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Leo Ricketts, Abdullah Amzil, Carter Berg-McLean, Everett Barnes, Sebastien Emenalo<br><span class="meta">41 possessions &middot; net -51.4 per 100</span></p>
-<p class="lineup">D&#x27;Andre Harrison, Leo Ricketts, Abdullah Amzil, Carter Berg-McLean, Everett Barnes<br><span class="meta">51 possessions &middot; net -41.2 per 100</span></p>
-<p class="lineup">D&#x27;Andre Harrison, Leo Ricketts, Carter Berg-McLean, Everett Barnes, Sebastien Emenalo<br><span class="meta">67 possessions &middot; net -24.0 per 100</span></p>
-<p class="lineup">Leo Ricketts, Carter Berg-McLean, Everett Barnes, Sebastien Emenalo, Robbie Long III<br><span class="meta">43 possessions &middot; net -16.5 per 100</span></p>
-<p class="lineup">D&#x27;Andre Harrison, Leo Ricketts, Carter Berg-McLean, Everett Barnes, Robbie Long III<br><span class="meta">31 possessions &middot; net -12.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

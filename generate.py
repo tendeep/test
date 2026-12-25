@@ -233,7 +233,8 @@ def build_index():
             f'<tr data-rank="{t["rank"]}" data-name="{esc(t["team"])}" '
             f'data-conf="{esc(t["conf"])}" data-ap="{t["as_played"]}" '
             f'data-fs="{t["full_strength"]}" data-fsrank="{t["full_strength_rank"]}" '
-            f'data-gap="{t["gap"]}" data-torvik="{t["torvik_rank"]}">'
+            f'data-gap="{t["gap"]}" data-pace="{t["pace"]}" '
+            f'data-torvik="{t["torvik_rank"]}">'
             f'<td>{t["rank"]}</td>'
             f'<td class="name">{team_link(t["team"])}</td>'
             f'<td class="name">{esc(t["conf"])}</td>'
@@ -243,6 +244,7 @@ def build_index():
             f'<td>{fmt_rating(t["gap"])}</td>'
             f'<td>{t["games"]}</td>'
             f'<td>{fmt_int(t["possessions"])}</td>'
+            f'<td>{t["pace"]:.1f}</td>'
             f'<td>{t["torvik_rank"]}</td></tr>'
         )
     conf_options = ['<option value="">All conferences</option>'] + [
@@ -274,6 +276,7 @@ def build_index():
           <th class="sortable" data-key="gap" data-dir="desc">Gap</th>
           <th>Games</th>
           <th>Poss</th>
+          <th class="sortable" data-key="pace" data-dir="desc">Pace</th>
           <th class="sortable" data-key="torvik" data-dir="asc">Torvik</th>
         </tr>
       </thead>
@@ -314,6 +317,7 @@ def build_players():
             f'<tr><td>{i}</td>'
             f'<td class="name">{esc(p["name"])}</td>'
             f'<td class="name">{team_link(p["team"])}</td>'
+            f'<td>{esc(p["jersey"]) if p.get("jersey") else ""}</td>'
             f'<td class="pos">{fmt_rating(p["value"])}</td>'
             f'<td>{fmt_int(p["possessions"])}</td></tr>'
         )
@@ -326,8 +330,8 @@ def build_players():
     <div class="table-scroll">
     <table>
       <thead>
-        <tr><th>#</th><th class="name">Player</th><th class="name">Team</th>
-        <th>Value</th><th>Possessions</th></tr>
+        <tr><th>Rank</th><th class="name">Player</th><th class="name">Team</th>
+        <th>#</th><th>Value</th><th>Possessions</th></tr>
       </thead>
       <tbody>
 {chr(10).join(rows)}
@@ -410,6 +414,46 @@ def build_gaps():
 
 # ---------------------------------------------------------------- teams
 
+ROSTER_JS = """
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+"""
+
+
 def lineup_list(entries, kind):
     items = []
     for e in entries:
@@ -433,8 +477,13 @@ def build_team_pages():
                           f'{esc(g["story"])}.</p>')
         roster_rows = []
         for p in PLAYERS_BY_TEAM.get(name, []):
+            jersey = p.get("jersey") or ""
             roster_rows.append(
-                f'<tr><td class="name">{esc(p["name"])}</td>'
+                f'<tr data-jersey="{esc(jersey)}" '
+                f'data-name="{esc(p["name"])}" data-value="{p["value"]}" '
+                f'data-poss="{p["possessions"]}">'
+                f'<td>{esc(jersey)}</td>'
+                f'<td class="name">{esc(p["name"])}</td>'
                 f'<td>{fmt_rating(p["value"])}</td>'
                 f'<td>{fmt_int(p["possessions"])}</td></tr>'
             )
@@ -460,15 +509,22 @@ def build_team_pages():
     {story_html}
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
 {chr(10).join(roster_rows)}
       </tbody>
     </table>
     </div>
+{ROSTER_JS}
     {lineups_html}
     <p><a href="../index.html">&larr; All teams</a></p>"""
         write(f"teams/{SLUGS[name]}.html", page(

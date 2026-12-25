@@ -35,39 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Dylan Godfrey</td><td>+4.1</td><td>500</td></tr>
-<tr><td class="name">Sayerr Senghore</td><td>+2.3</td><td>182</td></tr>
-<tr><td class="name">Demetrius Lilley</td><td>+1.2</td><td>521</td></tr>
-<tr><td class="name">Evan Ashe</td><td>+0.4</td><td>307</td></tr>
-<tr><td class="name">KiJan Robinson</td><td>-1.1</td><td>303</td></tr>
-<tr><td class="name">Jeremiah Quigley</td><td>-1.3</td><td>653</td></tr>
-<tr><td class="name">Kofi Peyton</td><td>-1.4</td><td>48</td></tr>
-<tr><td class="name">Jake Blackburn</td><td>-2.3</td><td>255</td></tr>
-<tr><td class="name">Jayden Lemond</td><td>-2.9</td><td>80</td></tr>
-<tr><td class="name">Stephan Snagg</td><td>-3.4</td><td>132</td></tr>
-<tr><td class="name">Konstantin Popovic</td><td>-5.0</td><td>26</td></tr>
-<tr><td class="name">Joul Karram</td><td>-5.1</td><td>90</td></tr>
-<tr><td class="name">Bobby Montgomery Jr.</td><td>-5.5</td><td>425</td></tr>
-<tr><td class="name">Jayden Kelsey</td><td>-12.9</td><td>300</td></tr>
+<tr data-jersey="10" data-name="Dylan Godfrey" data-value="4.1" data-poss="500"><td>10</td><td class="name">Dylan Godfrey</td><td>+4.1</td><td>500</td></tr>
+<tr data-jersey="33" data-name="Sayerr Senghore" data-value="2.3" data-poss="182"><td>33</td><td class="name">Sayerr Senghore</td><td>+2.3</td><td>182</td></tr>
+<tr data-jersey="14" data-name="Demetrius Lilley" data-value="1.2" data-poss="521"><td>14</td><td class="name">Demetrius Lilley</td><td>+1.2</td><td>521</td></tr>
+<tr data-jersey="3" data-name="Evan Ashe" data-value="0.4" data-poss="307"><td>3</td><td class="name">Evan Ashe</td><td>+0.4</td><td>307</td></tr>
+<tr data-jersey="8" data-name="KiJan Robinson" data-value="-1.1" data-poss="303"><td>8</td><td class="name">KiJan Robinson</td><td>-1.1</td><td>303</td></tr>
+<tr data-jersey="0" data-name="Jeremiah Quigley" data-value="-1.3" data-poss="653"><td>0</td><td class="name">Jeremiah Quigley</td><td>-1.3</td><td>653</td></tr>
+<tr data-jersey="4" data-name="Kofi Peyton" data-value="-1.4" data-poss="48"><td>4</td><td class="name">Kofi Peyton</td><td>-1.4</td><td>48</td></tr>
+<tr data-jersey="30" data-name="Jake Blackburn" data-value="-2.3" data-poss="255"><td>30</td><td class="name">Jake Blackburn</td><td>-2.3</td><td>255</td></tr>
+<tr data-jersey="1" data-name="Jayden Lemond" data-value="-2.9" data-poss="80"><td>1</td><td class="name">Jayden Lemond</td><td>-2.9</td><td>80</td></tr>
+<tr data-jersey="13" data-name="Stephan Snagg" data-value="-3.4" data-poss="132"><td>13</td><td class="name">Stephan Snagg</td><td>-3.4</td><td>132</td></tr>
+<tr data-jersey="24" data-name="Konstantin Popovic" data-value="-5.0" data-poss="26"><td>24</td><td class="name">Konstantin Popovic</td><td>-5.0</td><td>26</td></tr>
+<tr data-jersey="22" data-name="Joul Karram" data-value="-5.1" data-poss="90"><td>22</td><td class="name">Joul Karram</td><td>-5.1</td><td>90</td></tr>
+<tr data-jersey="5" data-name="Bobby Montgomery Jr." data-value="-5.5" data-poss="425"><td>5</td><td class="name">Bobby Montgomery Jr.</td><td>-5.5</td><td>425</td></tr>
+<tr data-jersey="2" data-name="Jayden Kelsey" data-value="-12.9" data-poss="300"><td>2</td><td class="name">Jayden Kelsey</td><td>-12.9</td><td>300</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Demetrius Lilley, Evan Ashe, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr.<br><span class="meta">76 possessions &middot; net +3.9 per 100</span></p>
 <p class="lineup">Demetrius Lilley, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr., Jake Blackburn<br><span class="meta">44 possessions &middot; net -2.3 per 100</span></p>
 <p class="lineup">Demetrius Lilley, KiJan Robinson, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr.<br><span class="meta">67 possessions &middot; net -4.5 per 100</span></p>
-<p class="lineup">Demetrius Lilley, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr., Jayden Kelsey<br><span class="meta">33 possessions &middot; net -24.0 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Demetrius Lilley, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr., Jayden Kelsey<br><span class="meta">33 possessions &middot; net -24.0 per 100</span></p>
-<p class="lineup">Demetrius Lilley, KiJan Robinson, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr.<br><span class="meta">67 possessions &middot; net -4.5 per 100</span></p>
-<p class="lineup">Demetrius Lilley, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr., Jake Blackburn<br><span class="meta">44 possessions &middot; net -2.3 per 100</span></p>
-<p class="lineup">Demetrius Lilley, Evan Ashe, Jeremiah Quigley, Dylan Godfrey, Bobby Montgomery Jr.<br><span class="meta">76 possessions &middot; net +3.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

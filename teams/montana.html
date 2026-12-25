@@ -35,35 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Garret Dutro</td><td>+6.4</td><td>272</td></tr>
-<tr><td class="name">Josiah Sanders</td><td>+3.0</td><td>198</td></tr>
-<tr><td class="name">Kenyon Aguino</td><td>+0.4</td><td>219</td></tr>
-<tr><td class="name">Jordan Clark</td><td>-0.2</td><td>465</td></tr>
-<tr><td class="name">Tyler Thompson</td><td>-0.2</td><td>453</td></tr>
-<tr><td class="name">Jackson Haggins</td><td>-1.5</td><td>22</td></tr>
-<tr><td class="name">LoLo Rudolph</td><td>-1.7</td><td>227</td></tr>
-<tr><td class="name">Noah Bendinger</td><td>-1.7</td><td>65</td></tr>
-<tr><td class="name">Clayton Mpiana</td><td>-2.1</td><td>301</td></tr>
-<tr><td class="name">Amari Jedkins</td><td>-2.2</td><td>202</td></tr>
-<tr><td class="name">Connor Dick</td><td>-3.4</td><td>174</td></tr>
-<tr><td class="name">Semaj Carter</td><td>-4.2</td><td>207</td></tr>
-<tr><td class="name">Courtney Anderson Jr.</td><td>-5.1</td><td>26</td></tr>
-<tr><td class="name">Jalen Brown</td><td>-5.9</td><td>343</td></tr>
+<tr data-jersey="22" data-name="Garret Dutro" data-value="6.4" data-poss="272"><td>22</td><td class="name">Garret Dutro</td><td>+6.4</td><td>272</td></tr>
+<tr data-jersey="1" data-name="Josiah Sanders" data-value="3.0" data-poss="198"><td>1</td><td class="name">Josiah Sanders</td><td>+3.0</td><td>198</td></tr>
+<tr data-jersey="24" data-name="Kenyon Aguino" data-value="0.4" data-poss="219"><td>24</td><td class="name">Kenyon Aguino</td><td>+0.4</td><td>219</td></tr>
+<tr data-jersey="3" data-name="Jordan Clark" data-value="-0.2" data-poss="465"><td>3</td><td class="name">Jordan Clark</td><td>-0.2</td><td>465</td></tr>
+<tr data-jersey="2" data-name="Tyler Thompson" data-value="-0.2" data-poss="453"><td>2</td><td class="name">Tyler Thompson</td><td>-0.2</td><td>453</td></tr>
+<tr data-jersey="4" data-name="Jackson Haggins" data-value="-1.5" data-poss="22"><td>4</td><td class="name">Jackson Haggins</td><td>-1.5</td><td>22</td></tr>
+<tr data-jersey="8" data-name="LoLo Rudolph" data-value="-1.7" data-poss="227"><td>8</td><td class="name">LoLo Rudolph</td><td>-1.7</td><td>227</td></tr>
+<tr data-jersey="7" data-name="Noah Bendinger" data-value="-1.7" data-poss="65"><td>7</td><td class="name">Noah Bendinger</td><td>-1.7</td><td>65</td></tr>
+<tr data-jersey="21" data-name="Clayton Mpiana" data-value="-2.1" data-poss="301"><td>21</td><td class="name">Clayton Mpiana</td><td>-2.1</td><td>301</td></tr>
+<tr data-jersey="5" data-name="Amari Jedkins" data-value="-2.2" data-poss="202"><td>5</td><td class="name">Amari Jedkins</td><td>-2.2</td><td>202</td></tr>
+<tr data-jersey="10" data-name="Connor Dick" data-value="-3.4" data-poss="174"><td>10</td><td class="name">Connor Dick</td><td>-3.4</td><td>174</td></tr>
+<tr data-jersey="11" data-name="Semaj Carter" data-value="-4.2" data-poss="207"><td>11</td><td class="name">Semaj Carter</td><td>-4.2</td><td>207</td></tr>
+<tr data-jersey="13" data-name="Courtney Anderson Jr." data-value="-5.1" data-poss="26"><td>13</td><td class="name">Courtney Anderson Jr.</td><td>-5.1</td><td>26</td></tr>
+<tr data-jersey="0" data-name="Jalen Brown" data-value="-5.9" data-poss="343"><td>0</td><td class="name">Jalen Brown</td><td>-5.9</td><td>343</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Tyler Thompson, Connor Dick, Clayton Mpiana, Jalen Brown, Jordan Clark<br><span class="meta">51 possessions &middot; net -33.5 per 100</span></p>
-<p class="lineup">Tyler Thompson, Clayton Mpiana, Kenyon Aguino, Jalen Brown, Jordan Clark<br><span class="meta">64 possessions &middot; net -34.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Tyler Thompson, Clayton Mpiana, Kenyon Aguino, Jalen Brown, Jordan Clark<br><span class="meta">64 possessions &middot; net -34.3 per 100</span></p>
-<p class="lineup">Tyler Thompson, Connor Dick, Clayton Mpiana, Jalen Brown, Jordan Clark<br><span class="meta">51 possessions &middot; net -33.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -71,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

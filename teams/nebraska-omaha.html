@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Dace Pleasant</td><td>+4.3</td><td>378</td></tr>
-<tr><td class="name">Deke Thompson</td><td>+2.3</td><td>559</td></tr>
-<tr><td class="name">Ethan Sheats</td><td>+1.7</td><td>21</td></tr>
-<tr><td class="name">Heri Bukinga</td><td>+1.4</td><td>212</td></tr>
-<tr><td class="name">Brandon Orgilbold</td><td>+0.3</td><td>16</td></tr>
-<tr><td class="name">Justin Bolis</td><td>+0.1</td><td>456</td></tr>
-<tr><td class="name">Gavin Baker</td><td>+0.0</td><td>19</td></tr>
-<tr><td class="name">Aidan Skradis</td><td>-0.1</td><td>34</td></tr>
-<tr><td class="name">Grant Stubblefield</td><td>-0.2</td><td>499</td></tr>
-<tr><td class="name">Cory Curtis Jr.</td><td>-1.8</td><td>57</td></tr>
-<tr><td class="name">Jonny Jordan Jr.</td><td>-1.9</td><td>584</td></tr>
-<tr><td class="name">Brock Scholl</td><td>-2.5</td><td>243</td></tr>
-<tr><td class="name">Isaac Ondekane</td><td>-2.8</td><td>405</td></tr>
-<tr><td class="name">Chris Dockery</td><td>-4.5</td><td>53</td></tr>
-<tr><td class="name">Cahmai Crosby</td><td>-8.1</td><td>530</td></tr>
+<tr data-jersey="5" data-name="Dace Pleasant" data-value="4.3" data-poss="378"><td>5</td><td class="name">Dace Pleasant</td><td>+4.3</td><td>378</td></tr>
+<tr data-jersey="21" data-name="Deke Thompson" data-value="2.3" data-poss="559"><td>21</td><td class="name">Deke Thompson</td><td>+2.3</td><td>559</td></tr>
+<tr data-jersey="8" data-name="Ethan Sheats" data-value="1.7" data-poss="21"><td>8</td><td class="name">Ethan Sheats</td><td>+1.7</td><td>21</td></tr>
+<tr data-jersey="32" data-name="Heri Bukinga" data-value="1.4" data-poss="212"><td>32</td><td class="name">Heri Bukinga</td><td>+1.4</td><td>212</td></tr>
+<tr data-jersey="13" data-name="Brandon Orgilbold" data-value="0.3" data-poss="16"><td>13</td><td class="name">Brandon Orgilbold</td><td>+0.3</td><td>16</td></tr>
+<tr data-jersey="7" data-name="Justin Bolis" data-value="0.1" data-poss="456"><td>7</td><td class="name">Justin Bolis</td><td>+0.1</td><td>456</td></tr>
+<tr data-jersey="42" data-name="Gavin Baker" data-value="0.0" data-poss="19"><td>42</td><td class="name">Gavin Baker</td><td>+0.0</td><td>19</td></tr>
+<tr data-jersey="12" data-name="Aidan Skradis" data-value="-0.1" data-poss="34"><td>12</td><td class="name">Aidan Skradis</td><td>-0.1</td><td>34</td></tr>
+<tr data-jersey="3" data-name="Grant Stubblefield" data-value="-0.2" data-poss="499"><td>3</td><td class="name">Grant Stubblefield</td><td>-0.2</td><td>499</td></tr>
+<tr data-jersey="1" data-name="Cory Curtis Jr." data-value="-1.8" data-poss="57"><td>1</td><td class="name">Cory Curtis Jr.</td><td>-1.8</td><td>57</td></tr>
+<tr data-jersey="11" data-name="Jonny Jordan Jr." data-value="-1.9" data-poss="584"><td>11</td><td class="name">Jonny Jordan Jr.</td><td>-1.9</td><td>584</td></tr>
+<tr data-jersey="44" data-name="Brock Scholl" data-value="-2.5" data-poss="243"><td>44</td><td class="name">Brock Scholl</td><td>-2.5</td><td>243</td></tr>
+<tr data-jersey="24" data-name="Isaac Ondekane" data-value="-2.8" data-poss="405"><td>24</td><td class="name">Isaac Ondekane</td><td>-2.8</td><td>405</td></tr>
+<tr data-jersey="0" data-name="Chris Dockery" data-value="-4.5" data-poss="53"><td>0</td><td class="name">Chris Dockery</td><td>-4.5</td><td>53</td></tr>
+<tr data-jersey="2" data-name="Cahmai Crosby" data-value="-8.1" data-poss="530"><td>2</td><td class="name">Cahmai Crosby</td><td>-8.1</td><td>530</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Deke Thompson, Cahmai Crosby, Heri Bukinga, Dace Pleasant, Jonny Jordan Jr.<br><span class="meta">31 possessions &middot; net +13.0 per 100</span></p>
 <p class="lineup">Grant Stubblefield, Isaac Ondekane, Justin Bolis, Cahmai Crosby, Jonny Jordan Jr.<br><span class="meta">31 possessions &middot; net -32.7 per 100</span></p>
 <p class="lineup">Grant Stubblefield, Isaac Ondekane, Justin Bolis, Deke Thompson, Cahmai Crosby<br><span class="meta">77 possessions &middot; net -35.1 per 100</span></p>
-<p class="lineup">Isaac Ondekane, Deke Thompson, Cahmai Crosby, Dace Pleasant, Jonny Jordan Jr.<br><span class="meta">30 possessions &middot; net -36.2 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Isaac Ondekane, Deke Thompson, Cahmai Crosby, Dace Pleasant, Jonny Jordan Jr.<br><span class="meta">30 possessions &middot; net -36.2 per 100</span></p>
-<p class="lineup">Grant Stubblefield, Isaac Ondekane, Justin Bolis, Deke Thompson, Cahmai Crosby<br><span class="meta">77 possessions &middot; net -35.1 per 100</span></p>
-<p class="lineup">Grant Stubblefield, Isaac Ondekane, Justin Bolis, Cahmai Crosby, Jonny Jordan Jr.<br><span class="meta">31 possessions &middot; net -32.7 per 100</span></p>
-<p class="lineup">Deke Thompson, Cahmai Crosby, Heri Bukinga, Dace Pleasant, Jonny Jordan Jr.<br><span class="meta">31 possessions &middot; net +13.0 per 100</span></p>
-<p class="lineup">Grant Stubblefield, Isaac Ondekane, Justin Bolis, Deke Thompson, Jonny Jordan Jr.<br><span class="meta">63 possessions &middot; net +19.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

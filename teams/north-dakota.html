@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Luke Winkel</td><td>+4.5</td><td>533</td></tr>
-<tr><td class="name">Jayden Thomas</td><td>+3.8</td><td>369</td></tr>
-<tr><td class="name">Karson Ouse</td><td>+3.0</td><td>23</td></tr>
-<tr><td class="name">Carter Evanson</td><td>+2.3</td><td>571</td></tr>
-<tr><td class="name">DeAngelo Dungey</td><td>+1.8</td><td>26</td></tr>
-<tr><td class="name">Josh Jones</td><td>+1.4</td><td>417</td></tr>
-<tr><td class="name">Daemon Ely</td><td>-0.5</td><td>261</td></tr>
-<tr><td class="name">Zack Parks</td><td>-0.8</td><td>510</td></tr>
-<tr><td class="name">Sage Hanson</td><td>-1.7</td><td>18</td></tr>
-<tr><td class="name">Tyler Wagner</td><td>-2.1</td><td>389</td></tr>
-<tr><td class="name">Samuel Hincapie</td><td>-3.1</td><td>589</td></tr>
-<tr><td class="name">Jayden Moore</td><td>-5.9</td><td>437</td></tr>
-<tr><td class="name">Andrija Radojevic</td><td>-6.8</td><td>233</td></tr>
-<tr><td class="name">Zach Kraft</td><td>-13.5</td><td>486</td></tr>
+<tr data-jersey="14" data-name="Luke Winkel" data-value="4.5" data-poss="533"><td>14</td><td class="name">Luke Winkel</td><td>+4.5</td><td>533</td></tr>
+<tr data-jersey="8" data-name="Jayden Thomas" data-value="3.8" data-poss="369"><td>8</td><td class="name">Jayden Thomas</td><td>+3.8</td><td>369</td></tr>
+<tr data-jersey="4" data-name="Karson Ouse" data-value="3.0" data-poss="23"><td>4</td><td class="name">Karson Ouse</td><td>+3.0</td><td>23</td></tr>
+<tr data-jersey="0" data-name="Carter Evanson" data-value="2.3" data-poss="571"><td>0</td><td class="name">Carter Evanson</td><td>+2.3</td><td>571</td></tr>
+<tr data-jersey="3" data-name="DeAngelo Dungey" data-value="1.8" data-poss="26"><td>3</td><td class="name">DeAngelo Dungey</td><td>+1.8</td><td>26</td></tr>
+<tr data-jersey="22" data-name="Josh Jones" data-value="1.4" data-poss="417"><td>22</td><td class="name">Josh Jones</td><td>+1.4</td><td>417</td></tr>
+<tr data-jersey="52" data-name="Daemon Ely" data-value="-0.5" data-poss="261"><td>52</td><td class="name">Daemon Ely</td><td>-0.5</td><td>261</td></tr>
+<tr data-jersey="23" data-name="Zack Parks" data-value="-0.8" data-poss="510"><td>23</td><td class="name">Zack Parks</td><td>-0.8</td><td>510</td></tr>
+<tr data-jersey="32" data-name="Sage Hanson" data-value="-1.7" data-poss="18"><td>32</td><td class="name">Sage Hanson</td><td>-1.7</td><td>18</td></tr>
+<tr data-jersey="5" data-name="Tyler Wagner" data-value="-2.1" data-poss="389"><td>5</td><td class="name">Tyler Wagner</td><td>-2.1</td><td>389</td></tr>
+<tr data-jersey="12" data-name="Samuel Hincapie" data-value="-3.1" data-poss="589"><td>12</td><td class="name">Samuel Hincapie</td><td>-3.1</td><td>589</td></tr>
+<tr data-jersey="2" data-name="Jayden Moore" data-value="-5.9" data-poss="437"><td>2</td><td class="name">Jayden Moore</td><td>-5.9</td><td>437</td></tr>
+<tr data-jersey="15" data-name="Andrija Radojevic" data-value="-6.8" data-poss="233"><td>15</td><td class="name">Andrija Radojevic</td><td>-6.8</td><td>233</td></tr>
+<tr data-jersey="1" data-name="Zach Kraft" data-value="-13.5" data-poss="486"><td>1</td><td class="name">Zach Kraft</td><td>-13.5</td><td>486</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">Zach Kraft, Josh Jones, Samuel Hincapie, Luke Winkel, Zack Parks<br><span class="meta">27 possessions &middot; net -21.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jayden Moore, Zach Kraft, Tyler Wagner, Jayden Thomas, Daemon Ely<br><span class="meta">29 possessions &middot; net -34.7 per 100</span></p>
 <p class="lineup">Zach Kraft, Josh Jones, Tyler Wagner, Samuel Hincapie, Luke Winkel<br><span class="meta">50 possessions &middot; net -24.1 per 100</span></p>
-<p class="lineup">Zach Kraft, Josh Jones, Samuel Hincapie, Luke Winkel, Zack Parks<br><span class="meta">27 possessions &middot; net -21.9 per 100</span></p>
-<p class="lineup">Zach Kraft, Tyler Wagner, Samuel Hincapie, Luke Winkel, Daemon Ely<br><span class="meta">32 possessions &middot; net -6.3 per 100</span></p>
-<p class="lineup">Zach Kraft, Josh Jones, Samuel Hincapie, Carter Evanson, Luke Winkel<br><span class="meta">73 possessions &middot; net +0.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

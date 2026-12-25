@@ -35,40 +35,80 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Tristan Beckford</td><td>+5.4</td><td>485</td></tr>
-<tr><td class="name">Jayden Johnson</td><td>+3.7</td><td>167</td></tr>
-<tr><td class="name">Preston Squire</td><td>+2.6</td><td>464</td></tr>
-<tr><td class="name">Aiden Goins</td><td>+1.9</td><td>102</td></tr>
-<tr><td class="name">Josiah Shackelford</td><td>+1.8</td><td>537</td></tr>
-<tr><td class="name">Christ Essandoko</td><td>+0.7</td><td>9</td></tr>
-<tr><td class="name">Christian Dedivanaj</td><td>+0.7</td><td>1</td></tr>
-<tr><td class="name">Zach Howell</td><td>+0.6</td><td>526</td></tr>
-<tr><td class="name">Makhi Leach</td><td>+0.2</td><td>563</td></tr>
-<tr><td class="name">Leek Ateny</td><td>-0.8</td><td>5</td></tr>
-<tr><td class="name">Talan Staley</td><td>-1.5</td><td>7</td></tr>
-<tr><td class="name">Juan Cranford Jr.</td><td>-2.1</td><td>340</td></tr>
-<tr><td class="name">KJ Torbert</td><td>-4.4</td><td>164</td></tr>
-<tr><td class="name">Trey Simmons</td><td>-4.8</td><td>156</td></tr>
-<tr><td class="name">Camden Karel</td><td>-6.7</td><td>115</td></tr>
+<tr data-jersey="0" data-name="Tristan Beckford" data-value="5.4" data-poss="485"><td>0</td><td class="name">Tristan Beckford</td><td>+5.4</td><td>485</td></tr>
+<tr data-jersey="10" data-name="Jayden Johnson" data-value="3.7" data-poss="167"><td>10</td><td class="name">Jayden Johnson</td><td>+3.7</td><td>167</td></tr>
+<tr data-jersey="13" data-name="Preston Squire" data-value="2.6" data-poss="464"><td>13</td><td class="name">Preston Squire</td><td>+2.6</td><td>464</td></tr>
+<tr data-jersey="34" data-name="Aiden Goins" data-value="1.9" data-poss="102"><td>34</td><td class="name">Aiden Goins</td><td>+1.9</td><td>102</td></tr>
+<tr data-jersey="4" data-name="Josiah Shackelford" data-value="1.8" data-poss="537"><td>4</td><td class="name">Josiah Shackelford</td><td>+1.8</td><td>537</td></tr>
+<tr data-jersey="22" data-name="Christ Essandoko" data-value="0.7" data-poss="9"><td>22</td><td class="name">Christ Essandoko</td><td>+0.7</td><td>9</td></tr>
+<tr data-jersey="5" data-name="Christian Dedivanaj" data-value="0.7" data-poss="1"><td>5</td><td class="name">Christian Dedivanaj</td><td>+0.7</td><td>1</td></tr>
+<tr data-jersey="7" data-name="Zach Howell" data-value="0.6" data-poss="526"><td>7</td><td class="name">Zach Howell</td><td>+0.6</td><td>526</td></tr>
+<tr data-jersey="3" data-name="Makhi Leach" data-value="0.2" data-poss="563"><td>3</td><td class="name">Makhi Leach</td><td>+0.2</td><td>563</td></tr>
+<tr data-jersey="35" data-name="Leek Ateny" data-value="-0.8" data-poss="5"><td>35</td><td class="name">Leek Ateny</td><td>-0.8</td><td>5</td></tr>
+<tr data-jersey="11" data-name="Talan Staley" data-value="-1.5" data-poss="7"><td>11</td><td class="name">Talan Staley</td><td>-1.5</td><td>7</td></tr>
+<tr data-jersey="8" data-name="Juan Cranford Jr." data-value="-2.1" data-poss="340"><td>8</td><td class="name">Juan Cranford Jr.</td><td>-2.1</td><td>340</td></tr>
+<tr data-jersey="2" data-name="KJ Torbert" data-value="-4.4" data-poss="164"><td>2</td><td class="name">KJ Torbert</td><td>-4.4</td><td>164</td></tr>
+<tr data-jersey="1" data-name="Trey Simmons" data-value="-4.8" data-poss="156"><td>1</td><td class="name">Trey Simmons</td><td>-4.8</td><td>156</td></tr>
+<tr data-jersey="15" data-name="Camden Karel" data-value="-6.7" data-poss="115"><td>15</td><td class="name">Camden Karel</td><td>-6.7</td><td>115</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Zach Howell, Makhi Leach, Josiah Shackelford, Aiden Goins, Tristan Beckford<br><span class="meta">31 possessions &middot; net +28.6 per 100</span></p>
 <p class="lineup">Zach Howell, Preston Squire, Makhi Leach, Josiah Shackelford, Tristan Beckford<br><span class="meta">130 possessions &middot; net +19.2 per 100</span></p>
 <p class="lineup">Zach Howell, Juan Cranford Jr., Preston Squire, Makhi Leach, Josiah Shackelford<br><span class="meta">45 possessions &middot; net +11.1 per 100</span></p>
-<p class="lineup">Zach Howell, Preston Squire, Makhi Leach, Josiah Shackelford, KJ Torbert<br><span class="meta">26 possessions &middot; net -49.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Zach Howell, Preston Squire, Makhi Leach, Josiah Shackelford, KJ Torbert<br><span class="meta">26 possessions &middot; net -49.7 per 100</span></p>
-<p class="lineup">Zach Howell, Juan Cranford Jr., Preston Squire, Makhi Leach, Josiah Shackelford<br><span class="meta">45 possessions &middot; net +11.1 per 100</span></p>
-<p class="lineup">Zach Howell, Preston Squire, Makhi Leach, Josiah Shackelford, Tristan Beckford<br><span class="meta">130 possessions &middot; net +19.2 per 100</span></p>
-<p class="lineup">Zach Howell, Makhi Leach, Josiah Shackelford, Aiden Goins, Tristan Beckford<br><span class="meta">31 possessions &middot; net +28.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

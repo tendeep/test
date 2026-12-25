@@ -35,38 +35,78 @@
     <p><strong>The availability story:</strong> Jerald Colonel (missed 9 of 11 games).</p>
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Jerald Colonel</td><td>+9.3</td><td>92</td></tr>
-<tr><td class="name">Justin Roman</td><td>+8.3</td><td>387</td></tr>
-<tr><td class="name">Andreas Holst</td><td>+7.8</td><td>235</td></tr>
-<tr><td class="name">Tijan Saine Jr.</td><td>+4.4</td><td>632</td></tr>
-<tr><td class="name">Trey Beamer</td><td>+4.3</td><td>629</td></tr>
-<tr><td class="name">Seydina N&#x27;Diaye</td><td>+3.2</td><td>389</td></tr>
-<tr><td class="name">Huascar Cuevas</td><td>+0.5</td><td>151</td></tr>
-<tr><td class="name">Mason Blazer</td><td>-0.6</td><td>353</td></tr>
-<tr><td class="name">Chiang Ring</td><td>-1.5</td><td>28</td></tr>
-<tr><td class="name">Noah Mendy</td><td>-3.3</td><td>463</td></tr>
-<tr><td class="name">CJ Hall</td><td>-4.0</td><td>31</td></tr>
-<tr><td class="name">Corey Caulker</td><td>-7.1</td><td>490</td></tr>
-<tr><td class="name">Jaylin Payne</td><td>-13.0</td><td>188</td></tr>
+<tr data-jersey="21" data-name="Jerald Colonel" data-value="9.3" data-poss="92"><td>21</td><td class="name">Jerald Colonel</td><td>+9.3</td><td>92</td></tr>
+<tr data-jersey="4" data-name="Justin Roman" data-value="8.3" data-poss="387"><td>4</td><td class="name">Justin Roman</td><td>+8.3</td><td>387</td></tr>
+<tr data-jersey="8" data-name="Andreas Holst" data-value="7.8" data-poss="235"><td>8</td><td class="name">Andreas Holst</td><td>+7.8</td><td>235</td></tr>
+<tr data-jersey="1" data-name="Tijan Saine Jr." data-value="4.4" data-poss="632"><td>1</td><td class="name">Tijan Saine Jr.</td><td>+4.4</td><td>632</td></tr>
+<tr data-jersey="3" data-name="Trey Beamer" data-value="4.3" data-poss="629"><td>3</td><td class="name">Trey Beamer</td><td>+4.3</td><td>629</td></tr>
+<tr data-jersey="6" data-name="Seydina N&#x27;Diaye" data-value="3.2" data-poss="389"><td>6</td><td class="name">Seydina N&#x27;Diaye</td><td>+3.2</td><td>389</td></tr>
+<tr data-jersey="12" data-name="Huascar Cuevas" data-value="0.5" data-poss="151"><td>12</td><td class="name">Huascar Cuevas</td><td>+0.5</td><td>151</td></tr>
+<tr data-jersey="11" data-name="Mason Blazer" data-value="-0.6" data-poss="353"><td>11</td><td class="name">Mason Blazer</td><td>-0.6</td><td>353</td></tr>
+<tr data-jersey="9" data-name="Chiang Ring" data-value="-1.5" data-poss="28"><td>9</td><td class="name">Chiang Ring</td><td>-1.5</td><td>28</td></tr>
+<tr data-jersey="2" data-name="Noah Mendy" data-value="-3.3" data-poss="463"><td>2</td><td class="name">Noah Mendy</td><td>-3.3</td><td>463</td></tr>
+<tr data-jersey="7" data-name="CJ Hall" data-value="-4.0" data-poss="31"><td>7</td><td class="name">CJ Hall</td><td>-4.0</td><td>31</td></tr>
+<tr data-jersey="5" data-name="Corey Caulker" data-value="-7.1" data-poss="490"><td>5</td><td class="name">Corey Caulker</td><td>-7.1</td><td>490</td></tr>
+<tr data-jersey="24" data-name="Jaylin Payne" data-value="-13.0" data-poss="188"><td>24</td><td class="name">Jaylin Payne</td><td>-13.0</td><td>188</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Trey Beamer, Corey Caulker, Tijan Saine Jr., Seydina N&#x27;Diaye, Mason Blazer<br><span class="meta">40 possessions &middot; net +20.1 per 100</span></p>
 <p class="lineup">Trey Beamer, Tijan Saine Jr., Noah Mendy, Seydina N&#x27;Diaye, Mason Blazer<br><span class="meta">27 possessions &middot; net +18.2 per 100</span></p>
 <p class="lineup">Trey Beamer, Tijan Saine Jr., Noah Mendy, Justin Roman, Seydina N&#x27;Diaye<br><span class="meta">63 possessions &middot; net +17.6 per 100</span></p>
-<p class="lineup">Trey Beamer, Tijan Saine Jr., Jaylin Payne, Noah Mendy, Justin Roman<br><span class="meta">27 possessions &middot; net -3.6 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Trey Beamer, Tijan Saine Jr., Jaylin Payne, Noah Mendy, Justin Roman<br><span class="meta">27 possessions &middot; net -3.6 per 100</span></p>
-<p class="lineup">Trey Beamer, Tijan Saine Jr., Noah Mendy, Justin Roman, Seydina N&#x27;Diaye<br><span class="meta">63 possessions &middot; net +17.6 per 100</span></p>
-<p class="lineup">Trey Beamer, Tijan Saine Jr., Noah Mendy, Seydina N&#x27;Diaye, Mason Blazer<br><span class="meta">27 possessions &middot; net +18.2 per 100</span></p>
-<p class="lineup">Trey Beamer, Corey Caulker, Tijan Saine Jr., Seydina N&#x27;Diaye, Mason Blazer<br><span class="meta">40 possessions &middot; net +20.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +114,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

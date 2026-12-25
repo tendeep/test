@@ -35,42 +35,82 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Tyshawn Archie</td><td>+10.8</td><td>318</td></tr>
-<tr><td class="name">Rylan Griffen</td><td>+9.6</td><td>541</td></tr>
-<tr><td class="name">Jalen Reece</td><td>+6.7</td><td>277</td></tr>
-<tr><td class="name">Jordan Pope</td><td>+6.6</td><td>609</td></tr>
-<tr><td class="name">Lukas Walls</td><td>+6.5</td><td>95</td></tr>
-<tr><td class="name">Jalen Shelley</td><td>+5.7</td><td>556</td></tr>
-<tr><td class="name">PJ Haggerty</td><td>+5.3</td><td>536</td></tr>
-<tr><td class="name">Jamie Vinson</td><td>+3.4</td><td>126</td></tr>
-<tr><td class="name">Cade Phillips</td><td>+2.4</td><td>277</td></tr>
-<tr><td class="name">Mackenzie Mgbako</td><td>+1.4</td><td>593</td></tr>
-<tr><td class="name">Jeremiah Green</td><td>+1.3</td><td>42</td></tr>
-<tr><td class="name">Preston Clark</td><td>+1.0</td><td>5</td></tr>
-<tr><td class="name">Kyle Moran</td><td>+0.8</td><td>8</td></tr>
-<tr><td class="name">Chris McDermott</td><td>+0.6</td><td>81</td></tr>
-<tr><td class="name">Zach Clemence</td><td>-0.3</td><td>381</td></tr>
-<tr><td class="name">Neiko Mundey</td><td>-1.4</td><td>169</td></tr>
-<tr><td class="name">Josh Irving</td><td>-2.5</td><td>291</td></tr>
+<tr data-jersey="8" data-name="Tyshawn Archie" data-value="10.8" data-poss="318"><td>8</td><td class="name">Tyshawn Archie</td><td>+10.8</td><td>318</td></tr>
+<tr data-jersey="5" data-name="Rylan Griffen" data-value="9.6" data-poss="541"><td>5</td><td class="name">Rylan Griffen</td><td>+9.6</td><td>541</td></tr>
+<tr data-jersey="2" data-name="Jalen Reece" data-value="6.7" data-poss="277"><td>2</td><td class="name">Jalen Reece</td><td>+6.7</td><td>277</td></tr>
+<tr data-jersey="0" data-name="Jordan Pope" data-value="6.6" data-poss="609"><td>0</td><td class="name">Jordan Pope</td><td>+6.6</td><td>609</td></tr>
+<tr data-jersey="24" data-name="Lukas Walls" data-value="6.5" data-poss="95"><td>24</td><td class="name">Lukas Walls</td><td>+6.5</td><td>95</td></tr>
+<tr data-jersey="1" data-name="Jalen Shelley" data-value="5.7" data-poss="556"><td>1</td><td class="name">Jalen Shelley</td><td>+5.7</td><td>556</td></tr>
+<tr data-jersey="4" data-name="PJ Haggerty" data-value="5.3" data-poss="536"><td>4</td><td class="name">PJ Haggerty</td><td>+5.3</td><td>536</td></tr>
+<tr data-jersey="9" data-name="Jamie Vinson" data-value="3.4" data-poss="126"><td>9</td><td class="name">Jamie Vinson</td><td>+3.4</td><td>126</td></tr>
+<tr data-jersey="12" data-name="Cade Phillips" data-value="2.4" data-poss="277"><td>12</td><td class="name">Cade Phillips</td><td>+2.4</td><td>277</td></tr>
+<tr data-jersey="21" data-name="Mackenzie Mgbako" data-value="1.4" data-poss="593"><td>21</td><td class="name">Mackenzie Mgbako</td><td>+1.4</td><td>593</td></tr>
+<tr data-jersey="10" data-name="Jeremiah Green" data-value="1.3" data-poss="42"><td>10</td><td class="name">Jeremiah Green</td><td>+1.3</td><td>42</td></tr>
+<tr data-jersey="6" data-name="Preston Clark" data-value="1.0" data-poss="5"><td>6</td><td class="name">Preston Clark</td><td>+1.0</td><td>5</td></tr>
+<tr data-jersey="15" data-name="Kyle Moran" data-value="0.8" data-poss="8"><td>15</td><td class="name">Kyle Moran</td><td>+0.8</td><td>8</td></tr>
+<tr data-jersey="14" data-name="Chris McDermott" data-value="0.6" data-poss="81"><td>14</td><td class="name">Chris McDermott</td><td>+0.6</td><td>81</td></tr>
+<tr data-jersey="7" data-name="Zach Clemence" data-value="-0.3" data-poss="381"><td>7</td><td class="name">Zach Clemence</td><td>-0.3</td><td>381</td></tr>
+<tr data-jersey="3" data-name="Neiko Mundey" data-value="-1.4" data-poss="169"><td>3</td><td class="name">Neiko Mundey</td><td>-1.4</td><td>169</td></tr>
+<tr data-jersey="23" data-name="Josh Irving" data-value="-2.5" data-poss="291"><td>23</td><td class="name">Josh Irving</td><td>-2.5</td><td>291</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Mackenzie Mgbako, Cade Phillips, Jalen Shelley, Jordan Pope, PJ Haggerty<br><span class="meta">86 possessions &middot; net +74.7 per 100</span></p>
 <p class="lineup">Rylan Griffen, Mackenzie Mgbako, Jordan Pope, PJ Haggerty, Josh Irving<br><span class="meta">27 possessions &middot; net +26.3 per 100</span></p>
 <p class="lineup">Zach Clemence, Mackenzie Mgbako, Jalen Shelley, Jordan Pope, PJ Haggerty<br><span class="meta">67 possessions &middot; net +3.0 per 100</span></p>
-<p class="lineup">Zach Clemence, Rylan Griffen, Mackenzie Mgbako, Jordan Pope, PJ Haggerty<br><span class="meta">44 possessions &middot; net -6.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Zach Clemence, Rylan Griffen, Mackenzie Mgbako, Jordan Pope, PJ Haggerty<br><span class="meta">44 possessions &middot; net -6.8 per 100</span></p>
-<p class="lineup">Zach Clemence, Mackenzie Mgbako, Jalen Shelley, Jordan Pope, PJ Haggerty<br><span class="meta">67 possessions &middot; net +3.0 per 100</span></p>
-<p class="lineup">Rylan Griffen, Mackenzie Mgbako, Jordan Pope, PJ Haggerty, Josh Irving<br><span class="meta">27 possessions &middot; net +26.3 per 100</span></p>
-<p class="lineup">Mackenzie Mgbako, Cade Phillips, Jalen Shelley, Jordan Pope, PJ Haggerty<br><span class="meta">86 possessions &middot; net +74.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

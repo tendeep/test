@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Jeremy Dent-Smith</td><td>+13.8</td><td>684</td></tr>
-<tr><td class="name">Mantas Juzenas</td><td>+6.1</td><td>854</td></tr>
-<tr><td class="name">Vangelis Zougris</td><td>+6.0</td><td>699</td></tr>
-<tr><td class="name">Salih Altuntas</td><td>+4.4</td><td>138</td></tr>
-<tr><td class="name">Joshua Dent</td><td>+3.5</td><td>840</td></tr>
-<tr><td class="name">Rory Hawke</td><td>+1.1</td><td>179</td></tr>
-<tr><td class="name">Flynn Pavely</td><td>+0.8</td><td>32</td></tr>
-<tr><td class="name">Jazz Gardner</td><td>+0.4</td><td>264</td></tr>
-<tr><td class="name">Cooper Lewis</td><td>-0.0</td><td>25</td></tr>
-<tr><td class="name">Trent MacLean</td><td>-0.6</td><td>20</td></tr>
-<tr><td class="name">Sam Curvy</td><td>-0.7</td><td>7</td></tr>
-<tr><td class="name">Luke Fennell</td><td>-2.5</td><td>93</td></tr>
-<tr><td class="name">Kevin Gad</td><td>-2.8</td><td>202</td></tr>
-<tr><td class="name">Darius Bivins</td><td>-2.9</td><td>628</td></tr>
-<tr><td class="name">Thomas Ndong</td><td>-4.7</td><td>201</td></tr>
+<tr data-jersey="2" data-name="Jeremy Dent-Smith" data-value="13.8" data-poss="684"><td>2</td><td class="name">Jeremy Dent-Smith</td><td>+13.8</td><td>684</td></tr>
+<tr data-jersey="0" data-name="Mantas Juzenas" data-value="6.1" data-poss="854"><td>0</td><td class="name">Mantas Juzenas</td><td>+6.1</td><td>854</td></tr>
+<tr data-jersey="35" data-name="Vangelis Zougris" data-value="6.0" data-poss="699"><td>35</td><td class="name">Vangelis Zougris</td><td>+6.0</td><td>699</td></tr>
+<tr data-jersey="11" data-name="Salih Altuntas" data-value="4.4" data-poss="138"><td>11</td><td class="name">Salih Altuntas</td><td>+4.4</td><td>138</td></tr>
+<tr data-jersey="7" data-name="Joshua Dent" data-value="3.5" data-poss="840"><td>7</td><td class="name">Joshua Dent</td><td>+3.5</td><td>840</td></tr>
+<tr data-jersey="8" data-name="Rory Hawke" data-value="1.1" data-poss="179"><td>8</td><td class="name">Rory Hawke</td><td>+1.1</td><td>179</td></tr>
+<tr data-jersey="5" data-name="Flynn Pavely" data-value="0.8" data-poss="32"><td>5</td><td class="name">Flynn Pavely</td><td>+0.8</td><td>32</td></tr>
+<tr data-jersey="32" data-name="Jazz Gardner" data-value="0.4" data-poss="264"><td>32</td><td class="name">Jazz Gardner</td><td>+0.4</td><td>264</td></tr>
+<tr data-jersey="20" data-name="Cooper Lewis" data-value="-0.0" data-poss="25"><td>20</td><td class="name">Cooper Lewis</td><td>-0.0</td><td>25</td></tr>
+<tr data-jersey="42" data-name="Trent MacLean" data-value="-0.6" data-poss="20"><td>42</td><td class="name">Trent MacLean</td><td>-0.6</td><td>20</td></tr>
+<tr data-jersey="3" data-name="Sam Curvy" data-value="-0.7" data-poss="7"><td>3</td><td class="name">Sam Curvy</td><td>-0.7</td><td>7</td></tr>
+<tr data-jersey="9" data-name="Luke Fennell" data-value="-2.5" data-poss="93"><td>9</td><td class="name">Luke Fennell</td><td>-2.5</td><td>93</td></tr>
+<tr data-jersey="24" data-name="Kevin Gad" data-value="-2.8" data-poss="202"><td>24</td><td class="name">Kevin Gad</td><td>-2.8</td><td>202</td></tr>
+<tr data-jersey="1" data-name="Darius Bivins" data-value="-2.9" data-poss="628"><td>1</td><td class="name">Darius Bivins</td><td>-2.9</td><td>628</td></tr>
+<tr data-jersey="18" data-name="Thomas Ndong" data-value="-4.7" data-poss="201"><td>18</td><td class="name">Thomas Ndong</td><td>-4.7</td><td>201</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -70,7 +114,6 @@
 <p class="lineup">Kevin Gad, Joshua Dent, Darius Bivins, Vangelis Zougris, Mantas Juzenas<br><span class="meta">40 possessions &middot; net +0.0 per 100</span></p>
 <p class="lineup">Joshua Dent, Jeremy Dent-Smith, Darius Bivins, Vangelis Zougris, Mantas Juzenas<br><span class="meta">191 possessions &middot; net +12.6 per 100</span></p>
 <p class="lineup">Thomas Ndong, Joshua Dent, Jeremy Dent-Smith, Vangelis Zougris, Mantas Juzenas<br><span class="meta">25 possessions &middot; net +15.9 per 100</span></p>
-<p class="lineup">Thomas Ndong, Joshua Dent, Jeremy Dent-Smith, Darius Bivins, Mantas Juzenas<br><span class="meta">45 possessions &middot; net +24.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +121,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

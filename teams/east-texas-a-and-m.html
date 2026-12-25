@@ -35,38 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Codrut Dinu</td><td>+6.3</td><td>144</td></tr>
-<tr><td class="name">Alonzo Dodd</td><td>+4.2</td><td>543</td></tr>
-<tr><td class="name">Jaxson Ford</td><td>+4.0</td><td>330</td></tr>
-<tr><td class="name">Gasper Skorjanc</td><td>+2.3</td><td>423</td></tr>
-<tr><td class="name">Yvain Vidal</td><td>+1.7</td><td>30</td></tr>
-<tr><td class="name">Evan Phelps</td><td>+0.0</td><td>22</td></tr>
-<tr><td class="name">Amar Hot</td><td>-2.2</td><td>257</td></tr>
-<tr><td class="name">Kollin Tolbert</td><td>-2.2</td><td>161</td></tr>
-<tr><td class="name">Chris Adlam</td><td>-3.0</td><td>122</td></tr>
-<tr><td class="name">Kamren Robinson</td><td>-3.0</td><td>59</td></tr>
-<tr><td class="name">Mohamed Diakite</td><td>-3.7</td><td>670</td></tr>
-<tr><td class="name">Maxime Carrio</td><td>-3.8</td><td>228</td></tr>
-<tr><td class="name">Thomas Duchamp</td><td>-4.4</td><td>427</td></tr>
-<tr><td class="name">Bo Aldridge</td><td>-4.5</td><td>561</td></tr>
-<tr><td class="name">Marko Markovic</td><td>-11.4</td><td>208</td></tr>
+<tr data-jersey="7" data-name="Codrut Dinu" data-value="6.3" data-poss="144"><td>7</td><td class="name">Codrut Dinu</td><td>+6.3</td><td>144</td></tr>
+<tr data-jersey="8" data-name="Alonzo Dodd" data-value="4.2" data-poss="543"><td>8</td><td class="name">Alonzo Dodd</td><td>+4.2</td><td>543</td></tr>
+<tr data-jersey="24" data-name="Jaxson Ford" data-value="4.0" data-poss="330"><td>24</td><td class="name">Jaxson Ford</td><td>+4.0</td><td>330</td></tr>
+<tr data-jersey="4" data-name="Gasper Skorjanc" data-value="2.3" data-poss="423"><td>4</td><td class="name">Gasper Skorjanc</td><td>+2.3</td><td>423</td></tr>
+<tr data-jersey="3" data-name="Yvain Vidal" data-value="1.7" data-poss="30"><td>3</td><td class="name">Yvain Vidal</td><td>+1.7</td><td>30</td></tr>
+<tr data-jersey="2" data-name="Evan Phelps" data-value="0.0" data-poss="22"><td>2</td><td class="name">Evan Phelps</td><td>+0.0</td><td>22</td></tr>
+<tr data-jersey="21" data-name="Amar Hot" data-value="-2.2" data-poss="257"><td>21</td><td class="name">Amar Hot</td><td>-2.2</td><td>257</td></tr>
+<tr data-jersey="12" data-name="Kollin Tolbert" data-value="-2.2" data-poss="161"><td>12</td><td class="name">Kollin Tolbert</td><td>-2.2</td><td>161</td></tr>
+<tr data-jersey="0" data-name="Chris Adlam" data-value="-3.0" data-poss="122"><td>0</td><td class="name">Chris Adlam</td><td>-3.0</td><td>122</td></tr>
+<tr data-jersey="11" data-name="Kamren Robinson" data-value="-3.0" data-poss="59"><td>11</td><td class="name">Kamren Robinson</td><td>-3.0</td><td>59</td></tr>
+<tr data-jersey="5" data-name="Mohamed Diakite" data-value="-3.7" data-poss="670"><td>5</td><td class="name">Mohamed Diakite</td><td>-3.7</td><td>670</td></tr>
+<tr data-jersey="10" data-name="Maxime Carrio" data-value="-3.8" data-poss="228"><td>10</td><td class="name">Maxime Carrio</td><td>-3.8</td><td>228</td></tr>
+<tr data-jersey="20" data-name="Thomas Duchamp" data-value="-4.4" data-poss="427"><td>20</td><td class="name">Thomas Duchamp</td><td>-4.4</td><td>427</td></tr>
+<tr data-jersey="1" data-name="Bo Aldridge" data-value="-4.5" data-poss="561"><td>1</td><td class="name">Bo Aldridge</td><td>-4.5</td><td>561</td></tr>
+<tr data-jersey="25" data-name="Marko Markovic" data-value="-11.4" data-poss="208"><td>25</td><td class="name">Marko Markovic</td><td>-11.4</td><td>208</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Alonzo Dodd, Jaxson Ford, Gasper Skorjanc, Mohamed Diakite, Thomas Duchamp<br><span class="meta">25 possessions &middot; net +0.0 per 100</span></p>
 <p class="lineup">Alonzo Dodd, Jaxson Ford, Bo Aldridge, Gasper Skorjanc, Mohamed Diakite<br><span class="meta">108 possessions &middot; net -2.8 per 100</span></p>
-<p class="lineup">Alonzo Dodd, Bo Aldridge, Mohamed Diakite, Thomas Duchamp, Amar Hot<br><span class="meta">33 possessions &middot; net -18.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Alonzo Dodd, Bo Aldridge, Mohamed Diakite, Thomas Duchamp, Amar Hot<br><span class="meta">33 possessions &middot; net -18.1 per 100</span></p>
-<p class="lineup">Alonzo Dodd, Jaxson Ford, Bo Aldridge, Gasper Skorjanc, Mohamed Diakite<br><span class="meta">108 possessions &middot; net -2.8 per 100</span></p>
-<p class="lineup">Alonzo Dodd, Jaxson Ford, Gasper Skorjanc, Mohamed Diakite, Thomas Duchamp<br><span class="meta">25 possessions &middot; net +0.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

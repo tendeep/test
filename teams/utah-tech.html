@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Ethan Potter</td><td>+3.3</td><td>619</td></tr>
-<tr><td class="name">Samuel Ariyibi</td><td>+2.9</td><td>68</td></tr>
-<tr><td class="name">Mark Brown Jr.</td><td>+1.3</td><td>549</td></tr>
-<tr><td class="name">Dallin Grant</td><td>+1.2</td><td>30</td></tr>
-<tr><td class="name">Jax Clark</td><td>+1.0</td><td>12</td></tr>
-<tr><td class="name">Alex Dupre</td><td>+0.6</td><td>262</td></tr>
-<tr><td class="name">Kyle Lemke</td><td>+0.2</td><td>34</td></tr>
-<tr><td class="name">Christian Gibson</td><td>-0.1</td><td>593</td></tr>
-<tr><td class="name">Owen Mackay</td><td>-0.5</td><td>606</td></tr>
-<tr><td class="name">Petros Ragkos</td><td>-0.7</td><td>7</td></tr>
-<tr><td class="name">Boston Harker</td><td>-2.2</td><td>130</td></tr>
-<tr><td class="name">Preston Vandermyde</td><td>-2.4</td><td>278</td></tr>
-<tr><td class="name">Rex Sunderland</td><td>-3.9</td><td>91</td></tr>
-<tr><td class="name">Aaron Bliss</td><td>-7.2</td><td>205</td></tr>
-<tr><td class="name">Aris Rodriguez</td><td>-10.2</td><td>395</td></tr>
+<tr data-jersey="35" data-name="Ethan Potter" data-value="3.3" data-poss="619"><td>35</td><td class="name">Ethan Potter</td><td>+3.3</td><td>619</td></tr>
+<tr data-jersey="23" data-name="Samuel Ariyibi" data-value="2.9" data-poss="68"><td>23</td><td class="name">Samuel Ariyibi</td><td>+2.9</td><td>68</td></tr>
+<tr data-jersey="1" data-name="Mark Brown Jr." data-value="1.3" data-poss="549"><td>1</td><td class="name">Mark Brown Jr.</td><td>+1.3</td><td>549</td></tr>
+<tr data-jersey="5" data-name="Dallin Grant" data-value="1.2" data-poss="30"><td>5</td><td class="name">Dallin Grant</td><td>+1.2</td><td>30</td></tr>
+<tr data-jersey="7" data-name="Jax Clark" data-value="1.0" data-poss="12"><td>7</td><td class="name">Jax Clark</td><td>+1.0</td><td>12</td></tr>
+<tr data-jersey="10" data-name="Alex Dupre" data-value="0.6" data-poss="262"><td>10</td><td class="name">Alex Dupre</td><td>+0.6</td><td>262</td></tr>
+<tr data-jersey="12" data-name="Kyle Lemke" data-value="0.2" data-poss="34"><td>12</td><td class="name">Kyle Lemke</td><td>+0.2</td><td>34</td></tr>
+<tr data-jersey="2" data-name="Christian Gibson" data-value="-0.1" data-poss="593"><td>2</td><td class="name">Christian Gibson</td><td>-0.1</td><td>593</td></tr>
+<tr data-jersey="24" data-name="Owen Mackay" data-value="-0.5" data-poss="606"><td>24</td><td class="name">Owen Mackay</td><td>-0.5</td><td>606</td></tr>
+<tr data-jersey="0" data-name="Petros Ragkos" data-value="-0.7" data-poss="7"><td>0</td><td class="name">Petros Ragkos</td><td>-0.7</td><td>7</td></tr>
+<tr data-jersey="33" data-name="Boston Harker" data-value="-2.2" data-poss="130"><td>33</td><td class="name">Boston Harker</td><td>-2.2</td><td>130</td></tr>
+<tr data-jersey="14" data-name="Preston Vandermyde" data-value="-2.4" data-poss="278"><td>14</td><td class="name">Preston Vandermyde</td><td>-2.4</td><td>278</td></tr>
+<tr data-jersey="3" data-name="Rex Sunderland" data-value="-3.9" data-poss="91"><td>3</td><td class="name">Rex Sunderland</td><td>-3.9</td><td>91</td></tr>
+<tr data-jersey="17" data-name="Aaron Bliss" data-value="-7.2" data-poss="205"><td>17</td><td class="name">Aaron Bliss</td><td>-7.2</td><td>205</td></tr>
+<tr data-jersey="4" data-name="Aris Rodriguez" data-value="-10.2" data-poss="395"><td>4</td><td class="name">Aris Rodriguez</td><td>-10.2</td><td>395</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,10 +111,6 @@
 <p class="lineup">Ethan Potter, Christian Gibson, Preston Vandermyde, Mark Brown Jr., Aris Rodriguez<br><span class="meta">40 possessions &middot; net -19.9 per 100</span></p>
 <p class="lineup">Ethan Potter, Christian Gibson, Mark Brown Jr., Aaron Bliss, Owen Mackay<br><span class="meta">46 possessions &middot; net -28.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Ethan Potter, Preston Vandermyde, Mark Brown Jr., Aris Rodriguez, Owen Mackay<br><span class="meta">33 possessions &middot; net -32.9 per 100</span></p>
-<p class="lineup">Ethan Potter, Christian Gibson, Mark Brown Jr., Aaron Bliss, Owen Mackay<br><span class="meta">46 possessions &middot; net -28.5 per 100</span></p>
-<p class="lineup">Ethan Potter, Christian Gibson, Preston Vandermyde, Mark Brown Jr., Aris Rodriguez<br><span class="meta">40 possessions &middot; net -19.9 per 100</span></p>
-<p class="lineup">Ethan Potter, Christian Gibson, Mark Brown Jr., Aris Rodriguez, Owen Mackay<br><span class="meta">68 possessions &middot; net -13.1 per 100</span></p>
-<p class="lineup">Ethan Potter, Christian Gibson, Preston Vandermyde, Mark Brown Jr., Owen Mackay<br><span class="meta">46 possessions &middot; net +0.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

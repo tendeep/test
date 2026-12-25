@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Derrick Green</td><td>+6.6</td><td>384</td></tr>
-<tr><td class="name">Q Williams IV</td><td>+3.2</td><td>200</td></tr>
-<tr><td class="name">Tristan Thompson</td><td>+1.4</td><td>585</td></tr>
-<tr><td class="name">Drew Fuquay</td><td>+1.3</td><td>329</td></tr>
-<tr><td class="name">Darius Washington III</td><td>+0.6</td><td>550</td></tr>
-<tr><td class="name">Jaevian Alston</td><td>+0.5</td><td>224</td></tr>
-<tr><td class="name">Bryson Sams</td><td>+0.5</td><td>5</td></tr>
-<tr><td class="name">JT Kelsheimer</td><td>+0.4</td><td>3</td></tr>
-<tr><td class="name">Jordan Buzzard</td><td>+0.3</td><td>161</td></tr>
-<tr><td class="name">Jaylen Cross</td><td>-0.5</td><td>629</td></tr>
-<tr><td class="name">Trey Perry</td><td>-1.6</td><td>653</td></tr>
-<tr><td class="name">Fletcher Bigham</td><td>-2.5</td><td>39</td></tr>
-<tr><td class="name">DaJohn Craig</td><td>-3.4</td><td>260</td></tr>
-<tr><td class="name">Ashton Hardaway</td><td>-3.7</td><td>133</td></tr>
-<tr><td class="name">Caleb Middleton</td><td>-9.6</td><td>321</td></tr>
+<tr data-jersey="15" data-name="Derrick Green" data-value="6.6" data-poss="384"><td>15</td><td class="name">Derrick Green</td><td>+6.6</td><td>384</td></tr>
+<tr data-jersey="4" data-name="Q Williams IV" data-value="3.2" data-poss="200"><td>4</td><td class="name">Q Williams IV</td><td>+3.2</td><td>200</td></tr>
+<tr data-jersey="1" data-name="Tristan Thompson" data-value="1.4" data-poss="585"><td>1</td><td class="name">Tristan Thompson</td><td>+1.4</td><td>585</td></tr>
+<tr data-jersey="6" data-name="Drew Fuquay" data-value="1.3" data-poss="329"><td>6</td><td class="name">Drew Fuquay</td><td>+1.3</td><td>329</td></tr>
+<tr data-jersey="5" data-name="Darius Washington III" data-value="0.6" data-poss="550"><td>5</td><td class="name">Darius Washington III</td><td>+0.6</td><td>550</td></tr>
+<tr data-jersey="2" data-name="Jaevian Alston" data-value="0.5" data-poss="224"><td>2</td><td class="name">Jaevian Alston</td><td>+0.5</td><td>224</td></tr>
+<tr data-jersey="12" data-name="Bryson Sams" data-value="0.5" data-poss="5"><td>12</td><td class="name">Bryson Sams</td><td>+0.5</td><td>5</td></tr>
+<tr data-jersey="30" data-name="JT Kelsheimer" data-value="0.4" data-poss="3"><td>30</td><td class="name">JT Kelsheimer</td><td>+0.4</td><td>3</td></tr>
+<tr data-jersey="11" data-name="Jordan Buzzard" data-value="0.3" data-poss="161"><td>11</td><td class="name">Jordan Buzzard</td><td>+0.3</td><td>161</td></tr>
+<tr data-jersey="9" data-name="Jaylen Cross" data-value="-0.5" data-poss="629"><td>9</td><td class="name">Jaylen Cross</td><td>-0.5</td><td>629</td></tr>
+<tr data-jersey="0" data-name="Trey Perry" data-value="-1.6" data-poss="653"><td>0</td><td class="name">Trey Perry</td><td>-1.6</td><td>653</td></tr>
+<tr data-jersey="20" data-name="Fletcher Bigham" data-value="-2.5" data-poss="39"><td>20</td><td class="name">Fletcher Bigham</td><td>-2.5</td><td>39</td></tr>
+<tr data-jersey="3" data-name="DaJohn Craig" data-value="-3.4" data-poss="260"><td>3</td><td class="name">DaJohn Craig</td><td>-3.4</td><td>260</td></tr>
+<tr data-jersey="7" data-name="Ashton Hardaway" data-value="-3.7" data-poss="133"><td>7</td><td class="name">Ashton Hardaway</td><td>-3.7</td><td>133</td></tr>
+<tr data-jersey="10" data-name="Caleb Middleton" data-value="-9.6" data-poss="321"><td>10</td><td class="name">Caleb Middleton</td><td>-9.6</td><td>321</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Jaylen Cross, Darius Washington III, Tristan Thompson, Derrick Green, Trey Perry<br><span class="meta">54 possessions &middot; net +13.0 per 100</span></p>
 <p class="lineup">Caleb Middleton, Jaylen Cross, Darius Washington III, Tristan Thompson, Trey Perry<br><span class="meta">27 possessions &middot; net +11.3 per 100</span></p>
 <p class="lineup">Caleb Middleton, Darius Washington III, Tristan Thompson, Drew Fuquay, Trey Perry<br><span class="meta">26 possessions &middot; net +3.8 per 100</span></p>
-<p class="lineup">Caleb Middleton, DaJohn Craig, Jaylen Cross, Darius Washington III, Jaevian Alston<br><span class="meta">27 possessions &middot; net -11.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Caleb Middleton, DaJohn Craig, Jaylen Cross, Darius Washington III, Jaevian Alston<br><span class="meta">27 possessions &middot; net -11.1 per 100</span></p>
-<p class="lineup">Caleb Middleton, Darius Washington III, Tristan Thompson, Drew Fuquay, Trey Perry<br><span class="meta">26 possessions &middot; net +3.8 per 100</span></p>
-<p class="lineup">Caleb Middleton, Jaylen Cross, Darius Washington III, Tristan Thompson, Trey Perry<br><span class="meta">27 possessions &middot; net +11.3 per 100</span></p>
-<p class="lineup">Jaylen Cross, Darius Washington III, Tristan Thompson, Derrick Green, Trey Perry<br><span class="meta">54 possessions &middot; net +13.0 per 100</span></p>
-<p class="lineup">Jaylen Cross, Tristan Thompson, Derrick Green, Drew Fuquay, Trey Perry<br><span class="meta">112 possessions &middot; net +19.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

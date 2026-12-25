@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Ace Buckner</td><td>+7.0</td><td>761</td></tr>
-<tr><td class="name">Cole Certa</td><td>+5.2</td><td>742</td></tr>
-<tr><td class="name">Liutauras Lelevicius</td><td>+4.8</td><td>641</td></tr>
-<tr><td class="name">Chase Thompson</td><td>+3.8</td><td>628</td></tr>
-<tr><td class="name">Blake Davidson</td><td>+3.2</td><td>63</td></tr>
-<tr><td class="name">Amare James</td><td>+0.8</td><td>3</td></tr>
-<tr><td class="name">Will Stevens</td><td>+0.8</td><td>3</td></tr>
-<tr><td class="name">Harris Reynolds</td><td>-0.9</td><td>107</td></tr>
-<tr><td class="name">Honor Huff</td><td>-1.1</td><td>100</td></tr>
-<tr><td class="name">Dallas Thomas</td><td>-1.7</td><td>422</td></tr>
-<tr><td class="name">Dylan Faulkner</td><td>-4.5</td><td>603</td></tr>
-<tr><td class="name">Trent Steinour</td><td>-5.5</td><td>31</td></tr>
-<tr><td class="name">David Fuchs</td><td>-7.1</td><td>385</td></tr>
+<tr data-jersey="21" data-name="Ace Buckner" data-value="7.0" data-poss="761"><td>21</td><td class="name">Ace Buckner</td><td>+7.0</td><td>761</td></tr>
+<tr data-jersey="1" data-name="Cole Certa" data-value="5.2" data-poss="742"><td>1</td><td class="name">Cole Certa</td><td>+5.2</td><td>742</td></tr>
+<tr data-jersey="45" data-name="Liutauras Lelevicius" data-value="4.8" data-poss="641"><td>45</td><td class="name">Liutauras Lelevicius</td><td>+4.8</td><td>641</td></tr>
+<tr data-jersey="3" data-name="Chase Thompson" data-value="3.8" data-poss="628"><td>3</td><td class="name">Chase Thompson</td><td>+3.8</td><td>628</td></tr>
+<tr data-jersey="4" data-name="Blake Davidson" data-value="3.2" data-poss="63"><td>4</td><td class="name">Blake Davidson</td><td>+3.2</td><td>63</td></tr>
+<tr data-jersey="7" data-name="Amare James" data-value="0.8" data-poss="3"><td>7</td><td class="name">Amare James</td><td>+0.8</td><td>3</td></tr>
+<tr data-jersey="25" data-name="Will Stevens" data-value="0.8" data-poss="3"><td>25</td><td class="name">Will Stevens</td><td>+0.8</td><td>3</td></tr>
+<tr data-jersey="2" data-name="Harris Reynolds" data-value="-0.9" data-poss="107"><td>2</td><td class="name">Harris Reynolds</td><td>-0.9</td><td>107</td></tr>
+<tr data-jersey="10" data-name="Honor Huff" data-value="-1.1" data-poss="100"><td>10</td><td class="name">Honor Huff</td><td>-1.1</td><td>100</td></tr>
+<tr data-jersey="11" data-name="Dallas Thomas" data-value="-1.7" data-poss="422"><td>11</td><td class="name">Dallas Thomas</td><td>-1.7</td><td>422</td></tr>
+<tr data-jersey="15" data-name="Dylan Faulkner" data-value="-4.5" data-poss="603"><td>15</td><td class="name">Dylan Faulkner</td><td>-4.5</td><td>603</td></tr>
+<tr data-jersey="44" data-name="Trent Steinour" data-value="-5.5" data-poss="31"><td>44</td><td class="name">Trent Steinour</td><td>-5.5</td><td>31</td></tr>
+<tr data-jersey="8" data-name="David Fuchs" data-value="-7.1" data-poss="385"><td>8</td><td class="name">David Fuchs</td><td>-7.1</td><td>385</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,8 +111,6 @@
 <p class="lineup">Dallas Thomas, Cole Certa, David Fuchs, Dylan Faulkner, Ace Buckner<br><span class="meta">32 possessions &middot; net -81.4 per 100</span></p>
 <p class="lineup">Cole Certa, David Fuchs, Dylan Faulkner, Ace Buckner, Liutauras Lelevicius<br><span class="meta">54 possessions &middot; net -38.8 per 100</span></p>
 <p class="lineup">Cole Certa, David Fuchs, Ace Buckner, Chase Thompson, Liutauras Lelevicius<br><span class="meta">76 possessions &middot; net -9.2 per 100</span></p>
-<p class="lineup">Dallas Thomas, Dylan Faulkner, Ace Buckner, Chase Thompson, Liutauras Lelevicius<br><span class="meta">72 possessions &middot; net -4.1 per 100</span></p>
-<p class="lineup">Cole Certa, Dylan Faulkner, Ace Buckner, Chase Thompson, Liutauras Lelevicius<br><span class="meta">156 possessions &middot; net +21.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Gavin Ward</td><td>+8.3</td><td>494</td></tr>
-<tr><td class="name">Brian Carter Jr.</td><td>+7.1</td><td>530</td></tr>
-<tr><td class="name">ZZ Clark</td><td>+6.5</td><td>428</td></tr>
-<tr><td class="name">Tre Blassingame</td><td>+1.8</td><td>397</td></tr>
-<tr><td class="name">Nick Byrd</td><td>+1.7</td><td>18</td></tr>
-<tr><td class="name">Chris Richards</td><td>+1.5</td><td>17</td></tr>
-<tr><td class="name">Stas Sivka</td><td>-0.1</td><td>358</td></tr>
-<tr><td class="name">Ethan Connery</td><td>-0.9</td><td>425</td></tr>
-<tr><td class="name">Nilavan Daniels</td><td>-1.6</td><td>102</td></tr>
-<tr><td class="name">Josh Baldwin</td><td>-2.6</td><td>453</td></tr>
-<tr><td class="name">Jayden Forsythe</td><td>-3.8</td><td>24</td></tr>
-<tr><td class="name">Will Feagles</td><td>-3.9</td><td>257</td></tr>
-<tr><td class="name">John Roland Jr.</td><td>-4.7</td><td>184</td></tr>
-<tr><td class="name">Jesse McIntosh</td><td>-10.0</td><td>314</td></tr>
+<tr data-jersey="11" data-name="Gavin Ward" data-value="8.3" data-poss="494"><td>11</td><td class="name">Gavin Ward</td><td>+8.3</td><td>494</td></tr>
+<tr data-jersey="1" data-name="Brian Carter Jr." data-value="7.1" data-poss="530"><td>1</td><td class="name">Brian Carter Jr.</td><td>+7.1</td><td>530</td></tr>
+<tr data-jersey="33" data-name="ZZ Clark" data-value="6.5" data-poss="428"><td>33</td><td class="name">ZZ Clark</td><td>+6.5</td><td>428</td></tr>
+<tr data-jersey="2" data-name="Tre Blassingame" data-value="1.8" data-poss="397"><td>2</td><td class="name">Tre Blassingame</td><td>+1.8</td><td>397</td></tr>
+<tr data-jersey="0" data-name="Nick Byrd" data-value="1.7" data-poss="18"><td>0</td><td class="name">Nick Byrd</td><td>+1.7</td><td>18</td></tr>
+<tr data-jersey="31" data-name="Chris Richards" data-value="1.5" data-poss="17"><td>31</td><td class="name">Chris Richards</td><td>+1.5</td><td>17</td></tr>
+<tr data-jersey="9" data-name="Stas Sivka" data-value="-0.1" data-poss="358"><td>9</td><td class="name">Stas Sivka</td><td>-0.1</td><td>358</td></tr>
+<tr data-jersey="5" data-name="Ethan Connery" data-value="-0.9" data-poss="425"><td>5</td><td class="name">Ethan Connery</td><td>-0.9</td><td>425</td></tr>
+<tr data-jersey="12" data-name="Nilavan Daniels" data-value="-1.6" data-poss="102"><td>12</td><td class="name">Nilavan Daniels</td><td>-1.6</td><td>102</td></tr>
+<tr data-jersey="24" data-name="Josh Baldwin" data-value="-2.6" data-poss="453"><td>24</td><td class="name">Josh Baldwin</td><td>-2.6</td><td>453</td></tr>
+<tr data-jersey="4" data-name="Jayden Forsythe" data-value="-3.8" data-poss="24"><td>4</td><td class="name">Jayden Forsythe</td><td>-3.8</td><td>24</td></tr>
+<tr data-jersey="8" data-name="Will Feagles" data-value="-3.9" data-poss="257"><td>8</td><td class="name">Will Feagles</td><td>-3.9</td><td>257</td></tr>
+<tr data-jersey="7" data-name="John Roland Jr." data-value="-4.7" data-poss="184"><td>7</td><td class="name">John Roland Jr.</td><td>-4.7</td><td>184</td></tr>
+<tr data-jersey="10" data-name="Jesse McIntosh" data-value="-10.0" data-poss="314"><td>10</td><td class="name">Jesse McIntosh</td><td>-10.0</td><td>314</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,10 +110,6 @@
 <p class="lineup">Josh Baldwin, Tre Blassingame, Ethan Connery, Brian Carter Jr., Gavin Ward<br><span class="meta">51 possessions &middot; net +3.9 per 100</span></p>
 <p class="lineup">Josh Baldwin, ZZ Clark, Brian Carter Jr., Will Feagles, Gavin Ward<br><span class="meta">27 possessions &middot; net -18.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Josh Baldwin, Tre Blassingame, Ethan Connery, Jesse McIntosh, John Roland Jr.<br><span class="meta">84 possessions &middot; net -32.3 per 100</span></p>
-<p class="lineup">Josh Baldwin, ZZ Clark, Brian Carter Jr., Will Feagles, Gavin Ward<br><span class="meta">27 possessions &middot; net -18.8 per 100</span></p>
-<p class="lineup">Josh Baldwin, Tre Blassingame, Ethan Connery, Brian Carter Jr., Gavin Ward<br><span class="meta">51 possessions &middot; net +3.9 per 100</span></p>
-<p class="lineup">Stas Sivka, ZZ Clark, Brian Carter Jr., Will Feagles, Gavin Ward<br><span class="meta">97 possessions &middot; net +32.9 per 100</span></p>
-<p class="lineup">Josh Baldwin, ZZ Clark, Ethan Connery, Brian Carter Jr., Gavin Ward<br><span class="meta">35 possessions &middot; net +34.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

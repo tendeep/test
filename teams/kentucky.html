@@ -35,38 +35,78 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kam Williams</td><td>+12.6</td><td>375</td></tr>
-<tr><td class="name">Malachi Moreno</td><td>+10.1</td><td>584</td></tr>
-<tr><td class="name">Mason Williams</td><td>+9.8</td><td>418</td></tr>
-<tr><td class="name">Ousmane N&#x27;Diaye</td><td>+7.1</td><td>324</td></tr>
-<tr><td class="name">Alex Wilkins</td><td>+4.4</td><td>528</td></tr>
-<tr><td class="name">Braydon Hawthorne</td><td>+4.2</td><td>321</td></tr>
-<tr><td class="name">Franck Kepnang</td><td>+3.2</td><td>203</td></tr>
-<tr><td class="name">Zoom Diallo</td><td>+1.7</td><td>585</td></tr>
-<tr><td class="name">Milan Momcilovic</td><td>-0.4</td><td>729</td></tr>
-<tr><td class="name">Justin McBride</td><td>-1.4</td><td>193</td></tr>
-<tr><td class="name">Jerone Morton</td><td>-1.7</td><td>11</td></tr>
-<tr><td class="name">Zyon Hawthorne</td><td>-3.2</td><td>11</td></tr>
-<tr><td class="name">Reece Potter</td><td>-6.1</td><td>40</td></tr>
+<tr data-jersey="3" data-name="Kam Williams" data-value="12.6" data-poss="375"><td>3</td><td class="name">Kam Williams</td><td>+12.6</td><td>375</td></tr>
+<tr data-jersey="24" data-name="Malachi Moreno" data-value="10.1" data-poss="584"><td>24</td><td class="name">Malachi Moreno</td><td>+10.1</td><td>584</td></tr>
+<tr data-jersey="4" data-name="Mason Williams" data-value="9.8" data-poss="418"><td>4</td><td class="name">Mason Williams</td><td>+9.8</td><td>418</td></tr>
+<tr data-jersey="19" data-name="Ousmane N&#x27;Diaye" data-value="7.1" data-poss="324"><td>19</td><td class="name">Ousmane N&#x27;Diaye</td><td>+7.1</td><td>324</td></tr>
+<tr data-jersey="10" data-name="Alex Wilkins" data-value="4.4" data-poss="528"><td>10</td><td class="name">Alex Wilkins</td><td>+4.4</td><td>528</td></tr>
+<tr data-jersey="2" data-name="Braydon Hawthorne" data-value="4.2" data-poss="321"><td>2</td><td class="name">Braydon Hawthorne</td><td>+4.2</td><td>321</td></tr>
+<tr data-jersey="11" data-name="Franck Kepnang" data-value="3.2" data-poss="203"><td>11</td><td class="name">Franck Kepnang</td><td>+3.2</td><td>203</td></tr>
+<tr data-jersey="5" data-name="Zoom Diallo" data-value="1.7" data-poss="585"><td>5</td><td class="name">Zoom Diallo</td><td>+1.7</td><td>585</td></tr>
+<tr data-jersey="22" data-name="Milan Momcilovic" data-value="-0.4" data-poss="729"><td>22</td><td class="name">Milan Momcilovic</td><td>-0.4</td><td>729</td></tr>
+<tr data-jersey="21" data-name="Justin McBride" data-value="-1.4" data-poss="193"><td>21</td><td class="name">Justin McBride</td><td>-1.4</td><td>193</td></tr>
+<tr data-jersey="1" data-name="Jerone Morton" data-value="-1.7" data-poss="11"><td>1</td><td class="name">Jerone Morton</td><td>-1.7</td><td>11</td></tr>
+<tr data-jersey="0" data-name="Zyon Hawthorne" data-value="-3.2" data-poss="11"><td>0</td><td class="name">Zyon Hawthorne</td><td>-3.2</td><td>11</td></tr>
+<tr data-jersey="33" data-name="Reece Potter" data-value="-6.1" data-poss="40"><td>33</td><td class="name">Reece Potter</td><td>-6.1</td><td>40</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Milan Momcilovic, Kam Williams, Zoom Diallo, Malachi Moreno, Mason Williams<br><span class="meta">34 possessions &middot; net +49.5 per 100</span></p>
 <p class="lineup">Milan Momcilovic, Kam Williams, Zoom Diallo, Malachi Moreno, Alex Wilkins<br><span class="meta">75 possessions &middot; net +48.3 per 100</span></p>
 <p class="lineup">Milan Momcilovic, Zoom Diallo, Malachi Moreno, Alex Wilkins, Ousmane N&#x27;Diaye<br><span class="meta">194 possessions &middot; net +12.4 per 100</span></p>
-<p class="lineup">Franck Kepnang, Milan Momcilovic, Kam Williams, Braydon Hawthorne, Mason Williams<br><span class="meta">28 possessions &middot; net -7.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Franck Kepnang, Milan Momcilovic, Kam Williams, Braydon Hawthorne, Mason Williams<br><span class="meta">28 possessions &middot; net -7.1 per 100</span></p>
-<p class="lineup">Milan Momcilovic, Zoom Diallo, Malachi Moreno, Alex Wilkins, Ousmane N&#x27;Diaye<br><span class="meta">194 possessions &middot; net +12.4 per 100</span></p>
-<p class="lineup">Milan Momcilovic, Kam Williams, Zoom Diallo, Malachi Moreno, Alex Wilkins<br><span class="meta">75 possessions &middot; net +48.3 per 100</span></p>
-<p class="lineup">Milan Momcilovic, Kam Williams, Zoom Diallo, Malachi Moreno, Mason Williams<br><span class="meta">34 possessions &middot; net +49.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +114,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

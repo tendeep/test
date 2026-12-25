@@ -35,26 +35,70 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Flory Bidunga</td><td>+12.8</td><td>638</td></tr>
-<tr><td class="name">Seth Trimble</td><td>+11.2</td><td>426</td></tr>
-<tr><td class="name">Jackson Shelstad</td><td>+10.2</td><td>735</td></tr>
-<tr><td class="name">Adrian Wooley</td><td>+3.8</td><td>671</td></tr>
-<tr><td class="name">Boyuan Zhang</td><td>+0.7</td><td>73</td></tr>
-<tr><td class="name">Alvaro Folgueiras</td><td>+0.6</td><td>552</td></tr>
-<tr><td class="name">Will Hanke</td><td>+0.5</td><td>6</td></tr>
-<tr><td class="name">Karter Knox</td><td>+0.4</td><td>588</td></tr>
-<tr><td class="name">Obinna Ekezie Jr.</td><td>-0.5</td><td>315</td></tr>
-<tr><td class="name">LJ Wells</td><td>-2.4</td><td>166</td></tr>
-<tr><td class="name">Isaac Ellis</td><td>-4.8</td><td>110</td></tr>
-<tr><td class="name">De&#x27;Shayne Montgomery</td><td>-6.8</td><td>134</td></tr>
+<tr data-jersey="40" data-name="Flory Bidunga" data-value="12.8" data-poss="638"><td>40</td><td class="name">Flory Bidunga</td><td>+12.8</td><td>638</td></tr>
+<tr data-jersey="5" data-name="Seth Trimble" data-value="11.2" data-poss="426"><td>5</td><td class="name">Seth Trimble</td><td>+11.2</td><td>426</td></tr>
+<tr data-jersey="3" data-name="Jackson Shelstad" data-value="10.2" data-poss="735"><td>3</td><td class="name">Jackson Shelstad</td><td>+10.2</td><td>735</td></tr>
+<tr data-jersey="14" data-name="Adrian Wooley" data-value="3.8" data-poss="671"><td>14</td><td class="name">Adrian Wooley</td><td>+3.8</td><td>671</td></tr>
+<tr data-jersey="6" data-name="Boyuan Zhang" data-value="0.7" data-poss="73"><td>6</td><td class="name">Boyuan Zhang</td><td>+0.7</td><td>73</td></tr>
+<tr data-jersey="7" data-name="Alvaro Folgueiras" data-value="0.6" data-poss="552"><td>7</td><td class="name">Alvaro Folgueiras</td><td>+0.6</td><td>552</td></tr>
+<tr data-jersey="33" data-name="Will Hanke" data-value="0.5" data-poss="6"><td>33</td><td class="name">Will Hanke</td><td>+0.5</td><td>6</td></tr>
+<tr data-jersey="1" data-name="Karter Knox" data-value="0.4" data-poss="588"><td>1</td><td class="name">Karter Knox</td><td>+0.4</td><td>588</td></tr>
+<tr data-jersey="15" data-name="Obinna Ekezie Jr." data-value="-0.5" data-poss="315"><td>15</td><td class="name">Obinna Ekezie Jr.</td><td>-0.5</td><td>315</td></tr>
+<tr data-jersey="53" data-name="LJ Wells" data-value="-2.4" data-poss="166"><td>53</td><td class="name">LJ Wells</td><td>-2.4</td><td>166</td></tr>
+<tr data-jersey="22" data-name="Isaac Ellis" data-value="-4.8" data-poss="110"><td>22</td><td class="name">Isaac Ellis</td><td>-4.8</td><td>110</td></tr>
+<tr data-jersey="11" data-name="De&#x27;Shayne Montgomery" data-value="-6.8" data-poss="134"><td>11</td><td class="name">De&#x27;Shayne Montgomery</td><td>-6.8</td><td>134</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,10 +108,6 @@
 <p class="lineup">Seth Trimble, Jackson Shelstad, Karter Knox, Flory Bidunga, Adrian Wooley<br><span class="meta">30 possessions &middot; net +23.3 per 100</span></p>
 <p class="lineup">Jackson Shelstad, Karter Knox, Flory Bidunga, Alvaro Folgueiras, Adrian Wooley<br><span class="meta">126 possessions &middot; net +17.4 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Seth Trimble, Karter Knox, Flory Bidunga, Alvaro Folgueiras, Adrian Wooley<br><span class="meta">28 possessions &middot; net -18.2 per 100</span></p>
-<p class="lineup">Jackson Shelstad, Karter Knox, Flory Bidunga, Alvaro Folgueiras, Adrian Wooley<br><span class="meta">126 possessions &middot; net +17.4 per 100</span></p>
-<p class="lineup">Seth Trimble, Jackson Shelstad, Karter Knox, Flory Bidunga, Adrian Wooley<br><span class="meta">30 possessions &middot; net +23.3 per 100</span></p>
-<p class="lineup">Seth Trimble, Jackson Shelstad, Flory Bidunga, Alvaro Folgueiras, Adrian Wooley<br><span class="meta">93 possessions &middot; net +23.6 per 100</span></p>
-<p class="lineup">Jackson Shelstad, Karter Knox, Flory Bidunga, Obinna Ekezie Jr., Adrian Wooley<br><span class="meta">35 possessions &middot; net +25.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

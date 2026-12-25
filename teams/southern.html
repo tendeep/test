@@ -35,37 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Noah Boyde</td><td>+4.2</td><td>63</td></tr>
-<tr><td class="name">Malik Ferguson</td><td>+2.8</td><td>349</td></tr>
-<tr><td class="name">R&#x27;Chaun King</td><td>+1.7</td><td>330</td></tr>
-<tr><td class="name">Julian Greer</td><td>+1.0</td><td>163</td></tr>
-<tr><td class="name">Joseph Hunter</td><td>-2.1</td><td>225</td></tr>
-<tr><td class="name">Duran Parish</td><td>-2.1</td><td>141</td></tr>
-<tr><td class="name">Lionel Larvadain</td><td>-2.8</td><td>245</td></tr>
-<tr><td class="name">Karez Demory</td><td>-3.1</td><td>135</td></tr>
-<tr><td class="name">Armonii Benjamin</td><td>-3.4</td><td>165</td></tr>
-<tr><td class="name">Cam Amboree</td><td>-4.1</td><td>319</td></tr>
-<tr><td class="name">Justin Page</td><td>-4.4</td><td>365</td></tr>
-<tr><td class="name">Lionel Bell</td><td>-5.6</td><td>69</td></tr>
-<tr><td class="name">Sean Van Dorn Jr.</td><td>-6.3</td><td>247</td></tr>
-<tr><td class="name">Ibrahim Olajuwon</td><td>-6.3</td><td>140</td></tr>
-<tr><td class="name">Daniel Dormu</td><td>-7.6</td><td>389</td></tr>
-<tr><td class="name">Aaron Hall</td><td>-9.4</td><td>191</td></tr>
+<tr data-jersey="24" data-name="Noah Boyde" data-value="4.2" data-poss="63"><td>24</td><td class="name">Noah Boyde</td><td>+4.2</td><td>63</td></tr>
+<tr data-jersey="1" data-name="Malik Ferguson" data-value="2.8" data-poss="349"><td>1</td><td class="name">Malik Ferguson</td><td>+2.8</td><td>349</td></tr>
+<tr data-jersey="23" data-name="R&#x27;Chaun King" data-value="1.7" data-poss="330"><td>23</td><td class="name">R&#x27;Chaun King</td><td>+1.7</td><td>330</td></tr>
+<tr data-jersey="8" data-name="Julian Greer" data-value="1.0" data-poss="163"><td>8</td><td class="name">Julian Greer</td><td>+1.0</td><td>163</td></tr>
+<tr data-jersey="13" data-name="Joseph Hunter" data-value="-2.1" data-poss="225"><td>13</td><td class="name">Joseph Hunter</td><td>-2.1</td><td>225</td></tr>
+<tr data-jersey="2" data-name="Duran Parish" data-value="-2.1" data-poss="141"><td>2</td><td class="name">Duran Parish</td><td>-2.1</td><td>141</td></tr>
+<tr data-jersey="11" data-name="Lionel Larvadain" data-value="-2.8" data-poss="245"><td>11</td><td class="name">Lionel Larvadain</td><td>-2.8</td><td>245</td></tr>
+<tr data-jersey="6" data-name="Karez Demory" data-value="-3.1" data-poss="135"><td>6</td><td class="name">Karez Demory</td><td>-3.1</td><td>135</td></tr>
+<tr data-jersey="9" data-name="Armonii Benjamin" data-value="-3.4" data-poss="165"><td>9</td><td class="name">Armonii Benjamin</td><td>-3.4</td><td>165</td></tr>
+<tr data-jersey="0" data-name="Cam Amboree" data-value="-4.1" data-poss="319"><td>0</td><td class="name">Cam Amboree</td><td>-4.1</td><td>319</td></tr>
+<tr data-jersey="5" data-name="Justin Page" data-value="-4.4" data-poss="365"><td>5</td><td class="name">Justin Page</td><td>-4.4</td><td>365</td></tr>
+<tr data-jersey="10" data-name="Lionel Bell" data-value="-5.6" data-poss="69"><td>10</td><td class="name">Lionel Bell</td><td>-5.6</td><td>69</td></tr>
+<tr data-jersey="7" data-name="Sean Van Dorn Jr." data-value="-6.3" data-poss="247"><td>7</td><td class="name">Sean Van Dorn Jr.</td><td>-6.3</td><td>247</td></tr>
+<tr data-jersey="35" data-name="Ibrahim Olajuwon" data-value="-6.3" data-poss="140"><td>35</td><td class="name">Ibrahim Olajuwon</td><td>-6.3</td><td>140</td></tr>
+<tr data-jersey="3" data-name="Daniel Dormu" data-value="-7.6" data-poss="389"><td>3</td><td class="name">Daniel Dormu</td><td>-7.6</td><td>389</td></tr>
+<tr data-jersey="4" data-name="Aaron Hall" data-value="-9.4" data-poss="191"><td>4</td><td class="name">Aaron Hall</td><td>-9.4</td><td>191</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Malik Ferguson, R&#x27;Chaun King, Lionel Larvadain, Daniel Dormu, Joseph Hunter<br><span class="meta">28 possessions &middot; net +10.5 per 100</span></p>
-<p class="lineup">Cam Amboree, Justin Page, Sean Van Dorn Jr., R&#x27;Chaun King, Daniel Dormu<br><span class="meta">58 possessions &middot; net -10.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Cam Amboree, Justin Page, Sean Van Dorn Jr., R&#x27;Chaun King, Daniel Dormu<br><span class="meta">58 possessions &middot; net -10.3 per 100</span></p>
-<p class="lineup">Malik Ferguson, R&#x27;Chaun King, Lionel Larvadain, Daniel Dormu, Joseph Hunter<br><span class="meta">28 possessions &middot; net +10.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -73,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

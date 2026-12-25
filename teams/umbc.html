@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Riley Jacobs</td><td>+6.0</td><td>571</td></tr>
-<tr><td class="name">Taesyn Slating</td><td>+2.7</td><td>19</td></tr>
-<tr><td class="name">Leo Ferry</td><td>+2.5</td><td>13</td></tr>
-<tr><td class="name">Carlos Varela</td><td>+1.6</td><td>438</td></tr>
-<tr><td class="name">Jaiden Reynolds</td><td>-1.2</td><td>20</td></tr>
-<tr><td class="name">Aidan Able</td><td>-2.0</td><td>633</td></tr>
-<tr><td class="name">Regimantas Ciunys</td><td>-2.3</td><td>257</td></tr>
-<tr><td class="name">Alpha Barry</td><td>-2.3</td><td>92</td></tr>
-<tr><td class="name">Evan Morton</td><td>-3.1</td><td>434</td></tr>
-<tr><td class="name">Jovan Ristic</td><td>-4.0</td><td>502</td></tr>
-<tr><td class="name">Austin Cross</td><td>-5.9</td><td>149</td></tr>
-<tr><td class="name">JP Ndong</td><td>-6.0</td><td>225</td></tr>
-<tr><td class="name">Devin Ceaser</td><td>-6.6</td><td>429</td></tr>
-<tr><td class="name">Steven Huan</td><td>-8.8</td><td>162</td></tr>
-<tr><td class="name">Flash Burton</td><td>-10.1</td><td>563</td></tr>
+<tr data-jersey="23" data-name="Riley Jacobs" data-value="6.0" data-poss="571"><td>23</td><td class="name">Riley Jacobs</td><td>+6.0</td><td>571</td></tr>
+<tr data-jersey="15" data-name="Taesyn Slating" data-value="2.7" data-poss="19"><td>15</td><td class="name">Taesyn Slating</td><td>+2.7</td><td>19</td></tr>
+<tr data-jersey="22" data-name="Leo Ferry" data-value="2.5" data-poss="13"><td>22</td><td class="name">Leo Ferry</td><td>+2.5</td><td>13</td></tr>
+<tr data-jersey="5" data-name="Carlos Varela" data-value="1.6" data-poss="438"><td>5</td><td class="name">Carlos Varela</td><td>+1.6</td><td>438</td></tr>
+<tr data-jersey="11" data-name="Jaiden Reynolds" data-value="-1.2" data-poss="20"><td>11</td><td class="name">Jaiden Reynolds</td><td>-1.2</td><td>20</td></tr>
+<tr data-jersey="4" data-name="Aidan Able" data-value="-2.0" data-poss="633"><td>4</td><td class="name">Aidan Able</td><td>-2.0</td><td>633</td></tr>
+<tr data-jersey="0" data-name="Regimantas Ciunys" data-value="-2.3" data-poss="257"><td>0</td><td class="name">Regimantas Ciunys</td><td>-2.3</td><td>257</td></tr>
+<tr data-jersey="21" data-name="Alpha Barry" data-value="-2.3" data-poss="92"><td>21</td><td class="name">Alpha Barry</td><td>-2.3</td><td>92</td></tr>
+<tr data-jersey="3" data-name="Evan Morton" data-value="-3.1" data-poss="434"><td>3</td><td class="name">Evan Morton</td><td>-3.1</td><td>434</td></tr>
+<tr data-jersey="12" data-name="Jovan Ristic" data-value="-4.0" data-poss="502"><td>12</td><td class="name">Jovan Ristic</td><td>-4.0</td><td>502</td></tr>
+<tr data-jersey="95" data-name="Austin Cross" data-value="-5.9" data-poss="149"><td>95</td><td class="name">Austin Cross</td><td>-5.9</td><td>149</td></tr>
+<tr data-jersey="2" data-name="JP Ndong" data-value="-6.0" data-poss="225"><td>2</td><td class="name">JP Ndong</td><td>-6.0</td><td>225</td></tr>
+<tr data-jersey="13" data-name="Devin Ceaser" data-value="-6.6" data-poss="429"><td>13</td><td class="name">Devin Ceaser</td><td>-6.6</td><td>429</td></tr>
+<tr data-jersey="10" data-name="Steven Huan" data-value="-8.8" data-poss="162"><td>10</td><td class="name">Steven Huan</td><td>-8.8</td><td>162</td></tr>
+<tr data-jersey="1" data-name="Flash Burton" data-value="-10.1" data-poss="563"><td>1</td><td class="name">Flash Burton</td><td>-10.1</td><td>563</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Jovan Ristic, Riley Jacobs, Evan Morton, Aidan Able, Carlos Varela<br><span class="meta">44 possessions &middot; net +20.3 per 100</span></p>
 <p class="lineup">Devin Ceaser, Jovan Ristic, Flash Burton, Riley Jacobs, Aidan Able<br><span class="meta">105 possessions &middot; net -17.1 per 100</span></p>
 <p class="lineup">Regimantas Ciunys, Flash Burton, Riley Jacobs, Evan Morton, Aidan Able<br><span class="meta">30 possessions &middot; net -19.9 per 100</span></p>
-<p class="lineup">Jovan Ristic, Flash Burton, Riley Jacobs, Evan Morton, Aidan Able<br><span class="meta">126 possessions &middot; net -31.0 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jovan Ristic, Flash Burton, Riley Jacobs, Evan Morton, Aidan Able<br><span class="meta">126 possessions &middot; net -31.0 per 100</span></p>
-<p class="lineup">Regimantas Ciunys, Flash Burton, Riley Jacobs, Evan Morton, Aidan Able<br><span class="meta">30 possessions &middot; net -19.9 per 100</span></p>
-<p class="lineup">Devin Ceaser, Jovan Ristic, Flash Burton, Riley Jacobs, Aidan Able<br><span class="meta">105 possessions &middot; net -17.1 per 100</span></p>
-<p class="lineup">Jovan Ristic, Riley Jacobs, Evan Morton, Aidan Able, Carlos Varela<br><span class="meta">44 possessions &middot; net +20.3 per 100</span></p>
-<p class="lineup">Regimantas Ciunys, Riley Jacobs, Evan Morton, Aidan Able, Carlos Varela<br><span class="meta">36 possessions &middot; net +30.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

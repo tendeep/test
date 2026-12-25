@@ -35,30 +35,74 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Takai Simpkins</td><td>+3.0</td><td>645</td></tr>
-<tr><td class="name">Luke Jack</td><td>+2.6</td><td>277</td></tr>
-<tr><td class="name">Hendrix Loughridge</td><td>+0.5</td><td>75</td></tr>
-<tr><td class="name">Kennedy Okpara</td><td>+0.4</td><td>116</td></tr>
-<tr><td class="name">Hugo Tidare</td><td>-0.2</td><td>517</td></tr>
-<tr><td class="name">Kellen Quinn</td><td>-0.3</td><td>2</td></tr>
-<tr><td class="name">Sam Groth</td><td>-0.3</td><td>2</td></tr>
-<tr><td class="name">Sawyer Dotson</td><td>-0.7</td><td>330</td></tr>
-<tr><td class="name">Mateo Esmeraldo</td><td>-1.0</td><td>838</td></tr>
-<tr><td class="name">Zion Wells</td><td>-1.7</td><td>31</td></tr>
-<tr><td class="name">Vuk Visnjic</td><td>-1.9</td><td>132</td></tr>
-<tr><td class="name">Devyn Martin</td><td>-2.2</td><td>154</td></tr>
-<tr><td class="name">Truman Byrne</td><td>-2.9</td><td>516</td></tr>
-<tr><td class="name">Josh Scott</td><td>-5.4</td><td>492</td></tr>
-<tr><td class="name">Titas Sargiunas</td><td>-7.0</td><td>718</td></tr>
-<tr><td class="name">Or Ashkenazi</td><td>-7.1</td><td>128</td></tr>
+<tr data-jersey="5" data-name="Takai Simpkins" data-value="3.0" data-poss="645"><td>5</td><td class="name">Takai Simpkins</td><td>+3.0</td><td>645</td></tr>
+<tr data-jersey="0" data-name="Luke Jack" data-value="2.6" data-poss="277"><td>0</td><td class="name">Luke Jack</td><td>+2.6</td><td>277</td></tr>
+<tr data-jersey="25" data-name="Hendrix Loughridge" data-value="0.5" data-poss="75"><td>25</td><td class="name">Hendrix Loughridge</td><td>+0.5</td><td>75</td></tr>
+<tr data-jersey="3" data-name="Kennedy Okpara" data-value="0.4" data-poss="116"><td>3</td><td class="name">Kennedy Okpara</td><td>+0.4</td><td>116</td></tr>
+<tr data-jersey="8" data-name="Hugo Tidare" data-value="-0.2" data-poss="517"><td>8</td><td class="name">Hugo Tidare</td><td>-0.2</td><td>517</td></tr>
+<tr data-jersey="10" data-name="Kellen Quinn" data-value="-0.3" data-poss="2"><td>10</td><td class="name">Kellen Quinn</td><td>-0.3</td><td>2</td></tr>
+<tr data-jersey="14" data-name="Sam Groth" data-value="-0.3" data-poss="2"><td>14</td><td class="name">Sam Groth</td><td>-0.3</td><td>2</td></tr>
+<tr data-jersey="21" data-name="Sawyer Dotson" data-value="-0.7" data-poss="330"><td>21</td><td class="name">Sawyer Dotson</td><td>-0.7</td><td>330</td></tr>
+<tr data-jersey="1" data-name="Mateo Esmeraldo" data-value="-1.0" data-poss="838"><td>1</td><td class="name">Mateo Esmeraldo</td><td>-1.0</td><td>838</td></tr>
+<tr data-jersey="4" data-name="Zion Wells" data-value="-1.7" data-poss="31"><td>4</td><td class="name">Zion Wells</td><td>-1.7</td><td>31</td></tr>
+<tr data-jersey="7" data-name="Vuk Visnjic" data-value="-1.9" data-poss="132"><td>7</td><td class="name">Vuk Visnjic</td><td>-1.9</td><td>132</td></tr>
+<tr data-jersey="2" data-name="Devyn Martin" data-value="-2.2" data-poss="154"><td>2</td><td class="name">Devyn Martin</td><td>-2.2</td><td>154</td></tr>
+<tr data-jersey="33" data-name="Truman Byrne" data-value="-2.9" data-poss="516"><td>33</td><td class="name">Truman Byrne</td><td>-2.9</td><td>516</td></tr>
+<tr data-jersey="15" data-name="Josh Scott" data-value="-5.4" data-poss="492"><td>15</td><td class="name">Josh Scott</td><td>-5.4</td><td>492</td></tr>
+<tr data-jersey="26" data-name="Titas Sargiunas" data-value="-7.0" data-poss="718"><td>26</td><td class="name">Titas Sargiunas</td><td>-7.0</td><td>718</td></tr>
+<tr data-jersey="6" data-name="Or Ashkenazi" data-value="-7.1" data-poss="128"><td>6</td><td class="name">Or Ashkenazi</td><td>-7.1</td><td>128</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,9 +113,6 @@
 <p class="lineup">Mateo Esmeraldo, Takai Simpkins, Titas Sargiunas, Truman Byrne, Josh Scott<br><span class="meta">109 possessions &middot; net -20.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Mateo Esmeraldo, Titas Sargiunas, Truman Byrne, Or Ashkenazi, Hugo Tidare<br><span class="meta">29 possessions &middot; net -47.6 per 100</span></p>
 <p class="lineup">Mateo Esmeraldo, Titas Sargiunas, Luke Jack, Josh Scott, Hugo Tidare<br><span class="meta">32 possessions &middot; net -25.2 per 100</span></p>
-<p class="lineup">Mateo Esmeraldo, Takai Simpkins, Titas Sargiunas, Truman Byrne, Josh Scott<br><span class="meta">109 possessions &middot; net -20.1 per 100</span></p>
-<p class="lineup">Mateo Esmeraldo, Takai Simpkins, Titas Sargiunas, Devyn Martin, Kennedy Okpara<br><span class="meta">33 possessions &middot; net -12.1 per 100</span></p>
-<p class="lineup">Mateo Esmeraldo, Takai Simpkins, Titas Sargiunas, Devyn Martin, Hugo Tidare<br><span class="meta">46 possessions &middot; net -8.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -79,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

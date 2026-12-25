@@ -35,38 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Jake DiMichele</td><td>+4.8</td><td>430</td></tr>
-<tr><td class="name">Yoav Berman</td><td>+2.6</td><td>614</td></tr>
-<tr><td class="name">Frederik Jellum</td><td>+2.6</td><td>175</td></tr>
-<tr><td class="name">Ege Demir</td><td>+2.0</td><td>375</td></tr>
-<tr><td class="name">Izaiah Pasha</td><td>+1.7</td><td>402</td></tr>
-<tr><td class="name">Arness Lawson</td><td>+1.5</td><td>308</td></tr>
-<tr><td class="name">Kerem Konan</td><td>+1.1</td><td>559</td></tr>
-<tr><td class="name">Jackson Williams</td><td>-0.8</td><td>240</td></tr>
-<tr><td class="name">Ethan Anish</td><td>-2.5</td><td>13</td></tr>
-<tr><td class="name">Chaim Galbut</td><td>-2.9</td><td>19</td></tr>
-<tr><td class="name">Zoje Owinje</td><td>-2.9</td><td>14</td></tr>
-<tr><td class="name">Dimitrios Ntapsis</td><td>-3.1</td><td>26</td></tr>
-<tr><td class="name">Brandon Hall</td><td>-6.0</td><td>178</td></tr>
-<tr><td class="name">Josh Smith</td><td>-8.4</td><td>274</td></tr>
-<tr><td class="name">Stephen Olowoniyi</td><td>-11.4</td><td>154</td></tr>
+<tr data-jersey="44" data-name="Jake DiMichele" data-value="4.8" data-poss="430"><td>44</td><td class="name">Jake DiMichele</td><td>+4.8</td><td>430</td></tr>
+<tr data-jersey="42" data-name="Yoav Berman" data-value="2.6" data-poss="614"><td>42</td><td class="name">Yoav Berman</td><td>+2.6</td><td>614</td></tr>
+<tr data-jersey="17" data-name="Frederik Jellum" data-value="2.6" data-poss="175"><td>17</td><td class="name">Frederik Jellum</td><td>+2.6</td><td>175</td></tr>
+<tr data-jersey="16" data-name="Ege Demir" data-value="2.0" data-poss="375"><td>16</td><td class="name">Ege Demir</td><td>+2.0</td><td>375</td></tr>
+<tr data-jersey="4" data-name="Izaiah Pasha" data-value="1.7" data-poss="402"><td>4</td><td class="name">Izaiah Pasha</td><td>+1.7</td><td>402</td></tr>
+<tr data-jersey="8" data-name="Arness Lawson" data-value="1.5" data-poss="308"><td>8</td><td class="name">Arness Lawson</td><td>+1.5</td><td>308</td></tr>
+<tr data-jersey="20" data-name="Kerem Konan" data-value="1.1" data-poss="559"><td>20</td><td class="name">Kerem Konan</td><td>+1.1</td><td>559</td></tr>
+<tr data-jersey="14" data-name="Jackson Williams" data-value="-0.8" data-poss="240"><td>14</td><td class="name">Jackson Williams</td><td>-0.8</td><td>240</td></tr>
+<tr data-jersey="32" data-name="Ethan Anish" data-value="-2.5" data-poss="13"><td>32</td><td class="name">Ethan Anish</td><td>-2.5</td><td>13</td></tr>
+<tr data-jersey="18" data-name="Chaim Galbut" data-value="-2.9" data-poss="19"><td>18</td><td class="name">Chaim Galbut</td><td>-2.9</td><td>19</td></tr>
+<tr data-jersey="5" data-name="Zoje Owinje" data-value="-2.9" data-poss="14"><td>5</td><td class="name">Zoje Owinje</td><td>-2.9</td><td>14</td></tr>
+<tr data-jersey="21" data-name="Dimitrios Ntapsis" data-value="-3.1" data-poss="26"><td>21</td><td class="name">Dimitrios Ntapsis</td><td>-3.1</td><td>26</td></tr>
+<tr data-jersey="0" data-name="Brandon Hall" data-value="-6.0" data-poss="178"><td>0</td><td class="name">Brandon Hall</td><td>-6.0</td><td>178</td></tr>
+<tr data-jersey="19" data-name="Josh Smith" data-value="-8.4" data-poss="274"><td>19</td><td class="name">Josh Smith</td><td>-8.4</td><td>274</td></tr>
+<tr data-jersey="3" data-name="Stephen Olowoniyi" data-value="-11.4" data-poss="154"><td>3</td><td class="name">Stephen Olowoniyi</td><td>-11.4</td><td>154</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Jake DiMichele, Yoav Berman, Kerem Konan, Ege Demir, Jackson Williams<br><span class="meta">65 possessions &middot; net +24.7 per 100</span></p>
 <p class="lineup">Arness Lawson, Izaiah Pasha, Yoav Berman, Kerem Konan, Ege Demir<br><span class="meta">102 possessions &middot; net +7.8 per 100</span></p>
-<p class="lineup">Arness Lawson, Josh Smith, Izaiah Pasha, Yoav Berman, Kerem Konan<br><span class="meta">34 possessions &middot; net -5.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Arness Lawson, Josh Smith, Izaiah Pasha, Yoav Berman, Kerem Konan<br><span class="meta">34 possessions &middot; net -5.8 per 100</span></p>
-<p class="lineup">Arness Lawson, Izaiah Pasha, Yoav Berman, Kerem Konan, Ege Demir<br><span class="meta">102 possessions &middot; net +7.8 per 100</span></p>
-<p class="lineup">Jake DiMichele, Yoav Berman, Kerem Konan, Ege Demir, Jackson Williams<br><span class="meta">65 possessions &middot; net +24.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

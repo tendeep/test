@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">JJ Andrews</td><td>+10.9</td><td>457</td></tr>
-<tr><td class="name">Billy Richmond III</td><td>+10.7</td><td>692</td></tr>
-<tr><td class="name">Jordan Smith Jr.</td><td>+6.9</td><td>578</td></tr>
-<tr><td class="name">Maper Maker</td><td>+5.8</td><td>198</td></tr>
-<tr><td class="name">Davion Thompson</td><td>+4.9</td><td>637</td></tr>
-<tr><td class="name">Jeremiah Wilkinson</td><td>+3.2</td><td>418</td></tr>
-<tr><td class="name">Cooper Bowser</td><td>+2.4</td><td>546</td></tr>
-<tr><td class="name">Paulo Semedo</td><td>-0.0</td><td>1</td></tr>
-<tr><td class="name">Ilia Frolov</td><td>-0.4</td><td>19</td></tr>
-<tr><td class="name">Caleb Ourigou</td><td>-1.0</td><td>166</td></tr>
-<tr><td class="name">Amere Brown</td><td>-1.1</td><td>10</td></tr>
-<tr><td class="name">Abdou Toure</td><td>-2.3</td><td>292</td></tr>
-<tr><td class="name">Ayden Kelley</td><td>-2.7</td><td>13</td></tr>
-<tr><td class="name">Miikka Muurinen</td><td>-3.2</td><td>397</td></tr>
+<tr data-jersey="7" data-name="JJ Andrews" data-value="10.9" data-poss="457"><td>7</td><td class="name">JJ Andrews</td><td>+10.9</td><td>457</td></tr>
+<tr data-jersey="24" data-name="Billy Richmond III" data-value="10.7" data-poss="692"><td>24</td><td class="name">Billy Richmond III</td><td>+10.7</td><td>692</td></tr>
+<tr data-jersey="23" data-name="Jordan Smith Jr." data-value="6.9" data-poss="578"><td>23</td><td class="name">Jordan Smith Jr.</td><td>+6.9</td><td>578</td></tr>
+<tr data-jersey="8" data-name="Maper Maker" data-value="5.8" data-poss="198"><td>8</td><td class="name">Maper Maker</td><td>+5.8</td><td>198</td></tr>
+<tr data-jersey="9" data-name="Davion Thompson" data-value="4.9" data-poss="637"><td>9</td><td class="name">Davion Thompson</td><td>+4.9</td><td>637</td></tr>
+<tr data-jersey="5" data-name="Jeremiah Wilkinson" data-value="3.2" data-poss="418"><td>5</td><td class="name">Jeremiah Wilkinson</td><td>+3.2</td><td>418</td></tr>
+<tr data-jersey="21" data-name="Cooper Bowser" data-value="2.4" data-poss="546"><td>21</td><td class="name">Cooper Bowser</td><td>+2.4</td><td>546</td></tr>
+<tr data-jersey="99" data-name="Paulo Semedo" data-value="-0.0" data-poss="1"><td>99</td><td class="name">Paulo Semedo</td><td>-0.0</td><td>1</td></tr>
+<tr data-jersey="14" data-name="Ilia Frolov" data-value="-0.4" data-poss="19"><td>14</td><td class="name">Ilia Frolov</td><td>-0.4</td><td>19</td></tr>
+<tr data-jersey="0" data-name="Caleb Ourigou" data-value="-1.0" data-poss="166"><td>0</td><td class="name">Caleb Ourigou</td><td>-1.0</td><td>166</td></tr>
+<tr data-jersey="2" data-name="Amere Brown" data-value="-1.1" data-poss="10"><td>2</td><td class="name">Amere Brown</td><td>-1.1</td><td>10</td></tr>
+<tr data-jersey="1" data-name="Abdou Toure" data-value="-2.3" data-poss="292"><td>1</td><td class="name">Abdou Toure</td><td>-2.3</td><td>292</td></tr>
+<tr data-jersey="4" data-name="Ayden Kelley" data-value="-2.7" data-poss="13"><td>4</td><td class="name">Ayden Kelley</td><td>-2.7</td><td>13</td></tr>
+<tr data-jersey="3" data-name="Miikka Muurinen" data-value="-3.2" data-poss="397"><td>3</td><td class="name">Miikka Muurinen</td><td>-3.2</td><td>397</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">Billy Richmond III, Jordan Smith Jr., Cooper Bowser, Miikka Muurinen, Davion Thompson<br><span class="meta">90 possessions &middot; net +22.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Billy Richmond III, JJ Andrews, Jordan Smith Jr., Miikka Muurinen, Davion Thompson<br><span class="meta">26 possessions &middot; net -27.3 per 100</span></p>
 <p class="lineup">Billy Richmond III, Jordan Smith Jr., Jeremiah Wilkinson, Cooper Bowser, Miikka Muurinen<br><span class="meta">74 possessions &middot; net -14.8 per 100</span></p>
-<p class="lineup">Billy Richmond III, Jordan Smith Jr., Cooper Bowser, Miikka Muurinen, Davion Thompson<br><span class="meta">90 possessions &middot; net +22.1 per 100</span></p>
-<p class="lineup">Billy Richmond III, JJ Andrews, Jeremiah Wilkinson, Cooper Bowser, Davion Thompson<br><span class="meta">48 possessions &middot; net +35.2 per 100</span></p>
-<p class="lineup">Billy Richmond III, JJ Andrews, Jordan Smith Jr., Jeremiah Wilkinson, Cooper Bowser<br><span class="meta">32 possessions &middot; net +37.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

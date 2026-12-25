@@ -35,32 +35,76 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kaspar Sepp</td><td>+7.6</td><td>412</td></tr>
-<tr><td class="name">Anthony Nimani</td><td>+3.9</td><td>412</td></tr>
-<tr><td class="name">Sage Mateo</td><td>+3.8</td><td>162</td></tr>
-<tr><td class="name">JJ Sanchez</td><td>+3.2</td><td>75</td></tr>
-<tr><td class="name">Luke Kennevan</td><td>+2.0</td><td>95</td></tr>
-<tr><td class="name">Jacob Beccles</td><td>+1.5</td><td>407</td></tr>
-<tr><td class="name">Ryan Burbach</td><td>+0.4</td><td>282</td></tr>
-<tr><td class="name">Mikehi Williams</td><td>+0.2</td><td>362</td></tr>
-<tr><td class="name">Carson Davis</td><td>-0.1</td><td>2</td></tr>
-<tr><td class="name">Ty Iwanonkiw</td><td>-0.4</td><td>3</td></tr>
-<tr><td class="name">Gioacchino Panzini</td><td>-1.2</td><td>223</td></tr>
-<tr><td class="name">Jax Abalos</td><td>-1.4</td><td>67</td></tr>
-<tr><td class="name">Quinn Gibson</td><td>-1.5</td><td>385</td></tr>
-<tr><td class="name">Elijah Griffin</td><td>-1.5</td><td>11</td></tr>
-<tr><td class="name">Ian Imegwu</td><td>-1.6</td><td>198</td></tr>
-<tr><td class="name">Trey Williams</td><td>-1.9</td><td>6</td></tr>
-<tr><td class="name">Blake Lecklitner</td><td>-3.6</td><td>44</td></tr>
-<tr><td class="name">Mateen Rafiq</td><td>-4.8</td><td>417</td></tr>
+<tr data-jersey="21" data-name="Kaspar Sepp" data-value="7.6" data-poss="412"><td>21</td><td class="name">Kaspar Sepp</td><td>+7.6</td><td>412</td></tr>
+<tr data-jersey="30" data-name="Anthony Nimani" data-value="3.9" data-poss="412"><td>30</td><td class="name">Anthony Nimani</td><td>+3.9</td><td>412</td></tr>
+<tr data-jersey="13" data-name="Sage Mateo" data-value="3.8" data-poss="162"><td>13</td><td class="name">Sage Mateo</td><td>+3.8</td><td>162</td></tr>
+<tr data-jersey="8" data-name="JJ Sanchez" data-value="3.2" data-poss="75"><td>8</td><td class="name">JJ Sanchez</td><td>+3.2</td><td>75</td></tr>
+<tr data-jersey="23" data-name="Luke Kennevan" data-value="2.0" data-poss="95"><td>23</td><td class="name">Luke Kennevan</td><td>+2.0</td><td>95</td></tr>
+<tr data-jersey="5" data-name="Jacob Beccles" data-value="1.5" data-poss="407"><td>5</td><td class="name">Jacob Beccles</td><td>+1.5</td><td>407</td></tr>
+<tr data-jersey="12" data-name="Ryan Burbach" data-value="0.4" data-poss="282"><td>12</td><td class="name">Ryan Burbach</td><td>+0.4</td><td>282</td></tr>
+<tr data-jersey="0" data-name="Mikehi Williams" data-value="0.2" data-poss="362"><td>0</td><td class="name">Mikehi Williams</td><td>+0.2</td><td>362</td></tr>
+<tr data-jersey="9" data-name="Carson Davis" data-value="-0.1" data-poss="2"><td>9</td><td class="name">Carson Davis</td><td>-0.1</td><td>2</td></tr>
+<tr data-jersey="11" data-name="Ty Iwanonkiw" data-value="-0.4" data-poss="3"><td>11</td><td class="name">Ty Iwanonkiw</td><td>-0.4</td><td>3</td></tr>
+<tr data-jersey="22" data-name="Gioacchino Panzini" data-value="-1.2" data-poss="223"><td>22</td><td class="name">Gioacchino Panzini</td><td>-1.2</td><td>223</td></tr>
+<tr data-jersey="3" data-name="Jax Abalos" data-value="-1.4" data-poss="67"><td>3</td><td class="name">Jax Abalos</td><td>-1.4</td><td>67</td></tr>
+<tr data-jersey="20" data-name="Quinn Gibson" data-value="-1.5" data-poss="385"><td>20</td><td class="name">Quinn Gibson</td><td>-1.5</td><td>385</td></tr>
+<tr data-jersey="1" data-name="Elijah Griffin" data-value="-1.5" data-poss="11"><td>1</td><td class="name">Elijah Griffin</td><td>-1.5</td><td>11</td></tr>
+<tr data-jersey="24" data-name="Ian Imegwu" data-value="-1.6" data-poss="198"><td>24</td><td class="name">Ian Imegwu</td><td>-1.6</td><td>198</td></tr>
+<tr data-jersey="4" data-name="Trey Williams" data-value="-1.9" data-poss="6"><td>4</td><td class="name">Trey Williams</td><td>-1.9</td><td>6</td></tr>
+<tr data-jersey="15" data-name="Blake Lecklitner" data-value="-3.6" data-poss="44"><td>15</td><td class="name">Blake Lecklitner</td><td>-3.6</td><td>44</td></tr>
+<tr data-jersey="10" data-name="Mateen Rafiq" data-value="-4.8" data-poss="417"><td>10</td><td class="name">Mateen Rafiq</td><td>-4.8</td><td>417</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,12 +112,7 @@
 <p class="lineup">Jacob Beccles, Kaspar Sepp, Anthony Nimani, Sage Mateo, Quinn Gibson<br><span class="meta">32 possessions &middot; net +19.0 per 100</span></p>
 <p class="lineup">Jacob Beccles, Kaspar Sepp, Mateen Rafiq, Mikehi Williams, Quinn Gibson<br><span class="meta">28 possessions &middot; net +10.9 per 100</span></p>
 <p class="lineup">Jacob Beccles, Kaspar Sepp, Mateen Rafiq, Anthony Nimani, Quinn Gibson<br><span class="meta">120 possessions &middot; net +3.3 per 100</span></p>
-<p class="lineup">Ian Imegwu, Gioacchino Panzini, Mateen Rafiq, Ryan Burbach, Mikehi Williams<br><span class="meta">41 possessions &middot; net -36.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Ian Imegwu, Gioacchino Panzini, Mateen Rafiq, Ryan Burbach, Mikehi Williams<br><span class="meta">41 possessions &middot; net -36.5 per 100</span></p>
-<p class="lineup">Jacob Beccles, Kaspar Sepp, Mateen Rafiq, Anthony Nimani, Quinn Gibson<br><span class="meta">120 possessions &middot; net +3.3 per 100</span></p>
-<p class="lineup">Jacob Beccles, Kaspar Sepp, Mateen Rafiq, Mikehi Williams, Quinn Gibson<br><span class="meta">28 possessions &middot; net +10.9 per 100</span></p>
-<p class="lineup">Jacob Beccles, Kaspar Sepp, Anthony Nimani, Sage Mateo, Quinn Gibson<br><span class="meta">32 possessions &middot; net +19.0 per 100</span></p>
-<p class="lineup">Ian Imegwu, Gioacchino Panzini, Anthony Nimani, Ryan Burbach, Mikehi Williams<br><span class="meta">42 possessions &middot; net +26.3 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -81,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

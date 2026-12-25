@@ -35,33 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Teshaun Steele</td><td>+3.0</td><td>629</td></tr>
-<tr><td class="name">Dominick LaDuca</td><td>+0.2</td><td>6</td></tr>
-<tr><td class="name">Faquir Mosley</td><td>+0.1</td><td>109</td></tr>
-<tr><td class="name">Justice Hanna</td><td>-0.1</td><td>7</td></tr>
-<tr><td class="name">Tristan Burth</td><td>-0.5</td><td>450</td></tr>
-<tr><td class="name">Owen Hotaling</td><td>-0.5</td><td>3</td></tr>
-<tr><td class="name">John Oladipo</td><td>-0.5</td><td>2</td></tr>
-<tr><td class="name">Jagger Bascombe</td><td>-0.9</td><td>10</td></tr>
-<tr><td class="name">Matiss Ogle</td><td>-1.0</td><td>8</td></tr>
-<tr><td class="name">Timothy Coleman</td><td>-1.6</td><td>8</td></tr>
-<tr><td class="name">Kheni Briggs</td><td>-2.1</td><td>190</td></tr>
-<tr><td class="name">Moussa Camara</td><td>-2.6</td><td>94</td></tr>
-<tr><td class="name">Tim Walker</td><td>-3.9</td><td>424</td></tr>
-<tr><td class="name">Isiah Rose</td><td>-4.2</td><td>134</td></tr>
-<tr><td class="name">Aidan Losiewicz</td><td>-4.9</td><td>276</td></tr>
-<tr><td class="name">Zoumana Traore</td><td>-6.3</td><td>512</td></tr>
-<tr><td class="name">Danny Young Jr.</td><td>-8.0</td><td>395</td></tr>
-<tr><td class="name">Brad Ballinger</td><td>-8.9</td><td>170</td></tr>
-<tr><td class="name">Andy Ramirez</td><td>-9.0</td><td>93</td></tr>
+<tr data-jersey="14" data-name="Teshaun Steele" data-value="3.0" data-poss="629"><td>14</td><td class="name">Teshaun Steele</td><td>+3.0</td><td>629</td></tr>
+<tr data-jersey="4" data-name="Dominick LaDuca" data-value="0.2" data-poss="6"><td>4</td><td class="name">Dominick LaDuca</td><td>+0.2</td><td>6</td></tr>
+<tr data-jersey="1" data-name="Faquir Mosley" data-value="0.1" data-poss="109"><td>1</td><td class="name">Faquir Mosley</td><td>+0.1</td><td>109</td></tr>
+<tr data-jersey="6" data-name="Justice Hanna" data-value="-0.1" data-poss="7"><td>6</td><td class="name">Justice Hanna</td><td>-0.1</td><td>7</td></tr>
+<tr data-jersey="20" data-name="Tristan Burth" data-value="-0.5" data-poss="450"><td>20</td><td class="name">Tristan Burth</td><td>-0.5</td><td>450</td></tr>
+<tr data-jersey="9" data-name="Owen Hotaling" data-value="-0.5" data-poss="3"><td>9</td><td class="name">Owen Hotaling</td><td>-0.5</td><td>3</td></tr>
+<tr data-jersey="13" data-name="John Oladipo" data-value="-0.5" data-poss="2"><td>13</td><td class="name">John Oladipo</td><td>-0.5</td><td>2</td></tr>
+<tr data-jersey="8" data-name="Jagger Bascombe" data-value="-0.9" data-poss="10"><td>8</td><td class="name">Jagger Bascombe</td><td>-0.9</td><td>10</td></tr>
+<tr data-jersey="31" data-name="Matiss Ogle" data-value="-1.0" data-poss="8"><td>31</td><td class="name">Matiss Ogle</td><td>-1.0</td><td>8</td></tr>
+<tr data-jersey="12" data-name="Timothy Coleman" data-value="-1.6" data-poss="8"><td>12</td><td class="name">Timothy Coleman</td><td>-1.6</td><td>8</td></tr>
+<tr data-jersey="3" data-name="Kheni Briggs" data-value="-2.1" data-poss="190"><td>3</td><td class="name">Kheni Briggs</td><td>-2.1</td><td>190</td></tr>
+<tr data-jersey="5" data-name="Moussa Camara" data-value="-2.6" data-poss="94"><td>5</td><td class="name">Moussa Camara</td><td>-2.6</td><td>94</td></tr>
+<tr data-jersey="7" data-name="Tim Walker" data-value="-3.9" data-poss="424"><td>7</td><td class="name">Tim Walker</td><td>-3.9</td><td>424</td></tr>
+<tr data-jersey="24" data-name="Isiah Rose" data-value="-4.2" data-poss="134"><td>24</td><td class="name">Isiah Rose</td><td>-4.2</td><td>134</td></tr>
+<tr data-jersey="2" data-name="Aidan Losiewicz" data-value="-4.9" data-poss="276"><td>2</td><td class="name">Aidan Losiewicz</td><td>-4.9</td><td>276</td></tr>
+<tr data-jersey="21" data-name="Zoumana Traore" data-value="-6.3" data-poss="512"><td>21</td><td class="name">Zoumana Traore</td><td>-6.3</td><td>512</td></tr>
+<tr data-jersey="0" data-name="Danny Young Jr." data-value="-8.0" data-poss="395"><td>0</td><td class="name">Danny Young Jr.</td><td>-8.0</td><td>395</td></tr>
+<tr data-jersey="25" data-name="Brad Ballinger" data-value="-8.9" data-poss="170"><td>25</td><td class="name">Brad Ballinger</td><td>-8.9</td><td>170</td></tr>
+<tr data-jersey="22" data-name="Andy Ramirez" data-value="-9.0" data-poss="93"><td>22</td><td class="name">Andy Ramirez</td><td>-9.0</td><td>93</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -71,10 +115,6 @@
 <p class="lineup">Kheni Briggs, Teshaun Steele, Tristan Burth, Zoumana Traore, Tim Walker<br><span class="meta">38 possessions &middot; net -28.9 per 100</span></p>
 <p class="lineup">Danny Young Jr., Teshaun Steele, Tristan Burth, Zoumana Traore, Faquir Mosley<br><span class="meta">28 possessions &middot; net -46.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Danny Young Jr., Aidan Losiewicz, Teshaun Steele, Tristan Burth, Zoumana Traore<br><span class="meta">32 possessions &middot; net -47.5 per 100</span></p>
-<p class="lineup">Danny Young Jr., Teshaun Steele, Tristan Burth, Zoumana Traore, Faquir Mosley<br><span class="meta">28 possessions &middot; net -46.7 per 100</span></p>
-<p class="lineup">Kheni Briggs, Teshaun Steele, Tristan Burth, Zoumana Traore, Tim Walker<br><span class="meta">38 possessions &middot; net -28.9 per 100</span></p>
-<p class="lineup">Aidan Losiewicz, Teshaun Steele, Tristan Burth, Tim Walker, Brad Ballinger<br><span class="meta">25 possessions &middot; net -27.9 per 100</span></p>
-<p class="lineup">Danny Young Jr., Teshaun Steele, Tristan Burth, Zoumana Traore, Tim Walker<br><span class="meta">143 possessions &middot; net -11.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -82,7 +122,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

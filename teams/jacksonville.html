@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Evan Sterck</td><td>+5.9</td><td>409</td></tr>
-<tr><td class="name">James Morrow</td><td>+5.4</td><td>368</td></tr>
-<tr><td class="name">Roman Loux</td><td>+2.8</td><td>11</td></tr>
-<tr><td class="name">Sam Mbingazo</td><td>+1.6</td><td>222</td></tr>
-<tr><td class="name">LJ Katz</td><td>+1.6</td><td>24</td></tr>
-<tr><td class="name">Jaden Newell</td><td>+0.6</td><td>242</td></tr>
-<tr><td class="name">Maddox Palmer</td><td>-1.4</td><td>54</td></tr>
-<tr><td class="name">Lyndell Buckingham Jr.</td><td>-1.7</td><td>323</td></tr>
-<tr><td class="name">Caleb Williams</td><td>-2.5</td><td>454</td></tr>
-<tr><td class="name">Hayden Wood</td><td>-3.5</td><td>451</td></tr>
-<tr><td class="name">Nehemiah Turner</td><td>-3.8</td><td>263</td></tr>
-<tr><td class="name">Evan Roberts</td><td>-4.3</td><td>67</td></tr>
-<tr><td class="name">Jamie Phillips Jr.</td><td>-6.9</td><td>597</td></tr>
-<tr><td class="name">Rex Stirling</td><td>-10.8</td><td>217</td></tr>
+<tr data-jersey="34" data-name="Evan Sterck" data-value="5.9" data-poss="409"><td>34</td><td class="name">Evan Sterck</td><td>+5.9</td><td>409</td></tr>
+<tr data-jersey="22" data-name="James Morrow" data-value="5.4" data-poss="368"><td>22</td><td class="name">James Morrow</td><td>+5.4</td><td>368</td></tr>
+<tr data-jersey="12" data-name="Roman Loux" data-value="2.8" data-poss="11"><td>12</td><td class="name">Roman Loux</td><td>+2.8</td><td>11</td></tr>
+<tr data-jersey="35" data-name="Sam Mbingazo" data-value="1.6" data-poss="222"><td>35</td><td class="name">Sam Mbingazo</td><td>+1.6</td><td>222</td></tr>
+<tr data-jersey="9" data-name="LJ Katz" data-value="1.6" data-poss="24"><td>9</td><td class="name">LJ Katz</td><td>+1.6</td><td>24</td></tr>
+<tr data-jersey="7" data-name="Jaden Newell" data-value="0.6" data-poss="242"><td>7</td><td class="name">Jaden Newell</td><td>+0.6</td><td>242</td></tr>
+<tr data-jersey="44" data-name="Maddox Palmer" data-value="-1.4" data-poss="54"><td>44</td><td class="name">Maddox Palmer</td><td>-1.4</td><td>54</td></tr>
+<tr data-jersey="2" data-name="Lyndell Buckingham Jr." data-value="-1.7" data-poss="323"><td>2</td><td class="name">Lyndell Buckingham Jr.</td><td>-1.7</td><td>323</td></tr>
+<tr data-jersey="1" data-name="Caleb Williams" data-value="-2.5" data-poss="454"><td>1</td><td class="name">Caleb Williams</td><td>-2.5</td><td>454</td></tr>
+<tr data-jersey="8" data-name="Hayden Wood" data-value="-3.5" data-poss="451"><td>8</td><td class="name">Hayden Wood</td><td>-3.5</td><td>451</td></tr>
+<tr data-jersey="6" data-name="Nehemiah Turner" data-value="-3.8" data-poss="263"><td>6</td><td class="name">Nehemiah Turner</td><td>-3.8</td><td>263</td></tr>
+<tr data-jersey="5" data-name="Evan Roberts" data-value="-4.3" data-poss="67"><td>5</td><td class="name">Evan Roberts</td><td>-4.3</td><td>67</td></tr>
+<tr data-jersey="0" data-name="Jamie Phillips Jr." data-value="-6.9" data-poss="597"><td>0</td><td class="name">Jamie Phillips Jr.</td><td>-6.9</td><td>597</td></tr>
+<tr data-jersey="25" data-name="Rex Stirling" data-value="-10.8" data-poss="217"><td>25</td><td class="name">Rex Stirling</td><td>-10.8</td><td>217</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,12 +108,7 @@
 <p class="lineup">James Morrow, Nehemiah Turner, Jamie Phillips Jr., Evan Sterck, Lyndell Buckingham Jr.<br><span class="meta">27 possessions &middot; net +11.2 per 100</span></p>
 <p class="lineup">James Morrow, Nehemiah Turner, Jamie Phillips Jr., Caleb Williams, Hayden Wood<br><span class="meta">57 possessions &middot; net -19.3 per 100</span></p>
 <p class="lineup">James Morrow, Nehemiah Turner, Jamie Phillips Jr., Hayden Wood, Evan Sterck<br><span class="meta">44 possessions &middot; net -20.3 per 100</span></p>
-<p class="lineup">Jaden Newell, James Morrow, Jamie Phillips Jr., Caleb Williams, Hayden Wood<br><span class="meta">37 possessions &middot; net -56.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jaden Newell, James Morrow, Jamie Phillips Jr., Caleb Williams, Hayden Wood<br><span class="meta">37 possessions &middot; net -56.7 per 100</span></p>
-<p class="lineup">James Morrow, Nehemiah Turner, Jamie Phillips Jr., Hayden Wood, Evan Sterck<br><span class="meta">44 possessions &middot; net -20.3 per 100</span></p>
-<p class="lineup">James Morrow, Nehemiah Turner, Jamie Phillips Jr., Caleb Williams, Hayden Wood<br><span class="meta">57 possessions &middot; net -19.3 per 100</span></p>
-<p class="lineup">James Morrow, Nehemiah Turner, Jamie Phillips Jr., Evan Sterck, Lyndell Buckingham Jr.<br><span class="meta">27 possessions &middot; net +11.2 per 100</span></p>
-<p class="lineup">Sam Mbingazo, James Morrow, Jamie Phillips Jr., Caleb Williams, Hayden Wood<br><span class="meta">47 possessions &middot; net +23.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

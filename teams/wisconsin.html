@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Owen Foxwell</td><td>+9.5</td><td>631</td></tr>
-<tr><td class="name">Austin Rapp</td><td>+7.7</td><td>450</td></tr>
-<tr><td class="name">Hayden Jones</td><td>+6.6</td><td>338</td></tr>
-<tr><td class="name">Will Garlock</td><td>+6.5</td><td>349</td></tr>
-<tr><td class="name">Nolan Winter</td><td>+3.8</td><td>562</td></tr>
-<tr><td class="name">Jack Janicki</td><td>+2.9</td><td>175</td></tr>
-<tr><td class="name">Zach Kinziger</td><td>+2.8</td><td>313</td></tr>
-<tr><td class="name">Trey Autry</td><td>+1.1</td><td>127</td></tr>
-<tr><td class="name">Braeden Carrington</td><td>+0.8</td><td>605</td></tr>
-<tr><td class="name">Victory Onuetu</td><td>-0.1</td><td>218</td></tr>
-<tr><td class="name">Jalen Brown</td><td>-1.1</td><td>24</td></tr>
-<tr><td class="name">Eian Elmer</td><td>-1.2</td><td>407</td></tr>
-<tr><td class="name">Isaac Riddle</td><td>-1.8</td><td>8</td></tr>
-<tr><td class="name">Jackson Ball</td><td>-4.6</td><td>105</td></tr>
+<tr data-jersey="15" data-name="Owen Foxwell" data-value="9.5" data-poss="631"><td>15</td><td class="name">Owen Foxwell</td><td>+9.5</td><td>631</td></tr>
+<tr data-jersey="22" data-name="Austin Rapp" data-value="7.7" data-poss="450"><td>22</td><td class="name">Austin Rapp</td><td>+7.7</td><td>450</td></tr>
+<tr data-jersey="13" data-name="Hayden Jones" data-value="6.6" data-poss="338"><td>13</td><td class="name">Hayden Jones</td><td>+6.6</td><td>338</td></tr>
+<tr data-jersey="23" data-name="Will Garlock" data-value="6.5" data-poss="349"><td>23</td><td class="name">Will Garlock</td><td>+6.5</td><td>349</td></tr>
+<tr data-jersey="31" data-name="Nolan Winter" data-value="3.8" data-poss="562"><td>31</td><td class="name">Nolan Winter</td><td>+3.8</td><td>562</td></tr>
+<tr data-jersey="5" data-name="Jack Janicki" data-value="2.9" data-poss="175"><td>5</td><td class="name">Jack Janicki</td><td>+2.9</td><td>175</td></tr>
+<tr data-jersey="4" data-name="Zach Kinziger" data-value="2.8" data-poss="313"><td>4</td><td class="name">Zach Kinziger</td><td>+2.8</td><td>313</td></tr>
+<tr data-jersey="0" data-name="Trey Autry" data-value="1.1" data-poss="127"><td>0</td><td class="name">Trey Autry</td><td>+1.1</td><td>127</td></tr>
+<tr data-jersey="1" data-name="Braeden Carrington" data-value="0.8" data-poss="605"><td>1</td><td class="name">Braeden Carrington</td><td>+0.8</td><td>605</td></tr>
+<tr data-jersey="6" data-name="Victory Onuetu" data-value="-0.1" data-poss="218"><td>6</td><td class="name">Victory Onuetu</td><td>-0.1</td><td>218</td></tr>
+<tr data-jersey="35" data-name="Jalen Brown" data-value="-1.1" data-poss="24"><td>35</td><td class="name">Jalen Brown</td><td>-1.1</td><td>24</td></tr>
+<tr data-jersey="55" data-name="Eian Elmer" data-value="-1.2" data-poss="407"><td>55</td><td class="name">Eian Elmer</td><td>-1.2</td><td>407</td></tr>
+<tr data-jersey="11" data-name="Isaac Riddle" data-value="-1.8" data-poss="8"><td>11</td><td class="name">Isaac Riddle</td><td>-1.8</td><td>8</td></tr>
+<tr data-jersey="9" data-name="Jackson Ball" data-value="-4.6" data-poss="105"><td>9</td><td class="name">Jackson Ball</td><td>-4.6</td><td>105</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,12 +108,7 @@
 <p class="lineup">Eian Elmer, Braeden Carrington, Will Garlock, Austin Rapp, Owen Foxwell<br><span class="meta">37 possessions &middot; net +26.7 per 100</span></p>
 <p class="lineup">Nolan Winter, Eian Elmer, Braeden Carrington, Victory Onuetu, Owen Foxwell<br><span class="meta">66 possessions &middot; net +16.8 per 100</span></p>
 <p class="lineup">Nolan Winter, Braeden Carrington, Will Garlock, Hayden Jones, Owen Foxwell<br><span class="meta">70 possessions &middot; net +11.4 per 100</span></p>
-<p class="lineup">Nolan Winter, Eian Elmer, Braeden Carrington, Austin Rapp, Owen Foxwell<br><span class="meta">69 possessions &middot; net +5.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Nolan Winter, Eian Elmer, Braeden Carrington, Austin Rapp, Owen Foxwell<br><span class="meta">69 possessions &middot; net +5.8 per 100</span></p>
-<p class="lineup">Nolan Winter, Braeden Carrington, Will Garlock, Hayden Jones, Owen Foxwell<br><span class="meta">70 possessions &middot; net +11.4 per 100</span></p>
-<p class="lineup">Nolan Winter, Eian Elmer, Braeden Carrington, Victory Onuetu, Owen Foxwell<br><span class="meta">66 possessions &middot; net +16.8 per 100</span></p>
-<p class="lineup">Eian Elmer, Braeden Carrington, Will Garlock, Austin Rapp, Owen Foxwell<br><span class="meta">37 possessions &middot; net +26.7 per 100</span></p>
-<p class="lineup">Nolan Winter, Braeden Carrington, Jack Janicki, Austin Rapp, Owen Foxwell<br><span class="meta">38 possessions &middot; net +81.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">RJ Taylor</td><td>+1.0</td><td>474</td></tr>
-<tr><td class="name">Ivan Stojanovski</td><td>+0.2</td><td>9</td></tr>
-<tr><td class="name">Isaiah Theodile</td><td>-0.1</td><td>117</td></tr>
-<tr><td class="name">Ryder Bradley</td><td>-0.9</td><td>605</td></tr>
-<tr><td class="name">Hamoudy Mashhour</td><td>-0.9</td><td>304</td></tr>
-<tr><td class="name">Warren Marshall IV</td><td>-1.0</td><td>558</td></tr>
-<tr><td class="name">Belal El Shakery</td><td>-1.0</td><td>235</td></tr>
-<tr><td class="name">Nassim Mashhour</td><td>-1.5</td><td>747</td></tr>
-<tr><td class="name">Nate Ahner</td><td>-2.7</td><td>87</td></tr>
-<tr><td class="name">Chris Fields Jr.</td><td>-2.9</td><td>778</td></tr>
-<tr><td class="name">Brady Swartz</td><td>-5.1</td><td>38</td></tr>
-<tr><td class="name">William Kassi</td><td>-6.6</td><td>298</td></tr>
-<tr><td class="name">Deuce Hamilton</td><td>-6.7</td><td>60</td></tr>
-<tr><td class="name">Camden Thompson</td><td>-9.8</td><td>381</td></tr>
+<tr data-jersey="10" data-name="RJ Taylor" data-value="1.0" data-poss="474"><td>10</td><td class="name">RJ Taylor</td><td>+1.0</td><td>474</td></tr>
+<tr data-jersey="7" data-name="Ivan Stojanovski" data-value="0.2" data-poss="9"><td>7</td><td class="name">Ivan Stojanovski</td><td>+0.2</td><td>9</td></tr>
+<tr data-jersey="21" data-name="Isaiah Theodile" data-value="-0.1" data-poss="117"><td>21</td><td class="name">Isaiah Theodile</td><td>-0.1</td><td>117</td></tr>
+<tr data-jersey="3" data-name="Ryder Bradley" data-value="-0.9" data-poss="605"><td>3</td><td class="name">Ryder Bradley</td><td>-0.9</td><td>605</td></tr>
+<tr data-jersey="1" data-name="Hamoudy Mashhour" data-value="-0.9" data-poss="304"><td>1</td><td class="name">Hamoudy Mashhour</td><td>-0.9</td><td>304</td></tr>
+<tr data-jersey="13" data-name="Warren Marshall IV" data-value="-1.0" data-poss="558"><td>13</td><td class="name">Warren Marshall IV</td><td>-1.0</td><td>558</td></tr>
+<tr data-jersey="24" data-name="Belal El Shakery" data-value="-1.0" data-poss="235"><td>24</td><td class="name">Belal El Shakery</td><td>-1.0</td><td>235</td></tr>
+<tr data-jersey="0" data-name="Nassim Mashhour" data-value="-1.5" data-poss="747"><td>0</td><td class="name">Nassim Mashhour</td><td>-1.5</td><td>747</td></tr>
+<tr data-jersey="22" data-name="Nate Ahner" data-value="-2.7" data-poss="87"><td>22</td><td class="name">Nate Ahner</td><td>-2.7</td><td>87</td></tr>
+<tr data-jersey="2" data-name="Chris Fields Jr." data-value="-2.9" data-poss="778"><td>2</td><td class="name">Chris Fields Jr.</td><td>-2.9</td><td>778</td></tr>
+<tr data-jersey="5" data-name="Brady Swartz" data-value="-5.1" data-poss="38"><td>5</td><td class="name">Brady Swartz</td><td>-5.1</td><td>38</td></tr>
+<tr data-jersey="4" data-name="William Kassi" data-value="-6.6" data-poss="298"><td>4</td><td class="name">William Kassi</td><td>-6.6</td><td>298</td></tr>
+<tr data-jersey="11" data-name="Deuce Hamilton" data-value="-6.7" data-poss="60"><td>11</td><td class="name">Deuce Hamilton</td><td>-6.7</td><td>60</td></tr>
+<tr data-jersey="6" data-name="Camden Thompson" data-value="-9.8" data-poss="381"><td>6</td><td class="name">Camden Thompson</td><td>-9.8</td><td>381</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,8 +112,6 @@
 <p class="lineup">RJ Taylor, Chris Fields Jr., Nassim Mashhour, Warren Marshall IV, Camden Thompson<br><span class="meta">42 possessions &middot; net -55.2 per 100</span></p>
 <p class="lineup">Chris Fields Jr., Nassim Mashhour, Warren Marshall IV, William Kassi, Ryder Bradley<br><span class="meta">34 possessions &middot; net -49.7 per 100</span></p>
 <p class="lineup">Chris Fields Jr., Nassim Mashhour, Hamoudy Mashhour, Camden Thompson, Ryder Bradley<br><span class="meta">45 possessions &middot; net -41.8 per 100</span></p>
-<p class="lineup">Chris Fields Jr., Nassim Mashhour, Warren Marshall IV, Camden Thompson, Ryder Bradley<br><span class="meta">84 possessions &middot; net -38.1 per 100</span></p>
-<p class="lineup">RJ Taylor, Belal El Shakery, Chris Fields Jr., Nassim Mashhour, Warren Marshall IV<br><span class="meta">40 possessions &middot; net -35.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,35 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Jermaine Washington</td><td>+6.7</td><td>418</td></tr>
-<tr><td class="name">Jachai Cantave</td><td>+3.7</td><td>91</td></tr>
-<tr><td class="name">Adrame Diongue</td><td>+3.3</td><td>234</td></tr>
-<tr><td class="name">Stephon Payne</td><td>+2.0</td><td>134</td></tr>
-<tr><td class="name">Omarr Smith</td><td>+1.6</td><td>160</td></tr>
-<tr><td class="name">DJ Dudley</td><td>+0.5</td><td>385</td></tr>
-<tr><td class="name">Jae&#x27;Coby Osborne</td><td>-1.1</td><td>447</td></tr>
-<tr><td class="name">KK Robinson</td><td>-1.6</td><td>198</td></tr>
-<tr><td class="name">Leopold Levillain</td><td>-1.9</td><td>122</td></tr>
-<tr><td class="name">Caden Deffebaugh</td><td>-2.2</td><td>71</td></tr>
-<tr><td class="name">DeLan Grant</td><td>-2.7</td><td>6</td></tr>
-<tr><td class="name">Phoenix Woodson</td><td>-2.9</td><td>121</td></tr>
-<tr><td class="name">Mark Lavrenov</td><td>-6.4</td><td>363</td></tr>
-<tr><td class="name">Gabe Pickens</td><td>-7.3</td><td>186</td></tr>
+<tr data-jersey="13" data-name="Jermaine Washington" data-value="6.7" data-poss="418"><td>13</td><td class="name">Jermaine Washington</td><td>+6.7</td><td>418</td></tr>
+<tr data-jersey="5" data-name="Jachai Cantave" data-value="3.7" data-poss="91"><td>5</td><td class="name">Jachai Cantave</td><td>+3.7</td><td>91</td></tr>
+<tr data-jersey="15" data-name="Adrame Diongue" data-value="3.3" data-poss="234"><td>15</td><td class="name">Adrame Diongue</td><td>+3.3</td><td>234</td></tr>
+<tr data-jersey="20" data-name="Stephon Payne" data-value="2.0" data-poss="134"><td>20</td><td class="name">Stephon Payne</td><td>+2.0</td><td>134</td></tr>
+<tr data-jersey="2" data-name="Omarr Smith" data-value="1.6" data-poss="160"><td>2</td><td class="name">Omarr Smith</td><td>+1.6</td><td>160</td></tr>
+<tr data-jersey="0" data-name="DJ Dudley" data-value="0.5" data-poss="385"><td>0</td><td class="name">DJ Dudley</td><td>+0.5</td><td>385</td></tr>
+<tr data-jersey="4" data-name="Jae&#x27;Coby Osborne" data-value="-1.1" data-poss="447"><td>4</td><td class="name">Jae&#x27;Coby Osborne</td><td>-1.1</td><td>447</td></tr>
+<tr data-jersey="7" data-name="KK Robinson" data-value="-1.6" data-poss="198"><td>7</td><td class="name">KK Robinson</td><td>-1.6</td><td>198</td></tr>
+<tr data-jersey="24" data-name="Leopold Levillain" data-value="-1.9" data-poss="122"><td>24</td><td class="name">Leopold Levillain</td><td>-1.9</td><td>122</td></tr>
+<tr data-jersey="3" data-name="Caden Deffebaugh" data-value="-2.2" data-poss="71"><td>3</td><td class="name">Caden Deffebaugh</td><td>-2.2</td><td>71</td></tr>
+<tr data-jersey="11" data-name="DeLan Grant" data-value="-2.7" data-poss="6"><td>11</td><td class="name">DeLan Grant</td><td>-2.7</td><td>6</td></tr>
+<tr data-jersey="30" data-name="Phoenix Woodson" data-value="-2.9" data-poss="121"><td>30</td><td class="name">Phoenix Woodson</td><td>-2.9</td><td>121</td></tr>
+<tr data-jersey="32" data-name="Mark Lavrenov" data-value="-6.4" data-poss="363"><td>32</td><td class="name">Mark Lavrenov</td><td>-6.4</td><td>363</td></tr>
+<tr data-jersey="1" data-name="Gabe Pickens" data-value="-7.3" data-poss="186"><td>1</td><td class="name">Gabe Pickens</td><td>-7.3</td><td>186</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">KK Robinson, Stephon Payne, Jermaine Washington, Jae&#x27;Coby Osborne, Mark Lavrenov<br><span class="meta">29 possessions &middot; net -10.4 per 100</span></p>
-<p class="lineup">Adrame Diongue, Jermaine Washington, Jae&#x27;Coby Osborne, Mark Lavrenov, DJ Dudley<br><span class="meta">50 possessions &middot; net -21.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Adrame Diongue, Jermaine Washington, Jae&#x27;Coby Osborne, Mark Lavrenov, DJ Dudley<br><span class="meta">50 possessions &middot; net -21.8 per 100</span></p>
-<p class="lineup">KK Robinson, Stephon Payne, Jermaine Washington, Jae&#x27;Coby Osborne, Mark Lavrenov<br><span class="meta">29 possessions &middot; net -10.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -71,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

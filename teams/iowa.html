@@ -35,39 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Trevin Jirak</td><td>+10.5</td><td>431</td></tr>
-<tr><td class="name">Cooper Koch</td><td>+9.9</td><td>572</td></tr>
-<tr><td class="name">Tate Sage</td><td>+9.8</td><td>461</td></tr>
-<tr><td class="name">Kael Combs</td><td>+8.8</td><td>421</td></tr>
-<tr><td class="name">Ethan Harris</td><td>+3.5</td><td>46</td></tr>
-<tr><td class="name">Trey Thompson</td><td>+3.4</td><td>108</td></tr>
-<tr><td class="name">Joey Matteoni</td><td>+1.3</td><td>69</td></tr>
-<tr><td class="name">Peyton McCollum</td><td>+0.9</td><td>260</td></tr>
-<tr><td class="name">Isaia Howard</td><td>-1.1</td><td>512</td></tr>
-<tr><td class="name">Cam Manyawu</td><td>-1.1</td><td>172</td></tr>
-<tr><td class="name">Ty&#x27;Reek Coleman</td><td>-1.6</td><td>312</td></tr>
-<tr><td class="name">Jaidyn Coon</td><td>-1.6</td><td>199</td></tr>
-<tr><td class="name">Jacob Koch</td><td>-1.9</td><td>11</td></tr>
-<tr><td class="name">Andrew McKeever</td><td>-2.5</td><td>44</td></tr>
+<tr data-jersey="27" data-name="Trevin Jirak" data-value="10.5" data-poss="431"><td>27</td><td class="name">Trevin Jirak</td><td>+10.5</td><td>431</td></tr>
+<tr data-jersey="8" data-name="Cooper Koch" data-value="9.9" data-poss="572"><td>8</td><td class="name">Cooper Koch</td><td>+9.9</td><td>572</td></tr>
+<tr data-jersey="24" data-name="Tate Sage" data-value="9.8" data-poss="461"><td>24</td><td class="name">Tate Sage</td><td>+9.8</td><td>461</td></tr>
+<tr data-jersey="11" data-name="Kael Combs" data-value="8.8" data-poss="421"><td>11</td><td class="name">Kael Combs</td><td>+8.8</td><td>421</td></tr>
+<tr data-jersey="0" data-name="Ethan Harris" data-value="3.5" data-poss="46"><td>0</td><td class="name">Ethan Harris</td><td>+3.5</td><td>46</td></tr>
+<tr data-jersey="20" data-name="Trey Thompson" data-value="3.4" data-poss="108"><td>20</td><td class="name">Trey Thompson</td><td>+3.4</td><td>108</td></tr>
+<tr data-jersey="44" data-name="Joey Matteoni" data-value="1.3" data-poss="69"><td>44</td><td class="name">Joey Matteoni</td><td>+1.3</td><td>69</td></tr>
+<tr data-jersey="5" data-name="Peyton McCollum" data-value="0.9" data-poss="260"><td>5</td><td class="name">Peyton McCollum</td><td>+0.9</td><td>260</td></tr>
+<tr data-jersey="23" data-name="Isaia Howard" data-value="-1.1" data-poss="512"><td>23</td><td class="name">Isaia Howard</td><td>-1.1</td><td>512</td></tr>
+<tr data-jersey="3" data-name="Cam Manyawu" data-value="-1.1" data-poss="172"><td>3</td><td class="name">Cam Manyawu</td><td>-1.1</td><td>172</td></tr>
+<tr data-jersey="1" data-name="Ty&#x27;Reek Coleman" data-value="-1.6" data-poss="312"><td>1</td><td class="name">Ty&#x27;Reek Coleman</td><td>-1.6</td><td>312</td></tr>
+<tr data-jersey="6" data-name="Jaidyn Coon" data-value="-1.6" data-poss="199"><td>6</td><td class="name">Jaidyn Coon</td><td>-1.6</td><td>199</td></tr>
+<tr data-jersey="10" data-name="Jacob Koch" data-value="-1.9" data-poss="11"><td>10</td><td class="name">Jacob Koch</td><td>-1.9</td><td>11</td></tr>
+<tr data-jersey="45" data-name="Andrew McKeever" data-value="-2.5" data-poss="44"><td>45</td><td class="name">Andrew McKeever</td><td>-2.5</td><td>44</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Cooper Koch, Kael Combs, Isaia Howard, Peyton McCollum, Trevin Jirak<br><span class="meta">25 possessions &middot; net +79.3 per 100</span></p>
 <p class="lineup">Cooper Koch, Kael Combs, Cam Manyawu, Isaia Howard, Tate Sage<br><span class="meta">43 possessions &middot; net +62.5 per 100</span></p>
 <p class="lineup">Cooper Koch, Kael Combs, Isaia Howard, Tate Sage, Trevin Jirak<br><span class="meta">145 possessions &middot; net +44.8 per 100</span></p>
-<p class="lineup">Cooper Koch, Isaia Howard, Tate Sage, Trevin Jirak, Ty&#x27;Reek Coleman<br><span class="meta">55 possessions &middot; net +39.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Cooper Koch, Isaia Howard, Tate Sage, Trevin Jirak, Ty&#x27;Reek Coleman<br><span class="meta">55 possessions &middot; net +39.9 per 100</span></p>
-<p class="lineup">Cooper Koch, Kael Combs, Isaia Howard, Tate Sage, Trevin Jirak<br><span class="meta">145 possessions &middot; net +44.8 per 100</span></p>
-<p class="lineup">Cooper Koch, Kael Combs, Cam Manyawu, Isaia Howard, Tate Sage<br><span class="meta">43 possessions &middot; net +62.5 per 100</span></p>
-<p class="lineup">Cooper Koch, Kael Combs, Isaia Howard, Peyton McCollum, Trevin Jirak<br><span class="meta">25 possessions &middot; net +79.3 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

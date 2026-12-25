@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kamrin Oriol</td><td>+9.3</td><td>317</td></tr>
-<tr><td class="name">Zach Halligan</td><td>+6.6</td><td>325</td></tr>
-<tr><td class="name">Tahj Staveskie</td><td>+4.8</td><td>479</td></tr>
-<tr><td class="name">Marvin Musiime-Kamali</td><td>+3.9</td><td>146</td></tr>
-<tr><td class="name">Colin White</td><td>+3.6</td><td>217</td></tr>
-<tr><td class="name">Buddy Hammer Jr.</td><td>+2.4</td><td>283</td></tr>
-<tr><td class="name">Ty Pence</td><td>-0.1</td><td>418</td></tr>
-<tr><td class="name">Devan Christion</td><td>-1.8</td><td>3</td></tr>
-<tr><td class="name">RJ Jones</td><td>-1.8</td><td>3</td></tr>
-<tr><td class="name">Chabi Barre</td><td>-2.1</td><td>122</td></tr>
-<tr><td class="name">Evan Mahaffey</td><td>-2.4</td><td>451</td></tr>
-<tr><td class="name">Exavier Wilson</td><td>-3.3</td><td>26</td></tr>
-<tr><td class="name">Max Burton</td><td>-3.3</td><td>9</td></tr>
-<tr><td class="name">Tai Perkins</td><td>-6.6</td><td>62</td></tr>
+<tr data-jersey="11" data-name="Kamrin Oriol" data-value="9.3" data-poss="317"><td>11</td><td class="name">Kamrin Oriol</td><td>+9.3</td><td>317</td></tr>
+<tr data-jersey="21" data-name="Zach Halligan" data-value="6.6" data-poss="325"><td>21</td><td class="name">Zach Halligan</td><td>+6.6</td><td>325</td></tr>
+<tr data-jersey="2" data-name="Tahj Staveskie" data-value="4.8" data-poss="479"><td>2</td><td class="name">Tahj Staveskie</td><td>+4.8</td><td>479</td></tr>
+<tr data-jersey="23" data-name="Marvin Musiime-Kamali" data-value="3.9" data-poss="146"><td>23</td><td class="name">Marvin Musiime-Kamali</td><td>+3.9</td><td>146</td></tr>
+<tr data-jersey="22" data-name="Colin White" data-value="3.6" data-poss="217"><td>22</td><td class="name">Colin White</td><td>+3.6</td><td>217</td></tr>
+<tr data-jersey="4" data-name="Buddy Hammer Jr." data-value="2.4" data-poss="283"><td>4</td><td class="name">Buddy Hammer Jr.</td><td>+2.4</td><td>283</td></tr>
+<tr data-jersey="8" data-name="Ty Pence" data-value="-0.1" data-poss="418"><td>8</td><td class="name">Ty Pence</td><td>-0.1</td><td>418</td></tr>
+<tr data-jersey="19" data-name="Devan Christion" data-value="-1.8" data-poss="3"><td>19</td><td class="name">Devan Christion</td><td>-1.8</td><td>3</td></tr>
+<tr data-jersey="15" data-name="RJ Jones" data-value="-1.8" data-poss="3"><td>15</td><td class="name">RJ Jones</td><td>-1.8</td><td>3</td></tr>
+<tr data-jersey="5" data-name="Chabi Barre" data-value="-2.1" data-poss="122"><td>5</td><td class="name">Chabi Barre</td><td>-2.1</td><td>122</td></tr>
+<tr data-jersey="12" data-name="Evan Mahaffey" data-value="-2.4" data-poss="451"><td>12</td><td class="name">Evan Mahaffey</td><td>-2.4</td><td>451</td></tr>
+<tr data-jersey="1" data-name="Exavier Wilson" data-value="-3.3" data-poss="26"><td>1</td><td class="name">Exavier Wilson</td><td>-3.3</td><td>26</td></tr>
+<tr data-jersey="10" data-name="Max Burton" data-value="-3.3" data-poss="9"><td>10</td><td class="name">Max Burton</td><td>-3.3</td><td>9</td></tr>
+<tr data-jersey="6" data-name="Tai Perkins" data-value="-6.6" data-poss="62"><td>6</td><td class="name">Tai Perkins</td><td>-6.6</td><td>62</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">Tahj Staveskie, Colin White, Evan Mahaffey, Ty Pence, Buddy Hammer Jr.<br><span class="meta">66 possessions &middot; net +16.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Tahj Staveskie, Evan Mahaffey, Kamrin Oriol, Ty Pence, Buddy Hammer Jr.<br><span class="meta">28 possessions &middot; net +0.0 per 100</span></p>
 <p class="lineup">Tahj Staveskie, Evan Mahaffey, Zach Halligan, Marvin Musiime-Kamali, Ty Pence<br><span class="meta">30 possessions &middot; net +9.9 per 100</span></p>
-<p class="lineup">Tahj Staveskie, Colin White, Evan Mahaffey, Ty Pence, Buddy Hammer Jr.<br><span class="meta">66 possessions &middot; net +16.7 per 100</span></p>
-<p class="lineup">Tahj Staveskie, Kamrin Oriol, Zach Halligan, Ty Pence, Buddy Hammer Jr.<br><span class="meta">29 possessions &middot; net +20.9 per 100</span></p>
-<p class="lineup">Tahj Staveskie, Colin White, Evan Mahaffey, Chabi Barre, Ty Pence<br><span class="meta">34 possessions &middot; net +23.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

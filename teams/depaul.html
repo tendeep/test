@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Layden Blocker</td><td>+10.1</td><td>612</td></tr>
-<tr><td class="name">Magoon Gwath</td><td>+8.8</td><td>430</td></tr>
-<tr><td class="name">Kahmare Holmes</td><td>+8.7</td><td>391</td></tr>
-<tr><td class="name">Brandon Maclin</td><td>+5.1</td><td>116</td></tr>
-<tr><td class="name">Ade Popoola</td><td>+4.5</td><td>536</td></tr>
-<tr><td class="name">Kruz McClure</td><td>+3.7</td><td>477</td></tr>
-<tr><td class="name">Theo Pierre-Justin</td><td>+3.3</td><td>158</td></tr>
-<tr><td class="name">Jonas Johnson</td><td>+3.2</td><td>18</td></tr>
-<tr><td class="name">Andrew Jensen</td><td>+3.0</td><td>24</td></tr>
-<tr><td class="name">Noah Meeusen</td><td>+1.6</td><td>577</td></tr>
-<tr><td class="name">Noah Smith</td><td>+1.6</td><td>22</td></tr>
-<tr><td class="name">Nate Kasher</td><td>+0.2</td><td>26</td></tr>
-<tr><td class="name">Wilson Jacques</td><td>-0.5</td><td>86</td></tr>
-<tr><td class="name">Koree Cotton</td><td>-1.3</td><td>512</td></tr>
-<tr><td class="name">Fabian Flores</td><td>-3.3</td><td>360</td></tr>
+<tr data-jersey="2" data-name="Layden Blocker" data-value="10.1" data-poss="612"><td>2</td><td class="name">Layden Blocker</td><td>+10.1</td><td>612</td></tr>
+<tr data-jersey="1" data-name="Magoon Gwath" data-value="8.8" data-poss="430"><td>1</td><td class="name">Magoon Gwath</td><td>+8.8</td><td>430</td></tr>
+<tr data-jersey="11" data-name="Kahmare Holmes" data-value="8.7" data-poss="391"><td>11</td><td class="name">Kahmare Holmes</td><td>+8.7</td><td>391</td></tr>
+<tr data-jersey="0" data-name="Brandon Maclin" data-value="5.1" data-poss="116"><td>0</td><td class="name">Brandon Maclin</td><td>+5.1</td><td>116</td></tr>
+<tr data-jersey="0" data-name="Ade Popoola" data-value="4.5" data-poss="536"><td>0</td><td class="name">Ade Popoola</td><td>+4.5</td><td>536</td></tr>
+<tr data-jersey="22" data-name="Kruz McClure" data-value="3.7" data-poss="477"><td>22</td><td class="name">Kruz McClure</td><td>+3.7</td><td>477</td></tr>
+<tr data-jersey="21" data-name="Theo Pierre-Justin" data-value="3.3" data-poss="158"><td>21</td><td class="name">Theo Pierre-Justin</td><td>+3.3</td><td>158</td></tr>
+<tr data-jersey="6" data-name="Jonas Johnson" data-value="3.2" data-poss="18"><td>6</td><td class="name">Jonas Johnson</td><td>+3.2</td><td>18</td></tr>
+<tr data-jersey="8" data-name="Andrew Jensen" data-value="3.0" data-poss="24"><td>8</td><td class="name">Andrew Jensen</td><td>+3.0</td><td>24</td></tr>
+<tr data-jersey="9" data-name="Noah Meeusen" data-value="1.6" data-poss="577"><td>9</td><td class="name">Noah Meeusen</td><td>+1.6</td><td>577</td></tr>
+<tr data-jersey="5" data-name="Noah Smith" data-value="1.6" data-poss="22"><td>5</td><td class="name">Noah Smith</td><td>+1.6</td><td>22</td></tr>
+<tr data-jersey="3" data-name="Nate Kasher" data-value="0.2" data-poss="26"><td>3</td><td class="name">Nate Kasher</td><td>+0.2</td><td>26</td></tr>
+<tr data-jersey="16" data-name="Wilson Jacques" data-value="-0.5" data-poss="86"><td>16</td><td class="name">Wilson Jacques</td><td>-0.5</td><td>86</td></tr>
+<tr data-jersey="4" data-name="Koree Cotton" data-value="-1.3" data-poss="512"><td>4</td><td class="name">Koree Cotton</td><td>-1.3</td><td>512</td></tr>
+<tr data-jersey="15" data-name="Fabian Flores" data-value="-3.3" data-poss="360"><td>15</td><td class="name">Fabian Flores</td><td>-3.3</td><td>360</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Layden Blocker, Magoon Gwath, Koree Cotton, Kahmare Holmes, Kruz McClure<br><span class="meta">34 possessions &middot; net +52.6 per 100</span></p>
 <p class="lineup">Layden Blocker, Koree Cotton, Kruz McClure, Fabian Flores, Ade Popoola<br><span class="meta">50 possessions &middot; net +48.3 per 100</span></p>
 <p class="lineup">Layden Blocker, Magoon Gwath, Koree Cotton, Noah Meeusen, Ade Popoola<br><span class="meta">65 possessions &middot; net +1.5 per 100</span></p>
-<p class="lineup">Layden Blocker, Koree Cotton, Noah Meeusen, Fabian Flores, Ade Popoola<br><span class="meta">50 possessions &middot; net -12.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Layden Blocker, Koree Cotton, Noah Meeusen, Fabian Flores, Ade Popoola<br><span class="meta">50 possessions &middot; net -12.1 per 100</span></p>
-<p class="lineup">Layden Blocker, Magoon Gwath, Koree Cotton, Noah Meeusen, Ade Popoola<br><span class="meta">65 possessions &middot; net +1.5 per 100</span></p>
-<p class="lineup">Layden Blocker, Koree Cotton, Kruz McClure, Fabian Flores, Ade Popoola<br><span class="meta">50 possessions &middot; net +48.3 per 100</span></p>
-<p class="lineup">Layden Blocker, Magoon Gwath, Koree Cotton, Kahmare Holmes, Kruz McClure<br><span class="meta">34 possessions &middot; net +52.6 per 100</span></p>
-<p class="lineup">Layden Blocker, Magoon Gwath, Koree Cotton, Kruz McClure, Ade Popoola<br><span class="meta">41 possessions &middot; net +58.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

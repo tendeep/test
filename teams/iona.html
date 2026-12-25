@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Martin Kheil</td><td>+6.6</td><td>320</td></tr>
-<tr><td class="name">Kevon Vanderhorst</td><td>+4.4</td><td>765</td></tr>
-<tr><td class="name">Nathan Kirk</td><td>+2.1</td><td>363</td></tr>
-<tr><td class="name">Alliou Fall</td><td>+1.7</td><td>330</td></tr>
-<tr><td class="name">Max Moshinski</td><td>+0.7</td><td>6</td></tr>
-<tr><td class="name">Kosy Akametu</td><td>+0.1</td><td>215</td></tr>
-<tr><td class="name">Micah Tannenbaum</td><td>-0.0</td><td>2</td></tr>
-<tr><td class="name">Oscar Hourruitiner Jr.</td><td>-0.0</td><td>2</td></tr>
-<tr><td class="name">Keyshawn Mitchell</td><td>-0.2</td><td>578</td></tr>
-<tr><td class="name">Panagiotis Lefas</td><td>-0.6</td><td>10</td></tr>
-<tr><td class="name">Aiden Disu</td><td>-1.7</td><td>497</td></tr>
-<tr><td class="name">Ore Odutayo</td><td>-3.6</td><td>484</td></tr>
-<tr><td class="name">Oliver Sassella</td><td>-4.5</td><td>155</td></tr>
-<tr><td class="name">Sadiku Ibine Ayo</td><td>-5.3</td><td>369</td></tr>
-<tr><td class="name">Luke Jungers</td><td>-6.3</td><td>478</td></tr>
+<tr data-jersey="95" data-name="Martin Kheil" data-value="6.6" data-poss="320"><td>95</td><td class="name">Martin Kheil</td><td>+6.6</td><td>320</td></tr>
+<tr data-jersey="5" data-name="Kevon Vanderhorst" data-value="4.4" data-poss="765"><td>5</td><td class="name">Kevon Vanderhorst</td><td>+4.4</td><td>765</td></tr>
+<tr data-jersey="21" data-name="Nathan Kirk" data-value="2.1" data-poss="363"><td>21</td><td class="name">Nathan Kirk</td><td>+2.1</td><td>363</td></tr>
+<tr data-jersey="44" data-name="Alliou Fall" data-value="1.7" data-poss="330"><td>44</td><td class="name">Alliou Fall</td><td>+1.7</td><td>330</td></tr>
+<tr data-jersey="24" data-name="Max Moshinski" data-value="0.7" data-poss="6"><td>24</td><td class="name">Max Moshinski</td><td>+0.7</td><td>6</td></tr>
+<tr data-jersey="3" data-name="Kosy Akametu" data-value="0.1" data-poss="215"><td>3</td><td class="name">Kosy Akametu</td><td>+0.1</td><td>215</td></tr>
+<tr data-jersey="4" data-name="Micah Tannenbaum" data-value="-0.0" data-poss="2"><td>4</td><td class="name">Micah Tannenbaum</td><td>-0.0</td><td>2</td></tr>
+<tr data-jersey="12" data-name="Oscar Hourruitiner Jr." data-value="-0.0" data-poss="2"><td>12</td><td class="name">Oscar Hourruitiner Jr.</td><td>-0.0</td><td>2</td></tr>
+<tr data-jersey="22" data-name="Keyshawn Mitchell" data-value="-0.2" data-poss="578"><td>22</td><td class="name">Keyshawn Mitchell</td><td>-0.2</td><td>578</td></tr>
+<tr data-jersey="1" data-name="Panagiotis Lefas" data-value="-0.6" data-poss="10"><td>1</td><td class="name">Panagiotis Lefas</td><td>-0.6</td><td>10</td></tr>
+<tr data-jersey="8" data-name="Aiden Disu" data-value="-1.7" data-poss="497"><td>8</td><td class="name">Aiden Disu</td><td>-1.7</td><td>497</td></tr>
+<tr data-jersey="00" data-name="Ore Odutayo" data-value="-3.6" data-poss="484"><td>00</td><td class="name">Ore Odutayo</td><td>-3.6</td><td>484</td></tr>
+<tr data-jersey="13" data-name="Oliver Sassella" data-value="-4.5" data-poss="155"><td>13</td><td class="name">Oliver Sassella</td><td>-4.5</td><td>155</td></tr>
+<tr data-jersey="11" data-name="Sadiku Ibine Ayo" data-value="-5.3" data-poss="369"><td>11</td><td class="name">Sadiku Ibine Ayo</td><td>-5.3</td><td>369</td></tr>
+<tr data-jersey="7" data-name="Luke Jungers" data-value="-6.3" data-poss="478"><td>7</td><td class="name">Luke Jungers</td><td>-6.3</td><td>478</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,10 +111,6 @@
 <p class="lineup">Sadiku Ibine Ayo, Luke Jungers, Keyshawn Mitchell, Kevon Vanderhorst, Aiden Disu<br><span class="meta">33 possessions &middot; net -18.4 per 100</span></p>
 <p class="lineup">Luke Jungers, Keyshawn Mitchell, Kevon Vanderhorst, Ore Odutayo, Aiden Disu<br><span class="meta">29 possessions &middot; net -33.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Sadiku Ibine Ayo, Kosy Akametu, Keyshawn Mitchell, Kevon Vanderhorst, Aiden Disu<br><span class="meta">50 possessions &middot; net -38.2 per 100</span></p>
-<p class="lineup">Luke Jungers, Keyshawn Mitchell, Kevon Vanderhorst, Ore Odutayo, Aiden Disu<br><span class="meta">29 possessions &middot; net -33.9 per 100</span></p>
-<p class="lineup">Sadiku Ibine Ayo, Luke Jungers, Keyshawn Mitchell, Kevon Vanderhorst, Aiden Disu<br><span class="meta">33 possessions &middot; net -18.4 per 100</span></p>
-<p class="lineup">Luke Jungers, Keyshawn Mitchell, Kevon Vanderhorst, Ore Odutayo, Nathan Kirk<br><span class="meta">29 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Luke Jungers, Keyshawn Mitchell, Kevon Vanderhorst, Aiden Disu, Nathan Kirk<br><span class="meta">53 possessions &middot; net +32.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

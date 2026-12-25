@@ -35,26 +35,70 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">AJ Clark</td><td>+3.1</td><td>137</td></tr>
-<tr><td class="name">Paulius Narvilas</td><td>+2.4</td><td>470</td></tr>
-<tr><td class="name">Rickey Bradley Jr.</td><td>+0.6</td><td>527</td></tr>
-<tr><td class="name">Trap Johnson</td><td>+0.2</td><td>494</td></tr>
-<tr><td class="name">Dionysis Exarchopoulos</td><td>+0.2</td><td>25</td></tr>
-<tr><td class="name">Cal Liston</td><td>-0.0</td><td>205</td></tr>
-<tr><td class="name">TJ Johnson</td><td>-0.5</td><td>558</td></tr>
-<tr><td class="name">Alexander Daushvili</td><td>-1.1</td><td>411</td></tr>
-<tr><td class="name">Rodrigas Jucevicius</td><td>-1.2</td><td>51</td></tr>
-<tr><td class="name">Rokas Zilys</td><td>-3.4</td><td>352</td></tr>
-<tr><td class="name">Joao Panzo</td><td>-5.1</td><td>166</td></tr>
-<tr><td class="name">Zion Vaamonde</td><td>-8.8</td><td>85</td></tr>
+<tr data-jersey="5" data-name="AJ Clark" data-value="3.1" data-poss="137"><td>5</td><td class="name">AJ Clark</td><td>+3.1</td><td>137</td></tr>
+<tr data-jersey="11" data-name="Paulius Narvilas" data-value="2.4" data-poss="470"><td>11</td><td class="name">Paulius Narvilas</td><td>+2.4</td><td>470</td></tr>
+<tr data-jersey="1" data-name="Rickey Bradley Jr." data-value="0.6" data-poss="527"><td>1</td><td class="name">Rickey Bradley Jr.</td><td>+0.6</td><td>527</td></tr>
+<tr data-jersey="23" data-name="Trap Johnson" data-value="0.2" data-poss="494"><td>23</td><td class="name">Trap Johnson</td><td>+0.2</td><td>494</td></tr>
+<tr data-jersey="72" data-name="Dionysis Exarchopoulos" data-value="0.2" data-poss="25"><td>72</td><td class="name">Dionysis Exarchopoulos</td><td>+0.2</td><td>25</td></tr>
+<tr data-jersey="0" data-name="Cal Liston" data-value="-0.0" data-poss="205"><td>0</td><td class="name">Cal Liston</td><td>-0.0</td><td>205</td></tr>
+<tr data-jersey="44" data-name="TJ Johnson" data-value="-0.5" data-poss="558"><td>44</td><td class="name">TJ Johnson</td><td>-0.5</td><td>558</td></tr>
+<tr data-jersey="9" data-name="Alexander Daushvili" data-value="-1.1" data-poss="411"><td>9</td><td class="name">Alexander Daushvili</td><td>-1.1</td><td>411</td></tr>
+<tr data-jersey="25" data-name="Rodrigas Jucevicius" data-value="-1.2" data-poss="51"><td>25</td><td class="name">Rodrigas Jucevicius</td><td>-1.2</td><td>51</td></tr>
+<tr data-jersey="22" data-name="Rokas Zilys" data-value="-3.4" data-poss="352"><td>22</td><td class="name">Rokas Zilys</td><td>-3.4</td><td>352</td></tr>
+<tr data-jersey="12" data-name="Joao Panzo" data-value="-5.1" data-poss="166"><td>12</td><td class="name">Joao Panzo</td><td>-5.1</td><td>166</td></tr>
+<tr data-jersey="15" data-name="Zion Vaamonde" data-value="-8.8" data-poss="85"><td>15</td><td class="name">Zion Vaamonde</td><td>-8.8</td><td>85</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,10 +108,6 @@
 <p class="lineup">TJ Johnson, Rickey Bradley Jr., Alexander Daushvili, Paulius Narvilas, Rokas Zilys<br><span class="meta">37 possessions &middot; net -8.2 per 100</span></p>
 <p class="lineup">TJ Johnson, Rickey Bradley Jr., Trap Johnson, Alexander Daushvili, Joao Panzo<br><span class="meta">27 possessions &middot; net -11.0 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">TJ Johnson, Trap Johnson, Alexander Daushvili, Joao Panzo, Rokas Zilys<br><span class="meta">49 possessions &middot; net -16.2 per 100</span></p>
-<p class="lineup">TJ Johnson, Rickey Bradley Jr., Trap Johnson, Alexander Daushvili, Joao Panzo<br><span class="meta">27 possessions &middot; net -11.0 per 100</span></p>
-<p class="lineup">TJ Johnson, Rickey Bradley Jr., Alexander Daushvili, Paulius Narvilas, Rokas Zilys<br><span class="meta">37 possessions &middot; net -8.2 per 100</span></p>
-<p class="lineup">TJ Johnson, Rickey Bradley Jr., Trap Johnson, Paulius Narvilas, Rokas Zilys<br><span class="meta">36 possessions &middot; net -5.6 per 100</span></p>
-<p class="lineup">TJ Johnson, Rickey Bradley Jr., Trap Johnson, Cal Liston, Paulius Narvilas<br><span class="meta">27 possessions &middot; net +3.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

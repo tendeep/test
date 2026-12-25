@@ -9,6 +9,7 @@
     "gap": -4.0,
     "games": 12,
     "possessions": 895,
+    "pace": 74.6,
     "torvik_rank": 1
   },
   {
@@ -21,6 +22,7 @@
     "gap": -1.5,
     "games": 13,
     "possessions": 830,
+    "pace": 63.8,
     "torvik_rank": 7
   },
   {
@@ -33,6 +35,7 @@
     "gap": -4.5,
     "games": 13,
     "possessions": 922,
+    "pace": 70.9,
     "torvik_rank": 5
   },
   {
@@ -45,6 +48,7 @@
     "gap": -1.9,
     "games": 13,
     "possessions": 848,
+    "pace": 65.2,
     "torvik_rank": 2
   },
   {
@@ -57,6 +61,7 @@
     "gap": -2.3,
     "games": 13,
     "possessions": 911,
+    "pace": 70.1,
     "torvik_rank": 3
   },
   {
@@ -69,6 +74,7 @@
     "gap": -5.5,
     "games": 13,
     "possessions": 866,
+    "pace": 66.6,
     "torvik_rank": 11
   },
   {
@@ -81,6 +87,7 @@
     "gap": -2.6,
     "games": 13,
     "possessions": 904,
+    "pace": 69.5,
     "torvik_rank": 14
   },
   {
@@ -93,6 +100,7 @@
     "gap": -1.4,
     "games": 13,
     "possessions": 932,
+    "pace": 71.7,
     "torvik_rank": 23
   },
   {
@@ -105,6 +113,7 @@
     "gap": -2.0,
     "games": 13,
     "possessions": 875,
+    "pace": 67.3,
     "torvik_rank": 6
   },
   {
@@ -117,6 +126,7 @@
     "gap": -1.5,
     "games": 14,
     "possessions": 1000,
+    "pace": 71.4,
     "torvik_rank": 8
   },
   {
@@ -129,6 +139,7 @@
     "gap": -2.7,
     "games": 13,
     "possessions": 889,
+    "pace": 68.4,
     "torvik_rank": 20
   },
   {
@@ -141,6 +152,7 @@
     "gap": -2.8,
     "games": 14,
     "possessions": 918,
+    "pace": 65.6,
     "torvik_rank": 13
   },
   {
@@ -153,6 +165,7 @@
     "gap": -4.4,
     "games": 14,
     "possessions": 990,
+    "pace": 70.7,
     "torvik_rank": 10
   },
   {
@@ -165,6 +178,7 @@
     "gap": -0.2,
     "games": 13,
     "possessions": 887,
+    "pace": 68.2,
     "torvik_rank": 4
   },
   {
@@ -177,6 +191,7 @@
     "gap": -2.2,
     "games": 13,
     "possessions": 896,
+    "pace": 68.9,
     "torvik_rank": 15
   },
   {
@@ -189,6 +204,7 @@
     "gap": -1.3,
     "games": 13,
     "possessions": 900,
+    "pace": 69.2,
     "torvik_rank": 17
   },
   {
@@ -201,6 +217,7 @@
     "gap": -2.6,
     "games": 14,
     "possessions": 925,
+    "pace": 66.1,
     "torvik_rank": 9
   },
   {
@@ -213,6 +230,7 @@
     "gap": -1.7,
     "games": 14,
     "possessions": 883,
+    "pace": 63.1,
     "torvik_rank": 21
   },
   {
@@ -225,6 +243,7 @@
     "gap": -1.2,
     "games": 14,
     "possessions": 981,
+    "pace": 70.1,
     "torvik_rank": 26
   },
   {
@@ -237,6 +256,7 @@
     "gap": -0.7,
     "games": 13,
     "possessions": 920,
+    "pace": 70.8,
     "torvik_rank": 25
   },
   {
@@ -249,6 +269,7 @@
     "gap": -1.9,
     "games": 12,
     "possessions": 773,
+    "pace": 64.4,
     "torvik_rank": 22
   },
   {
@@ -261,6 +282,7 @@
     "gap": -5.1,
     "games": 13,
     "possessions": 841,
+    "pace": 64.7,
     "torvik_rank": 12
   },
   {
@@ -273,6 +295,7 @@
     "gap": -1.9,
     "games": 13,
     "possessions": 872,
+    "pace": 67.1,
     "torvik_rank": 16
   },
   {
@@ -285,6 +308,7 @@
     "gap": -1.0,
     "games": 14,
     "possessions": 991,
+    "pace": 70.8,
     "torvik_rank": 24
   },
   {
@@ -297,6 +321,7 @@
     "gap": -1.7,
     "games": 12,
     "possessions": 825,
+    "pace": 68.8,
     "torvik_rank": 37
   },
   {
@@ -309,6 +334,7 @@
     "gap": -3.3,
     "games": 13,
     "possessions": 873,
+    "pace": 67.2,
     "torvik_rank": 46
   },
   {
@@ -321,6 +347,7 @@
     "gap": -2.1,
     "games": 13,
     "possessions": 920,
+    "pace": 70.8,
     "torvik_rank": 29
   },
   {
@@ -333,6 +360,7 @@
     "gap": -2.9,
     "games": 11,
     "possessions": 782,
+    "pace": 71.1,
     "torvik_rank": 18
   },
   {
@@ -345,6 +373,7 @@
     "gap": -1.3,
     "games": 11,
     "possessions": 764,
+    "pace": 69.5,
     "torvik_rank": 33
   },
   {
@@ -357,6 +386,7 @@
     "gap": -0.7,
     "games": 13,
     "possessions": 869,
+    "pace": 66.8,
     "torvik_rank": 30
   },
   {
@@ -369,6 +399,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 864,
+    "pace": 66.5,
     "torvik_rank": 45
   },
   {
@@ -381,6 +412,7 @@
     "gap": 0.5,
     "games": 13,
     "possessions": 850,
+    "pace": 65.4,
     "torvik_rank": 19
   },
   {
@@ -393,6 +425,7 @@
     "gap": -2.4,
     "games": 13,
     "possessions": 868,
+    "pace": 66.8,
     "torvik_rank": 60
   },
   {
@@ -405,6 +438,7 @@
     "gap": -4.3,
     "games": 13,
     "possessions": 883,
+    "pace": 67.9,
     "torvik_rank": 27
   },
   {
@@ -417,6 +451,7 @@
     "gap": -1.9,
     "games": 13,
     "possessions": 723,
+    "pace": 55.6,
     "torvik_rank": 39
   },
   {
@@ -429,6 +464,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 885,
+    "pace": 68.1,
     "torvik_rank": 34
   },
   {
@@ -441,6 +477,7 @@
     "gap": -2.0,
     "games": 13,
     "possessions": 874,
+    "pace": 67.2,
     "torvik_rank": 72
   },
   {
@@ -453,6 +490,7 @@
     "gap": -2.0,
     "games": 13,
     "possessions": 834,
+    "pace": 64.2,
     "torvik_rank": 28
   },
   {
@@ -465,6 +503,7 @@
     "gap": -1.5,
     "games": 14,
     "possessions": 955,
+    "pace": 68.2,
     "torvik_rank": 64
   },
   {
@@ -477,6 +516,7 @@
     "gap": -2.2,
     "games": 14,
     "possessions": 960,
+    "pace": 68.6,
     "torvik_rank": 69
   },
   {
@@ -489,6 +529,7 @@
     "gap": -2.1,
     "games": 13,
     "possessions": 855,
+    "pace": 65.8,
     "torvik_rank": 58
   },
   {
@@ -501,6 +542,7 @@
     "gap": -0.5,
     "games": 13,
     "possessions": 981,
+    "pace": 75.5,
     "torvik_rank": 35
   },
   {
@@ -513,6 +555,7 @@
     "gap": -1.7,
     "games": 14,
     "possessions": 993,
+    "pace": 70.9,
     "torvik_rank": 41
   },
   {
@@ -525,6 +568,7 @@
     "gap": -2.5,
     "games": 13,
     "possessions": 941,
+    "pace": 72.4,
     "torvik_rank": 48
   },
   {
@@ -537,6 +581,7 @@
     "gap": -2.9,
     "games": 14,
     "possessions": 920,
+    "pace": 65.7,
     "torvik_rank": 59
   },
   {
@@ -549,6 +594,7 @@
     "gap": -1.5,
     "games": 13,
     "possessions": 870,
+    "pace": 66.9,
     "torvik_rank": 87
   },
   {
@@ -561,6 +607,7 @@
     "gap": -0.6,
     "games": 13,
     "possessions": 912,
+    "pace": 70.2,
     "torvik_rank": 43
   },
   {
@@ -573,6 +620,7 @@
     "gap": -2.3,
     "games": 13,
     "possessions": 950,
+    "pace": 73.1,
     "torvik_rank": 36
   },
   {
@@ -585,6 +633,7 @@
     "gap": -0.6,
     "games": 14,
     "possessions": 954,
+    "pace": 68.1,
     "torvik_rank": 38
   },
   {
@@ -597,6 +646,7 @@
     "gap": -1.3,
     "games": 12,
     "possessions": 829,
+    "pace": 69.1,
     "torvik_rank": 63
   },
   {
@@ -609,6 +659,7 @@
     "gap": -2.1,
     "games": 13,
     "possessions": 867,
+    "pace": 66.7,
     "torvik_rank": 32
   },
   {
@@ -621,6 +672,7 @@
     "gap": -1.3,
     "games": 14,
     "possessions": 897,
+    "pace": 64.1,
     "torvik_rank": 42
   },
   {
@@ -633,6 +685,7 @@
     "gap": -0.8,
     "games": 15,
     "possessions": 963,
+    "pace": 64.2,
     "torvik_rank": 80
   },
   {
@@ -645,6 +698,7 @@
     "gap": -0.6,
     "games": 13,
     "possessions": 868,
+    "pace": 66.8,
     "torvik_rank": 57
   },
   {
@@ -657,6 +711,7 @@
     "gap": -0.9,
     "games": 13,
     "possessions": 873,
+    "pace": 67.2,
     "torvik_rank": 55
   },
   {
@@ -669,6 +724,7 @@
     "gap": -2.3,
     "games": 14,
     "possessions": 928,
+    "pace": 66.3,
     "torvik_rank": 56
   },
   {
@@ -681,6 +737,7 @@
     "gap": -0.8,
     "games": 14,
     "possessions": 850,
+    "pace": 60.7,
     "torvik_rank": 40
   },
   {
@@ -693,6 +750,7 @@
     "gap": -1.5,
     "games": 14,
     "possessions": 1003,
+    "pace": 71.6,
     "torvik_rank": 50
   },
   {
@@ -705,6 +763,7 @@
     "gap": -1.6,
     "games": 13,
     "possessions": 872,
+    "pace": 67.1,
     "torvik_rank": 66
   },
   {
@@ -717,6 +776,7 @@
     "gap": 1.0,
     "games": 14,
     "possessions": 984,
+    "pace": 70.3,
     "torvik_rank": 47
   },
   {
@@ -729,6 +789,7 @@
     "gap": -1.5,
     "games": 14,
     "possessions": 883,
+    "pace": 63.1,
     "torvik_rank": 44
   },
   {
@@ -741,6 +802,7 @@
     "gap": -1.6,
     "games": 14,
     "possessions": 973,
+    "pace": 69.5,
     "torvik_rank": 62
   },
   {
@@ -753,6 +815,7 @@
     "gap": -2.6,
     "games": 13,
     "possessions": 862,
+    "pace": 66.3,
     "torvik_rank": 61
   },
   {
@@ -765,6 +828,7 @@
     "gap": -2.3,
     "games": 14,
     "possessions": 966,
+    "pace": 69.0,
     "torvik_rank": 65
   },
   {
@@ -777,6 +841,7 @@
     "gap": -0.6,
     "games": 13,
     "possessions": 900,
+    "pace": 69.2,
     "torvik_rank": 78
   },
   {
@@ -789,6 +854,7 @@
     "gap": -1.6,
     "games": 12,
     "possessions": 810,
+    "pace": 67.5,
     "torvik_rank": 68
   },
   {
@@ -801,6 +867,7 @@
     "gap": -1.2,
     "games": 13,
     "possessions": 881,
+    "pace": 67.8,
     "torvik_rank": 52
   },
   {
@@ -813,6 +880,7 @@
     "gap": -2.4,
     "games": 14,
     "possessions": 1009,
+    "pace": 72.1,
     "torvik_rank": 53
   },
   {
@@ -825,6 +893,7 @@
     "gap": -1.0,
     "games": 13,
     "possessions": 862,
+    "pace": 66.3,
     "torvik_rank": 83
   },
   {
@@ -837,6 +906,7 @@
     "gap": -2.0,
     "games": 13,
     "possessions": 875,
+    "pace": 67.3,
     "torvik_rank": 49
   },
   {
@@ -849,6 +919,7 @@
     "gap": -1.4,
     "games": 13,
     "possessions": 916,
+    "pace": 70.5,
     "torvik_rank": 75
   },
   {
@@ -861,6 +932,7 @@
     "gap": 0.2,
     "games": 13,
     "possessions": 965,
+    "pace": 74.2,
     "torvik_rank": 31
   },
   {
@@ -873,6 +945,7 @@
     "gap": -1.4,
     "games": 14,
     "possessions": 945,
+    "pace": 67.5,
     "torvik_rank": 74
   },
   {
@@ -885,6 +958,7 @@
     "gap": -0.9,
     "games": 14,
     "possessions": 855,
+    "pace": 61.1,
     "torvik_rank": 96
   },
   {
@@ -897,6 +971,7 @@
     "gap": -1.5,
     "games": 14,
     "possessions": 952,
+    "pace": 68.0,
     "torvik_rank": 54
   },
   {
@@ -909,6 +984,7 @@
     "gap": -2.2,
     "games": 13,
     "possessions": 840,
+    "pace": 64.6,
     "torvik_rank": 77
   },
   {
@@ -921,6 +997,7 @@
     "gap": -2.9,
     "games": 13,
     "possessions": 842,
+    "pace": 64.8,
     "torvik_rank": 67
   },
   {
@@ -933,6 +1010,7 @@
     "gap": -1.0,
     "games": 12,
     "possessions": 928,
+    "pace": 77.3,
     "torvik_rank": 109
   },
   {
@@ -945,6 +1023,7 @@
     "gap": -1.9,
     "games": 14,
     "possessions": 985,
+    "pace": 70.4,
     "torvik_rank": 82
   },
   {
@@ -957,6 +1036,7 @@
     "gap": -2.3,
     "games": 13,
     "possessions": 925,
+    "pace": 71.2,
     "torvik_rank": 51
   },
   {
@@ -969,6 +1049,7 @@
     "gap": -2.3,
     "games": 15,
     "possessions": 1078,
+    "pace": 71.9,
     "torvik_rank": 88
   },
   {
@@ -981,6 +1062,7 @@
     "gap": -1.6,
     "games": 14,
     "possessions": 929,
+    "pace": 66.4,
     "torvik_rank": 92
   },
   {
@@ -993,6 +1075,7 @@
     "gap": -4.9,
     "games": 12,
     "possessions": 749,
+    "pace": 62.4,
     "torvik_rank": 71
   },
   {
@@ -1005,6 +1088,7 @@
     "gap": -1.5,
     "games": 12,
     "possessions": 792,
+    "pace": 66.0,
     "torvik_rank": 91
   },
   {
@@ -1017,6 +1101,7 @@
     "gap": -1.7,
     "games": 11,
     "possessions": 793,
+    "pace": 72.1,
     "torvik_rank": 99
   },
   {
@@ -1029,6 +1114,7 @@
     "gap": -0.9,
     "games": 15,
     "possessions": 1063,
+    "pace": 70.9,
     "torvik_rank": 89
   },
   {
@@ -1041,6 +1127,7 @@
     "gap": -0.5,
     "games": 11,
     "possessions": 783,
+    "pace": 71.2,
     "torvik_rank": 123
   },
   {
@@ -1053,6 +1140,7 @@
     "gap": -1.9,
     "games": 12,
     "possessions": 802,
+    "pace": 66.8,
     "torvik_rank": 114
   },
   {
@@ -1065,6 +1153,7 @@
     "gap": -0.5,
     "games": 14,
     "possessions": 976,
+    "pace": 69.7,
     "torvik_rank": 73
   },
   {
@@ -1077,6 +1166,7 @@
     "gap": -2.7,
     "games": 13,
     "possessions": 946,
+    "pace": 72.8,
     "torvik_rank": 85
   },
   {
@@ -1089,6 +1179,7 @@
     "gap": -0.7,
     "games": 14,
     "possessions": 988,
+    "pace": 70.6,
     "torvik_rank": 102
   },
   {
@@ -1101,6 +1192,7 @@
     "gap": -0.9,
     "games": 14,
     "possessions": 894,
+    "pace": 63.9,
     "torvik_rank": 94
   },
   {
@@ -1113,6 +1205,7 @@
     "gap": -0.6,
     "games": 14,
     "possessions": 962,
+    "pace": 68.7,
     "torvik_rank": 70
   },
   {
@@ -1125,6 +1218,7 @@
     "gap": 0.1,
     "games": 13,
     "possessions": 841,
+    "pace": 64.7,
     "torvik_rank": 84
   },
   {
@@ -1137,6 +1231,7 @@
     "gap": -1.2,
     "games": 13,
     "possessions": 848,
+    "pace": 65.2,
     "torvik_rank": 97
   },
   {
@@ -1149,6 +1244,7 @@
     "gap": -2.6,
     "games": 13,
     "possessions": 828,
+    "pace": 63.7,
     "torvik_rank": 81
   },
   {
@@ -1161,6 +1257,7 @@
     "gap": -1.2,
     "games": 10,
     "possessions": 634,
+    "pace": 63.4,
     "torvik_rank": 86
   },
   {
@@ -1173,6 +1270,7 @@
     "gap": -1.3,
     "games": 13,
     "possessions": 861,
+    "pace": 66.2,
     "torvik_rank": 79
   },
   {
@@ -1185,6 +1283,7 @@
     "gap": -1.0,
     "games": 12,
     "possessions": 827,
+    "pace": 68.9,
     "torvik_rank": 76
   },
   {
@@ -1197,6 +1296,7 @@
     "gap": -4.0,
     "games": 13,
     "possessions": 883,
+    "pace": 67.9,
     "torvik_rank": 93
   },
   {
@@ -1209,6 +1309,7 @@
     "gap": -1.8,
     "games": 9,
     "possessions": 572,
+    "pace": 63.6,
     "torvik_rank": 100
   },
   {
@@ -1221,6 +1322,7 @@
     "gap": -2.7,
     "games": 13,
     "possessions": 829,
+    "pace": 63.8,
     "torvik_rank": 101
   },
   {
@@ -1233,6 +1335,7 @@
     "gap": -0.8,
     "games": 13,
     "possessions": 907,
+    "pace": 69.8,
     "torvik_rank": 125
   },
   {
@@ -1245,6 +1348,7 @@
     "gap": -1.3,
     "games": 14,
     "possessions": 952,
+    "pace": 68.0,
     "torvik_rank": 90
   },
   {
@@ -1257,6 +1361,7 @@
     "gap": -1.1,
     "games": 11,
     "possessions": 768,
+    "pace": 69.8,
     "torvik_rank": 105
   },
   {
@@ -1269,6 +1374,7 @@
     "gap": -1.0,
     "games": 11,
     "possessions": 703,
+    "pace": 63.9,
     "torvik_rank": 108
   },
   {
@@ -1281,6 +1387,7 @@
     "gap": -0.0,
     "games": 12,
     "possessions": 774,
+    "pace": 64.5,
     "torvik_rank": 127
   },
   {
@@ -1293,6 +1400,7 @@
     "gap": -1.4,
     "games": 11,
     "possessions": 744,
+    "pace": 67.6,
     "torvik_rank": 103
   },
   {
@@ -1305,6 +1413,7 @@
     "gap": 0.9,
     "games": 12,
     "possessions": 809,
+    "pace": 67.4,
     "torvik_rank": 124
   },
   {
@@ -1317,6 +1426,7 @@
     "gap": -2.4,
     "games": 12,
     "possessions": 767,
+    "pace": 63.9,
     "torvik_rank": 111
   },
   {
@@ -1329,6 +1439,7 @@
     "gap": -2.1,
     "games": 12,
     "possessions": 836,
+    "pace": 69.7,
     "torvik_rank": 117
   },
   {
@@ -1341,6 +1452,7 @@
     "gap": -0.9,
     "games": 13,
     "possessions": 854,
+    "pace": 65.7,
     "torvik_rank": 116
   },
   {
@@ -1353,6 +1465,7 @@
     "gap": -1.7,
     "games": 12,
     "possessions": 743,
+    "pace": 61.9,
     "torvik_rank": 134
   },
   {
@@ -1365,6 +1478,7 @@
     "gap": -2.2,
     "games": 12,
     "possessions": 816,
+    "pace": 68.0,
     "torvik_rank": 205
   },
   {
@@ -1377,6 +1491,7 @@
     "gap": -0.6,
     "games": 10,
     "possessions": 665,
+    "pace": 66.5,
     "torvik_rank": 141
   },
   {
@@ -1389,6 +1504,7 @@
     "gap": -0.5,
     "games": 14,
     "possessions": 960,
+    "pace": 68.6,
     "torvik_rank": 106
   },
   {
@@ -1401,6 +1517,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 852,
+    "pace": 65.5,
     "torvik_rank": 115
   },
   {
@@ -1413,6 +1530,7 @@
     "gap": -0.6,
     "games": 13,
     "possessions": 851,
+    "pace": 65.5,
     "torvik_rank": 113
   },
   {
@@ -1425,6 +1543,7 @@
     "gap": -2.1,
     "games": 14,
     "possessions": 898,
+    "pace": 64.1,
     "torvik_rank": 104
   },
   {
@@ -1437,6 +1556,7 @@
     "gap": -3.1,
     "games": 10,
     "possessions": 746,
+    "pace": 74.6,
     "torvik_rank": 152
   },
   {
@@ -1449,6 +1569,7 @@
     "gap": -0.8,
     "games": 12,
     "possessions": 795,
+    "pace": 66.2,
     "torvik_rank": 122
   },
   {
@@ -1461,6 +1582,7 @@
     "gap": -1.3,
     "games": 10,
     "possessions": 647,
+    "pace": 64.7,
     "torvik_rank": 119
   },
   {
@@ -1473,6 +1595,7 @@
     "gap": -0.9,
     "games": 12,
     "possessions": 800,
+    "pace": 66.7,
     "torvik_rank": 98
   },
   {
@@ -1485,6 +1608,7 @@
     "gap": -1.2,
     "games": 10,
     "possessions": 694,
+    "pace": 69.4,
     "torvik_rank": 95
   },
   {
@@ -1497,6 +1621,7 @@
     "gap": -1.7,
     "games": 14,
     "possessions": 936,
+    "pace": 66.9,
     "torvik_rank": 112
   },
   {
@@ -1509,6 +1634,7 @@
     "gap": -3.0,
     "games": 11,
     "possessions": 694,
+    "pace": 63.1,
     "torvik_rank": 121
   },
   {
@@ -1521,6 +1647,7 @@
     "gap": -0.3,
     "games": 12,
     "possessions": 866,
+    "pace": 72.2,
     "torvik_rank": 173
   },
   {
@@ -1533,6 +1660,7 @@
     "gap": -0.7,
     "games": 12,
     "possessions": 843,
+    "pace": 70.2,
     "torvik_rank": 163
   },
   {
@@ -1545,6 +1673,7 @@
     "gap": -0.6,
     "games": 12,
     "possessions": 757,
+    "pace": 63.1,
     "torvik_rank": 137
   },
   {
@@ -1557,6 +1686,7 @@
     "gap": -3.8,
     "games": 12,
     "possessions": 817,
+    "pace": 68.1,
     "torvik_rank": 167
   },
   {
@@ -1569,6 +1699,7 @@
     "gap": -1.0,
     "games": 13,
     "possessions": 911,
+    "pace": 70.1,
     "torvik_rank": 118
   },
   {
@@ -1581,6 +1712,7 @@
     "gap": -1.9,
     "games": 13,
     "possessions": 812,
+    "pace": 62.5,
     "torvik_rank": 185
   },
   {
@@ -1593,6 +1725,7 @@
     "gap": -0.8,
     "games": 13,
     "possessions": 926,
+    "pace": 71.2,
     "torvik_rank": 107
   },
   {
@@ -1605,6 +1738,7 @@
     "gap": 1.7,
     "games": 12,
     "possessions": 813,
+    "pace": 67.8,
     "torvik_rank": 129
   },
   {
@@ -1617,6 +1751,7 @@
     "gap": -3.4,
     "games": 13,
     "possessions": 833,
+    "pace": 64.1,
     "torvik_rank": 130
   },
   {
@@ -1629,6 +1764,7 @@
     "gap": -0.6,
     "games": 12,
     "possessions": 775,
+    "pace": 64.6,
     "torvik_rank": 132
   },
   {
@@ -1641,6 +1777,7 @@
     "gap": -0.9,
     "games": 11,
     "possessions": 743,
+    "pace": 67.5,
     "torvik_rank": 162
   },
   {
@@ -1653,6 +1790,7 @@
     "gap": 0.2,
     "games": 10,
     "possessions": 677,
+    "pace": 67.7,
     "torvik_rank": 139
   },
   {
@@ -1665,6 +1803,7 @@
     "gap": -1.3,
     "games": 12,
     "possessions": 654,
+    "pace": 54.5,
     "torvik_rank": 202
   },
   {
@@ -1677,6 +1816,7 @@
     "gap": -1.1,
     "games": 12,
     "possessions": 779,
+    "pace": 64.9,
     "torvik_rank": 203
   },
   {
@@ -1689,6 +1829,7 @@
     "gap": -0.5,
     "games": 15,
     "possessions": 986,
+    "pace": 65.7,
     "torvik_rank": 148
   },
   {
@@ -1701,6 +1842,7 @@
     "gap": -2.6,
     "games": 13,
     "possessions": 990,
+    "pace": 76.2,
     "torvik_rank": 138
   },
   {
@@ -1713,6 +1855,7 @@
     "gap": -1.7,
     "games": 13,
     "possessions": 856,
+    "pace": 65.8,
     "torvik_rank": 135
   },
   {
@@ -1725,6 +1868,7 @@
     "gap": -1.4,
     "games": 10,
     "possessions": 724,
+    "pace": 72.4,
     "torvik_rank": 131
   },
   {
@@ -1737,6 +1881,7 @@
     "gap": -0.8,
     "games": 12,
     "possessions": 835,
+    "pace": 69.6,
     "torvik_rank": 128
   },
   {
@@ -1749,6 +1894,7 @@
     "gap": -1.8,
     "games": 14,
     "possessions": 931,
+    "pace": 66.5,
     "torvik_rank": 110
   },
   {
@@ -1761,6 +1907,7 @@
     "gap": 3.5,
     "games": 11,
     "possessions": 813,
+    "pace": 73.9,
     "torvik_rank": 169
   },
   {
@@ -1773,6 +1920,7 @@
     "gap": -3.8,
     "games": 13,
     "possessions": 875,
+    "pace": 67.3,
     "torvik_rank": 140
   },
   {
@@ -1785,6 +1933,7 @@
     "gap": -1.0,
     "games": 11,
     "possessions": 800,
+    "pace": 72.7,
     "torvik_rank": 159
   },
   {
@@ -1797,6 +1946,7 @@
     "gap": 0.4,
     "games": 14,
     "possessions": 933,
+    "pace": 66.6,
     "torvik_rank": 154
   },
   {
@@ -1809,6 +1959,7 @@
     "gap": -1.3,
     "games": 14,
     "possessions": 1054,
+    "pace": 75.3,
     "torvik_rank": 161
   },
   {
@@ -1821,6 +1972,7 @@
     "gap": -1.0,
     "games": 12,
     "possessions": 798,
+    "pace": 66.5,
     "torvik_rank": 188
   },
   {
@@ -1833,6 +1985,7 @@
     "gap": -1.3,
     "games": 8,
     "possessions": 586,
+    "pace": 73.2,
     "torvik_rank": 142
   },
   {
@@ -1845,6 +1998,7 @@
     "gap": 0.5,
     "games": 12,
     "possessions": 784,
+    "pace": 65.3,
     "torvik_rank": 153
   },
   {
@@ -1857,6 +2011,7 @@
     "gap": -1.3,
     "games": 11,
     "possessions": 723,
+    "pace": 65.7,
     "torvik_rank": 146
   },
   {
@@ -1869,6 +2024,7 @@
     "gap": -1.4,
     "games": 13,
     "possessions": 855,
+    "pace": 65.8,
     "torvik_rank": 178
   },
   {
@@ -1881,6 +2037,7 @@
     "gap": -0.5,
     "games": 12,
     "possessions": 794,
+    "pace": 66.2,
     "torvik_rank": 177
   },
   {
@@ -1893,6 +2050,7 @@
     "gap": 0.2,
     "games": 12,
     "possessions": 765,
+    "pace": 63.8,
     "torvik_rank": 126
   },
   {
@@ -1905,6 +2063,7 @@
     "gap": -0.7,
     "games": 11,
     "possessions": 762,
+    "pace": 69.3,
     "torvik_rank": 183
   },
   {
@@ -1917,6 +2076,7 @@
     "gap": 0.3,
     "games": 12,
     "possessions": 793,
+    "pace": 66.1,
     "torvik_rank": 133
   },
   {
@@ -1929,6 +2089,7 @@
     "gap": -2.1,
     "games": 13,
     "possessions": 874,
+    "pace": 67.2,
     "torvik_rank": 190
   },
   {
@@ -1941,6 +2102,7 @@
     "gap": -1.5,
     "games": 11,
     "possessions": 693,
+    "pace": 63.0,
     "torvik_rank": 175
   },
   {
@@ -1953,6 +2115,7 @@
     "gap": -0.5,
     "games": 11,
     "possessions": 714,
+    "pace": 64.9,
     "torvik_rank": 170
   },
   {
@@ -1965,6 +2128,7 @@
     "gap": -1.2,
     "games": 12,
     "possessions": 777,
+    "pace": 64.8,
     "torvik_rank": 180
   },
   {
@@ -1977,6 +2141,7 @@
     "gap": -0.3,
     "games": 10,
     "possessions": 712,
+    "pace": 71.2,
     "torvik_rank": 200
   },
   {
@@ -1989,6 +2154,7 @@
     "gap": -0.7,
     "games": 11,
     "possessions": 688,
+    "pace": 62.5,
     "torvik_rank": 164
   },
   {
@@ -2001,6 +2167,7 @@
     "gap": -0.5,
     "games": 11,
     "possessions": 728,
+    "pace": 66.2,
     "torvik_rank": 171
   },
   {
@@ -2013,6 +2180,7 @@
     "gap": -0.6,
     "games": 11,
     "possessions": 732,
+    "pace": 66.5,
     "torvik_rank": 201
   },
   {
@@ -2025,6 +2193,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 832,
+    "pace": 64.0,
     "torvik_rank": 191
   },
   {
@@ -2037,6 +2206,7 @@
     "gap": -0.7,
     "games": 13,
     "possessions": 852,
+    "pace": 65.5,
     "torvik_rank": 120
   },
   {
@@ -2049,6 +2219,7 @@
     "gap": 0.7,
     "games": 10,
     "possessions": 703,
+    "pace": 70.3,
     "torvik_rank": 226
   },
   {
@@ -2061,6 +2232,7 @@
     "gap": -0.2,
     "games": 10,
     "possessions": 694,
+    "pace": 69.4,
     "torvik_rank": 151
   },
   {
@@ -2073,6 +2245,7 @@
     "gap": -2.6,
     "games": 14,
     "possessions": 903,
+    "pace": 64.5,
     "torvik_rank": 147
   },
   {
@@ -2085,6 +2258,7 @@
     "gap": -1.2,
     "games": 10,
     "possessions": 638,
+    "pace": 63.8,
     "torvik_rank": 230
   },
   {
@@ -2097,6 +2271,7 @@
     "gap": -2.1,
     "games": 11,
     "possessions": 799,
+    "pace": 72.6,
     "torvik_rank": 192
   },
   {
@@ -2109,6 +2284,7 @@
     "gap": -1.4,
     "games": 11,
     "possessions": 722,
+    "pace": 65.6,
     "torvik_rank": 144
   },
   {
@@ -2121,6 +2297,7 @@
     "gap": -0.1,
     "games": 11,
     "possessions": 770,
+    "pace": 70.0,
     "torvik_rank": 156
   },
   {
@@ -2133,6 +2310,7 @@
     "gap": -0.1,
     "games": 14,
     "possessions": 1004,
+    "pace": 71.7,
     "torvik_rank": 150
   },
   {
@@ -2145,6 +2323,7 @@
     "gap": 0.3,
     "games": 11,
     "possessions": 765,
+    "pace": 69.5,
     "torvik_rank": 194
   },
   {
@@ -2157,6 +2336,7 @@
     "gap": -0.7,
     "games": 10,
     "possessions": 671,
+    "pace": 67.1,
     "torvik_rank": 196
   },
   {
@@ -2169,6 +2349,7 @@
     "gap": -0.7,
     "games": 10,
     "possessions": 668,
+    "pace": 66.8,
     "torvik_rank": 145
   },
   {
@@ -2181,6 +2362,7 @@
     "gap": 0.2,
     "games": 11,
     "possessions": 730,
+    "pace": 66.4,
     "torvik_rank": 143
   },
   {
@@ -2193,6 +2375,7 @@
     "gap": 0.5,
     "games": 12,
     "possessions": 776,
+    "pace": 64.7,
     "torvik_rank": 136
   },
   {
@@ -2205,6 +2388,7 @@
     "gap": -0.1,
     "games": 12,
     "possessions": 823,
+    "pace": 68.6,
     "torvik_rank": 160
   },
   {
@@ -2217,6 +2401,7 @@
     "gap": 0.6,
     "games": 11,
     "possessions": 754,
+    "pace": 68.5,
     "torvik_rank": 165
   },
   {
@@ -2229,6 +2414,7 @@
     "gap": -0.0,
     "games": 13,
     "possessions": 844,
+    "pace": 64.9,
     "torvik_rank": 158
   },
   {
@@ -2241,6 +2427,7 @@
     "gap": 0.4,
     "games": 13,
     "possessions": 789,
+    "pace": 60.7,
     "torvik_rank": 213
   },
   {
@@ -2253,6 +2440,7 @@
     "gap": -3.4,
     "games": 13,
     "possessions": 849,
+    "pace": 65.3,
     "torvik_rank": 184
   },
   {
@@ -2265,6 +2453,7 @@
     "gap": -0.8,
     "games": 14,
     "possessions": 952,
+    "pace": 68.0,
     "torvik_rank": 206
   },
   {
@@ -2277,6 +2466,7 @@
     "gap": -1.8,
     "games": 11,
     "possessions": 737,
+    "pace": 67.0,
     "torvik_rank": 218
   },
   {
@@ -2289,6 +2479,7 @@
     "gap": -0.3,
     "games": 12,
     "possessions": 756,
+    "pace": 63.0,
     "torvik_rank": 155
   },
   {
@@ -2301,6 +2492,7 @@
     "gap": -3.3,
     "games": 11,
     "possessions": 739,
+    "pace": 67.2,
     "torvik_rank": 228
   },
   {
@@ -2313,6 +2505,7 @@
     "gap": -0.2,
     "games": 13,
     "possessions": 941,
+    "pace": 72.4,
     "torvik_rank": 222
   },
   {
@@ -2325,6 +2518,7 @@
     "gap": -0.8,
     "games": 12,
     "possessions": 791,
+    "pace": 65.9,
     "torvik_rank": 212
   },
   {
@@ -2337,6 +2531,7 @@
     "gap": -0.2,
     "games": 12,
     "possessions": 823,
+    "pace": 68.6,
     "torvik_rank": 221
   },
   {
@@ -2349,6 +2544,7 @@
     "gap": -1.2,
     "games": 14,
     "possessions": 926,
+    "pace": 66.1,
     "torvik_rank": 239
   },
   {
@@ -2361,6 +2557,7 @@
     "gap": -0.2,
     "games": 12,
     "possessions": 803,
+    "pace": 66.9,
     "torvik_rank": 232
   },
   {
@@ -2373,6 +2570,7 @@
     "gap": 2.1,
     "games": 12,
     "possessions": 822,
+    "pace": 68.5,
     "torvik_rank": 198
   },
   {
@@ -2385,6 +2583,7 @@
     "gap": -0.9,
     "games": 12,
     "possessions": 801,
+    "pace": 66.8,
     "torvik_rank": 216
   },
   {
@@ -2397,6 +2596,7 @@
     "gap": 0.2,
     "games": 10,
     "possessions": 669,
+    "pace": 66.9,
     "torvik_rank": 199
   },
   {
@@ -2409,6 +2609,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 884,
+    "pace": 68.0,
     "torvik_rank": 193
   },
   {
@@ -2421,6 +2622,7 @@
     "gap": 1.8,
     "games": 11,
     "possessions": 788,
+    "pace": 71.6,
     "torvik_rank": 149
   },
   {
@@ -2433,6 +2635,7 @@
     "gap": 0.5,
     "games": 11,
     "possessions": 722,
+    "pace": 65.6,
     "torvik_rank": 195
   },
   {
@@ -2445,6 +2648,7 @@
     "gap": -1.5,
     "games": 13,
     "possessions": 829,
+    "pace": 63.8,
     "torvik_rank": 189
   },
   {
@@ -2457,6 +2661,7 @@
     "gap": 0.2,
     "games": 10,
     "possessions": 689,
+    "pace": 68.9,
     "torvik_rank": 271
   },
   {
@@ -2469,6 +2674,7 @@
     "gap": -0.8,
     "games": 10,
     "possessions": 706,
+    "pace": 70.6,
     "torvik_rank": 209
   },
   {
@@ -2481,6 +2687,7 @@
     "gap": -1.1,
     "games": 10,
     "possessions": 683,
+    "pace": 68.3,
     "torvik_rank": 215
   },
   {
@@ -2493,6 +2700,7 @@
     "gap": 0.2,
     "games": 11,
     "possessions": 699,
+    "pace": 63.5,
     "torvik_rank": 204
   },
   {
@@ -2505,6 +2713,7 @@
     "gap": -0.7,
     "games": 11,
     "possessions": 710,
+    "pace": 64.5,
     "torvik_rank": 224
   },
   {
@@ -2517,6 +2726,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 857,
+    "pace": 65.9,
     "torvik_rank": 157
   },
   {
@@ -2529,6 +2739,7 @@
     "gap": -0.1,
     "games": 10,
     "possessions": 760,
+    "pace": 76.0,
     "torvik_rank": 186
   },
   {
@@ -2541,6 +2752,7 @@
     "gap": 1.0,
     "games": 14,
     "possessions": 930,
+    "pace": 66.4,
     "torvik_rank": 176
   },
   {
@@ -2553,6 +2765,7 @@
     "gap": -0.5,
     "games": 11,
     "possessions": 732,
+    "pace": 66.5,
     "torvik_rank": 172
   },
   {
@@ -2565,6 +2778,7 @@
     "gap": -0.4,
     "games": 13,
     "possessions": 832,
+    "pace": 64.0,
     "torvik_rank": 260
   },
   {
@@ -2577,6 +2791,7 @@
     "gap": -1.7,
     "games": 16,
     "possessions": 1124,
+    "pace": 70.2,
     "torvik_rank": 187
   },
   {
@@ -2589,6 +2804,7 @@
     "gap": -0.1,
     "games": 10,
     "possessions": 668,
+    "pace": 66.8,
     "torvik_rank": 244
   },
   {
@@ -2601,6 +2817,7 @@
     "gap": -0.1,
     "games": 13,
     "possessions": 832,
+    "pace": 64.0,
     "torvik_rank": 223
   },
   {
@@ -2613,6 +2830,7 @@
     "gap": -0.2,
     "games": 10,
     "possessions": 720,
+    "pace": 72.0,
     "torvik_rank": 231
   },
   {
@@ -2625,6 +2843,7 @@
     "gap": -0.3,
     "games": 13,
     "possessions": 806,
+    "pace": 62.0,
     "torvik_rank": 257
   },
   {
@@ -2637,6 +2856,7 @@
     "gap": 1.1,
     "games": 14,
     "possessions": 851,
+    "pace": 60.8,
     "torvik_rank": 217
   },
   {
@@ -2649,6 +2869,7 @@
     "gap": 0.4,
     "games": 10,
     "possessions": 587,
+    "pace": 58.7,
     "torvik_rank": 182
   },
   {
@@ -2661,6 +2882,7 @@
     "gap": -0.1,
     "games": 13,
     "possessions": 895,
+    "pace": 68.8,
     "torvik_rank": 227
   },
   {
@@ -2673,6 +2895,7 @@
     "gap": 0.4,
     "games": 10,
     "possessions": 715,
+    "pace": 71.5,
     "torvik_rank": 166
   },
   {
@@ -2685,6 +2908,7 @@
     "gap": 1.3,
     "games": 11,
     "possessions": 753,
+    "pace": 68.5,
     "torvik_rank": 219
   },
   {
@@ -2697,6 +2921,7 @@
     "gap": 0.8,
     "games": 12,
     "possessions": 838,
+    "pace": 69.8,
     "torvik_rank": 179
   },
   {
@@ -2709,6 +2934,7 @@
     "gap": 1.7,
     "games": 12,
     "possessions": 767,
+    "pace": 63.9,
     "torvik_rank": 208
   },
   {
@@ -2721,6 +2947,7 @@
     "gap": -0.5,
     "games": 12,
     "possessions": 892,
+    "pace": 74.3,
     "torvik_rank": 249
   },
   {
@@ -2733,6 +2960,7 @@
     "gap": -0.6,
     "games": 13,
     "possessions": 892,
+    "pace": 68.6,
     "torvik_rank": 240
   },
   {
@@ -2745,6 +2973,7 @@
     "gap": -1.7,
     "games": 11,
     "possessions": 706,
+    "pace": 64.2,
     "torvik_rank": 242
   },
   {
@@ -2757,6 +2986,7 @@
     "gap": -0.1,
     "games": 14,
     "possessions": 915,
+    "pace": 65.4,
     "torvik_rank": 233
   },
   {
@@ -2769,6 +2999,7 @@
     "gap": -1.0,
     "games": 12,
     "possessions": 829,
+    "pace": 69.1,
     "torvik_rank": 247
   },
   {
@@ -2781,6 +3012,7 @@
     "gap": -1.1,
     "games": 11,
     "possessions": 785,
+    "pace": 71.4,
     "torvik_rank": 276
   },
   {
@@ -2793,6 +3025,7 @@
     "gap": -3.0,
     "games": 12,
     "possessions": 796,
+    "pace": 66.3,
     "torvik_rank": 254
   },
   {
@@ -2805,6 +3038,7 @@
     "gap": -3.7,
     "games": 13,
     "possessions": 853,
+    "pace": 65.6,
     "torvik_rank": 168
   },
   {
@@ -2817,6 +3051,7 @@
     "gap": -1.6,
     "games": 14,
     "possessions": 961,
+    "pace": 68.6,
     "torvik_rank": 197
   },
   {
@@ -2829,6 +3064,7 @@
     "gap": 0.2,
     "games": 10,
     "possessions": 696,
+    "pace": 69.6,
     "torvik_rank": 286
   },
   {
@@ -2841,6 +3077,7 @@
     "gap": -1.4,
     "games": 12,
     "possessions": 797,
+    "pace": 66.4,
     "torvik_rank": 246
   },
   {
@@ -2853,6 +3090,7 @@
     "gap": 0.1,
     "games": 13,
     "possessions": 860,
+    "pace": 66.2,
     "torvik_rank": 264
   },
   {
@@ -2865,6 +3103,7 @@
     "gap": 0.4,
     "games": 11,
     "possessions": 691,
+    "pace": 62.8,
     "torvik_rank": 251
   },
   {
@@ -2877,6 +3116,7 @@
     "gap": -0.1,
     "games": 13,
     "possessions": 789,
+    "pace": 60.7,
     "torvik_rank": 243
   },
   {
@@ -2889,6 +3129,7 @@
     "gap": -0.4,
     "games": 10,
     "possessions": 714,
+    "pace": 71.4,
     "torvik_rank": 258
   },
   {
@@ -2901,6 +3142,7 @@
     "gap": 0.0,
     "games": 10,
     "possessions": 717,
+    "pace": 71.7,
     "torvik_rank": 245
   },
   {
@@ -2913,6 +3155,7 @@
     "gap": 0.8,
     "games": 10,
     "possessions": 659,
+    "pace": 65.9,
     "torvik_rank": 207
   },
   {
@@ -2925,6 +3168,7 @@
     "gap": 0.5,
     "games": 12,
     "possessions": 743,
+    "pace": 61.9,
     "torvik_rank": 229
   },
   {
@@ -2937,6 +3181,7 @@
     "gap": -0.2,
     "games": 12,
     "possessions": 902,
+    "pace": 75.2,
     "torvik_rank": 256
   },
   {
@@ -2949,6 +3194,7 @@
     "gap": 0.0,
     "games": 12,
     "possessions": 811,
+    "pace": 67.6,
     "torvik_rank": 273
   },
   {
@@ -2961,6 +3207,7 @@
     "gap": 0.7,
     "games": 13,
     "possessions": 766,
+    "pace": 58.9,
     "torvik_rank": 174
   },
   {
@@ -2973,6 +3220,7 @@
     "gap": 2.0,
     "games": 9,
     "possessions": 645,
+    "pace": 71.7,
     "torvik_rank": 211
   },
   {
@@ -2985,6 +3233,7 @@
     "gap": -1.6,
     "games": 13,
     "possessions": 885,
+    "pace": 68.1,
     "torvik_rank": 252
   },
   {
@@ -2997,6 +3246,7 @@
     "gap": -0.1,
     "games": 11,
     "possessions": 740,
+    "pace": 67.3,
     "torvik_rank": 280
   },
   {
@@ -3009,6 +3259,7 @@
     "gap": -0.6,
     "games": 12,
     "possessions": 815,
+    "pace": 67.9,
     "torvik_rank": 293
   },
   {
@@ -3021,6 +3272,7 @@
     "gap": -1.0,
     "games": 14,
     "possessions": 968,
+    "pace": 69.1,
     "torvik_rank": 261
   },
   {
@@ -3033,6 +3285,7 @@
     "gap": -0.8,
     "games": 10,
     "possessions": 695,
+    "pace": 69.5,
     "torvik_rank": 302
   },
   {
@@ -3045,6 +3298,7 @@
     "gap": 0.0,
     "games": 10,
     "possessions": 650,
+    "pace": 65.0,
     "torvik_rank": 266
   },
   {
@@ -3057,6 +3311,7 @@
     "gap": 1.6,
     "games": 13,
     "possessions": 926,
+    "pace": 71.2,
     "torvik_rank": 214
   },
   {
@@ -3069,6 +3324,7 @@
     "gap": -0.9,
     "games": 12,
     "possessions": 784,
+    "pace": 65.3,
     "torvik_rank": 253
   },
   {
@@ -3081,6 +3337,7 @@
     "gap": 0.6,
     "games": 13,
     "possessions": 870,
+    "pace": 66.9,
     "torvik_rank": 306
   },
   {
@@ -3093,6 +3350,7 @@
     "gap": 0.2,
     "games": 12,
     "possessions": 802,
+    "pace": 66.8,
     "torvik_rank": 181
   },
   {
@@ -3105,6 +3363,7 @@
     "gap": -0.1,
     "games": 10,
     "possessions": 635,
+    "pace": 63.5,
     "torvik_rank": 250
   },
   {
@@ -3117,6 +3376,7 @@
     "gap": 0.4,
     "games": 12,
     "possessions": 804,
+    "pace": 67.0,
     "torvik_rank": 210
   },
   {
@@ -3129,6 +3389,7 @@
     "gap": 0.4,
     "games": 12,
     "possessions": 825,
+    "pace": 68.8,
     "torvik_rank": 236
   },
   {
@@ -3141,6 +3402,7 @@
     "gap": 0.8,
     "games": 12,
     "possessions": 875,
+    "pace": 72.9,
     "torvik_rank": 262
   },
   {
@@ -3153,6 +3415,7 @@
     "gap": 1.9,
     "games": 11,
     "possessions": 710,
+    "pace": 64.5,
     "torvik_rank": 225
   },
   {
@@ -3165,6 +3428,7 @@
     "gap": -1.5,
     "games": 11,
     "possessions": 728,
+    "pace": 66.2,
     "torvik_rank": 294
   },
   {
@@ -3177,6 +3441,7 @@
     "gap": 0.4,
     "games": 11,
     "possessions": 776,
+    "pace": 70.5,
     "torvik_rank": 259
   },
   {
@@ -3189,6 +3454,7 @@
     "gap": -0.8,
     "games": 11,
     "possessions": 763,
+    "pace": 69.4,
     "torvik_rank": 270
   },
   {
@@ -3201,6 +3467,7 @@
     "gap": -1.8,
     "games": 11,
     "possessions": 763,
+    "pace": 69.4,
     "torvik_rank": 238
   },
   {
@@ -3213,6 +3480,7 @@
     "gap": -0.0,
     "games": 12,
     "possessions": 813,
+    "pace": 67.8,
     "torvik_rank": 281
   },
   {
@@ -3225,6 +3493,7 @@
     "gap": -0.6,
     "games": 12,
     "possessions": 810,
+    "pace": 67.5,
     "torvik_rank": 265
   },
   {
@@ -3237,6 +3506,7 @@
     "gap": 1.1,
     "games": 15,
     "possessions": 1006,
+    "pace": 67.1,
     "torvik_rank": 278
   },
   {
@@ -3249,6 +3519,7 @@
     "gap": 0.0,
     "games": 10,
     "possessions": 717,
+    "pace": 71.7,
     "torvik_rank": 290
   },
   {
@@ -3261,6 +3532,7 @@
     "gap": 3.0,
     "games": 10,
     "possessions": 698,
+    "pace": 69.8,
     "torvik_rank": 220
   },
   {
@@ -3273,6 +3545,7 @@
     "gap": -0.5,
     "games": 12,
     "possessions": 846,
+    "pace": 70.5,
     "torvik_rank": 297
   },
   {
@@ -3285,6 +3558,7 @@
     "gap": -0.4,
     "games": 14,
     "possessions": 988,
+    "pace": 70.6,
     "torvik_rank": 283
   },
   {
@@ -3297,6 +3571,7 @@
     "gap": 2.3,
     "games": 11,
     "possessions": 751,
+    "pace": 68.3,
     "torvik_rank": 327
   },
   {
@@ -3309,6 +3584,7 @@
     "gap": 2.3,
     "games": 11,
     "possessions": 762,
+    "pace": 69.3,
     "torvik_rank": 267
   },
   {
@@ -3321,6 +3597,7 @@
     "gap": -0.3,
     "games": 10,
     "possessions": 675,
+    "pace": 67.5,
     "torvik_rank": 314
   },
   {
@@ -3333,6 +3610,7 @@
     "gap": -1.6,
     "games": 11,
     "possessions": 682,
+    "pace": 62.0,
     "torvik_rank": 275
   },
   {
@@ -3345,6 +3623,7 @@
     "gap": 0.3,
     "games": 11,
     "possessions": 736,
+    "pace": 66.9,
     "torvik_rank": 323
   },
   {
@@ -3357,6 +3636,7 @@
     "gap": 0.8,
     "games": 12,
     "possessions": 837,
+    "pace": 69.8,
     "torvik_rank": 312
   },
   {
@@ -3369,6 +3649,7 @@
     "gap": -0.9,
     "games": 12,
     "possessions": 767,
+    "pace": 63.9,
     "torvik_rank": 277
   },
   {
@@ -3381,6 +3662,7 @@
     "gap": 3.6,
     "games": 9,
     "possessions": 515,
+    "pace": 57.2,
     "torvik_rank": 308
   },
   {
@@ -3393,6 +3675,7 @@
     "gap": -0.9,
     "games": 14,
     "possessions": 1014,
+    "pace": 72.4,
     "torvik_rank": 309
   },
   {
@@ -3405,6 +3688,7 @@
     "gap": 2.1,
     "games": 13,
     "possessions": 886,
+    "pace": 68.2,
     "torvik_rank": 331
   },
   {
@@ -3417,6 +3701,7 @@
     "gap": 0.4,
     "games": 12,
     "possessions": 789,
+    "pace": 65.8,
     "torvik_rank": 234
   },
   {
@@ -3429,6 +3714,7 @@
     "gap": -1.6,
     "games": 13,
     "possessions": 888,
+    "pace": 68.3,
     "torvik_rank": 304
   },
   {
@@ -3441,6 +3727,7 @@
     "gap": 0.2,
     "games": 12,
     "possessions": 764,
+    "pace": 63.7,
     "torvik_rank": 325
   },
   {
@@ -3453,6 +3740,7 @@
     "gap": -0.4,
     "games": 11,
     "possessions": 740,
+    "pace": 67.3,
     "torvik_rank": 241
   },
   {
@@ -3465,6 +3753,7 @@
     "gap": 0.8,
     "games": 15,
     "possessions": 1008,
+    "pace": 67.2,
     "torvik_rank": 235
   },
   {
@@ -3477,6 +3766,7 @@
     "gap": 1.1,
     "games": 14,
     "possessions": 972,
+    "pace": 69.4,
     "torvik_rank": 292
   },
   {
@@ -3489,6 +3779,7 @@
     "gap": -0.4,
     "games": 11,
     "possessions": 699,
+    "pace": 63.5,
     "torvik_rank": 288
   },
   {
@@ -3501,6 +3792,7 @@
     "gap": 1.0,
     "games": 11,
     "possessions": 763,
+    "pace": 69.4,
     "torvik_rank": 334
   },
   {
@@ -3513,6 +3805,7 @@
     "gap": 0.4,
     "games": 13,
     "possessions": 871,
+    "pace": 67.0,
     "torvik_rank": 316
   },
   {
@@ -3525,6 +3818,7 @@
     "gap": -1.3,
     "games": 12,
     "possessions": 885,
+    "pace": 73.8,
     "torvik_rank": 279
   },
   {
@@ -3537,6 +3831,7 @@
     "gap": 4.5,
     "games": 13,
     "possessions": 705,
+    "pace": 54.2,
     "torvik_rank": 248
   },
   {
@@ -3549,6 +3844,7 @@
     "gap": 0.4,
     "games": 12,
     "possessions": 843,
+    "pace": 70.2,
     "torvik_rank": 322
   },
   {
@@ -3561,6 +3857,7 @@
     "gap": 1.1,
     "games": 13,
     "possessions": 932,
+    "pace": 71.7,
     "torvik_rank": 274
   },
   {
@@ -3573,6 +3870,7 @@
     "gap": 0.4,
     "games": 11,
     "possessions": 744,
+    "pace": 67.6,
     "torvik_rank": 310
   },
   {
@@ -3585,6 +3883,7 @@
     "gap": 0.7,
     "games": 14,
     "possessions": 994,
+    "pace": 71.0,
     "torvik_rank": 269
   },
   {
@@ -3597,6 +3896,7 @@
     "gap": -0.5,
     "games": 11,
     "possessions": 748,
+    "pace": 68.0,
     "torvik_rank": 295
   },
   {
@@ -3609,6 +3909,7 @@
     "gap": -0.3,
     "games": 14,
     "possessions": 917,
+    "pace": 65.5,
     "torvik_rank": 307
   },
   {
@@ -3621,6 +3922,7 @@
     "gap": 1.5,
     "games": 11,
     "possessions": 687,
+    "pace": 62.5,
     "torvik_rank": 287
   },
   {
@@ -3633,6 +3935,7 @@
     "gap": 0.3,
     "games": 13,
     "possessions": 868,
+    "pace": 66.8,
     "torvik_rank": 324
   },
   {
@@ -3645,6 +3948,7 @@
     "gap": 2.2,
     "games": 12,
     "possessions": 826,
+    "pace": 68.8,
     "torvik_rank": 268
   },
   {
@@ -3657,6 +3961,7 @@
     "gap": -2.6,
     "games": 13,
     "possessions": 890,
+    "pace": 68.5,
     "torvik_rank": 319
   },
   {
@@ -3669,6 +3974,7 @@
     "gap": 0.4,
     "games": 13,
     "possessions": 910,
+    "pace": 70.0,
     "torvik_rank": 328
   },
   {
@@ -3681,6 +3987,7 @@
     "gap": -1.0,
     "games": 12,
     "possessions": 794,
+    "pace": 66.2,
     "torvik_rank": 291
   },
   {
@@ -3693,6 +4000,7 @@
     "gap": 0.7,
     "games": 12,
     "possessions": 812,
+    "pace": 67.7,
     "torvik_rank": 345
   },
   {
@@ -3705,6 +4013,7 @@
     "gap": 0.2,
     "games": 11,
     "possessions": 742,
+    "pace": 67.5,
     "torvik_rank": 285
   },
   {
@@ -3717,6 +4026,7 @@
     "gap": 3.8,
     "games": 13,
     "possessions": 873,
+    "pace": 67.2,
     "torvik_rank": 313
   },
   {
@@ -3729,6 +4039,7 @@
     "gap": 2.2,
     "games": 10,
     "possessions": 676,
+    "pace": 67.6,
     "torvik_rank": 237
   },
   {
@@ -3741,6 +4052,7 @@
     "gap": 0.6,
     "games": 11,
     "possessions": 753,
+    "pace": 68.5,
     "torvik_rank": 282
   },
   {
@@ -3753,6 +4065,7 @@
     "gap": 0.0,
     "games": 11,
     "possessions": 744,
+    "pace": 67.6,
     "torvik_rank": 289
   },
   {
@@ -3765,6 +4078,7 @@
     "gap": -0.1,
     "games": 12,
     "possessions": 846,
+    "pace": 70.5,
     "torvik_rank": 272
   },
   {
@@ -3777,6 +4091,7 @@
     "gap": 2.3,
     "games": 10,
     "possessions": 680,
+    "pace": 68.0,
     "torvik_rank": 263
   },
   {
@@ -3789,6 +4104,7 @@
     "gap": 1.7,
     "games": 11,
     "possessions": 793,
+    "pace": 72.1,
     "torvik_rank": 311
   },
   {
@@ -3801,6 +4117,7 @@
     "gap": -0.3,
     "games": 9,
     "possessions": 600,
+    "pace": 66.7,
     "torvik_rank": 300
   },
   {
@@ -3813,6 +4130,7 @@
     "gap": -1.7,
     "games": 11,
     "possessions": 717,
+    "pace": 65.2,
     "torvik_rank": 347
   },
   {
@@ -3825,6 +4143,7 @@
     "gap": 0.2,
     "games": 12,
     "possessions": 819,
+    "pace": 68.2,
     "torvik_rank": 339
   },
   {
@@ -3837,6 +4156,7 @@
     "gap": 0.9,
     "games": 14,
     "possessions": 937,
+    "pace": 66.9,
     "torvik_rank": 351
   },
   {
@@ -3849,6 +4169,7 @@
     "gap": 0.7,
     "games": 11,
     "possessions": 681,
+    "pace": 61.9,
     "torvik_rank": 337
   },
   {
@@ -3861,6 +4182,7 @@
     "gap": -0.1,
     "games": 12,
     "possessions": 847,
+    "pace": 70.6,
     "torvik_rank": 333
   },
   {
@@ -3873,6 +4195,7 @@
     "gap": 2.2,
     "games": 12,
     "possessions": 806,
+    "pace": 67.2,
     "torvik_rank": 338
   },
   {
@@ -3885,6 +4208,7 @@
     "gap": -1.1,
     "games": 14,
     "possessions": 938,
+    "pace": 67.0,
     "torvik_rank": 255
   },
   {
@@ -3897,6 +4221,7 @@
     "gap": 0.1,
     "games": 11,
     "possessions": 710,
+    "pace": 64.5,
     "torvik_rank": 315
   },
   {
@@ -3909,6 +4234,7 @@
     "gap": 0.1,
     "games": 12,
     "possessions": 813,
+    "pace": 67.8,
     "torvik_rank": 296
   },
   {
@@ -3921,6 +4247,7 @@
     "gap": -0.3,
     "games": 14,
     "possessions": 927,
+    "pace": 66.2,
     "torvik_rank": 340
   },
   {
@@ -3933,6 +4260,7 @@
     "gap": -0.8,
     "games": 11,
     "possessions": 738,
+    "pace": 67.1,
     "torvik_rank": 335
   },
   {
@@ -3945,6 +4273,7 @@
     "gap": 0.3,
     "games": 11,
     "possessions": 691,
+    "pace": 62.8,
     "torvik_rank": 346
   },
   {
@@ -3957,6 +4286,7 @@
     "gap": 5.0,
     "games": 12,
     "possessions": 875,
+    "pace": 72.9,
     "torvik_rank": 336
   },
   {
@@ -3969,6 +4299,7 @@
     "gap": 0.1,
     "games": 13,
     "possessions": 893,
+    "pace": 68.7,
     "torvik_rank": 353
   },
   {
@@ -3981,6 +4312,7 @@
     "gap": 0.6,
     "games": 13,
     "possessions": 878,
+    "pace": 67.5,
     "torvik_rank": 330
   },
   {
@@ -3993,6 +4325,7 @@
     "gap": -0.4,
     "games": 12,
     "possessions": 885,
+    "pace": 73.8,
     "torvik_rank": 303
   },
   {
@@ -4005,6 +4338,7 @@
     "gap": -0.6,
     "games": 12,
     "possessions": 786,
+    "pace": 65.5,
     "torvik_rank": 343
   },
   {
@@ -4017,6 +4351,7 @@
     "gap": 0.1,
     "games": 13,
     "possessions": 786,
+    "pace": 60.5,
     "torvik_rank": 298
   },
   {
@@ -4029,6 +4364,7 @@
     "gap": 0.3,
     "games": 15,
     "possessions": 957,
+    "pace": 63.8,
     "torvik_rank": 329
   },
   {
@@ -4041,6 +4377,7 @@
     "gap": 0.9,
     "games": 11,
     "possessions": 717,
+    "pace": 65.2,
     "torvik_rank": 342
   },
   {
@@ -4053,6 +4390,7 @@
     "gap": 1.0,
     "games": 13,
     "possessions": 920,
+    "pace": 70.8,
     "torvik_rank": 320
   },
   {
@@ -4065,6 +4403,7 @@
     "gap": -0.6,
     "games": 11,
     "possessions": 768,
+    "pace": 69.8,
     "torvik_rank": 301
   },
   {
@@ -4077,6 +4416,7 @@
     "gap": 1.7,
     "games": 12,
     "possessions": 780,
+    "pace": 65.0,
     "torvik_rank": 350
   },
   {
@@ -4089,6 +4429,7 @@
     "gap": 0.5,
     "games": 13,
     "possessions": 901,
+    "pace": 69.3,
     "torvik_rank": 332
   },
   {
@@ -4101,6 +4442,7 @@
     "gap": 1.7,
     "games": 10,
     "possessions": 670,
+    "pace": 67.0,
     "torvik_rank": 299
   },
   {
@@ -4113,6 +4455,7 @@
     "gap": 0.2,
     "games": 14,
     "possessions": 997,
+    "pace": 71.2,
     "torvik_rank": 341
   },
   {
@@ -4125,6 +4468,7 @@
     "gap": 0.1,
     "games": 15,
     "possessions": 1015,
+    "pace": 67.7,
     "torvik_rank": 348
   },
   {
@@ -4137,6 +4481,7 @@
     "gap": 0.7,
     "games": 11,
     "possessions": 712,
+    "pace": 64.7,
     "torvik_rank": 318
   },
   {
@@ -4149,6 +4494,7 @@
     "gap": -0.5,
     "games": 11,
     "possessions": 707,
+    "pace": 64.3,
     "torvik_rank": 305
   },
   {
@@ -4161,6 +4507,7 @@
     "gap": 3.0,
     "games": 12,
     "possessions": 793,
+    "pace": 66.1,
     "torvik_rank": 284
   },
   {
@@ -4173,6 +4520,7 @@
     "gap": 0.7,
     "games": 13,
     "possessions": 865,
+    "pace": 66.5,
     "torvik_rank": 344
   },
   {
@@ -4185,6 +4533,7 @@
     "gap": 0.7,
     "games": 11,
     "possessions": 704,
+    "pace": 64.0,
     "torvik_rank": 355
   },
   {
@@ -4197,6 +4546,7 @@
     "gap": 1.0,
     "games": 12,
     "possessions": 759,
+    "pace": 63.2,
     "torvik_rank": 349
   },
   {
@@ -4209,6 +4559,7 @@
     "gap": 0.0,
     "games": 12,
     "possessions": 798,
+    "pace": 66.5,
     "torvik_rank": 358
   },
   {
@@ -4221,6 +4572,7 @@
     "gap": 1.5,
     "games": 11,
     "possessions": 734,
+    "pace": 66.7,
     "torvik_rank": 356
   },
   {
@@ -4233,6 +4585,7 @@
     "gap": 1.6,
     "games": 12,
     "possessions": 842,
+    "pace": 70.2,
     "torvik_rank": 357
   },
   {
@@ -4245,6 +4598,7 @@
     "gap": -0.2,
     "games": 12,
     "possessions": 756,
+    "pace": 63.0,
     "torvik_rank": 354
   },
   {
@@ -4257,6 +4611,7 @@
     "gap": -0.2,
     "games": 11,
     "possessions": 740,
+    "pace": 67.3,
     "torvik_rank": 317
   },
   {
@@ -4269,6 +4624,7 @@
     "gap": 1.5,
     "games": 10,
     "possessions": 679,
+    "pace": 67.9,
     "torvik_rank": 321
   },
   {
@@ -4281,6 +4637,7 @@
     "gap": 0.5,
     "games": 12,
     "possessions": 750,
+    "pace": 62.5,
     "torvik_rank": 352
   },
   {
@@ -4293,6 +4650,7 @@
     "gap": 3.3,
     "games": 12,
     "possessions": 839,
+    "pace": 69.9,
     "torvik_rank": 361
   },
   {
@@ -4305,6 +4663,7 @@
     "gap": 0.4,
     "games": 12,
     "possessions": 796,
+    "pace": 66.3,
     "torvik_rank": 360
   },
   {
@@ -4317,6 +4676,7 @@
     "gap": 1.8,
     "games": 10,
     "possessions": 695,
+    "pace": 69.5,
     "torvik_rank": 326
   },
   {
@@ -4329,6 +4689,7 @@
     "gap": 0.7,
     "games": 15,
     "possessions": 938,
+    "pace": 62.5,
     "torvik_rank": 365
   },
   {
@@ -4341,6 +4702,7 @@
     "gap": 1.6,
     "games": 13,
     "possessions": 864,
+    "pace": 66.5,
     "torvik_rank": 359
   },
   {
@@ -4353,6 +4715,7 @@
     "gap": 0.1,
     "games": 13,
     "possessions": 943,
+    "pace": 72.5,
     "torvik_rank": 362
   },
   {
@@ -4365,6 +4728,7 @@
     "gap": 1.5,
     "games": 12,
     "possessions": 847,
+    "pace": 70.6,
     "torvik_rank": 363
   },
   {
@@ -4377,6 +4741,7 @@
     "gap": 1.4,
     "games": 12,
     "possessions": 864,
+    "pace": 72.0,
     "torvik_rank": 364
   }
 ]

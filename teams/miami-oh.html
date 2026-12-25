@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Evan Ipsaro</td><td>+8.5</td><td>551</td></tr>
-<tr><td class="name">Antwone Woolfolk</td><td>+7.7</td><td>455</td></tr>
-<tr><td class="name">Justin Kirby</td><td>+4.4</td><td>502</td></tr>
-<tr><td class="name">Alan Horton</td><td>+2.3</td><td>72</td></tr>
-<tr><td class="name">Rich Rolf</td><td>+1.9</td><td>16</td></tr>
-<tr><td class="name">Tyler Robbins</td><td>+0.5</td><td>116</td></tr>
-<tr><td class="name">Luke Skaljac</td><td>+0.3</td><td>513</td></tr>
-<tr><td class="name">Jackson Kotecki</td><td>+0.1</td><td>6</td></tr>
-<tr><td class="name">Stevie Elam</td><td>-0.2</td><td>478</td></tr>
-<tr><td class="name">Anthony Fresh</td><td>-1.1</td><td>3</td></tr>
-<tr><td class="name">Almar Atlason</td><td>-1.6</td><td>520</td></tr>
-<tr><td class="name">Kyle Waltz</td><td>-2.4</td><td>370</td></tr>
-<tr><td class="name">Leshawn Stowers</td><td>-3.7</td><td>39</td></tr>
-<tr><td class="name">Preston Copeland</td><td>-6.6</td><td>82</td></tr>
+<tr data-jersey="2" data-name="Evan Ipsaro" data-value="8.5" data-poss="551"><td>2</td><td class="name">Evan Ipsaro</td><td>+8.5</td><td>551</td></tr>
+<tr data-jersey="13" data-name="Antwone Woolfolk" data-value="7.7" data-poss="455"><td>13</td><td class="name">Antwone Woolfolk</td><td>+7.7</td><td>455</td></tr>
+<tr data-jersey="6" data-name="Justin Kirby" data-value="4.4" data-poss="502"><td>6</td><td class="name">Justin Kirby</td><td>+4.4</td><td>502</td></tr>
+<tr data-jersey="00" data-name="Alan Horton" data-value="2.3" data-poss="72"><td>00</td><td class="name">Alan Horton</td><td>+2.3</td><td>72</td></tr>
+<tr data-jersey="9" data-name="Rich Rolf" data-value="1.9" data-poss="16"><td>9</td><td class="name">Rich Rolf</td><td>+1.9</td><td>16</td></tr>
+<tr data-jersey="20" data-name="Tyler Robbins" data-value="0.5" data-poss="116"><td>20</td><td class="name">Tyler Robbins</td><td>+0.5</td><td>116</td></tr>
+<tr data-jersey="3" data-name="Luke Skaljac" data-value="0.3" data-poss="513"><td>3</td><td class="name">Luke Skaljac</td><td>+0.3</td><td>513</td></tr>
+<tr data-jersey="24" data-name="Jackson Kotecki" data-value="0.1" data-poss="6"><td>24</td><td class="name">Jackson Kotecki</td><td>+0.1</td><td>6</td></tr>
+<tr data-jersey="8" data-name="Stevie Elam" data-value="-0.2" data-poss="478"><td>8</td><td class="name">Stevie Elam</td><td>-0.2</td><td>478</td></tr>
+<tr data-jersey="1" data-name="Anthony Fresh" data-value="-1.1" data-poss="3"><td>1</td><td class="name">Anthony Fresh</td><td>-1.1</td><td>3</td></tr>
+<tr data-jersey="11" data-name="Almar Atlason" data-value="-1.6" data-poss="520"><td>11</td><td class="name">Almar Atlason</td><td>-1.6</td><td>520</td></tr>
+<tr data-jersey="25" data-name="Kyle Waltz" data-value="-2.4" data-poss="370"><td>25</td><td class="name">Kyle Waltz</td><td>-2.4</td><td>370</td></tr>
+<tr data-jersey="21" data-name="Leshawn Stowers" data-value="-3.7" data-poss="39"><td>21</td><td class="name">Leshawn Stowers</td><td>-3.7</td><td>39</td></tr>
+<tr data-jersey="5" data-name="Preston Copeland" data-value="-6.6" data-poss="82"><td>5</td><td class="name">Preston Copeland</td><td>-6.6</td><td>82</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,10 +110,6 @@
 <p class="lineup">Luke Skaljac, Antwone Woolfolk, Evan Ipsaro, Almar Atlason, Stevie Elam<br><span class="meta">33 possessions &middot; net +24.0 per 100</span></p>
 <p class="lineup">Luke Skaljac, Antwone Woolfolk, Almar Atlason, Stevie Elam, Justin Kirby<br><span class="meta">26 possessions &middot; net +7.6 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Luke Skaljac, Almar Atlason, Stevie Elam, Tyler Robbins, Kyle Waltz<br><span class="meta">33 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Luke Skaljac, Antwone Woolfolk, Almar Atlason, Stevie Elam, Justin Kirby<br><span class="meta">26 possessions &middot; net +7.6 per 100</span></p>
-<p class="lineup">Luke Skaljac, Antwone Woolfolk, Evan Ipsaro, Almar Atlason, Stevie Elam<br><span class="meta">33 possessions &middot; net +24.0 per 100</span></p>
-<p class="lineup">Antwone Woolfolk, Evan Ipsaro, Almar Atlason, Stevie Elam, Justin Kirby<br><span class="meta">39 possessions &middot; net +25.7 per 100</span></p>
-<p class="lineup">Luke Skaljac, Antwone Woolfolk, Evan Ipsaro, Almar Atlason, Justin Kirby<br><span class="meta">146 possessions &middot; net +43.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

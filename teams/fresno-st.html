@@ -35,36 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Baye Fall</td><td>+4.1</td><td>259</td></tr>
-<tr><td class="name">KJ Perry</td><td>+2.6</td><td>128</td></tr>
-<tr><td class="name">Bradey Henige</td><td>+2.5</td><td>450</td></tr>
-<tr><td class="name">Brian Amuneke</td><td>+2.0</td><td>594</td></tr>
-<tr><td class="name">Prophet Johnson</td><td>+0.8</td><td>85</td></tr>
-<tr><td class="name">Marko Vuckovic</td><td>+0.2</td><td>121</td></tr>
-<tr><td class="name">Quentin Rhymes</td><td>-0.2</td><td>47</td></tr>
-<tr><td class="name">Dragos Lungu</td><td>-0.6</td><td>590</td></tr>
-<tr><td class="name">Anthony Granger</td><td>-2.2</td><td>30</td></tr>
-<tr><td class="name">Yeshua Kesse-Beda</td><td>-2.6</td><td>23</td></tr>
-<tr><td class="name">Rylan Parsley</td><td>-3.2</td><td>197</td></tr>
-<tr><td class="name">Roger Fabrega Urpina</td><td>-3.7</td><td>612</td></tr>
-<tr><td class="name">Ross Candelino</td><td>-4.2</td><td>691</td></tr>
+<tr data-jersey="35" data-name="Baye Fall" data-value="4.1" data-poss="259"><td>35</td><td class="name">Baye Fall</td><td>+4.1</td><td>259</td></tr>
+<tr data-jersey="7" data-name="KJ Perry" data-value="2.6" data-poss="128"><td>7</td><td class="name">KJ Perry</td><td>+2.6</td><td>128</td></tr>
+<tr data-jersey="42" data-name="Bradey Henige" data-value="2.5" data-poss="450"><td>42</td><td class="name">Bradey Henige</td><td>+2.5</td><td>450</td></tr>
+<tr data-jersey="1" data-name="Brian Amuneke" data-value="2.0" data-poss="594"><td>1</td><td class="name">Brian Amuneke</td><td>+2.0</td><td>594</td></tr>
+<tr data-jersey="" data-name="Prophet Johnson" data-value="0.8" data-poss="85"><td></td><td class="name">Prophet Johnson</td><td>+0.8</td><td>85</td></tr>
+<tr data-jersey="11" data-name="Marko Vuckovic" data-value="0.2" data-poss="121"><td>11</td><td class="name">Marko Vuckovic</td><td>+0.2</td><td>121</td></tr>
+<tr data-jersey="5" data-name="Quentin Rhymes" data-value="-0.2" data-poss="47"><td>5</td><td class="name">Quentin Rhymes</td><td>-0.2</td><td>47</td></tr>
+<tr data-jersey="77" data-name="Dragos Lungu" data-value="-0.6" data-poss="590"><td>77</td><td class="name">Dragos Lungu</td><td>-0.6</td><td>590</td></tr>
+<tr data-jersey="8" data-name="Anthony Granger" data-value="-2.2" data-poss="30"><td>8</td><td class="name">Anthony Granger</td><td>-2.2</td><td>30</td></tr>
+<tr data-jersey="4" data-name="Yeshua Kesse-Beda" data-value="-2.6" data-poss="23"><td>4</td><td class="name">Yeshua Kesse-Beda</td><td>-2.6</td><td>23</td></tr>
+<tr data-jersey="0" data-name="Rylan Parsley" data-value="-3.2" data-poss="197"><td>0</td><td class="name">Rylan Parsley</td><td>-3.2</td><td>197</td></tr>
+<tr data-jersey="10" data-name="Roger Fabrega Urpina" data-value="-3.7" data-poss="612"><td>10</td><td class="name">Roger Fabrega Urpina</td><td>-3.7</td><td>612</td></tr>
+<tr data-jersey="30" data-name="Ross Candelino" data-value="-4.2" data-poss="691"><td>30</td><td class="name">Ross Candelino</td><td>-4.2</td><td>691</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Ross Candelino, Brian Amuneke, Bradey Henige, Rylan Parsley, Roger Fabrega Urpina<br><span class="meta">38 possessions &middot; net +15.6 per 100</span></p>
 <p class="lineup">Ross Candelino, Dragos Lungu, Brian Amuneke, Bradey Henige, Roger Fabrega Urpina<br><span class="meta">236 possessions &middot; net +2.1 per 100</span></p>
-<p class="lineup">Baye Fall, Ross Candelino, Dragos Lungu, Brian Amuneke, Roger Fabrega Urpina<br><span class="meta">56 possessions &middot; net -30.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Baye Fall, Ross Candelino, Dragos Lungu, Brian Amuneke, Roger Fabrega Urpina<br><span class="meta">56 possessions &middot; net -30.3 per 100</span></p>
-<p class="lineup">Ross Candelino, Dragos Lungu, Brian Amuneke, Bradey Henige, Roger Fabrega Urpina<br><span class="meta">236 possessions &middot; net +2.1 per 100</span></p>
-<p class="lineup">Ross Candelino, Brian Amuneke, Bradey Henige, Rylan Parsley, Roger Fabrega Urpina<br><span class="meta">38 possessions &middot; net +15.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -72,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

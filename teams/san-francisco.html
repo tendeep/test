@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Ismaila Diagne</td><td>+9.6</td><td>529</td></tr>
-<tr><td class="name">Yoav Vitlem</td><td>+6.0</td><td>661</td></tr>
-<tr><td class="name">Ndewedo Newbury</td><td>+3.8</td><td>432</td></tr>
-<tr><td class="name">Dylan Bordon</td><td>+0.7</td><td>749</td></tr>
-<tr><td class="name">Ben Oosterbaan</td><td>-0.2</td><td>331</td></tr>
-<tr><td class="name">Adam Tyson</td><td>-1.9</td><td>15</td></tr>
-<tr><td class="name">Andrew Hilman</td><td>-2.4</td><td>561</td></tr>
-<tr><td class="name">Dashel Wiley</td><td>-2.5</td><td>5</td></tr>
-<tr><td class="name">Wisdom Fode</td><td>-2.5</td><td>5</td></tr>
-<tr><td class="name">Jaylen Hunter-Coleman</td><td>-3.3</td><td>228</td></tr>
-<tr><td class="name">Ziga Daneu</td><td>-3.7</td><td>52</td></tr>
-<tr><td class="name">Abdul Bashir</td><td>-4.8</td><td>72</td></tr>
-<tr><td class="name">Aidan Braccia</td><td>-5.3</td><td>207</td></tr>
-<tr><td class="name">Gustav Knudsen</td><td>-5.6</td><td>516</td></tr>
-<tr><td class="name">Jaroslavs Pihtovs</td><td>-7.3</td><td>155</td></tr>
+<tr data-jersey="44" data-name="Ismaila Diagne" data-value="9.6" data-poss="529"><td>44</td><td class="name">Ismaila Diagne</td><td>+9.6</td><td>529</td></tr>
+<tr data-jersey="7" data-name="Yoav Vitlem" data-value="6.0" data-poss="661"><td>7</td><td class="name">Yoav Vitlem</td><td>+6.0</td><td>661</td></tr>
+<tr data-jersey="27" data-name="Ndewedo Newbury" data-value="3.8" data-poss="432"><td>27</td><td class="name">Ndewedo Newbury</td><td>+3.8</td><td>432</td></tr>
+<tr data-jersey="16" data-name="Dylan Bordon" data-value="0.7" data-poss="749"><td>16</td><td class="name">Dylan Bordon</td><td>+0.7</td><td>749</td></tr>
+<tr data-jersey="12" data-name="Ben Oosterbaan" data-value="-0.2" data-poss="331"><td>12</td><td class="name">Ben Oosterbaan</td><td>-0.2</td><td>331</td></tr>
+<tr data-jersey="0" data-name="Adam Tyson" data-value="-1.9" data-poss="15"><td>0</td><td class="name">Adam Tyson</td><td>-1.9</td><td>15</td></tr>
+<tr data-jersey="99" data-name="Andrew Hilman" data-value="-2.4" data-poss="561"><td>99</td><td class="name">Andrew Hilman</td><td>-2.4</td><td>561</td></tr>
+<tr data-jersey="13" data-name="Dashel Wiley" data-value="-2.5" data-poss="5"><td>13</td><td class="name">Dashel Wiley</td><td>-2.5</td><td>5</td></tr>
+<tr data-jersey="1" data-name="Wisdom Fode" data-value="-2.5" data-poss="5"><td>1</td><td class="name">Wisdom Fode</td><td>-2.5</td><td>5</td></tr>
+<tr data-jersey="23" data-name="Jaylen Hunter-Coleman" data-value="-3.3" data-poss="228"><td>23</td><td class="name">Jaylen Hunter-Coleman</td><td>-3.3</td><td>228</td></tr>
+<tr data-jersey="41" data-name="Ziga Daneu" data-value="-3.7" data-poss="52"><td>41</td><td class="name">Ziga Daneu</td><td>-3.7</td><td>52</td></tr>
+<tr data-jersey="5" data-name="Abdul Bashir" data-value="-4.8" data-poss="72"><td>5</td><td class="name">Abdul Bashir</td><td>-4.8</td><td>72</td></tr>
+<tr data-jersey="2" data-name="Aidan Braccia" data-value="-5.3" data-poss="207"><td>2</td><td class="name">Aidan Braccia</td><td>-5.3</td><td>207</td></tr>
+<tr data-jersey="8" data-name="Gustav Knudsen" data-value="-5.6" data-poss="516"><td>8</td><td class="name">Gustav Knudsen</td><td>-5.6</td><td>516</td></tr>
+<tr data-jersey="21" data-name="Jaroslavs Pihtovs" data-value="-7.3" data-poss="155"><td>21</td><td class="name">Jaroslavs Pihtovs</td><td>-7.3</td><td>155</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Ndewedo Newbury, Ben Oosterbaan, Yoav Vitlem, Gustav Knudsen, Dylan Bordon<br><span class="meta">42 possessions &middot; net +50.1 per 100</span></p>
 <p class="lineup">Ndewedo Newbury, Ismaila Diagne, Yoav Vitlem, Dylan Bordon, Andrew Hilman<br><span class="meta">112 possessions &middot; net +30.3 per 100</span></p>
 <p class="lineup">Ben Oosterbaan, Ismaila Diagne, Yoav Vitlem, Gustav Knudsen, Dylan Bordon<br><span class="meta">94 possessions &middot; net +4.3 per 100</span></p>
-<p class="lineup">Ismaila Diagne, Yoav Vitlem, Gustav Knudsen, Dylan Bordon, Andrew Hilman<br><span class="meta">54 possessions &middot; net -5.6 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Ismaila Diagne, Yoav Vitlem, Gustav Knudsen, Dylan Bordon, Andrew Hilman<br><span class="meta">54 possessions &middot; net -5.6 per 100</span></p>
-<p class="lineup">Ben Oosterbaan, Ismaila Diagne, Yoav Vitlem, Gustav Knudsen, Dylan Bordon<br><span class="meta">94 possessions &middot; net +4.3 per 100</span></p>
-<p class="lineup">Ndewedo Newbury, Ismaila Diagne, Yoav Vitlem, Dylan Bordon, Andrew Hilman<br><span class="meta">112 possessions &middot; net +30.3 per 100</span></p>
-<p class="lineup">Ndewedo Newbury, Ben Oosterbaan, Yoav Vitlem, Gustav Knudsen, Dylan Bordon<br><span class="meta">42 possessions &middot; net +50.1 per 100</span></p>
-<p class="lineup">Ndewedo Newbury, Yoav Vitlem, Dylan Bordon, Jaylen Hunter-Coleman, Andrew Hilman<br><span class="meta">26 possessions &middot; net +80.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

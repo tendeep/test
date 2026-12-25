@@ -35,32 +35,76 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Nojus Indrusaitis</td><td>+10.0</td><td>602</td></tr>
-<tr><td class="name">Michael Cooper</td><td>+9.4</td><td>600</td></tr>
-<tr><td class="name">Jordan Ross</td><td>+6.9</td><td>558</td></tr>
-<tr><td class="name">Lee Dort</td><td>+3.3</td><td>237</td></tr>
-<tr><td class="name">Jake Wilkins</td><td>+2.9</td><td>528</td></tr>
-<tr><td class="name">Dhiaukuei Manyiel Dut</td><td>+2.9</td><td>53</td></tr>
-<tr><td class="name">Luke Butler</td><td>+1.0</td><td>4</td></tr>
-<tr><td class="name">Dominykas Daubaris</td><td>+0.9</td><td>278</td></tr>
-<tr><td class="name">BJ Fisher</td><td>+0.9</td><td>5</td></tr>
-<tr><td class="name">Gabriel Sularski</td><td>+0.2</td><td>12</td></tr>
-<tr><td class="name">Sammie Yeanay</td><td>+0.1</td><td>473</td></tr>
-<tr><td class="name">Nicolas Mitrovic</td><td>-0.1</td><td>2</td></tr>
-<tr><td class="name">Jorell Clark</td><td>-0.8</td><td>7</td></tr>
-<tr><td class="name">Amier Ali</td><td>-1.4</td><td>48</td></tr>
-<tr><td class="name">Jovani Ruff</td><td>-1.5</td><td>278</td></tr>
-<tr><td class="name">Dionycius Bakare</td><td>-1.9</td><td>5</td></tr>
-<tr><td class="name">Mantas Kocanas</td><td>-2.5</td><td>173</td></tr>
-<tr><td class="name">Semetri Carr</td><td>-4.3</td><td>447</td></tr>
+<tr data-jersey="25" data-name="Nojus Indrusaitis" data-value="10.0" data-poss="602"><td>25</td><td class="name">Nojus Indrusaitis</td><td>+10.0</td><td>602</td></tr>
+<tr data-jersey="55" data-name="Michael Cooper" data-value="9.4" data-poss="600"><td>55</td><td class="name">Michael Cooper</td><td>+9.4</td><td>600</td></tr>
+<tr data-jersey="2" data-name="Jordan Ross" data-value="6.9" data-poss="558"><td>2</td><td class="name">Jordan Ross</td><td>+6.9</td><td>558</td></tr>
+<tr data-jersey="34" data-name="Lee Dort" data-value="3.3" data-poss="237"><td>34</td><td class="name">Lee Dort</td><td>+3.3</td><td>237</td></tr>
+<tr data-jersey="21" data-name="Jake Wilkins" data-value="2.9" data-poss="528"><td>21</td><td class="name">Jake Wilkins</td><td>+2.9</td><td>528</td></tr>
+<tr data-jersey="12" data-name="Dhiaukuei Manyiel Dut" data-value="2.9" data-poss="53"><td>12</td><td class="name">Dhiaukuei Manyiel Dut</td><td>+2.9</td><td>53</td></tr>
+<tr data-jersey="15" data-name="Luke Butler" data-value="1.0" data-poss="4"><td>15</td><td class="name">Luke Butler</td><td>+1.0</td><td>4</td></tr>
+<tr data-jersey="8" data-name="Dominykas Daubaris" data-value="0.9" data-poss="278"><td>8</td><td class="name">Dominykas Daubaris</td><td>+0.9</td><td>278</td></tr>
+<tr data-jersey="26" data-name="BJ Fisher" data-value="0.9" data-poss="5"><td>26</td><td class="name">BJ Fisher</td><td>+0.9</td><td>5</td></tr>
+<tr data-jersey="77" data-name="Gabriel Sularski" data-value="0.2" data-poss="12"><td>77</td><td class="name">Gabriel Sularski</td><td>+0.2</td><td>12</td></tr>
+<tr data-jersey="23" data-name="Sammie Yeanay" data-value="0.1" data-poss="473"><td>23</td><td class="name">Sammie Yeanay</td><td>+0.1</td><td>473</td></tr>
+<tr data-jersey="10" data-name="Nicolas Mitrovic" data-value="-0.1" data-poss="2"><td>10</td><td class="name">Nicolas Mitrovic</td><td>-0.1</td><td>2</td></tr>
+<tr data-jersey="6" data-name="Jorell Clark" data-value="-0.8" data-poss="7"><td>6</td><td class="name">Jorell Clark</td><td>-0.8</td><td>7</td></tr>
+<tr data-jersey="14" data-name="Amier Ali" data-value="-1.4" data-poss="48"><td>14</td><td class="name">Amier Ali</td><td>-1.4</td><td>48</td></tr>
+<tr data-jersey="1" data-name="Jovani Ruff" data-value="-1.5" data-poss="278"><td>1</td><td class="name">Jovani Ruff</td><td>-1.5</td><td>278</td></tr>
+<tr data-jersey="19" data-name="Dionycius Bakare" data-value="-1.9" data-poss="5"><td>19</td><td class="name">Dionycius Bakare</td><td>-1.9</td><td>5</td></tr>
+<tr data-jersey="17" data-name="Mantas Kocanas" data-value="-2.5" data-poss="173"><td>17</td><td class="name">Mantas Kocanas</td><td>-2.5</td><td>173</td></tr>
+<tr data-jersey="3" data-name="Semetri Carr" data-value="-4.3" data-poss="447"><td>3</td><td class="name">Semetri Carr</td><td>-4.3</td><td>447</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -71,9 +115,6 @@
 <p class="lineup">Lee Dort, Jordan Ross, Sammie Yeanay, Nojus Indrusaitis, Jake Wilkins<br><span class="meta">74 possessions &middot; net +13.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jovani Ruff, Sammie Yeanay, Semetri Carr, Michael Cooper, Dominykas Daubaris<br><span class="meta">26 possessions &middot; net -49.9 per 100</span></p>
 <p class="lineup">Nojus Indrusaitis, Jake Wilkins, Semetri Carr, Michael Cooper, Dominykas Daubaris<br><span class="meta">25 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Lee Dort, Jordan Ross, Sammie Yeanay, Nojus Indrusaitis, Jake Wilkins<br><span class="meta">74 possessions &middot; net +13.5 per 100</span></p>
-<p class="lineup">Jordan Ross, Sammie Yeanay, Nojus Indrusaitis, Jake Wilkins, Mantas Kocanas<br><span class="meta">55 possessions &middot; net +29.2 per 100</span></p>
-<p class="lineup">Jordan Ross, Sammie Yeanay, Nojus Indrusaitis, Jake Wilkins, Michael Cooper<br><span class="meta">36 possessions &middot; net +33.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -81,7 +122,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

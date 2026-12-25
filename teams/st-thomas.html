@@ -35,40 +35,80 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Brogan Madson</td><td>+6.4</td><td>414</td></tr>
-<tr><td class="name">Austin Herro</td><td>+5.9</td><td>460</td></tr>
-<tr><td class="name">Tim Franks</td><td>+4.5</td><td>555</td></tr>
-<tr><td class="name">Caden Wilkins</td><td>+3.6</td><td>418</td></tr>
-<tr><td class="name">Jonovan Wilkinson</td><td>+2.5</td><td>304</td></tr>
-<tr><td class="name">Hayden Tibbits</td><td>+2.1</td><td>789</td></tr>
-<tr><td class="name">Jeremy Lorenz</td><td>+0.7</td><td>656</td></tr>
-<tr><td class="name">Adam Tauer</td><td>+0.5</td><td>17</td></tr>
-<tr><td class="name">Luka Momcilovic</td><td>+0.5</td><td>17</td></tr>
-<tr><td class="name">Tommy Humphries Jr.</td><td>-0.2</td><td>5</td></tr>
-<tr><td class="name">JoJo Mitchell III</td><td>-0.9</td><td>151</td></tr>
-<tr><td class="name">Kyle Counts</td><td>-1.0</td><td>52</td></tr>
-<tr><td class="name">Carter Bjerke</td><td>-2.2</td><td>655</td></tr>
-<tr><td class="name">Julius Wade</td><td>-4.0</td><td>83</td></tr>
-<tr><td class="name">Kendall Blue</td><td>-10.5</td><td>352</td></tr>
+<tr data-jersey="0" data-name="Brogan Madson" data-value="6.4" data-poss="414"><td>0</td><td class="name">Brogan Madson</td><td>+6.4</td><td>414</td></tr>
+<tr data-jersey="2" data-name="Austin Herro" data-value="5.9" data-poss="460"><td>2</td><td class="name">Austin Herro</td><td>+5.9</td><td>460</td></tr>
+<tr data-jersey="5" data-name="Tim Franks" data-value="4.5" data-poss="555"><td>5</td><td class="name">Tim Franks</td><td>+4.5</td><td>555</td></tr>
+<tr data-jersey="21" data-name="Caden Wilkins" data-value="3.6" data-poss="418"><td>21</td><td class="name">Caden Wilkins</td><td>+3.6</td><td>418</td></tr>
+<tr data-jersey="22" data-name="Jonovan Wilkinson" data-value="2.5" data-poss="304"><td>22</td><td class="name">Jonovan Wilkinson</td><td>+2.5</td><td>304</td></tr>
+<tr data-jersey="1" data-name="Hayden Tibbits" data-value="2.1" data-poss="789"><td>1</td><td class="name">Hayden Tibbits</td><td>+2.1</td><td>789</td></tr>
+<tr data-jersey="33" data-name="Jeremy Lorenz" data-value="0.7" data-poss="656"><td>33</td><td class="name">Jeremy Lorenz</td><td>+0.7</td><td>656</td></tr>
+<tr data-jersey="15" data-name="Adam Tauer" data-value="0.5" data-poss="17"><td>15</td><td class="name">Adam Tauer</td><td>+0.5</td><td>17</td></tr>
+<tr data-jersey="13" data-name="Luka Momcilovic" data-value="0.5" data-poss="17"><td>13</td><td class="name">Luka Momcilovic</td><td>+0.5</td><td>17</td></tr>
+<tr data-jersey="10" data-name="Tommy Humphries Jr." data-value="-0.2" data-poss="5"><td>10</td><td class="name">Tommy Humphries Jr.</td><td>-0.2</td><td>5</td></tr>
+<tr data-jersey="3" data-name="JoJo Mitchell III" data-value="-0.9" data-poss="151"><td>3</td><td class="name">JoJo Mitchell III</td><td>-0.9</td><td>151</td></tr>
+<tr data-jersey="24" data-name="Kyle Counts" data-value="-1.0" data-poss="52"><td>24</td><td class="name">Kyle Counts</td><td>-1.0</td><td>52</td></tr>
+<tr data-jersey="32" data-name="Carter Bjerke" data-value="-2.2" data-poss="655"><td>32</td><td class="name">Carter Bjerke</td><td>-2.2</td><td>655</td></tr>
+<tr data-jersey="11" data-name="Julius Wade" data-value="-4.0" data-poss="83"><td>11</td><td class="name">Julius Wade</td><td>-4.0</td><td>83</td></tr>
+<tr data-jersey="4" data-name="Kendall Blue" data-value="-10.5" data-poss="352"><td>4</td><td class="name">Kendall Blue</td><td>-10.5</td><td>352</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Carter Bjerke, Jeremy Lorenz, Hayden Tibbits, Tim Franks, Jonovan Wilkinson<br><span class="meta">62 possessions &middot; net +37.2 per 100</span></p>
 <p class="lineup">Austin Herro, Carter Bjerke, Jeremy Lorenz, Hayden Tibbits, Tim Franks<br><span class="meta">141 possessions &middot; net +9.2 per 100</span></p>
 <p class="lineup">Kendall Blue, Carter Bjerke, Hayden Tibbits, Caden Wilkins, Brogan Madson<br><span class="meta">49 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Kendall Blue, Jeremy Lorenz, Hayden Tibbits, Caden Wilkins, Brogan Madson<br><span class="meta">28 possessions &middot; net -10.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Kendall Blue, Jeremy Lorenz, Hayden Tibbits, Caden Wilkins, Brogan Madson<br><span class="meta">28 possessions &middot; net -10.7 per 100</span></p>
-<p class="lineup">Kendall Blue, Carter Bjerke, Hayden Tibbits, Caden Wilkins, Brogan Madson<br><span class="meta">49 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Austin Herro, Carter Bjerke, Jeremy Lorenz, Hayden Tibbits, Tim Franks<br><span class="meta">141 possessions &middot; net +9.2 per 100</span></p>
-<p class="lineup">Carter Bjerke, Jeremy Lorenz, Hayden Tibbits, Tim Franks, Jonovan Wilkinson<br><span class="meta">62 possessions &middot; net +37.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,26 +35,70 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">DJ Hudson</td><td>+5.1</td><td>245</td></tr>
-<tr><td class="name">Benny Gealer</td><td>+4.6</td><td>558</td></tr>
-<tr><td class="name">Nano Barrantes</td><td>+3.5</td><td>73</td></tr>
-<tr><td class="name">Rashund Washington Jr.</td><td>+1.9</td><td>575</td></tr>
-<tr><td class="name">Mekhi Lowery</td><td>+1.5</td><td>567</td></tr>
-<tr><td class="name">Jayce Nathaniel</td><td>+1.4</td><td>426</td></tr>
-<tr><td class="name">Gabe Cupps</td><td>-0.6</td><td>459</td></tr>
-<tr><td class="name">Lucas Scroggins</td><td>-1.0</td><td>305</td></tr>
-<tr><td class="name">Dikembe Shaw</td><td>-1.4</td><td>85</td></tr>
-<tr><td class="name">Ahmad Henderson II</td><td>-3.7</td><td>415</td></tr>
-<tr><td class="name">Mario Wooden Jr.</td><td>-3.7</td><td>12</td></tr>
-<tr><td class="name">Elijah Garrett</td><td>-5.8</td><td>104</td></tr>
+<tr data-jersey="6" data-name="DJ Hudson" data-value="5.1" data-poss="245"><td>6</td><td class="name">DJ Hudson</td><td>+5.1</td><td>245</td></tr>
+<tr data-jersey="55" data-name="Benny Gealer" data-value="4.6" data-poss="558"><td>55</td><td class="name">Benny Gealer</td><td>+4.6</td><td>558</td></tr>
+<tr data-jersey="4" data-name="Nano Barrantes" data-value="3.5" data-poss="73"><td>4</td><td class="name">Nano Barrantes</td><td>+3.5</td><td>73</td></tr>
+<tr data-jersey="5" data-name="Rashund Washington Jr." data-value="1.9" data-poss="575"><td>5</td><td class="name">Rashund Washington Jr.</td><td>+1.9</td><td>575</td></tr>
+<tr data-jersey="22" data-name="Mekhi Lowery" data-value="1.5" data-poss="567"><td>22</td><td class="name">Mekhi Lowery</td><td>+1.5</td><td>567</td></tr>
+<tr data-jersey="1" data-name="Jayce Nathaniel" data-value="1.4" data-poss="426"><td>1</td><td class="name">Jayce Nathaniel</td><td>+1.4</td><td>426</td></tr>
+<tr data-jersey="23" data-name="Gabe Cupps" data-value="-0.6" data-poss="459"><td>23</td><td class="name">Gabe Cupps</td><td>-0.6</td><td>459</td></tr>
+<tr data-jersey="10" data-name="Lucas Scroggins" data-value="-1.0" data-poss="305"><td>10</td><td class="name">Lucas Scroggins</td><td>-1.0</td><td>305</td></tr>
+<tr data-jersey="18" data-name="Dikembe Shaw" data-value="-1.4" data-poss="85"><td>18</td><td class="name">Dikembe Shaw</td><td>-1.4</td><td>85</td></tr>
+<tr data-jersey="0" data-name="Ahmad Henderson II" data-value="-3.7" data-poss="415"><td>0</td><td class="name">Ahmad Henderson II</td><td>-3.7</td><td>415</td></tr>
+<tr data-jersey="8" data-name="Mario Wooden Jr." data-value="-3.7" data-poss="12"><td>8</td><td class="name">Mario Wooden Jr.</td><td>-3.7</td><td>12</td></tr>
+<tr data-jersey="2" data-name="Elijah Garrett" data-value="-5.8" data-poss="104"><td>2</td><td class="name">Elijah Garrett</td><td>-5.8</td><td>104</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,8 +110,6 @@
 <p class="lineup">Benny Gealer, Jayce Nathaniel, Mekhi Lowery, Ahmad Henderson II, Rashund Washington Jr.<br><span class="meta">31 possessions &middot; net -25.9 per 100</span></p>
 <p class="lineup">Gabe Cupps, Jayce Nathaniel, Mekhi Lowery, Ahmad Henderson II, Rashund Washington Jr.<br><span class="meta">61 possessions &middot; net -14.8 per 100</span></p>
 <p class="lineup">Gabe Cupps, Benny Gealer, Mekhi Lowery, Rashund Washington Jr., DJ Hudson<br><span class="meta">65 possessions &middot; net -1.5 per 100</span></p>
-<p class="lineup">Gabe Cupps, Benny Gealer, Jayce Nathaniel, Mekhi Lowery, Rashund Washington Jr.<br><span class="meta">34 possessions &middot; net +5.9 per 100</span></p>
-<p class="lineup">Gabe Cupps, Benny Gealer, Mekhi Lowery, Lucas Scroggins, Rashund Washington Jr.<br><span class="meta">76 possessions &middot; net +17.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

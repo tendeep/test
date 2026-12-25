@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Mihailo Petrovic</td><td>+10.5</td><td>414</td></tr>
-<tr><td class="name">Terry Copeland Jr.</td><td>+9.1</td><td>372</td></tr>
-<tr><td class="name">Elijah Fisher</td><td>+8.8</td><td>594</td></tr>
-<tr><td class="name">Rodney Brown Jr.</td><td>+6.9</td><td>485</td></tr>
-<tr><td class="name">Trey Parker</td><td>+5.0</td><td>503</td></tr>
-<tr><td class="name">Ilay Dolinski</td><td>+2.5</td><td>114</td></tr>
-<tr><td class="name">Darien Moore Jr.</td><td>+2.3</td><td>68</td></tr>
-<tr><td class="name">Devin Williams</td><td>+1.8</td><td>417</td></tr>
-<tr><td class="name">Theo Airhienbuwa</td><td>+1.8</td><td>38</td></tr>
-<tr><td class="name">Roddie Anderson III</td><td>+1.5</td><td>617</td></tr>
-<tr><td class="name">Del Jones</td><td>+0.3</td><td>233</td></tr>
-<tr><td class="name">Abdulai Fanta Kabba</td><td>-0.2</td><td>28</td></tr>
-<tr><td class="name">Kareem Thomas</td><td>-1.7</td><td>215</td></tr>
-<tr><td class="name">Simeon Wilcher</td><td>-2.4</td><td>300</td></tr>
-<tr><td class="name">Mayar Wol</td><td>-3.8</td><td>245</td></tr>
+<tr data-jersey="17" data-name="Mihailo Petrovic" data-value="10.5" data-poss="414"><td>17</td><td class="name">Mihailo Petrovic</td><td>+10.5</td><td>414</td></tr>
+<tr data-jersey="9" data-name="Terry Copeland Jr." data-value="9.1" data-poss="372"><td>9</td><td class="name">Terry Copeland Jr.</td><td>+9.1</td><td>372</td></tr>
+<tr data-jersey="21" data-name="Elijah Fisher" data-value="8.8" data-poss="594"><td>21</td><td class="name">Elijah Fisher</td><td>+8.8</td><td>594</td></tr>
+<tr data-jersey="6" data-name="Rodney Brown Jr." data-value="6.9" data-poss="485"><td>6</td><td class="name">Rodney Brown Jr.</td><td>+6.9</td><td>485</td></tr>
+<tr data-jersey="1" data-name="Trey Parker" data-value="5.0" data-poss="503"><td>1</td><td class="name">Trey Parker</td><td>+5.0</td><td>503</td></tr>
+<tr data-jersey="26" data-name="Ilay Dolinski" data-value="2.5" data-poss="114"><td>26</td><td class="name">Ilay Dolinski</td><td>+2.5</td><td>114</td></tr>
+<tr data-jersey="7" data-name="Darien Moore Jr." data-value="2.3" data-poss="68"><td>7</td><td class="name">Darien Moore Jr.</td><td>+2.3</td><td>68</td></tr>
+<tr data-jersey="22" data-name="Devin Williams" data-value="1.8" data-poss="417"><td>22</td><td class="name">Devin Williams</td><td>+1.8</td><td>417</td></tr>
+<tr data-jersey="14" data-name="Theo Airhienbuwa" data-value="1.8" data-poss="38"><td>14</td><td class="name">Theo Airhienbuwa</td><td>+1.8</td><td>38</td></tr>
+<tr data-jersey="23" data-name="Roddie Anderson III" data-value="1.5" data-poss="617"><td>23</td><td class="name">Roddie Anderson III</td><td>+1.5</td><td>617</td></tr>
+<tr data-jersey="0" data-name="Del Jones" data-value="0.3" data-poss="233"><td>0</td><td class="name">Del Jones</td><td>+0.3</td><td>233</td></tr>
+<tr data-jersey="77" data-name="Abdulai Fanta Kabba" data-value="-0.2" data-poss="28"><td>77</td><td class="name">Abdulai Fanta Kabba</td><td>-0.2</td><td>28</td></tr>
+<tr data-jersey="2" data-name="Kareem Thomas" data-value="-1.7" data-poss="215"><td>2</td><td class="name">Kareem Thomas</td><td>-1.7</td><td>215</td></tr>
+<tr data-jersey="4" data-name="Simeon Wilcher" data-value="-2.4" data-poss="300"><td>4</td><td class="name">Simeon Wilcher</td><td>-2.4</td><td>300</td></tr>
+<tr data-jersey="15" data-name="Mayar Wol" data-value="-3.8" data-poss="245"><td>15</td><td class="name">Mayar Wol</td><td>-3.8</td><td>245</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,8 +113,6 @@
 <p class="lineup">Rodney Brown Jr., Elijah Fisher, Roddie Anderson III, Terry Copeland Jr., Mihailo Petrovic<br><span class="meta">26 possessions &middot; net -49.2 per 100</span></p>
 <p class="lineup">Devin Williams, Rodney Brown Jr., Elijah Fisher, Roddie Anderson III, Trey Parker<br><span class="meta">29 possessions &middot; net -17.5 per 100</span></p>
 <p class="lineup">Simeon Wilcher, Devin Williams, Elijah Fisher, Roddie Anderson III, Mihailo Petrovic<br><span class="meta">58 possessions &middot; net -15.6 per 100</span></p>
-<p class="lineup">Simeon Wilcher, Del Jones, Elijah Fisher, Roddie Anderson III, Terry Copeland Jr.<br><span class="meta">51 possessions &middot; net +5.9 per 100</span></p>
-<p class="lineup">Simeon Wilcher, Devin Williams, Elijah Fisher, Roddie Anderson III, Trey Parker<br><span class="meta">27 possessions &middot; net +14.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,41 +35,81 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Foday Sheriff</td><td>+10.9</td><td>404</td></tr>
-<tr><td class="name">Mike Price</td><td>+6.1</td><td>553</td></tr>
-<tr><td class="name">Kaleb Popotte</td><td>+1.7</td><td>220</td></tr>
-<tr><td class="name">Andre Stanton</td><td>-0.0</td><td>30</td></tr>
-<tr><td class="name">Jaylen Pazon</td><td>-0.4</td><td>119</td></tr>
-<tr><td class="name">Will Lovings-Watts</td><td>-0.5</td><td>566</td></tr>
-<tr><td class="name">Najee Graham</td><td>-1.7</td><td>67</td></tr>
-<tr><td class="name">Kameron Foman</td><td>-3.0</td><td>441</td></tr>
-<tr><td class="name">Lohan Stephane Djiya</td><td>-3.6</td><td>330</td></tr>
-<tr><td class="name">Malik Olafioye</td><td>-4.6</td><td>268</td></tr>
-<tr><td class="name">Lyonel Hodges Jr.</td><td>-5.4</td><td>59</td></tr>
-<tr><td class="name">Armari Carraway</td><td>-7.8</td><td>312</td></tr>
-<tr><td class="name">Davius Loury</td><td>-7.8</td><td>298</td></tr>
-<tr><td class="name">Ben Kalonji</td><td>-10.0</td><td>393</td></tr>
-<tr><td class="name">Bryan Akanmu</td><td>-10.4</td><td>175</td></tr>
-<tr><td class="name">Malek Robinson</td><td>-11.3</td><td>548</td></tr>
+<tr data-jersey="2" data-name="Foday Sheriff" data-value="10.9" data-poss="404"><td>2</td><td class="name">Foday Sheriff</td><td>+10.9</td><td>404</td></tr>
+<tr data-jersey="8" data-name="Mike Price" data-value="6.1" data-poss="553"><td>8</td><td class="name">Mike Price</td><td>+6.1</td><td>553</td></tr>
+<tr data-jersey="18" data-name="Kaleb Popotte" data-value="1.7" data-poss="220"><td>18</td><td class="name">Kaleb Popotte</td><td>+1.7</td><td>220</td></tr>
+<tr data-jersey="20" data-name="Andre Stanton" data-value="-0.0" data-poss="30"><td>20</td><td class="name">Andre Stanton</td><td>-0.0</td><td>30</td></tr>
+<tr data-jersey="7" data-name="Jaylen Pazon" data-value="-0.4" data-poss="119"><td>7</td><td class="name">Jaylen Pazon</td><td>-0.4</td><td>119</td></tr>
+<tr data-jersey="23" data-name="Will Lovings-Watts" data-value="-0.5" data-poss="566"><td>23</td><td class="name">Will Lovings-Watts</td><td>-0.5</td><td>566</td></tr>
+<tr data-jersey="4" data-name="Najee Graham" data-value="-1.7" data-poss="67"><td>4</td><td class="name">Najee Graham</td><td>-1.7</td><td>67</td></tr>
+<tr data-jersey="0" data-name="Kameron Foman" data-value="-3.0" data-poss="441"><td>0</td><td class="name">Kameron Foman</td><td>-3.0</td><td>441</td></tr>
+<tr data-jersey="15" data-name="Lohan Stephane Djiya" data-value="-3.6" data-poss="330"><td>15</td><td class="name">Lohan Stephane Djiya</td><td>-3.6</td><td>330</td></tr>
+<tr data-jersey="11" data-name="Malik Olafioye" data-value="-4.6" data-poss="268"><td>11</td><td class="name">Malik Olafioye</td><td>-4.6</td><td>268</td></tr>
+<tr data-jersey="25" data-name="Lyonel Hodges Jr." data-value="-5.4" data-poss="59"><td>25</td><td class="name">Lyonel Hodges Jr.</td><td>-5.4</td><td>59</td></tr>
+<tr data-jersey="3" data-name="Armari Carraway" data-value="-7.8" data-poss="312"><td>3</td><td class="name">Armari Carraway</td><td>-7.8</td><td>312</td></tr>
+<tr data-jersey="1" data-name="Davius Loury" data-value="-7.8" data-poss="298"><td>1</td><td class="name">Davius Loury</td><td>-7.8</td><td>298</td></tr>
+<tr data-jersey="10" data-name="Ben Kalonji" data-value="-10.0" data-poss="393"><td>10</td><td class="name">Ben Kalonji</td><td>-10.0</td><td>393</td></tr>
+<tr data-jersey="24" data-name="Bryan Akanmu" data-value="-10.4" data-poss="175"><td>24</td><td class="name">Bryan Akanmu</td><td>-10.4</td><td>175</td></tr>
+<tr data-jersey="9" data-name="Malek Robinson" data-value="-11.3" data-poss="548"><td>9</td><td class="name">Malek Robinson</td><td>-11.3</td><td>548</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Will Lovings-Watts, Mike Price, Kameron Foman, Malek Robinson, Foday Sheriff<br><span class="meta">27 possessions &middot; net +44.2 per 100</span></p>
 <p class="lineup">Will Lovings-Watts, Mike Price, Malek Robinson, Lohan Stephane Djiya, Foday Sheriff<br><span class="meta">35 possessions &middot; net +25.5 per 100</span></p>
 <p class="lineup">Will Lovings-Watts, Ben Kalonji, Mike Price, Kameron Foman, Malek Robinson<br><span class="meta">34 possessions &middot; net +14.7 per 100</span></p>
-<p class="lineup">Will Lovings-Watts, Mike Price, Davius Loury, Malek Robinson, Lohan Stephane Djiya<br><span class="meta">25 possessions &middot; net -51.2 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Will Lovings-Watts, Mike Price, Davius Loury, Malek Robinson, Lohan Stephane Djiya<br><span class="meta">25 possessions &middot; net -51.2 per 100</span></p>
-<p class="lineup">Will Lovings-Watts, Ben Kalonji, Mike Price, Kameron Foman, Malek Robinson<br><span class="meta">34 possessions &middot; net +14.7 per 100</span></p>
-<p class="lineup">Will Lovings-Watts, Mike Price, Malek Robinson, Lohan Stephane Djiya, Foday Sheriff<br><span class="meta">35 possessions &middot; net +25.5 per 100</span></p>
-<p class="lineup">Will Lovings-Watts, Mike Price, Kameron Foman, Malek Robinson, Foday Sheriff<br><span class="meta">27 possessions &middot; net +44.2 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

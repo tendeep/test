@@ -35,31 +35,75 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Tristian Ford</td><td>+6.9</td><td>667</td></tr>
-<tr><td class="name">Zaide Lowery</td><td>+5.0</td><td>419</td></tr>
-<tr><td class="name">Travis Perry</td><td>+3.2</td><td>317</td></tr>
-<tr><td class="name">Landen Joseph</td><td>+2.9</td><td>542</td></tr>
-<tr><td class="name">Grant Randall</td><td>+1.9</td><td>655</td></tr>
-<tr><td class="name">Evan Dickey</td><td>+1.2</td><td>5</td></tr>
-<tr><td class="name">Makai Grant</td><td>+0.9</td><td>4</td></tr>
-<tr><td class="name">Will Maxwell</td><td>+0.9</td><td>4</td></tr>
-<tr><td class="name">Aiden Derkack</td><td>+0.1</td><td>675</td></tr>
-<tr><td class="name">Amaël L&#x27;Etang</td><td>-0.4</td><td>558</td></tr>
-<tr><td class="name">Jaiun Simon</td><td>-0.7</td><td>245</td></tr>
-<tr><td class="name">Malcolm Thomas</td><td>-1.6</td><td>76</td></tr>
-<tr><td class="name">Jaron McKie</td><td>-2.4</td><td>13</td></tr>
-<tr><td class="name">Damon Friery</td><td>-3.0</td><td>70</td></tr>
-<tr><td class="name">Jalen Haynes</td><td>-3.2</td><td>316</td></tr>
-<tr><td class="name">Cody Peck</td><td>-4.4</td><td>39</td></tr>
-<tr><td class="name">Julian Washington</td><td>-9.8</td><td>76</td></tr>
+<tr data-jersey="5" data-name="Tristian Ford" data-value="6.9" data-poss="667"><td>5</td><td class="name">Tristian Ford</td><td>+6.9</td><td>667</td></tr>
+<tr data-jersey="7" data-name="Zaide Lowery" data-value="5.0" data-poss="419"><td>7</td><td class="name">Zaide Lowery</td><td>+5.0</td><td>419</td></tr>
+<tr data-jersey="11" data-name="Travis Perry" data-value="3.2" data-poss="317"><td>11</td><td class="name">Travis Perry</td><td>+3.2</td><td>317</td></tr>
+<tr data-jersey="6" data-name="Landen Joseph" data-value="2.9" data-poss="542"><td>6</td><td class="name">Landen Joseph</td><td>+2.9</td><td>542</td></tr>
+<tr data-jersey="2" data-name="Grant Randall" data-value="1.9" data-poss="655"><td>2</td><td class="name">Grant Randall</td><td>+1.9</td><td>655</td></tr>
+<tr data-jersey="0" data-name="Evan Dickey" data-value="1.2" data-poss="5"><td>0</td><td class="name">Evan Dickey</td><td>+1.2</td><td>5</td></tr>
+<tr data-jersey="33" data-name="Makai Grant" data-value="0.9" data-poss="4"><td>33</td><td class="name">Makai Grant</td><td>+0.9</td><td>4</td></tr>
+<tr data-jersey="25" data-name="Will Maxwell" data-value="0.9" data-poss="4"><td>25</td><td class="name">Will Maxwell</td><td>+0.9</td><td>4</td></tr>
+<tr data-jersey="4" data-name="Aiden Derkack" data-value="0.1" data-poss="675"><td>4</td><td class="name">Aiden Derkack</td><td>+0.1</td><td>675</td></tr>
+<tr data-jersey="29" data-name="Amaël L&#x27;Etang" data-value="-0.4" data-poss="558"><td>29</td><td class="name">Amaël L&#x27;Etang</td><td>-0.4</td><td>558</td></tr>
+<tr data-jersey="3" data-name="Jaiun Simon" data-value="-0.7" data-poss="245"><td>3</td><td class="name">Jaiun Simon</td><td>-0.7</td><td>245</td></tr>
+<tr data-jersey="1" data-name="Malcolm Thomas" data-value="-1.6" data-poss="76"><td>1</td><td class="name">Malcolm Thomas</td><td>-1.6</td><td>76</td></tr>
+<tr data-jersey="8" data-name="Jaron McKie" data-value="-2.4" data-poss="13"><td>8</td><td class="name">Jaron McKie</td><td>-2.4</td><td>13</td></tr>
+<tr data-jersey="22" data-name="Damon Friery" data-value="-3.0" data-poss="70"><td>22</td><td class="name">Damon Friery</td><td>-3.0</td><td>70</td></tr>
+<tr data-jersey="9" data-name="Jalen Haynes" data-value="-3.2" data-poss="316"><td>9</td><td class="name">Jalen Haynes</td><td>-3.2</td><td>316</td></tr>
+<tr data-jersey="10" data-name="Cody Peck" data-value="-4.4" data-poss="39"><td>10</td><td class="name">Cody Peck</td><td>-4.4</td><td>39</td></tr>
+<tr data-jersey="14" data-name="Julian Washington" data-value="-9.8" data-poss="76"><td>14</td><td class="name">Julian Washington</td><td>-9.8</td><td>76</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -70,9 +114,6 @@
 <p class="lineup">Zaide Lowery, Aiden Derkack, Amaël L&#x27;Etang, Grant Randall, Tristian Ford<br><span class="meta">49 possessions &middot; net +10.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Travis Perry, Aiden Derkack, Amaël L&#x27;Etang, Grant Randall, Tristian Ford<br><span class="meta">50 possessions &middot; net -8.1 per 100</span></p>
 <p class="lineup">Zaide Lowery, Aiden Derkack, Amaël L&#x27;Etang, Grant Randall, Landen Joseph<br><span class="meta">96 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Zaide Lowery, Aiden Derkack, Amaël L&#x27;Etang, Grant Randall, Tristian Ford<br><span class="meta">49 possessions &middot; net +10.1 per 100</span></p>
-<p class="lineup">Jalen Haynes, Aiden Derkack, Grant Randall, Landen Joseph, Tristian Ford<br><span class="meta">40 possessions &middot; net +10.1 per 100</span></p>
-<p class="lineup">Zaide Lowery, Amaël L&#x27;Etang, Grant Randall, Landen Joseph, Tristian Ford<br><span class="meta">27 possessions &middot; net +29.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -80,7 +121,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

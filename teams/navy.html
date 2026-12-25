@@ -35,30 +35,74 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Justin Nordin</td><td>+8.9</td><td>220</td></tr>
-<tr><td class="name">Matt Gaffney</td><td>+1.0</td><td>8</td></tr>
-<tr><td class="name">Charlie Crane</td><td>+1.0</td><td>1</td></tr>
-<tr><td class="name">Tobi Raji</td><td>-0.4</td><td>101</td></tr>
-<tr><td class="name">Cooper Jackson</td><td>-0.5</td><td>39</td></tr>
-<tr><td class="name">Cam Cole</td><td>-0.7</td><td>514</td></tr>
-<tr><td class="name">Jerry Ashley Jr.</td><td>-0.9</td><td>473</td></tr>
-<tr><td class="name">Akim Iscandari</td><td>-1.0</td><td>22</td></tr>
-<tr><td class="name">Marlon Williams</td><td>-1.6</td><td>38</td></tr>
-<tr><td class="name">Sean Griffin</td><td>-2.6</td><td>258</td></tr>
-<tr><td class="name">David Burnett</td><td>-3.7</td><td>544</td></tr>
-<tr><td class="name">Jinwoo Kim</td><td>-4.8</td><td>625</td></tr>
-<tr><td class="name">Jordan Pennick</td><td>-6.2</td><td>586</td></tr>
-<tr><td class="name">Julian Gabbidon</td><td>-6.3</td><td>36</td></tr>
-<tr><td class="name">Drew Timmons</td><td>-7.2</td><td>85</td></tr>
-<tr><td class="name">Luke Mayberry</td><td>-13.3</td><td>243</td></tr>
+<tr data-jersey="18" data-name="Justin Nordin" data-value="8.9" data-poss="220"><td>18</td><td class="name">Justin Nordin</td><td>+8.9</td><td>220</td></tr>
+<tr data-jersey="24" data-name="Matt Gaffney" data-value="1.0" data-poss="8"><td>24</td><td class="name">Matt Gaffney</td><td>+1.0</td><td>8</td></tr>
+<tr data-jersey="25" data-name="Charlie Crane" data-value="1.0" data-poss="1"><td>25</td><td class="name">Charlie Crane</td><td>+1.0</td><td>1</td></tr>
+<tr data-jersey="33" data-name="Tobi Raji" data-value="-0.4" data-poss="101"><td>33</td><td class="name">Tobi Raji</td><td>-0.4</td><td>101</td></tr>
+<tr data-jersey="42" data-name="Cooper Jackson" data-value="-0.5" data-poss="39"><td>42</td><td class="name">Cooper Jackson</td><td>-0.5</td><td>39</td></tr>
+<tr data-jersey="2" data-name="Cam Cole" data-value="-0.7" data-poss="514"><td>2</td><td class="name">Cam Cole</td><td>-0.7</td><td>514</td></tr>
+<tr data-jersey="11" data-name="Jerry Ashley Jr." data-value="-0.9" data-poss="473"><td>11</td><td class="name">Jerry Ashley Jr.</td><td>-0.9</td><td>473</td></tr>
+<tr data-jersey="6" data-name="Akim Iscandari" data-value="-1.0" data-poss="22"><td>6</td><td class="name">Akim Iscandari</td><td>-1.0</td><td>22</td></tr>
+<tr data-jersey="9" data-name="Marlon Williams" data-value="-1.6" data-poss="38"><td>9</td><td class="name">Marlon Williams</td><td>-1.6</td><td>38</td></tr>
+<tr data-jersey="17" data-name="Sean Griffin" data-value="-2.6" data-poss="258"><td>17</td><td class="name">Sean Griffin</td><td>-2.6</td><td>258</td></tr>
+<tr data-jersey="7" data-name="David Burnett" data-value="-3.7" data-poss="544"><td>7</td><td class="name">David Burnett</td><td>-3.7</td><td>544</td></tr>
+<tr data-jersey="10" data-name="Jinwoo Kim" data-value="-4.8" data-poss="625"><td>10</td><td class="name">Jinwoo Kim</td><td>-4.8</td><td>625</td></tr>
+<tr data-jersey="21" data-name="Jordan Pennick" data-value="-6.2" data-poss="586"><td>21</td><td class="name">Jordan Pennick</td><td>-6.2</td><td>586</td></tr>
+<tr data-jersey="3" data-name="Julian Gabbidon" data-value="-6.3" data-poss="36"><td>3</td><td class="name">Julian Gabbidon</td><td>-6.3</td><td>36</td></tr>
+<tr data-jersey="22" data-name="Drew Timmons" data-value="-7.2" data-poss="85"><td>22</td><td class="name">Drew Timmons</td><td>-7.2</td><td>85</td></tr>
+<tr data-jersey="55" data-name="Luke Mayberry" data-value="-13.3" data-poss="243"><td>55</td><td class="name">Luke Mayberry</td><td>-13.3</td><td>243</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,12 +110,7 @@
 <p class="lineup">Cam Cole, Jinwoo Kim, David Burnett, Jerry Ashley Jr., Justin Nordin<br><span class="meta">29 possessions &middot; net +17.2 per 100</span></p>
 <p class="lineup">Cam Cole, Jinwoo Kim, Jordan Pennick, David Burnett, Jerry Ashley Jr.<br><span class="meta">168 possessions &middot; net +0.6 per 100</span></p>
 <p class="lineup">Cam Cole, Jinwoo Kim, Jordan Pennick, Jerry Ashley Jr., Sean Griffin<br><span class="meta">35 possessions &middot; net -2.8 per 100</span></p>
-<p class="lineup">Jinwoo Kim, Jordan Pennick, David Burnett, Jerry Ashley Jr., Luke Mayberry<br><span class="meta">73 possessions &middot; net -13.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jinwoo Kim, Jordan Pennick, David Burnett, Jerry Ashley Jr., Luke Mayberry<br><span class="meta">73 possessions &middot; net -13.8 per 100</span></p>
-<p class="lineup">Cam Cole, Jinwoo Kim, Jordan Pennick, Jerry Ashley Jr., Sean Griffin<br><span class="meta">35 possessions &middot; net -2.8 per 100</span></p>
-<p class="lineup">Cam Cole, Jinwoo Kim, Jordan Pennick, David Burnett, Jerry Ashley Jr.<br><span class="meta">168 possessions &middot; net +0.6 per 100</span></p>
-<p class="lineup">Cam Cole, Jinwoo Kim, David Burnett, Jerry Ashley Jr., Justin Nordin<br><span class="meta">29 possessions &middot; net +17.2 per 100</span></p>
-<p class="lineup">Cam Cole, Jinwoo Kim, Jordan Pennick, Tobi Raji, Sean Griffin<br><span class="meta">28 possessions &middot; net +43.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -79,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,31 +35,75 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Johann Grunloh</td><td>+11.7</td><td>652</td></tr>
-<tr><td class="name">Thijs De Ridder</td><td>+9.3</td><td>591</td></tr>
-<tr><td class="name">Jan Vide</td><td>+8.8</td><td>195</td></tr>
-<tr><td class="name">Sam Lewis</td><td>+8.4</td><td>607</td></tr>
-<tr><td class="name">Martin Carrere</td><td>+6.9</td><td>196</td></tr>
-<tr><td class="name">Kalu Anya</td><td>+6.2</td><td>287</td></tr>
-<tr><td class="name">Nolan Adekunle</td><td>+6.0</td><td>493</td></tr>
-<tr><td class="name">Chance Mallory</td><td>+5.9</td><td>575</td></tr>
-<tr><td class="name">Jurian Dixon</td><td>+2.9</td><td>165</td></tr>
-<tr><td class="name">Elijah Gertrude</td><td>+2.1</td><td>397</td></tr>
-<tr><td class="name">Owen Odom</td><td>+0.0</td><td>4</td></tr>
-<tr><td class="name">Quincy Watson</td><td>-0.2</td><td>15</td></tr>
-<tr><td class="name">Nick Rotter</td><td>-0.9</td><td>13</td></tr>
-<tr><td class="name">Carter Lang</td><td>-1.1</td><td>25</td></tr>
-<tr><td class="name">Christian Harmon</td><td>-2.9</td><td>43</td></tr>
-<tr><td class="name">Silas Barksdale</td><td>-3.1</td><td>46</td></tr>
-<tr><td class="name">Favour Ibe</td><td>-8.0</td><td>69</td></tr>
+<tr data-jersey="17" data-name="Johann Grunloh" data-value="11.7" data-poss="652"><td>17</td><td class="name">Johann Grunloh</td><td>+11.7</td><td>652</td></tr>
+<tr data-jersey="28" data-name="Thijs De Ridder" data-value="9.3" data-poss="591"><td>28</td><td class="name">Thijs De Ridder</td><td>+9.3</td><td>591</td></tr>
+<tr data-jersey="37" data-name="Jan Vide" data-value="8.8" data-poss="195"><td>37</td><td class="name">Jan Vide</td><td>+8.8</td><td>195</td></tr>
+<tr data-jersey="5" data-name="Sam Lewis" data-value="8.4" data-poss="607"><td>5</td><td class="name">Sam Lewis</td><td>+8.4</td><td>607</td></tr>
+<tr data-jersey="7" data-name="Martin Carrere" data-value="6.9" data-poss="196"><td>7</td><td class="name">Martin Carrere</td><td>+6.9</td><td>196</td></tr>
+<tr data-jersey="6" data-name="Kalu Anya" data-value="6.2" data-poss="287"><td>6</td><td class="name">Kalu Anya</td><td>+6.2</td><td>287</td></tr>
+<tr data-jersey="22" data-name="Nolan Adekunle" data-value="6.0" data-poss="493"><td>22</td><td class="name">Nolan Adekunle</td><td>+6.0</td><td>493</td></tr>
+<tr data-jersey="1" data-name="Chance Mallory" data-value="5.9" data-poss="575"><td>1</td><td class="name">Chance Mallory</td><td>+5.9</td><td>575</td></tr>
+<tr data-jersey="4" data-name="Jurian Dixon" data-value="2.9" data-poss="165"><td>4</td><td class="name">Jurian Dixon</td><td>+2.9</td><td>165</td></tr>
+<tr data-jersey="12" data-name="Elijah Gertrude" data-value="2.1" data-poss="397"><td>12</td><td class="name">Elijah Gertrude</td><td>+2.1</td><td>397</td></tr>
+<tr data-jersey="00" data-name="Owen Odom" data-value="0.0" data-poss="4"><td>00</td><td class="name">Owen Odom</td><td>+0.0</td><td>4</td></tr>
+<tr data-jersey="11" data-name="Quincy Watson" data-value="-0.2" data-poss="15"><td>11</td><td class="name">Quincy Watson</td><td>-0.2</td><td>15</td></tr>
+<tr data-jersey="8" data-name="Nick Rotter" data-value="-0.9" data-poss="13"><td>8</td><td class="name">Nick Rotter</td><td>-0.9</td><td>13</td></tr>
+<tr data-jersey="35" data-name="Carter Lang" data-value="-1.1" data-poss="25"><td>35</td><td class="name">Carter Lang</td><td>-1.1</td><td>25</td></tr>
+<tr data-jersey="2" data-name="Christian Harmon" data-value="-2.9" data-poss="43"><td>2</td><td class="name">Christian Harmon</td><td>-2.9</td><td>43</td></tr>
+<tr data-jersey="21" data-name="Silas Barksdale" data-value="-3.1" data-poss="46"><td>21</td><td class="name">Silas Barksdale</td><td>-3.1</td><td>46</td></tr>
+<tr data-jersey="34" data-name="Favour Ibe" data-value="-8.0" data-poss="69"><td>34</td><td class="name">Favour Ibe</td><td>-8.0</td><td>69</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,12 +111,7 @@
 <p class="lineup">Chance Mallory, Sam Lewis, Johann Grunloh, Thijs De Ridder, Nolan Adekunle<br><span class="meta">207 possessions &middot; net +29.9 per 100</span></p>
 <p class="lineup">Elijah Gertrude, Chance Mallory, Sam Lewis, Johann Grunloh, Thijs De Ridder<br><span class="meta">49 possessions &middot; net +28.6 per 100</span></p>
 <p class="lineup">Elijah Gertrude, Kalu Anya, Sam Lewis, Johann Grunloh, Nolan Adekunle<br><span class="meta">31 possessions &middot; net +12.8 per 100</span></p>
-<p class="lineup">Elijah Gertrude, Chance Mallory, Johann Grunloh, Thijs De Ridder, Nolan Adekunle<br><span class="meta">40 possessions &middot; net -5.0 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Elijah Gertrude, Chance Mallory, Johann Grunloh, Thijs De Ridder, Nolan Adekunle<br><span class="meta">40 possessions &middot; net -5.0 per 100</span></p>
-<p class="lineup">Elijah Gertrude, Kalu Anya, Sam Lewis, Johann Grunloh, Nolan Adekunle<br><span class="meta">31 possessions &middot; net +12.8 per 100</span></p>
-<p class="lineup">Elijah Gertrude, Chance Mallory, Sam Lewis, Johann Grunloh, Thijs De Ridder<br><span class="meta">49 possessions &middot; net +28.6 per 100</span></p>
-<p class="lineup">Chance Mallory, Sam Lewis, Johann Grunloh, Thijs De Ridder, Nolan Adekunle<br><span class="meta">207 possessions &middot; net +29.9 per 100</span></p>
-<p class="lineup">Elijah Gertrude, Chance Mallory, Martin Carrere, Johann Grunloh, Thijs De Ridder<br><span class="meta">25 possessions &middot; net +47.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -80,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

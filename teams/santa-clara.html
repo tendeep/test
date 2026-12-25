@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Jake Ensminger</td><td>+12.6</td><td>768</td></tr>
-<tr><td class="name">Brad Longcor III</td><td>+8.7</td><td>650</td></tr>
-<tr><td class="name">Thierry Darlan</td><td>+6.9</td><td>474</td></tr>
-<tr><td class="name">Elijah Mahi</td><td>+5.9</td><td>611</td></tr>
-<tr><td class="name">Alex Ensor</td><td>+2.8</td><td>55</td></tr>
-<tr><td class="name">KJ Cochran</td><td>+2.6</td><td>289</td></tr>
-<tr><td class="name">Fedor Zugic</td><td>+1.9</td><td>531</td></tr>
-<tr><td class="name">Noah Badibanga</td><td>+1.6</td><td>76</td></tr>
-<tr><td class="name">Chris Tadjo</td><td>+0.8</td><td>445</td></tr>
-<tr><td class="name">Brayde Kuykendall</td><td>+0.8</td><td>38</td></tr>
-<tr><td class="name">Eli Jolin</td><td>-1.8</td><td>27</td></tr>
-<tr><td class="name">Sash Gavalyugov</td><td>-3.4</td><td>391</td></tr>
-<tr><td class="name">Francis Chukwudebelu</td><td>-3.5</td><td>148</td></tr>
-<tr><td class="name">Sidi Gueye</td><td>-6.1</td><td>337</td></tr>
-<tr><td class="name">David Castillo</td><td>-7.3</td><td>551</td></tr>
+<tr data-jersey="44" data-name="Jake Ensminger" data-value="12.6" data-poss="768"><td>44</td><td class="name">Jake Ensminger</td><td>+12.6</td><td>768</td></tr>
+<tr data-jersey="4" data-name="Brad Longcor III" data-value="8.7" data-poss="650"><td>4</td><td class="name">Brad Longcor III</td><td>+8.7</td><td>650</td></tr>
+<tr data-jersey="15" data-name="Thierry Darlan" data-value="6.9" data-poss="474"><td>15</td><td class="name">Thierry Darlan</td><td>+6.9</td><td>474</td></tr>
+<tr data-jersey="8" data-name="Elijah Mahi" data-value="5.9" data-poss="611"><td>8</td><td class="name">Elijah Mahi</td><td>+5.9</td><td>611</td></tr>
+<tr data-jersey="8" data-name="Alex Ensor" data-value="2.8" data-poss="55"><td>8</td><td class="name">Alex Ensor</td><td>+2.8</td><td>55</td></tr>
+<tr data-jersey="12" data-name="KJ Cochran" data-value="2.6" data-poss="289"><td>12</td><td class="name">KJ Cochran</td><td>+2.6</td><td>289</td></tr>
+<tr data-jersey="77" data-name="Fedor Zugic" data-value="1.9" data-poss="531"><td>77</td><td class="name">Fedor Zugic</td><td>+1.9</td><td>531</td></tr>
+<tr data-jersey="10" data-name="Noah Badibanga" data-value="1.6" data-poss="76"><td>10</td><td class="name">Noah Badibanga</td><td>+1.6</td><td>76</td></tr>
+<tr data-jersey="14" data-name="Chris Tadjo" data-value="0.8" data-poss="445"><td>14</td><td class="name">Chris Tadjo</td><td>+0.8</td><td>445</td></tr>
+<tr data-jersey="13" data-name="Brayde Kuykendall" data-value="0.8" data-poss="38"><td>13</td><td class="name">Brayde Kuykendall</td><td>+0.8</td><td>38</td></tr>
+<tr data-jersey="7" data-name="Eli Jolin" data-value="-1.8" data-poss="27"><td>7</td><td class="name">Eli Jolin</td><td>-1.8</td><td>27</td></tr>
+<tr data-jersey="2" data-name="Sash Gavalyugov" data-value="-3.4" data-poss="391"><td>2</td><td class="name">Sash Gavalyugov</td><td>-3.4</td><td>391</td></tr>
+<tr data-jersey="3" data-name="Francis Chukwudebelu" data-value="-3.5" data-poss="148"><td>3</td><td class="name">Francis Chukwudebelu</td><td>-3.5</td><td>148</td></tr>
+<tr data-jersey="35" data-name="Sidi Gueye" data-value="-6.1" data-poss="337"><td>35</td><td class="name">Sidi Gueye</td><td>-6.1</td><td>337</td></tr>
+<tr data-jersey="0" data-name="David Castillo" data-value="-7.3" data-poss="551"><td>0</td><td class="name">David Castillo</td><td>-7.3</td><td>551</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,8 +113,6 @@
 <p class="lineup">David Castillo, Jake Ensminger, Chris Tadjo, KJ Cochran, Elijah Mahi<br><span class="meta">28 possessions &middot; net -17.9 per 100</span></p>
 <p class="lineup">David Castillo, Francis Chukwudebelu, Jake Ensminger, Sash Gavalyugov, Elijah Mahi<br><span class="meta">35 possessions &middot; net +8.7 per 100</span></p>
 <p class="lineup">David Castillo, Jake Ensminger, Sash Gavalyugov, Elijah Mahi, Sidi Gueye<br><span class="meta">26 possessions &middot; net +11.4 per 100</span></p>
-<p class="lineup">Fedor Zugic, Jake Ensminger, Chris Tadjo, Sash Gavalyugov, Brad Longcor III<br><span class="meta">95 possessions &middot; net +14.7 per 100</span></p>
-<p class="lineup">David Castillo, Thierry Darlan, Chris Tadjo, Elijah Mahi, Brad Longcor III<br><span class="meta">28 possessions &middot; net +31.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

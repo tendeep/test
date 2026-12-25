@@ -35,40 +35,80 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Cale Barclay</td><td>+7.0</td><td>397</td></tr>
-<tr><td class="name">Chase Degraffenried</td><td>+1.4</td><td>383</td></tr>
-<tr><td class="name">Jordan Brown</td><td>+0.7</td><td>149</td></tr>
-<tr><td class="name">Jalik Nicholls</td><td>+0.5</td><td>24</td></tr>
-<tr><td class="name">Dezhon Hall</td><td>+0.2</td><td>124</td></tr>
-<tr><td class="name">Mikhail Protsenko</td><td>-0.3</td><td>67</td></tr>
-<tr><td class="name">Zeplin Kidd</td><td>-0.3</td><td>13</td></tr>
-<tr><td class="name">Rashaad Davis</td><td>-1.0</td><td>491</td></tr>
-<tr><td class="name">Brayden Johnson</td><td>-1.1</td><td>7</td></tr>
-<tr><td class="name">Dylan Sanders</td><td>-1.6</td><td>376</td></tr>
-<tr><td class="name">Jaiden Feroah</td><td>-2.0</td><td>602</td></tr>
-<tr><td class="name">JaJuan Nicholls</td><td>-5.1</td><td>369</td></tr>
-<tr><td class="name">Anthony Breland</td><td>-5.3</td><td>362</td></tr>
-<tr><td class="name">DJ Smith</td><td>-9.1</td><td>135</td></tr>
-<tr><td class="name">Juok Riak</td><td>-12.6</td><td>241</td></tr>
+<tr data-jersey="24" data-name="Cale Barclay" data-value="7.0" data-poss="397"><td>24</td><td class="name">Cale Barclay</td><td>+7.0</td><td>397</td></tr>
+<tr data-jersey="33" data-name="Chase Degraffenried" data-value="1.4" data-poss="383"><td>33</td><td class="name">Chase Degraffenried</td><td>+1.4</td><td>383</td></tr>
+<tr data-jersey="10" data-name="Jordan Brown" data-value="0.7" data-poss="149"><td>10</td><td class="name">Jordan Brown</td><td>+0.7</td><td>149</td></tr>
+<tr data-jersey="1" data-name="Jalik Nicholls" data-value="0.5" data-poss="24"><td>1</td><td class="name">Jalik Nicholls</td><td>+0.5</td><td>24</td></tr>
+<tr data-jersey="2" data-name="Dezhon Hall" data-value="0.2" data-poss="124"><td>2</td><td class="name">Dezhon Hall</td><td>+0.2</td><td>124</td></tr>
+<tr data-jersey="32" data-name="Mikhail Protsenko" data-value="-0.3" data-poss="67"><td>32</td><td class="name">Mikhail Protsenko</td><td>-0.3</td><td>67</td></tr>
+<tr data-jersey="4" data-name="Zeplin Kidd" data-value="-0.3" data-poss="13"><td>4</td><td class="name">Zeplin Kidd</td><td>-0.3</td><td>13</td></tr>
+<tr data-jersey="3" data-name="Rashaad Davis" data-value="-1.0" data-poss="491"><td>3</td><td class="name">Rashaad Davis</td><td>-1.0</td><td>491</td></tr>
+<tr data-jersey="0" data-name="Brayden Johnson" data-value="-1.1" data-poss="7"><td>0</td><td class="name">Brayden Johnson</td><td>-1.1</td><td>7</td></tr>
+<tr data-jersey="5" data-name="Dylan Sanders" data-value="-1.6" data-poss="376"><td>5</td><td class="name">Dylan Sanders</td><td>-1.6</td><td>376</td></tr>
+<tr data-jersey="35" data-name="Jaiden Feroah" data-value="-2.0" data-poss="602"><td>35</td><td class="name">Jaiden Feroah</td><td>-2.0</td><td>602</td></tr>
+<tr data-jersey="7" data-name="JaJuan Nicholls" data-value="-5.1" data-poss="369"><td>7</td><td class="name">JaJuan Nicholls</td><td>-5.1</td><td>369</td></tr>
+<tr data-jersey="22" data-name="Anthony Breland" data-value="-5.3" data-poss="362"><td>22</td><td class="name">Anthony Breland</td><td>-5.3</td><td>362</td></tr>
+<tr data-jersey="6" data-name="DJ Smith" data-value="-9.1" data-poss="135"><td>6</td><td class="name">DJ Smith</td><td>-9.1</td><td>135</td></tr>
+<tr data-jersey="11" data-name="Juok Riak" data-value="-12.6" data-poss="241"><td>11</td><td class="name">Juok Riak</td><td>-12.6</td><td>241</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Jaiden Feroah, JaJuan Nicholls, Cale Barclay, Rashaad Davis, Dylan Sanders<br><span class="meta">53 possessions &middot; net +13.1 per 100</span></p>
 <p class="lineup">Anthony Breland, Jaiden Feroah, JaJuan Nicholls, Cale Barclay, Rashaad Davis<br><span class="meta">38 possessions &middot; net -36.8 per 100</span></p>
 <p class="lineup">Anthony Breland, Jaiden Feroah, Juok Riak, Cale Barclay, Rashaad Davis<br><span class="meta">33 possessions &middot; net -45.8 per 100</span></p>
-<p class="lineup">Jaiden Feroah, Rashaad Davis, Dylan Sanders, DJ Smith, Chase Degraffenried<br><span class="meta">26 possessions &middot; net -68.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jaiden Feroah, Rashaad Davis, Dylan Sanders, DJ Smith, Chase Degraffenried<br><span class="meta">26 possessions &middot; net -68.5 per 100</span></p>
-<p class="lineup">Anthony Breland, Jaiden Feroah, Juok Riak, Cale Barclay, Rashaad Davis<br><span class="meta">33 possessions &middot; net -45.8 per 100</span></p>
-<p class="lineup">Anthony Breland, Jaiden Feroah, JaJuan Nicholls, Cale Barclay, Rashaad Davis<br><span class="meta">38 possessions &middot; net -36.8 per 100</span></p>
-<p class="lineup">Jaiden Feroah, JaJuan Nicholls, Cale Barclay, Rashaad Davis, Dylan Sanders<br><span class="meta">53 possessions &middot; net +13.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

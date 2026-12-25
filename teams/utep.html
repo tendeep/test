@@ -35,39 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Donovan Criss</td><td>+6.4</td><td>297</td></tr>
-<tr><td class="name">Reid Cason</td><td>+6.3</td><td>286</td></tr>
-<tr><td class="name">Ivan Perasovic</td><td>+6.3</td><td>66</td></tr>
-<tr><td class="name">Reese Miller</td><td>+4.2</td><td>503</td></tr>
-<tr><td class="name">Jace Whiting</td><td>+3.3</td><td>443</td></tr>
-<tr><td class="name">Ryan Jackson Jr.</td><td>+3.1</td><td>219</td></tr>
-<tr><td class="name">Janusz Ratowski</td><td>-1.6</td><td>15</td></tr>
-<tr><td class="name">Kaleb Jackson</td><td>-2.1</td><td>30</td></tr>
-<tr><td class="name">Augusto Cassia</td><td>-2.6</td><td>402</td></tr>
-<tr><td class="name">Youssouf Traore</td><td>-3.0</td><td>344</td></tr>
-<tr><td class="name">Delano Tarpley</td><td>-3.1</td><td>31</td></tr>
-<tr><td class="name">Cam McDaniels</td><td>-3.5</td><td>408</td></tr>
-<tr><td class="name">Isaiah Ward</td><td>-3.5</td><td>93</td></tr>
-<tr><td class="name">Leif Moeller</td><td>-4.1</td><td>474</td></tr>
+<tr data-jersey="0" data-name="Donovan Criss" data-value="6.4" data-poss="297"><td>0</td><td class="name">Donovan Criss</td><td>+6.4</td><td>297</td></tr>
+<tr data-jersey="24" data-name="Reid Cason" data-value="6.3" data-poss="286"><td>24</td><td class="name">Reid Cason</td><td>+6.3</td><td>286</td></tr>
+<tr data-jersey="8" data-name="Ivan Perasovic" data-value="6.3" data-poss="66"><td>8</td><td class="name">Ivan Perasovic</td><td>+6.3</td><td>66</td></tr>
+<tr data-jersey="3" data-name="Reese Miller" data-value="4.2" data-poss="503"><td>3</td><td class="name">Reese Miller</td><td>+4.2</td><td>503</td></tr>
+<tr data-jersey="21" data-name="Jace Whiting" data-value="3.3" data-poss="443"><td>21</td><td class="name">Jace Whiting</td><td>+3.3</td><td>443</td></tr>
+<tr data-jersey="15" data-name="Ryan Jackson Jr." data-value="3.1" data-poss="219"><td>15</td><td class="name">Ryan Jackson Jr.</td><td>+3.1</td><td>219</td></tr>
+<tr data-jersey="9" data-name="Janusz Ratowski" data-value="-1.6" data-poss="15"><td>9</td><td class="name">Janusz Ratowski</td><td>-1.6</td><td>15</td></tr>
+<tr data-jersey="12" data-name="Kaleb Jackson" data-value="-2.1" data-poss="30"><td>12</td><td class="name">Kaleb Jackson</td><td>-2.1</td><td>30</td></tr>
+<tr data-jersey="11" data-name="Augusto Cassia" data-value="-2.6" data-poss="402"><td>11</td><td class="name">Augusto Cassia</td><td>-2.6</td><td>402</td></tr>
+<tr data-jersey="23" data-name="Youssouf Traore" data-value="-3.0" data-poss="344"><td>23</td><td class="name">Youssouf Traore</td><td>-3.0</td><td>344</td></tr>
+<tr data-jersey="2" data-name="Delano Tarpley" data-value="-3.1" data-poss="31"><td>2</td><td class="name">Delano Tarpley</td><td>-3.1</td><td>31</td></tr>
+<tr data-jersey="5" data-name="Cam McDaniels" data-value="-3.5" data-poss="408"><td>5</td><td class="name">Cam McDaniels</td><td>-3.5</td><td>408</td></tr>
+<tr data-jersey="18" data-name="Isaiah Ward" data-value="-3.5" data-poss="93"><td>18</td><td class="name">Isaiah Ward</td><td>-3.5</td><td>93</td></tr>
+<tr data-jersey="6" data-name="Leif Moeller" data-value="-4.1" data-poss="474"><td>6</td><td class="name">Leif Moeller</td><td>-4.1</td><td>474</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Jace Whiting, Donovan Criss, Reid Cason, Ryan Jackson Jr., Cam McDaniels<br><span class="meta">29 possessions &middot; net +49.0 per 100</span></p>
 <p class="lineup">Jace Whiting, Augusto Cassia, Reid Cason, Reese Miller, Leif Moeller<br><span class="meta">37 possessions &middot; net +32.4 per 100</span></p>
 <p class="lineup">Augusto Cassia, Reese Miller, Leif Moeller, Cam McDaniels, Youssouf Traore<br><span class="meta">120 possessions &middot; net -1.7 per 100</span></p>
-<p class="lineup">Jace Whiting, Augusto Cassia, Leif Moeller, Cam McDaniels, Youssouf Traore<br><span class="meta">30 possessions &middot; net -3.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jace Whiting, Augusto Cassia, Leif Moeller, Cam McDaniels, Youssouf Traore<br><span class="meta">30 possessions &middot; net -3.3 per 100</span></p>
-<p class="lineup">Augusto Cassia, Reese Miller, Leif Moeller, Cam McDaniels, Youssouf Traore<br><span class="meta">120 possessions &middot; net -1.7 per 100</span></p>
-<p class="lineup">Jace Whiting, Augusto Cassia, Reid Cason, Reese Miller, Leif Moeller<br><span class="meta">37 possessions &middot; net +32.4 per 100</span></p>
-<p class="lineup">Jace Whiting, Donovan Criss, Reid Cason, Ryan Jackson Jr., Cam McDaniels<br><span class="meta">29 possessions &middot; net +49.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

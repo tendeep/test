@@ -35,36 +35,78 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Mikey Williams</td><td>+5.9</td><td>353</td></tr>
-<tr><td class="name">Sasa Ciani</td><td>+5.6</td><td>330</td></tr>
-<tr><td class="name">Taj Glover</td><td>+3.1</td><td>237</td></tr>
-<tr><td class="name">Melvin Stubbs Jr.</td><td>+2.7</td><td>66</td></tr>
-<tr><td class="name">Joao Das Chagas</td><td>+1.4</td><td>21</td></tr>
-<tr><td class="name">Osiris Grady</td><td>+0.7</td><td>446</td></tr>
-<tr><td class="name">Romari Robinson</td><td>+0.4</td><td>222</td></tr>
-<tr><td class="name">Ashton Pierce</td><td>-2.1</td><td>37</td></tr>
-<tr><td class="name">Larry Hughes II</td><td>-2.5</td><td>460</td></tr>
-<tr><td class="name">Chidi Nwigwe</td><td>-3.7</td><td>109</td></tr>
-<tr><td class="name">Giannis Asimakopoulos</td><td>-3.8</td><td>67</td></tr>
-<tr><td class="name">Mason Hunt</td><td>-3.9</td><td>60</td></tr>
-<tr><td class="name">Ridvan Tutic</td><td>-5.2</td><td>74</td></tr>
-<tr><td class="name">Marcus Wilson</td><td>-5.8</td><td>463</td></tr>
-<tr><td class="name">Arman Madi</td><td>-9.0</td><td>278</td></tr>
+<tr data-jersey="1" data-name="Mikey Williams" data-value="5.9" data-poss="353"><td>1</td><td class="name">Mikey Williams</td><td>+5.9</td><td>353</td></tr>
+<tr data-jersey="22" data-name="Sasa Ciani" data-value="5.6" data-poss="330"><td>22</td><td class="name">Sasa Ciani</td><td>+5.6</td><td>330</td></tr>
+<tr data-jersey="2" data-name="Taj Glover" data-value="3.1" data-poss="237"><td>2</td><td class="name">Taj Glover</td><td>+3.1</td><td>237</td></tr>
+<tr data-jersey="9" data-name="Melvin Stubbs Jr." data-value="2.7" data-poss="66"><td>9</td><td class="name">Melvin Stubbs Jr.</td><td>+2.7</td><td>66</td></tr>
+<tr data-jersey="34" data-name="Joao Das Chagas" data-value="1.4" data-poss="21"><td>34</td><td class="name">Joao Das Chagas</td><td>+1.4</td><td>21</td></tr>
+<tr data-jersey="12" data-name="Osiris Grady" data-value="0.7" data-poss="446"><td>12</td><td class="name">Osiris Grady</td><td>+0.7</td><td>446</td></tr>
+<tr data-jersey="7" data-name="Romari Robinson" data-value="0.4" data-poss="222"><td>7</td><td class="name">Romari Robinson</td><td>+0.4</td><td>222</td></tr>
+<tr data-jersey="24" data-name="Ashton Pierce" data-value="-2.1" data-poss="37"><td>24</td><td class="name">Ashton Pierce</td><td>-2.1</td><td>37</td></tr>
+<tr data-jersey="0" data-name="Larry Hughes II" data-value="-2.5" data-poss="460"><td>0</td><td class="name">Larry Hughes II</td><td>-2.5</td><td>460</td></tr>
+<tr data-jersey="8" data-name="Chidi Nwigwe" data-value="-3.7" data-poss="109"><td>8</td><td class="name">Chidi Nwigwe</td><td>-3.7</td><td>109</td></tr>
+<tr data-jersey="5" data-name="Giannis Asimakopoulos" data-value="-3.8" data-poss="67"><td>5</td><td class="name">Giannis Asimakopoulos</td><td>-3.8</td><td>67</td></tr>
+<tr data-jersey="4" data-name="Mason Hunt" data-value="-3.9" data-poss="60"><td>4</td><td class="name">Mason Hunt</td><td>-3.9</td><td>60</td></tr>
+<tr data-jersey="11" data-name="Ridvan Tutic" data-value="-5.2" data-poss="74"><td>11</td><td class="name">Ridvan Tutic</td><td>-5.2</td><td>74</td></tr>
+<tr data-jersey="10" data-name="Marcus Wilson" data-value="-5.8" data-poss="463"><td>10</td><td class="name">Marcus Wilson</td><td>-5.8</td><td>463</td></tr>
+<tr data-jersey="23" data-name="Arman Madi" data-value="-9.0" data-poss="278"><td>23</td><td class="name">Arman Madi</td><td>-9.0</td><td>278</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Osiris Grady, Larry Hughes II, Sasa Ciani, Marcus Wilson, Romari Robinson<br><span class="meta">64 possessions &middot; net +20.4 per 100</span></p>
-<p class="lineup">Mikey Williams, Osiris Grady, Larry Hughes II, Sasa Ciani, Marcus Wilson<br><span class="meta">119 possessions &middot; net +2.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Mikey Williams, Osiris Grady, Larry Hughes II, Sasa Ciani, Marcus Wilson<br><span class="meta">119 possessions &middot; net +2.5 per 100</span></p>
-<p class="lineup">Osiris Grady, Larry Hughes II, Sasa Ciani, Marcus Wilson, Romari Robinson<br><span class="meta">64 possessions &middot; net +20.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -72,7 +114,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

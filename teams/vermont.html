@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Noah Barnett</td><td>+6.3</td><td>549</td></tr>
-<tr><td class="name">Momo Nkugwa</td><td>+5.5</td><td>518</td></tr>
-<tr><td class="name">Darrel Yepdo</td><td>+4.0</td><td>272</td></tr>
-<tr><td class="name">Gus Yalden</td><td>+3.1</td><td>260</td></tr>
-<tr><td class="name">Zach Romich</td><td>-0.5</td><td>4</td></tr>
-<tr><td class="name">Will Davies</td><td>-1.4</td><td>709</td></tr>
-<tr><td class="name">John Broom</td><td>-1.5</td><td>590</td></tr>
-<tr><td class="name">Marko Masic</td><td>-1.5</td><td>65</td></tr>
-<tr><td class="name">Sincere Clemons</td><td>-1.6</td><td>13</td></tr>
-<tr><td class="name">Daniil Glazkov</td><td>-1.8</td><td>193</td></tr>
-<tr><td class="name">Hayden Johns</td><td>-1.9</td><td>329</td></tr>
-<tr><td class="name">Mario Brunetto</td><td>-2.1</td><td>5</td></tr>
-<tr><td class="name">Cash Chism</td><td>-2.2</td><td>15</td></tr>
-<tr><td class="name">Sublime Gbiegba</td><td>-2.5</td><td>336</td></tr>
-<tr><td class="name">Khalil Badru</td><td>-12.7</td><td>399</td></tr>
+<tr data-jersey="34" data-name="Noah Barnett" data-value="6.3" data-poss="549"><td>34</td><td class="name">Noah Barnett</td><td>+6.3</td><td>549</td></tr>
+<tr data-jersey="1" data-name="Momo Nkugwa" data-value="5.5" data-poss="518"><td>1</td><td class="name">Momo Nkugwa</td><td>+5.5</td><td>518</td></tr>
+<tr data-jersey="3" data-name="Darrel Yepdo" data-value="4.0" data-poss="272"><td>3</td><td class="name">Darrel Yepdo</td><td>+4.0</td><td>272</td></tr>
+<tr data-jersey="19" data-name="Gus Yalden" data-value="3.1" data-poss="260"><td>19</td><td class="name">Gus Yalden</td><td>+3.1</td><td>260</td></tr>
+<tr data-jersey="14" data-name="Zach Romich" data-value="-0.5" data-poss="4"><td>14</td><td class="name">Zach Romich</td><td>-0.5</td><td>4</td></tr>
+<tr data-jersey="12" data-name="Will Davies" data-value="-1.4" data-poss="709"><td>12</td><td class="name">Will Davies</td><td>-1.4</td><td>709</td></tr>
+<tr data-jersey="5" data-name="John Broom" data-value="-1.5" data-poss="590"><td>5</td><td class="name">John Broom</td><td>-1.5</td><td>590</td></tr>
+<tr data-jersey="2" data-name="Marko Masic" data-value="-1.5" data-poss="65"><td>2</td><td class="name">Marko Masic</td><td>-1.5</td><td>65</td></tr>
+<tr data-jersey="13" data-name="Sincere Clemons" data-value="-1.6" data-poss="13"><td>13</td><td class="name">Sincere Clemons</td><td>-1.6</td><td>13</td></tr>
+<tr data-jersey="55" data-name="Daniil Glazkov" data-value="-1.8" data-poss="193"><td>55</td><td class="name">Daniil Glazkov</td><td>-1.8</td><td>193</td></tr>
+<tr data-jersey="15" data-name="Hayden Johns" data-value="-1.9" data-poss="329"><td>15</td><td class="name">Hayden Johns</td><td>-1.9</td><td>329</td></tr>
+<tr data-jersey="21" data-name="Mario Brunetto" data-value="-2.1" data-poss="5"><td>21</td><td class="name">Mario Brunetto</td><td>-2.1</td><td>5</td></tr>
+<tr data-jersey="0" data-name="Cash Chism" data-value="-2.2" data-poss="15"><td>0</td><td class="name">Cash Chism</td><td>-2.2</td><td>15</td></tr>
+<tr data-jersey="24" data-name="Sublime Gbiegba" data-value="-2.5" data-poss="336"><td>24</td><td class="name">Sublime Gbiegba</td><td>-2.5</td><td>336</td></tr>
+<tr data-jersey="4" data-name="Khalil Badru" data-value="-12.7" data-poss="399"><td>4</td><td class="name">Khalil Badru</td><td>-12.7</td><td>399</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,9 +112,6 @@
 <p class="lineup">Gus Yalden, Noah Barnett, John Broom, Khalil Badru, Will Davies<br><span class="meta">25 possessions &middot; net -7.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Noah Barnett, John Broom, Will Davies, Hayden Johns, Sublime Gbiegba<br><span class="meta">33 possessions &middot; net -36.0 per 100</span></p>
 <p class="lineup">John Broom, Khalil Badru, Momo Nkugwa, Will Davies, Sublime Gbiegba<br><span class="meta">26 possessions &middot; net -18.9 per 100</span></p>
-<p class="lineup">Gus Yalden, Noah Barnett, John Broom, Khalil Badru, Will Davies<br><span class="meta">25 possessions &middot; net -7.9 per 100</span></p>
-<p class="lineup">Gus Yalden, Noah Barnett, John Broom, Darrel Yepdo, Will Davies<br><span class="meta">43 possessions &middot; net +2.3 per 100</span></p>
-<p class="lineup">Noah Barnett, Momo Nkugwa, Will Davies, Hayden Johns, Sublime Gbiegba<br><span class="meta">31 possessions &middot; net +6.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

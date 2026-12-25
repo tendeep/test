@@ -35,26 +35,70 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Eli Shetlar</td><td>+4.7</td><td>452</td></tr>
-<tr><td class="name">Gabe Oldham</td><td>+2.7</td><td>479</td></tr>
-<tr><td class="name">Griffen Goodbary</td><td>+2.1</td><td>192</td></tr>
-<tr><td class="name">Owen Larson</td><td>+1.2</td><td>702</td></tr>
-<tr><td class="name">Andrew Alia</td><td>+0.2</td><td>563</td></tr>
-<tr><td class="name">LJ Rush</td><td>+0.0</td><td>60</td></tr>
-<tr><td class="name">Bryson Bahl</td><td>-0.8</td><td>162</td></tr>
-<tr><td class="name">Dre Kindell</td><td>-1.1</td><td>673</td></tr>
-<tr><td class="name">Mason Matulis</td><td>-1.5</td><td>1</td></tr>
-<tr><td class="name">Dothan Ijadimbola</td><td>-1.6</td><td>72</td></tr>
-<tr><td class="name">Jon Carroll</td><td>-2.1</td><td>597</td></tr>
-<tr><td class="name">Justin Burns</td><td>-3.0</td><td>267</td></tr>
+<tr data-jersey="10" data-name="Eli Shetlar" data-value="4.7" data-poss="452"><td>10</td><td class="name">Eli Shetlar</td><td>+4.7</td><td>452</td></tr>
+<tr data-jersey="32" data-name="Gabe Oldham" data-value="2.7" data-poss="479"><td>32</td><td class="name">Gabe Oldham</td><td>+2.7</td><td>479</td></tr>
+<tr data-jersey="2" data-name="Griffen Goodbary" data-value="2.1" data-poss="192"><td>2</td><td class="name">Griffen Goodbary</td><td>+2.1</td><td>192</td></tr>
+<tr data-jersey="1" data-name="Owen Larson" data-value="1.2" data-poss="702"><td>1</td><td class="name">Owen Larson</td><td>+1.2</td><td>702</td></tr>
+<tr data-jersey="21" data-name="Andrew Alia" data-value="0.2" data-poss="563"><td>21</td><td class="name">Andrew Alia</td><td>+0.2</td><td>563</td></tr>
+<tr data-jersey="11" data-name="LJ Rush" data-value="0.0" data-poss="60"><td>11</td><td class="name">LJ Rush</td><td>+0.0</td><td>60</td></tr>
+<tr data-jersey="20" data-name="Bryson Bahl" data-value="-0.8" data-poss="162"><td>20</td><td class="name">Bryson Bahl</td><td>-0.8</td><td>162</td></tr>
+<tr data-jersey="3" data-name="Dre Kindell" data-value="-1.1" data-poss="673"><td>3</td><td class="name">Dre Kindell</td><td>-1.1</td><td>673</td></tr>
+<tr data-jersey="13" data-name="Mason Matulis" data-value="-1.5" data-poss="1"><td>13</td><td class="name">Mason Matulis</td><td>-1.5</td><td>1</td></tr>
+<tr data-jersey="0" data-name="Dothan Ijadimbola" data-value="-1.6" data-poss="72"><td>0</td><td class="name">Dothan Ijadimbola</td><td>-1.6</td><td>72</td></tr>
+<tr data-jersey="4" data-name="Jon Carroll" data-value="-2.1" data-poss="597"><td>4</td><td class="name">Jon Carroll</td><td>-2.1</td><td>597</td></tr>
+<tr data-jersey="6" data-name="Justin Burns" data-value="-3.0" data-poss="267"><td>6</td><td class="name">Justin Burns</td><td>-3.0</td><td>267</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -64,10 +108,6 @@
 <p class="lineup">Andrew Alia, Owen Larson, Dre Kindell, Jon Carroll, Gabe Oldham<br><span class="meta">137 possessions &middot; net -0.7 per 100</span></p>
 <p class="lineup">Andrew Alia, Owen Larson, Dre Kindell, Jon Carroll, Justin Burns<br><span class="meta">48 possessions &middot; net -8.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Andrew Alia, Eli Shetlar, Dre Kindell, Jon Carroll, Gabe Oldham<br><span class="meta">32 possessions &middot; net -37.4 per 100</span></p>
-<p class="lineup">Andrew Alia, Owen Larson, Dre Kindell, Jon Carroll, Justin Burns<br><span class="meta">48 possessions &middot; net -8.3 per 100</span></p>
-<p class="lineup">Andrew Alia, Owen Larson, Dre Kindell, Jon Carroll, Gabe Oldham<br><span class="meta">137 possessions &middot; net -0.7 per 100</span></p>
-<p class="lineup">Eli Shetlar, Owen Larson, Dre Kindell, Jon Carroll, Gabe Oldham<br><span class="meta">106 possessions &middot; net +0.9 per 100</span></p>
-<p class="lineup">Eli Shetlar, Owen Larson, Dre Kindell, Jon Carroll, Justin Burns<br><span class="meta">40 possessions &middot; net +7.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

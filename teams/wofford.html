@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Cannon Richards</td><td>+3.9</td><td>49</td></tr>
-<tr><td class="name">Jhett Carter</td><td>+2.6</td><td>411</td></tr>
-<tr><td class="name">Chace Watley</td><td>+1.4</td><td>649</td></tr>
-<tr><td class="name">Luke Flynn</td><td>+0.6</td><td>326</td></tr>
-<tr><td class="name">Davis Miller</td><td>-0.2</td><td>3</td></tr>
-<tr><td class="name">Cutter Sisk</td><td>-0.7</td><td>275</td></tr>
-<tr><td class="name">Jyi Dawkins</td><td>-0.9</td><td>247</td></tr>
-<tr><td class="name">Brian Sumpter</td><td>-1.1</td><td>116</td></tr>
-<tr><td class="name">Evan Ramsey</td><td>-1.2</td><td>362</td></tr>
-<tr><td class="name">Misho Kalinov</td><td>-2.5</td><td>29</td></tr>
-<tr><td class="name">Chris Arias</td><td>-4.8</td><td>519</td></tr>
-<tr><td class="name">Cam Lowe</td><td>-5.2</td><td>572</td></tr>
-<tr><td class="name">Jacob Daniels</td><td>-6.4</td><td>571</td></tr>
+<tr data-jersey="7" data-name="Cannon Richards" data-value="3.9" data-poss="49"><td>7</td><td class="name">Cannon Richards</td><td>+3.9</td><td>49</td></tr>
+<tr data-jersey="15" data-name="Jhett Carter" data-value="2.6" data-poss="411"><td>15</td><td class="name">Jhett Carter</td><td>+2.6</td><td>411</td></tr>
+<tr data-jersey="4" data-name="Chace Watley" data-value="1.4" data-poss="649"><td>4</td><td class="name">Chace Watley</td><td>+1.4</td><td>649</td></tr>
+<tr data-jersey="2" data-name="Luke Flynn" data-value="0.6" data-poss="326"><td>2</td><td class="name">Luke Flynn</td><td>+0.6</td><td>326</td></tr>
+<tr data-jersey="92" data-name="Davis Miller" data-value="-0.2" data-poss="3"><td>92</td><td class="name">Davis Miller</td><td>-0.2</td><td>3</td></tr>
+<tr data-jersey="34" data-name="Cutter Sisk" data-value="-0.7" data-poss="275"><td>34</td><td class="name">Cutter Sisk</td><td>-0.7</td><td>275</td></tr>
+<tr data-jersey="11" data-name="Jyi Dawkins" data-value="-0.9" data-poss="247"><td>11</td><td class="name">Jyi Dawkins</td><td>-0.9</td><td>247</td></tr>
+<tr data-jersey="1" data-name="Brian Sumpter" data-value="-1.1" data-poss="116"><td>1</td><td class="name">Brian Sumpter</td><td>-1.1</td><td>116</td></tr>
+<tr data-jersey="33" data-name="Evan Ramsey" data-value="-1.2" data-poss="362"><td>33</td><td class="name">Evan Ramsey</td><td>-1.2</td><td>362</td></tr>
+<tr data-jersey="23" data-name="Misho Kalinov" data-value="-2.5" data-poss="29"><td>23</td><td class="name">Misho Kalinov</td><td>-2.5</td><td>29</td></tr>
+<tr data-jersey="3" data-name="Chris Arias" data-value="-4.8" data-poss="519"><td>3</td><td class="name">Chris Arias</td><td>-4.8</td><td>519</td></tr>
+<tr data-jersey="0" data-name="Cam Lowe" data-value="-5.2" data-poss="572"><td>0</td><td class="name">Cam Lowe</td><td>-5.2</td><td>572</td></tr>
+<tr data-jersey="10" data-name="Jacob Daniels" data-value="-6.4" data-poss="571"><td>10</td><td class="name">Jacob Daniels</td><td>-6.4</td><td>571</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,7 +112,6 @@
 <p class="lineup">Cam Lowe, Evan Ramsey, Chace Watley, Jacob Daniels, Jhett Carter<br><span class="meta">40 possessions &middot; net -37.3 per 100</span></p>
 <p class="lineup">Cam Lowe, Luke Flynn, Evan Ramsey, Chace Watley, Jacob Daniels<br><span class="meta">54 possessions &middot; net -20.4 per 100</span></p>
 <p class="lineup">Cam Lowe, Chris Arias, Chace Watley, Jacob Daniels, Cutter Sisk<br><span class="meta">47 possessions &middot; net -19.2 per 100</span></p>
-<p class="lineup">Cam Lowe, Chris Arias, Evan Ramsey, Chace Watley, Jacob Daniels<br><span class="meta">28 possessions &middot; net -10.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

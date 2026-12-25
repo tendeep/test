@@ -35,26 +35,70 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">David Bolden</td><td>+5.2</td><td>827</td></tr>
-<tr><td class="name">Quentin Duncan</td><td>+4.6</td><td>334</td></tr>
-<tr><td class="name">Brandon Stores Jr.</td><td>-0.3</td><td>512</td></tr>
-<tr><td class="name">Jayonni Durrough</td><td>-0.4</td><td>129</td></tr>
-<tr><td class="name">Victor Vanderstraeten</td><td>-2.9</td><td>763</td></tr>
-<tr><td class="name">Matheo Coffi</td><td>-3.4</td><td>624</td></tr>
-<tr><td class="name">Stefan Jimenez-Vojnic</td><td>-3.4</td><td>80</td></tr>
-<tr><td class="name">Rocco Awad</td><td>-6.1</td><td>397</td></tr>
-<tr><td class="name">Brendan Oliver</td><td>-7.1</td><td>116</td></tr>
-<tr><td class="name">AJ Altobelli</td><td>-7.6</td><td>136</td></tr>
-<tr><td class="name">Mario Tatum Jr.</td><td>-10.3</td><td>688</td></tr>
-<tr><td class="name">John Kelly</td><td>-11.2</td><td>470</td></tr>
+<tr data-jersey="1" data-name="David Bolden" data-value="5.2" data-poss="827"><td>1</td><td class="name">David Bolden</td><td>+5.2</td><td>827</td></tr>
+<tr data-jersey="14" data-name="Quentin Duncan" data-value="4.6" data-poss="334"><td>14</td><td class="name">Quentin Duncan</td><td>+4.6</td><td>334</td></tr>
+<tr data-jersey="12" data-name="Brandon Stores Jr." data-value="-0.3" data-poss="512"><td>12</td><td class="name">Brandon Stores Jr.</td><td>-0.3</td><td>512</td></tr>
+<tr data-jersey="0" data-name="Jayonni Durrough" data-value="-0.4" data-poss="129"><td>0</td><td class="name">Jayonni Durrough</td><td>-0.4</td><td>129</td></tr>
+<tr data-jersey="6" data-name="Victor Vanderstraeten" data-value="-2.9" data-poss="763"><td>6</td><td class="name">Victor Vanderstraeten</td><td>-2.9</td><td>763</td></tr>
+<tr data-jersey="10" data-name="Matheo Coffi" data-value="-3.4" data-poss="624"><td>10</td><td class="name">Matheo Coffi</td><td>-3.4</td><td>624</td></tr>
+<tr data-jersey="13" data-name="Stefan Jimenez-Vojnic" data-value="-3.4" data-poss="80"><td>13</td><td class="name">Stefan Jimenez-Vojnic</td><td>-3.4</td><td>80</td></tr>
+<tr data-jersey="44" data-name="Rocco Awad" data-value="-6.1" data-poss="397"><td>44</td><td class="name">Rocco Awad</td><td>-6.1</td><td>397</td></tr>
+<tr data-jersey="22" data-name="Brendan Oliver" data-value="-7.1" data-poss="116"><td>22</td><td class="name">Brendan Oliver</td><td>-7.1</td><td>116</td></tr>
+<tr data-jersey="5" data-name="AJ Altobelli" data-value="-7.6" data-poss="136"><td>5</td><td class="name">AJ Altobelli</td><td>-7.6</td><td>136</td></tr>
+<tr data-jersey="2" data-name="Mario Tatum Jr." data-value="-10.3" data-poss="688"><td>2</td><td class="name">Mario Tatum Jr.</td><td>-10.3</td><td>688</td></tr>
+<tr data-jersey="25" data-name="John Kelly" data-value="-11.2" data-poss="470"><td>25</td><td class="name">John Kelly</td><td>-11.2</td><td>470</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,7 +111,6 @@
 <p class="lineup">Brandon Stores Jr., John Kelly, David Bolden, Matheo Coffi, Mario Tatum Jr.<br><span class="meta">35 possessions &middot; net -22.8 per 100</span></p>
 <p class="lineup">Brandon Stores Jr., David Bolden, Matheo Coffi, Mario Tatum Jr., Victor Vanderstraeten<br><span class="meta">181 possessions &middot; net -19.3 per 100</span></p>
 <p class="lineup">Quentin Duncan, David Bolden, Matheo Coffi, Mario Tatum Jr., Victor Vanderstraeten<br><span class="meta">119 possessions &middot; net -7.5 per 100</span></p>
-<p class="lineup">David Bolden, Rocco Awad, Matheo Coffi, Mario Tatum Jr., Victor Vanderstraeten<br><span class="meta">30 possessions &middot; net -6.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

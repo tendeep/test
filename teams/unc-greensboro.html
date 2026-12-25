@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Cameron Grant</td><td>+9.2</td><td>574</td></tr>
-<tr><td class="name">Clyde Bailey II</td><td>+2.0</td><td>23</td></tr>
-<tr><td class="name">Martin Giant</td><td>+1.7</td><td>262</td></tr>
-<tr><td class="name">Vernon Collins Jr.</td><td>+0.7</td><td>226</td></tr>
-<tr><td class="name">Braxton Stacker</td><td>+0.5</td><td>192</td></tr>
-<tr><td class="name">Cael LaFrentz</td><td>+0.3</td><td>1</td></tr>
-<tr><td class="name">Zavier Fitch</td><td>-1.4</td><td>386</td></tr>
-<tr><td class="name">RJ Greer</td><td>-1.7</td><td>262</td></tr>
-<tr><td class="name">Dionte Neal</td><td>-1.9</td><td>554</td></tr>
-<tr><td class="name">Charles Barnes</td><td>-4.7</td><td>374</td></tr>
-<tr><td class="name">Ante Beljan</td><td>-7.0</td><td>256</td></tr>
-<tr><td class="name">Brock Mishak</td><td>-7.1</td><td>52</td></tr>
-<tr><td class="name">Jon Mani</td><td>-7.9</td><td>476</td></tr>
+<tr data-jersey="4" data-name="Cameron Grant" data-value="9.2" data-poss="574"><td>4</td><td class="name">Cameron Grant</td><td>+9.2</td><td>574</td></tr>
+<tr data-jersey="7" data-name="Clyde Bailey II" data-value="2.0" data-poss="23"><td>7</td><td class="name">Clyde Bailey II</td><td>+2.0</td><td>23</td></tr>
+<tr data-jersey="2" data-name="Martin Giant" data-value="1.7" data-poss="262"><td>2</td><td class="name">Martin Giant</td><td>+1.7</td><td>262</td></tr>
+<tr data-jersey="33" data-name="Vernon Collins Jr." data-value="0.7" data-poss="226"><td>33</td><td class="name">Vernon Collins Jr.</td><td>+0.7</td><td>226</td></tr>
+<tr data-jersey="44" data-name="Braxton Stacker" data-value="0.5" data-poss="192"><td>44</td><td class="name">Braxton Stacker</td><td>+0.5</td><td>192</td></tr>
+<tr data-jersey="32" data-name="Cael LaFrentz" data-value="0.3" data-poss="1"><td>32</td><td class="name">Cael LaFrentz</td><td>+0.3</td><td>1</td></tr>
+<tr data-jersey="11" data-name="Zavier Fitch" data-value="-1.4" data-poss="386"><td>11</td><td class="name">Zavier Fitch</td><td>-1.4</td><td>386</td></tr>
+<tr data-jersey="14" data-name="RJ Greer" data-value="-1.7" data-poss="262"><td>14</td><td class="name">RJ Greer</td><td>-1.7</td><td>262</td></tr>
+<tr data-jersey="0" data-name="Dionte Neal" data-value="-1.9" data-poss="554"><td>0</td><td class="name">Dionte Neal</td><td>-1.9</td><td>554</td></tr>
+<tr data-jersey="24" data-name="Charles Barnes" data-value="-4.7" data-poss="374"><td>24</td><td class="name">Charles Barnes</td><td>-4.7</td><td>374</td></tr>
+<tr data-jersey="21" data-name="Ante Beljan" data-value="-7.0" data-poss="256"><td>21</td><td class="name">Ante Beljan</td><td>-7.0</td><td>256</td></tr>
+<tr data-jersey="3" data-name="Brock Mishak" data-value="-7.1" data-poss="52"><td>3</td><td class="name">Brock Mishak</td><td>-7.1</td><td>52</td></tr>
+<tr data-jersey="6" data-name="Jon Mani" data-value="-7.9" data-poss="476"><td>6</td><td class="name">Jon Mani</td><td>-7.9</td><td>476</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,9 +110,6 @@
 <p class="lineup">Ante Beljan, Dionte Neal, Cameron Grant, Jon Mani, Charles Barnes<br><span class="meta">30 possessions &middot; net -20.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Braxton Stacker, Ante Beljan, Dionte Neal, Cameron Grant, Jon Mani<br><span class="meta">31 possessions &middot; net -93.6 per 100</span></p>
 <p class="lineup">Dionte Neal, Cameron Grant, Jon Mani, Zavier Fitch, RJ Greer<br><span class="meta">45 possessions &middot; net -33.2 per 100</span></p>
-<p class="lineup">Ante Beljan, Dionte Neal, Cameron Grant, Jon Mani, Charles Barnes<br><span class="meta">30 possessions &middot; net -20.1 per 100</span></p>
-<p class="lineup">Vernon Collins Jr., Dionte Neal, Cameron Grant, Jon Mani, Charles Barnes<br><span class="meta">25 possessions &middot; net -4.0 per 100</span></p>
-<p class="lineup">Ante Beljan, Dionte Neal, Cameron Grant, Jon Mani, RJ Greer<br><span class="meta">57 possessions &middot; net +1.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

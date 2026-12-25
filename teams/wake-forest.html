@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kevair Kennedy</td><td>+10.1</td><td>803</td></tr>
-<tr><td class="name">Isaac Carr</td><td>+9.2</td><td>546</td></tr>
-<tr><td class="name">Justin Ray</td><td>+8.1</td><td>667</td></tr>
-<tr><td class="name">Gallagher Placide</td><td>+3.2</td><td>530</td></tr>
-<tr><td class="name">Jamari McDowell</td><td>+3.1</td><td>569</td></tr>
-<tr><td class="name">Gavin Placide</td><td>+2.7</td><td>738</td></tr>
-<tr><td class="name">Justin Abson</td><td>+1.6</td><td>83</td></tr>
-<tr><td class="name">Ring Nyeri</td><td>+1.4</td><td>92</td></tr>
-<tr><td class="name">Anson Beard Jr.</td><td>+1.4</td><td>9</td></tr>
-<tr><td class="name">Maddox Watson</td><td>-0.7</td><td>4</td></tr>
-<tr><td class="name">Xander Pintelon</td><td>-1.0</td><td>358</td></tr>
-<tr><td class="name">Vincent Chaudhri</td><td>-1.3</td><td>12</td></tr>
-<tr><td class="name">Antonio Dorn</td><td>-2.1</td><td>197</td></tr>
-<tr><td class="name">Vincent Ricchiuti</td><td>-5.9</td><td>59</td></tr>
-<tr><td class="name">Lukas Bojovic</td><td>-9.0</td><td>130</td></tr>
+<tr data-jersey="55" data-name="Kevair Kennedy" data-value="10.1" data-poss="803"><td>55</td><td class="name">Kevair Kennedy</td><td>+10.1</td><td>803</td></tr>
+<tr data-jersey="7" data-name="Isaac Carr" data-value="9.2" data-poss="546"><td>7</td><td class="name">Isaac Carr</td><td>+9.2</td><td>546</td></tr>
+<tr data-jersey="1" data-name="Justin Ray" data-value="8.1" data-poss="667"><td>1</td><td class="name">Justin Ray</td><td>+8.1</td><td>667</td></tr>
+<tr data-jersey="0" data-name="Gallagher Placide" data-value="3.2" data-poss="530"><td>0</td><td class="name">Gallagher Placide</td><td>+3.2</td><td>530</td></tr>
+<tr data-jersey="11" data-name="Jamari McDowell" data-value="3.1" data-poss="569"><td>11</td><td class="name">Jamari McDowell</td><td>+3.1</td><td>569</td></tr>
+<tr data-jersey="4" data-name="Gavin Placide" data-value="2.7" data-poss="738"><td>4</td><td class="name">Gavin Placide</td><td>+2.7</td><td>738</td></tr>
+<tr data-jersey="10" data-name="Justin Abson" data-value="1.6" data-poss="83"><td>10</td><td class="name">Justin Abson</td><td>+1.6</td><td>83</td></tr>
+<tr data-jersey="8" data-name="Ring Nyeri" data-value="1.4" data-poss="92"><td>8</td><td class="name">Ring Nyeri</td><td>+1.4</td><td>92</td></tr>
+<tr data-jersey="30" data-name="Anson Beard Jr." data-value="1.4" data-poss="9"><td>30</td><td class="name">Anson Beard Jr.</td><td>+1.4</td><td>9</td></tr>
+<tr data-jersey="45" data-name="Maddox Watson" data-value="-0.7" data-poss="4"><td>45</td><td class="name">Maddox Watson</td><td>-0.7</td><td>4</td></tr>
+<tr data-jersey="17" data-name="Xander Pintelon" data-value="-1.0" data-poss="358"><td>17</td><td class="name">Xander Pintelon</td><td>-1.0</td><td>358</td></tr>
+<tr data-jersey="2" data-name="Vincent Chaudhri" data-value="-1.3" data-poss="12"><td>2</td><td class="name">Vincent Chaudhri</td><td>-1.3</td><td>12</td></tr>
+<tr data-jersey="77" data-name="Antonio Dorn" data-value="-2.1" data-poss="197"><td>77</td><td class="name">Antonio Dorn</td><td>-2.1</td><td>197</td></tr>
+<tr data-jersey="9" data-name="Vincent Ricchiuti" data-value="-5.9" data-poss="59"><td>9</td><td class="name">Vincent Ricchiuti</td><td>-5.9</td><td>59</td></tr>
+<tr data-jersey="6" data-name="Lukas Bojovic" data-value="-9.0" data-poss="130"><td>6</td><td class="name">Lukas Bojovic</td><td>-9.0</td><td>130</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,8 +113,6 @@
 <p class="lineup">Jamari McDowell, Gavin Placide, Justin Ray, Xander Pintelon, Kevair Kennedy<br><span class="meta">41 possessions &middot; net -2.4 per 100</span></p>
 <p class="lineup">Jamari McDowell, Gavin Placide, Isaac Carr, Xander Pintelon, Kevair Kennedy<br><span class="meta">45 possessions &middot; net -2.2 per 100</span></p>
 <p class="lineup">Jamari McDowell, Gavin Placide, Gallagher Placide, Justin Ray, Kevair Kennedy<br><span class="meta">121 possessions &middot; net +9.1 per 100</span></p>
-<p class="lineup">Jamari McDowell, Gavin Placide, Justin Ray, Antonio Dorn, Kevair Kennedy<br><span class="meta">94 possessions &middot; net +24.4 per 100</span></p>
-<p class="lineup">Gavin Placide, Isaac Carr, Justin Ray, Xander Pintelon, Kevair Kennedy<br><span class="meta">67 possessions &middot; net +27.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

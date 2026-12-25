@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Cruz Davis</td><td>+12.8</td><td>665</td></tr>
-<tr><td class="name">Damarion Dennis</td><td>+9.1</td><td>415</td></tr>
-<tr><td class="name">Jamichael Stillwell</td><td>+7.3</td><td>426</td></tr>
-<tr><td class="name">Donovan Atwell</td><td>+7.0</td><td>445</td></tr>
-<tr><td class="name">Josiah Moseley</td><td>+5.0</td><td>296</td></tr>
-<tr><td class="name">Dra Gibbs-Lawhorn</td><td>+2.8</td><td>544</td></tr>
-<tr><td class="name">DaKari Spear</td><td>+2.8</td><td>274</td></tr>
-<tr><td class="name">Darrion Williams</td><td>+2.4</td><td>459</td></tr>
-<tr><td class="name">Amari Barrett</td><td>+0.7</td><td>110</td></tr>
-<tr><td class="name">Trey Hall</td><td>-0.1</td><td>36</td></tr>
-<tr><td class="name">Bassala Bagayoko</td><td>-0.3</td><td>152</td></tr>
-<tr><td class="name">LaTrell Hoover</td><td>-0.4</td><td>14</td></tr>
-<tr><td class="name">Marial Akuentok</td><td>-1.1</td><td>28</td></tr>
+<tr data-jersey="3" data-name="Cruz Davis" data-value="12.8" data-poss="665"><td>3</td><td class="name">Cruz Davis</td><td>+12.8</td><td>665</td></tr>
+<tr data-jersey="1" data-name="Damarion Dennis" data-value="9.1" data-poss="415"><td>1</td><td class="name">Damarion Dennis</td><td>+9.1</td><td>415</td></tr>
+<tr data-jersey="55" data-name="Jamichael Stillwell" data-value="7.3" data-poss="426"><td>55</td><td class="name">Jamichael Stillwell</td><td>+7.3</td><td>426</td></tr>
+<tr data-jersey="12" data-name="Donovan Atwell" data-value="7.0" data-poss="445"><td>12</td><td class="name">Donovan Atwell</td><td>+7.0</td><td>445</td></tr>
+<tr data-jersey="2" data-name="Josiah Moseley" data-value="5.0" data-poss="296"><td>2</td><td class="name">Josiah Moseley</td><td>+5.0</td><td>296</td></tr>
+<tr data-jersey="4" data-name="Dra Gibbs-Lawhorn" data-value="2.8" data-poss="544"><td>4</td><td class="name">Dra Gibbs-Lawhorn</td><td>+2.8</td><td>544</td></tr>
+<tr data-jersey="0" data-name="DaKari Spear" data-value="2.8" data-poss="274"><td>0</td><td class="name">DaKari Spear</td><td>+2.8</td><td>274</td></tr>
+<tr data-jersey="5" data-name="Darrion Williams" data-value="2.4" data-poss="459"><td>5</td><td class="name">Darrion Williams</td><td>+2.4</td><td>459</td></tr>
+<tr data-jersey="7" data-name="Amari Barrett" data-value="0.7" data-poss="110"><td>7</td><td class="name">Amari Barrett</td><td>+0.7</td><td>110</td></tr>
+<tr data-jersey="11" data-name="Trey Hall" data-value="-0.1" data-poss="36"><td>11</td><td class="name">Trey Hall</td><td>-0.1</td><td>36</td></tr>
+<tr data-jersey="33" data-name="Bassala Bagayoko" data-value="-0.3" data-poss="152"><td>33</td><td class="name">Bassala Bagayoko</td><td>-0.3</td><td>152</td></tr>
+<tr data-jersey="21" data-name="LaTrell Hoover" data-value="-0.4" data-poss="14"><td>21</td><td class="name">LaTrell Hoover</td><td>-0.4</td><td>14</td></tr>
+<tr data-jersey="13" data-name="Marial Akuentok" data-value="-1.1" data-poss="28"><td>13</td><td class="name">Marial Akuentok</td><td>-1.1</td><td>28</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,10 +109,6 @@
 <p class="lineup">Dra Gibbs-Lawhorn, Darrion Williams, Cruz Davis, Donovan Atwell, Jamichael Stillwell<br><span class="meta">132 possessions &middot; net +17.4 per 100</span></p>
 <p class="lineup">Dra Gibbs-Lawhorn, Darrion Williams, Cruz Davis, Donovan Atwell, Josiah Moseley<br><span class="meta">47 possessions &middot; net +14.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Dra Gibbs-Lawhorn, Darrion Williams, Cruz Davis, Donovan Atwell, Bassala Bagayoko<br><span class="meta">26 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Dra Gibbs-Lawhorn, Darrion Williams, Cruz Davis, Donovan Atwell, Josiah Moseley<br><span class="meta">47 possessions &middot; net +14.8 per 100</span></p>
-<p class="lineup">Dra Gibbs-Lawhorn, Darrion Williams, Cruz Davis, Donovan Atwell, Jamichael Stillwell<br><span class="meta">132 possessions &middot; net +17.4 per 100</span></p>
-<p class="lineup">Darrion Williams, Cruz Davis, Donovan Atwell, Jamichael Stillwell, Damarion Dennis<br><span class="meta">32 possessions &middot; net +22.0 per 100</span></p>
-<p class="lineup">Dra Gibbs-Lawhorn, Cruz Davis, Josiah Moseley, Jamichael Stillwell, Damarion Dennis<br><span class="meta">29 possessions &middot; net +45.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

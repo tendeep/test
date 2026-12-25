@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Austin Parks</td><td>+5.1</td><td>455</td></tr>
-<tr><td class="name">Will James Jr.</td><td>+4.0</td><td>493</td></tr>
-<tr><td class="name">Rashaun Porter</td><td>+2.2</td><td>133</td></tr>
-<tr><td class="name">Manny Johnson</td><td>+1.9</td><td>8</td></tr>
-<tr><td class="name">Chris Riddle</td><td>+1.7</td><td>157</td></tr>
-<tr><td class="name">Mynor Strong</td><td>+1.3</td><td>708</td></tr>
-<tr><td class="name">Sean Jones</td><td>-0.2</td><td>698</td></tr>
-<tr><td class="name">Rich Barron</td><td>-0.2</td><td>259</td></tr>
-<tr><td class="name">Marco Mattucci</td><td>-0.2</td><td>3</td></tr>
-<tr><td class="name">Toby Nwokolo</td><td>-0.2</td><td>3</td></tr>
-<tr><td class="name">Jaylan Ouwinga</td><td>-2.9</td><td>650</td></tr>
-<tr><td class="name">Jaylohn Allen</td><td>-3.3</td><td>118</td></tr>
-<tr><td class="name">Angel Montas Jr.</td><td>-9.0</td><td>505</td></tr>
+<tr data-jersey="25" data-name="Austin Parks" data-value="5.1" data-poss="455"><td>25</td><td class="name">Austin Parks</td><td>+5.1</td><td>455</td></tr>
+<tr data-jersey="11" data-name="Will James Jr." data-value="4.0" data-poss="493"><td>11</td><td class="name">Will James Jr.</td><td>+4.0</td><td>493</td></tr>
+<tr data-jersey="24" data-name="Rashaun Porter" data-value="2.2" data-poss="133"><td>24</td><td class="name">Rashaun Porter</td><td>+2.2</td><td>133</td></tr>
+<tr data-jersey="2" data-name="Manny Johnson" data-value="1.9" data-poss="8"><td>2</td><td class="name">Manny Johnson</td><td>+1.9</td><td>8</td></tr>
+<tr data-jersey="10" data-name="Chris Riddle" data-value="1.7" data-poss="157"><td>10</td><td class="name">Chris Riddle</td><td>+1.7</td><td>157</td></tr>
+<tr data-jersey="5" data-name="Mynor Strong" data-value="1.3" data-poss="708"><td>5</td><td class="name">Mynor Strong</td><td>+1.3</td><td>708</td></tr>
+<tr data-jersey="1" data-name="Sean Jones" data-value="-0.2" data-poss="698"><td>1</td><td class="name">Sean Jones</td><td>-0.2</td><td>698</td></tr>
+<tr data-jersey="23" data-name="Rich Barron" data-value="-0.2" data-poss="259"><td>23</td><td class="name">Rich Barron</td><td>-0.2</td><td>259</td></tr>
+<tr data-jersey="3" data-name="Marco Mattucci" data-value="-0.2" data-poss="3"><td>3</td><td class="name">Marco Mattucci</td><td>-0.2</td><td>3</td></tr>
+<tr data-jersey="0" data-name="Toby Nwokolo" data-value="-0.2" data-poss="3"><td>0</td><td class="name">Toby Nwokolo</td><td>-0.2</td><td>3</td></tr>
+<tr data-jersey="32" data-name="Jaylan Ouwinga" data-value="-2.9" data-poss="650"><td>32</td><td class="name">Jaylan Ouwinga</td><td>-2.9</td><td>650</td></tr>
+<tr data-jersey="7" data-name="Jaylohn Allen" data-value="-3.3" data-poss="118"><td>7</td><td class="name">Jaylohn Allen</td><td>-3.3</td><td>118</td></tr>
+<tr data-jersey="9" data-name="Angel Montas Jr." data-value="-9.0" data-poss="505"><td>9</td><td class="name">Angel Montas Jr.</td><td>-9.0</td><td>505</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,8 +111,6 @@
 <p class="lineup">Chris Riddle, Sean Jones, Angel Montas Jr., Jaylan Ouwinga, Mynor Strong<br><span class="meta">42 possessions &middot; net -44.9 per 100</span></p>
 <p class="lineup">Sean Jones, Angel Montas Jr., Jaylan Ouwinga, Mynor Strong, Rashaun Porter<br><span class="meta">39 possessions &middot; net -25.6 per 100</span></p>
 <p class="lineup">Sean Jones, Angel Montas Jr., Jaylan Ouwinga, Mynor Strong, Will James Jr.<br><span class="meta">77 possessions &middot; net -23.4 per 100</span></p>
-<p class="lineup">Austin Parks, Sean Jones, Angel Montas Jr., Rich Barron, Mynor Strong<br><span class="meta">33 possessions &middot; net -21.2 per 100</span></p>
-<p class="lineup">Sean Jones, Angel Montas Jr., Rich Barron, Jaylan Ouwinga, Mynor Strong<br><span class="meta">73 possessions &middot; net -17.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

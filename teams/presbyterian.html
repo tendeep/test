@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Triston Wilson</td><td>+6.4</td><td>663</td></tr>
-<tr><td class="name">Khalon Hudson</td><td>+1.8</td><td>253</td></tr>
-<tr><td class="name">Chidi Chiakwelu</td><td>+0.9</td><td>461</td></tr>
-<tr><td class="name">Jaylen Peterson</td><td>+0.2</td><td>639</td></tr>
-<tr><td class="name">EJ Smith</td><td>-0.1</td><td>290</td></tr>
-<tr><td class="name">Amare Anderson</td><td>-0.5</td><td>59</td></tr>
-<tr><td class="name">Erik Taylor</td><td>-1.1</td><td>436</td></tr>
-<tr><td class="name">JD Bowden</td><td>-1.1</td><td>44</td></tr>
-<tr><td class="name">Carl Parrish</td><td>-1.4</td><td>677</td></tr>
-<tr><td class="name">Augustine Ayelyine</td><td>-1.4</td><td>3</td></tr>
-<tr><td class="name">Nehemiah Young</td><td>-1.4</td><td>3</td></tr>
-<tr><td class="name">Langston Hackworth</td><td>-2.5</td><td>189</td></tr>
-<tr><td class="name">Iverson King</td><td>-7.7</td><td>301</td></tr>
+<tr data-jersey="7" data-name="Triston Wilson" data-value="6.4" data-poss="663"><td>7</td><td class="name">Triston Wilson</td><td>+6.4</td><td>663</td></tr>
+<tr data-jersey="2" data-name="Khalon Hudson" data-value="1.8" data-poss="253"><td>2</td><td class="name">Khalon Hudson</td><td>+1.8</td><td>253</td></tr>
+<tr data-jersey="6" data-name="Chidi Chiakwelu" data-value="0.9" data-poss="461"><td>6</td><td class="name">Chidi Chiakwelu</td><td>+0.9</td><td>461</td></tr>
+<tr data-jersey="42" data-name="Jaylen Peterson" data-value="0.2" data-poss="639"><td>42</td><td class="name">Jaylen Peterson</td><td>+0.2</td><td>639</td></tr>
+<tr data-jersey="0" data-name="EJ Smith" data-value="-0.1" data-poss="290"><td>0</td><td class="name">EJ Smith</td><td>-0.1</td><td>290</td></tr>
+<tr data-jersey="10" data-name="Amare Anderson" data-value="-0.5" data-poss="59"><td>10</td><td class="name">Amare Anderson</td><td>-0.5</td><td>59</td></tr>
+<tr data-jersey="11" data-name="Erik Taylor" data-value="-1.1" data-poss="436"><td>11</td><td class="name">Erik Taylor</td><td>-1.1</td><td>436</td></tr>
+<tr data-jersey="3" data-name="JD Bowden" data-value="-1.1" data-poss="44"><td>3</td><td class="name">JD Bowden</td><td>-1.1</td><td>44</td></tr>
+<tr data-jersey="12" data-name="Carl Parrish" data-value="-1.4" data-poss="677"><td>12</td><td class="name">Carl Parrish</td><td>-1.4</td><td>677</td></tr>
+<tr data-jersey="13" data-name="Augustine Ayelyine" data-value="-1.4" data-poss="3"><td>13</td><td class="name">Augustine Ayelyine</td><td>-1.4</td><td>3</td></tr>
+<tr data-jersey="21" data-name="Nehemiah Young" data-value="-1.4" data-poss="3"><td>21</td><td class="name">Nehemiah Young</td><td>-1.4</td><td>3</td></tr>
+<tr data-jersey="23" data-name="Langston Hackworth" data-value="-2.5" data-poss="189"><td>23</td><td class="name">Langston Hackworth</td><td>-2.5</td><td>189</td></tr>
+<tr data-jersey="5" data-name="Iverson King" data-value="-7.7" data-poss="301"><td>5</td><td class="name">Iverson King</td><td>-7.7</td><td>301</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,10 +109,6 @@
 <p class="lineup">Carl Parrish, Khalon Hudson, Chidi Chiakwelu, Triston Wilson, Erik Taylor<br><span class="meta">28 possessions &middot; net -28.2 per 100</span></p>
 <p class="lineup">Jaylen Peterson, Carl Parrish, Iverson King, Chidi Chiakwelu, Triston Wilson<br><span class="meta">30 possessions &middot; net -30.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jaylen Peterson, Carl Parrish, Iverson King, Triston Wilson, EJ Smith<br><span class="meta">37 possessions &middot; net -38.0 per 100</span></p>
-<p class="lineup">Jaylen Peterson, Carl Parrish, Iverson King, Chidi Chiakwelu, Triston Wilson<br><span class="meta">30 possessions &middot; net -30.1 per 100</span></p>
-<p class="lineup">Carl Parrish, Khalon Hudson, Chidi Chiakwelu, Triston Wilson, Erik Taylor<br><span class="meta">28 possessions &middot; net -28.2 per 100</span></p>
-<p class="lineup">Jaylen Peterson, Carl Parrish, Iverson King, EJ Smith, Langston Hackworth<br><span class="meta">25 possessions &middot; net -23.7 per 100</span></p>
-<p class="lineup">Jaylen Peterson, Carl Parrish, Triston Wilson, Erik Taylor, Langston Hackworth<br><span class="meta">31 possessions &middot; net -9.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

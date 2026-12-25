@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Chase Foster</td><td>+13.0</td><td>708</td></tr>
-<tr><td class="name">Jalil Bethea</td><td>+10.4</td><td>525</td></tr>
-<tr><td class="name">Baye Ndongo</td><td>+7.3</td><td>698</td></tr>
-<tr><td class="name">Jonathan Powell</td><td>+5.2</td><td>848</td></tr>
-<tr><td class="name">Naithan George</td><td>+3.3</td><td>778</td></tr>
-<tr><td class="name">Jermal Jones</td><td>+1.7</td><td>29</td></tr>
-<tr><td class="name">Kraig Gilbert</td><td>+1.6</td><td>33</td></tr>
-<tr><td class="name">Macari Moore</td><td>+1.4</td><td>40</td></tr>
-<tr><td class="name">Timofei Rudovskii</td><td>+1.2</td><td>13</td></tr>
-<tr><td class="name">Colin Hawkins</td><td>+0.9</td><td>13</td></tr>
-<tr><td class="name">Benjamin Mayhew</td><td>+0.1</td><td>2</td></tr>
-<tr><td class="name">Dominique Diomande</td><td>-0.1</td><td>32</td></tr>
-<tr><td class="name">Akir Souare</td><td>-2.4</td><td>239</td></tr>
-<tr><td class="name">A&#x27;lahn Sumler</td><td>-4.0</td><td>631</td></tr>
-<tr><td class="name">Armani Mighty</td><td>-10.6</td><td>186</td></tr>
+<tr data-jersey="7" data-name="Chase Foster" data-value="13.0" data-poss="708"><td>7</td><td class="name">Chase Foster</td><td>+13.0</td><td>708</td></tr>
+<tr data-jersey="1" data-name="Jalil Bethea" data-value="10.4" data-poss="525"><td>1</td><td class="name">Jalil Bethea</td><td>+10.4</td><td>525</td></tr>
+<tr data-jersey="11" data-name="Baye Ndongo" data-value="7.3" data-poss="698"><td>11</td><td class="name">Baye Ndongo</td><td>+7.3</td><td>698</td></tr>
+<tr data-jersey="0" data-name="Jonathan Powell" data-value="5.2" data-poss="848"><td>0</td><td class="name">Jonathan Powell</td><td>+5.2</td><td>848</td></tr>
+<tr data-jersey="2" data-name="Naithan George" data-value="3.3" data-poss="778"><td>2</td><td class="name">Naithan George</td><td>+3.3</td><td>778</td></tr>
+<tr data-jersey="13" data-name="Jermal Jones" data-value="1.7" data-poss="29"><td>13</td><td class="name">Jermal Jones</td><td>+1.7</td><td>29</td></tr>
+<tr data-jersey="33" data-name="Kraig Gilbert" data-value="1.6" data-poss="33"><td>33</td><td class="name">Kraig Gilbert</td><td>+1.6</td><td>33</td></tr>
+<tr data-jersey="21" data-name="Macari Moore" data-value="1.4" data-poss="40"><td>21</td><td class="name">Macari Moore</td><td>+1.4</td><td>40</td></tr>
+<tr data-jersey="99" data-name="Timofei Rudovskii" data-value="1.2" data-poss="13"><td>99</td><td class="name">Timofei Rudovskii</td><td>+1.2</td><td>13</td></tr>
+<tr data-jersey="23" data-name="Colin Hawkins" data-value="0.9" data-poss="13"><td>23</td><td class="name">Colin Hawkins</td><td>+0.9</td><td>13</td></tr>
+<tr data-jersey="35" data-name="Benjamin Mayhew" data-value="0.1" data-poss="2"><td>35</td><td class="name">Benjamin Mayhew</td><td>+0.1</td><td>2</td></tr>
+<tr data-jersey="25" data-name="Dominique Diomande" data-value="-0.1" data-poss="32"><td>25</td><td class="name">Dominique Diomande</td><td>-0.1</td><td>32</td></tr>
+<tr data-jersey="4" data-name="Akir Souare" data-value="-2.4" data-poss="239"><td>4</td><td class="name">Akir Souare</td><td>-2.4</td><td>239</td></tr>
+<tr data-jersey="3" data-name="A&#x27;lahn Sumler" data-value="-4.0" data-poss="631"><td>3</td><td class="name">A&#x27;lahn Sumler</td><td>-4.0</td><td>631</td></tr>
+<tr data-jersey="26" data-name="Armani Mighty" data-value="-10.6" data-poss="186"><td>26</td><td class="name">Armani Mighty</td><td>-10.6</td><td>186</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -70,7 +114,6 @@
 <p class="lineup">Armani Mighty, Jonathan Powell, A&#x27;lahn Sumler, Chase Foster, Naithan George<br><span class="meta">40 possessions &middot; net -20.2 per 100</span></p>
 <p class="lineup">Jonathan Powell, A&#x27;lahn Sumler, Baye Ndongo, Naithan George, Akir Souare<br><span class="meta">144 possessions &middot; net -11.8 per 100</span></p>
 <p class="lineup">Jalil Bethea, A&#x27;lahn Sumler, Baye Ndongo, Chase Foster, Naithan George<br><span class="meta">36 possessions &middot; net +8.3 per 100</span></p>
-<p class="lineup">Armani Mighty, Jalil Bethea, Jonathan Powell, Chase Foster, Naithan George<br><span class="meta">52 possessions &middot; net +32.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +121,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

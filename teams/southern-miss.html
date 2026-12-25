@@ -35,30 +35,74 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Brewer Carruth</td><td>+3.6</td><td>185</td></tr>
-<tr><td class="name">Max Blank</td><td>+3.3</td><td>125</td></tr>
-<tr><td class="name">Chandler Watts</td><td>+2.3</td><td>271</td></tr>
-<tr><td class="name">Fallou Diagne</td><td>+2.3</td><td>198</td></tr>
-<tr><td class="name">Isaac Taveras</td><td>+1.7</td><td>511</td></tr>
-<tr><td class="name">Brooks Roberts</td><td>+1.1</td><td>4</td></tr>
-<tr><td class="name">Camden Cerese</td><td>+0.1</td><td>158</td></tr>
-<tr><td class="name">Dorion Bowen</td><td>-0.8</td><td>80</td></tr>
-<tr><td class="name">Jalyke Gaines-Wyatt</td><td>-1.0</td><td>744</td></tr>
-<tr><td class="name">Marcus Overstreet</td><td>-1.0</td><td>188</td></tr>
-<tr><td class="name">Elliot Tulip</td><td>-1.5</td><td>223</td></tr>
-<tr><td class="name">Cameron Wallace</td><td>-1.7</td><td>502</td></tr>
-<tr><td class="name">DeAndre Harvey</td><td>-3.7</td><td>93</td></tr>
-<tr><td class="name">Anthony Igiede</td><td>-4.2</td><td>680</td></tr>
-<tr><td class="name">Mike Montano</td><td>-4.5</td><td>259</td></tr>
-<tr><td class="name">Brandon Weston</td><td>-11.1</td><td>440</td></tr>
+<tr data-jersey="23" data-name="Brewer Carruth" data-value="3.6" data-poss="185"><td>23</td><td class="name">Brewer Carruth</td><td>+3.6</td><td>185</td></tr>
+<tr data-jersey="49" data-name="Max Blank" data-value="3.3" data-poss="125"><td>49</td><td class="name">Max Blank</td><td>+3.3</td><td>125</td></tr>
+<tr data-jersey="0" data-name="Chandler Watts" data-value="2.3" data-poss="271"><td>0</td><td class="name">Chandler Watts</td><td>+2.3</td><td>271</td></tr>
+<tr data-jersey="7" data-name="Fallou Diagne" data-value="2.3" data-poss="198"><td>7</td><td class="name">Fallou Diagne</td><td>+2.3</td><td>198</td></tr>
+<tr data-jersey="10" data-name="Isaac Taveras" data-value="1.7" data-poss="511"><td>10</td><td class="name">Isaac Taveras</td><td>+1.7</td><td>511</td></tr>
+<tr data-jersey="11" data-name="Brooks Roberts" data-value="1.1" data-poss="4"><td>11</td><td class="name">Brooks Roberts</td><td>+1.1</td><td>4</td></tr>
+<tr data-jersey="1" data-name="Camden Cerese" data-value="0.1" data-poss="158"><td>1</td><td class="name">Camden Cerese</td><td>+0.1</td><td>158</td></tr>
+<tr data-jersey="13" data-name="Dorion Bowen" data-value="-0.8" data-poss="80"><td>13</td><td class="name">Dorion Bowen</td><td>-0.8</td><td>80</td></tr>
+<tr data-jersey="2" data-name="Jalyke Gaines-Wyatt" data-value="-1.0" data-poss="744"><td>2</td><td class="name">Jalyke Gaines-Wyatt</td><td>-1.0</td><td>744</td></tr>
+<tr data-jersey="22" data-name="Marcus Overstreet" data-value="-1.0" data-poss="188"><td>22</td><td class="name">Marcus Overstreet</td><td>-1.0</td><td>188</td></tr>
+<tr data-jersey="4" data-name="Elliot Tulip" data-value="-1.5" data-poss="223"><td>4</td><td class="name">Elliot Tulip</td><td>-1.5</td><td>223</td></tr>
+<tr data-jersey="24" data-name="Cameron Wallace" data-value="-1.7" data-poss="502"><td>24</td><td class="name">Cameron Wallace</td><td>-1.7</td><td>502</td></tr>
+<tr data-jersey="5" data-name="DeAndre Harvey" data-value="-3.7" data-poss="93"><td>5</td><td class="name">DeAndre Harvey</td><td>-3.7</td><td>93</td></tr>
+<tr data-jersey="8" data-name="Anthony Igiede" data-value="-4.2" data-poss="680"><td>8</td><td class="name">Anthony Igiede</td><td>-4.2</td><td>680</td></tr>
+<tr data-jersey="6" data-name="Mike Montano" data-value="-4.5" data-poss="259"><td>6</td><td class="name">Mike Montano</td><td>-4.5</td><td>259</td></tr>
+<tr data-jersey="20" data-name="Brandon Weston" data-value="-11.1" data-poss="440"><td>20</td><td class="name">Brandon Weston</td><td>-11.1</td><td>440</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,10 +112,6 @@
 <p class="lineup">Brandon Weston, Isaac Taveras, Jalyke Gaines-Wyatt, Anthony Igiede, Max Blank<br><span class="meta">49 possessions &middot; net -34.7 per 100</span></p>
 <p class="lineup">Brandon Weston, Isaac Taveras, Jalyke Gaines-Wyatt, Cameron Wallace, Anthony Igiede<br><span class="meta">59 possessions &middot; net -37.0 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Brandon Weston, Jalyke Gaines-Wyatt, Cameron Wallace, Mike Montano, Anthony Igiede<br><span class="meta">25 possessions &middot; net -39.2 per 100</span></p>
-<p class="lineup">Brandon Weston, Isaac Taveras, Jalyke Gaines-Wyatt, Cameron Wallace, Anthony Igiede<br><span class="meta">59 possessions &middot; net -37.0 per 100</span></p>
-<p class="lineup">Brandon Weston, Isaac Taveras, Jalyke Gaines-Wyatt, Anthony Igiede, Max Blank<br><span class="meta">49 possessions &middot; net -34.7 per 100</span></p>
-<p class="lineup">Isaac Taveras, Jalyke Gaines-Wyatt, Cameron Wallace, Elliot Tulip, Anthony Igiede<br><span class="meta">61 possessions &middot; net -31.1 per 100</span></p>
-<p class="lineup">Fallou Diagne, Isaac Taveras, Jalyke Gaines-Wyatt, Cameron Wallace, Anthony Igiede<br><span class="meta">32 possessions &middot; net +9.3 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -79,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

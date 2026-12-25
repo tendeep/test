@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Lovro Urbiha</td><td>+12.1</td><td>568</td></tr>
-<tr><td class="name">Ryder Frost</td><td>+9.7</td><td>339</td></tr>
-<tr><td class="name">Omari Witherspoon</td><td>+5.6</td><td>541</td></tr>
-<tr><td class="name">Jean Aranguren</td><td>+5.4</td><td>556</td></tr>
-<tr><td class="name">Andrew Phillips</td><td>+4.7</td><td>347</td></tr>
-<tr><td class="name">Promis N&#x27;Landu</td><td>+4.2</td><td>403</td></tr>
-<tr><td class="name">Dylan James</td><td>+2.3</td><td>536</td></tr>
-<tr><td class="name">Felix Kossaras</td><td>+2.2</td><td>497</td></tr>
-<tr><td class="name">Terrance Arceneaux</td><td>+0.5</td><td>296</td></tr>
-<tr><td class="name">Amir Arrington</td><td>-0.1</td><td>1</td></tr>
-<tr><td class="name">Andrija Vukovic</td><td>-1.4</td><td>131</td></tr>
-<tr><td class="name">Jalen Rougier-Roane</td><td>-1.9</td><td>73</td></tr>
-<tr><td class="name">Jayvon Rampersant</td><td>-3.8</td><td>15</td></tr>
-<tr><td class="name">Deng Manyang</td><td>-4.9</td><td>19</td></tr>
-<tr><td class="name">Malachi Arrington</td><td>-5.5</td><td>21</td></tr>
+<tr data-jersey="13" data-name="Lovro Urbiha" data-value="12.1" data-poss="568"><td>13</td><td class="name">Lovro Urbiha</td><td>+12.1</td><td>568</td></tr>
+<tr data-jersey="3" data-name="Ryder Frost" data-value="9.7" data-poss="339"><td>3</td><td class="name">Ryder Frost</td><td>+9.7</td><td>339</td></tr>
+<tr data-jersey="0" data-name="Omari Witherspoon" data-value="5.6" data-poss="541"><td>0</td><td class="name">Omari Witherspoon</td><td>+5.6</td><td>541</td></tr>
+<tr data-jersey="7" data-name="Jean Aranguren" data-value="5.4" data-poss="556"><td>7</td><td class="name">Jean Aranguren</td><td>+5.4</td><td>556</td></tr>
+<tr data-jersey="21" data-name="Andrew Phillips" data-value="4.7" data-poss="347"><td>21</td><td class="name">Andrew Phillips</td><td>+4.7</td><td>347</td></tr>
+<tr data-jersey="8" data-name="Promis N&#x27;Landu" data-value="4.2" data-poss="403"><td>8</td><td class="name">Promis N&#x27;Landu</td><td>+4.2</td><td>403</td></tr>
+<tr data-jersey="11" data-name="Dylan James" data-value="2.3" data-poss="536"><td>11</td><td class="name">Dylan James</td><td>+2.3</td><td>536</td></tr>
+<tr data-jersey="4" data-name="Felix Kossaras" data-value="2.2" data-poss="497"><td>4</td><td class="name">Felix Kossaras</td><td>+2.2</td><td>497</td></tr>
+<tr data-jersey="23" data-name="Terrance Arceneaux" data-value="0.5" data-poss="296"><td>23</td><td class="name">Terrance Arceneaux</td><td>+0.5</td><td>296</td></tr>
+<tr data-jersey="32" data-name="Amir Arrington" data-value="-0.1" data-poss="1"><td>32</td><td class="name">Amir Arrington</td><td>-0.1</td><td>1</td></tr>
+<tr data-jersey="19" data-name="Andrija Vukovic" data-value="-1.4" data-poss="131"><td>19</td><td class="name">Andrija Vukovic</td><td>-1.4</td><td>131</td></tr>
+<tr data-jersey="1" data-name="Jalen Rougier-Roane" data-value="-1.9" data-poss="73"><td>1</td><td class="name">Jalen Rougier-Roane</td><td>-1.9</td><td>73</td></tr>
+<tr data-jersey="10" data-name="Jayvon Rampersant" data-value="-3.8" data-poss="15"><td>10</td><td class="name">Jayvon Rampersant</td><td>-3.8</td><td>15</td></tr>
+<tr data-jersey="39" data-name="Deng Manyang" data-value="-4.9" data-poss="19"><td>39</td><td class="name">Deng Manyang</td><td>-4.9</td><td>19</td></tr>
+<tr data-jersey="5" data-name="Malachi Arrington" data-value="-5.5" data-poss="21"><td>5</td><td class="name">Malachi Arrington</td><td>-5.5</td><td>21</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Dylan James, Felix Kossaras, Omari Witherspoon, Ryder Frost, Promis N&#x27;Landu<br><span class="meta">46 possessions &middot; net +19.7 per 100</span></p>
 <p class="lineup">Terrance Arceneaux, Andrew Phillips, Jean Aranguren, Andrija Vukovic, Lovro Urbiha<br><span class="meta">32 possessions &middot; net +9.3 per 100</span></p>
 <p class="lineup">Dylan James, Terrance Arceneaux, Jean Aranguren, Omari Witherspoon, Lovro Urbiha<br><span class="meta">80 possessions &middot; net +1.2 per 100</span></p>
-<p class="lineup">Dylan James, Jean Aranguren, Felix Kossaras, Omari Witherspoon, Ryder Frost<br><span class="meta">43 possessions &middot; net -16.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Dylan James, Jean Aranguren, Felix Kossaras, Omari Witherspoon, Ryder Frost<br><span class="meta">43 possessions &middot; net -16.1 per 100</span></p>
-<p class="lineup">Dylan James, Terrance Arceneaux, Jean Aranguren, Omari Witherspoon, Lovro Urbiha<br><span class="meta">80 possessions &middot; net +1.2 per 100</span></p>
-<p class="lineup">Terrance Arceneaux, Andrew Phillips, Jean Aranguren, Andrija Vukovic, Lovro Urbiha<br><span class="meta">32 possessions &middot; net +9.3 per 100</span></p>
-<p class="lineup">Dylan James, Felix Kossaras, Omari Witherspoon, Ryder Frost, Promis N&#x27;Landu<br><span class="meta">46 possessions &middot; net +19.7 per 100</span></p>
-<p class="lineup">Dylan James, Jean Aranguren, Felix Kossaras, Omari Witherspoon, Lovro Urbiha<br><span class="meta">164 possessions &middot; net +40.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

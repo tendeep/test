@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Isaiah Brown</td><td>+6.5</td><td>63</td></tr>
-<tr><td class="name">Trevor Roe</td><td>+4.7</td><td>693</td></tr>
-<tr><td class="name">Kole Williams</td><td>+4.5</td><td>419</td></tr>
-<tr><td class="name">Jeremy Clayville</td><td>+4.4</td><td>239</td></tr>
-<tr><td class="name">Hunter Frazier</td><td>+2.6</td><td>81</td></tr>
-<tr><td class="name">Jayden Teat</td><td>-0.9</td><td>447</td></tr>
-<tr><td class="name">Connor Johnson</td><td>-1.0</td><td>144</td></tr>
-<tr><td class="name">Cullen Schreiner</td><td>-1.4</td><td>6</td></tr>
-<tr><td class="name">Isaiah Brown</td><td>-3.4</td><td>17</td></tr>
-<tr><td class="name">Przemek Hartman</td><td>-4.1</td><td>33</td></tr>
-<tr><td class="name">Leandro Gysel</td><td>-4.4</td><td>517</td></tr>
-<tr><td class="name">Ty Francis</td><td>-5.6</td><td>577</td></tr>
-<tr><td class="name">Khalil Williams</td><td>-5.8</td><td>551</td></tr>
-<tr><td class="name">Damien King</td><td>-5.9</td><td>364</td></tr>
-<tr><td class="name">Kaden Stuckey</td><td>-7.1</td><td>278</td></tr>
+<tr data-jersey="3" data-name="Isaiah Brown" data-value="6.5" data-poss="63"><td>3</td><td class="name">Isaiah Brown</td><td>+6.5</td><td>63</td></tr>
+<tr data-jersey="5" data-name="Trevor Roe" data-value="4.7" data-poss="693"><td>5</td><td class="name">Trevor Roe</td><td>+4.7</td><td>693</td></tr>
+<tr data-jersey="25" data-name="Kole Williams" data-value="4.5" data-poss="419"><td>25</td><td class="name">Kole Williams</td><td>+4.5</td><td>419</td></tr>
+<tr data-jersey="4" data-name="Jeremy Clayville" data-value="4.4" data-poss="239"><td>4</td><td class="name">Jeremy Clayville</td><td>+4.4</td><td>239</td></tr>
+<tr data-jersey="23" data-name="Hunter Frazier" data-value="2.6" data-poss="81"><td>23</td><td class="name">Hunter Frazier</td><td>+2.6</td><td>81</td></tr>
+<tr data-jersey="24" data-name="Jayden Teat" data-value="-0.9" data-poss="447"><td>24</td><td class="name">Jayden Teat</td><td>-0.9</td><td>447</td></tr>
+<tr data-jersey="15" data-name="Connor Johnson" data-value="-1.0" data-poss="144"><td>15</td><td class="name">Connor Johnson</td><td>-1.0</td><td>144</td></tr>
+<tr data-jersey="21" data-name="Cullen Schreiner" data-value="-1.4" data-poss="6"><td>21</td><td class="name">Cullen Schreiner</td><td>-1.4</td><td>6</td></tr>
+<tr data-jersey="" data-name="Isaiah Brown" data-value="-3.4" data-poss="17"><td></td><td class="name">Isaiah Brown</td><td>-3.4</td><td>17</td></tr>
+<tr data-jersey="7" data-name="Przemek Hartman" data-value="-4.1" data-poss="33"><td>7</td><td class="name">Przemek Hartman</td><td>-4.1</td><td>33</td></tr>
+<tr data-jersey="13" data-name="Leandro Gysel" data-value="-4.4" data-poss="517"><td>13</td><td class="name">Leandro Gysel</td><td>-4.4</td><td>517</td></tr>
+<tr data-jersey="9" data-name="Ty Francis" data-value="-5.6" data-poss="577"><td>9</td><td class="name">Ty Francis</td><td>-5.6</td><td>577</td></tr>
+<tr data-jersey="2" data-name="Khalil Williams" data-value="-5.8" data-poss="551"><td>2</td><td class="name">Khalil Williams</td><td>-5.8</td><td>551</td></tr>
+<tr data-jersey="1" data-name="Damien King" data-value="-5.9" data-poss="364"><td>1</td><td class="name">Damien King</td><td>-5.9</td><td>364</td></tr>
+<tr data-jersey="12" data-name="Kaden Stuckey" data-value="-7.1" data-poss="278"><td>12</td><td class="name">Kaden Stuckey</td><td>-7.1</td><td>278</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,10 +111,6 @@
 <p class="lineup">Trevor Roe, Khalil Williams, Kole Williams, Leandro Gysel, Connor Johnson<br><span class="meta">32 possessions &middot; net -34.1 per 100</span></p>
 <p class="lineup">Jayden Teat, Trevor Roe, Kaden Stuckey, Ty Francis, Damien King<br><span class="meta">36 possessions &middot; net -55.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Trevor Roe, Khalil Williams, Kaden Stuckey, Ty Francis, Leandro Gysel<br><span class="meta">32 possessions &middot; net -63.4 per 100</span></p>
-<p class="lineup">Jayden Teat, Trevor Roe, Kaden Stuckey, Ty Francis, Damien King<br><span class="meta">36 possessions &middot; net -55.9 per 100</span></p>
-<p class="lineup">Trevor Roe, Khalil Williams, Kole Williams, Leandro Gysel, Connor Johnson<br><span class="meta">32 possessions &middot; net -34.1 per 100</span></p>
-<p class="lineup">Jayden Teat, Trevor Roe, Khalil Williams, Ty Francis, Leandro Gysel<br><span class="meta">49 possessions &middot; net -14.2 per 100</span></p>
-<p class="lineup">Trevor Roe, Khalil Williams, Kole Williams, Ty Francis, Leandro Gysel<br><span class="meta">80 possessions &middot; net +3.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

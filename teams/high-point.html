@@ -35,41 +35,81 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Isaac Garrett</td><td>+11.4</td><td>544</td></tr>
-<tr><td class="name">Jason Rivera-Torres</td><td>+8.2</td><td>536</td></tr>
-<tr><td class="name">CJ Brown</td><td>+4.4</td><td>587</td></tr>
-<tr><td class="name">Trey Pearson</td><td>+4.2</td><td>285</td></tr>
-<tr><td class="name">Conrad Martinez</td><td>+3.3</td><td>369</td></tr>
-<tr><td class="name">Frankquon Sherman</td><td>+2.3</td><td>426</td></tr>
-<tr><td class="name">Braden Hausen</td><td>+2.0</td><td>641</td></tr>
-<tr><td class="name">Caden Miller</td><td>-0.1</td><td>59</td></tr>
-<tr><td class="name">Seamus McDermott</td><td>-0.8</td><td>6</td></tr>
-<tr><td class="name">Jared Grey</td><td>-1.5</td><td>110</td></tr>
-<tr><td class="name">Kasen Krueger</td><td>-1.5</td><td>11</td></tr>
-<tr><td class="name">Mavrick Miller</td><td>-1.7</td><td>9</td></tr>
-<tr><td class="name">Curtis Williams Jr.</td><td>-2.5</td><td>503</td></tr>
-<tr><td class="name">Alexandros Alexakis</td><td>-3.0</td><td>15</td></tr>
-<tr><td class="name">Filip Brankovic</td><td>-3.1</td><td>248</td></tr>
-<tr><td class="name">Cam&#x27;Ron Fletcher</td><td>-4.9</td><td>462</td></tr>
+<tr data-jersey="32" data-name="Isaac Garrett" data-value="11.4" data-poss="544"><td>32</td><td class="name">Isaac Garrett</td><td>+11.4</td><td>544</td></tr>
+<tr data-jersey="1" data-name="Jason Rivera-Torres" data-value="8.2" data-poss="536"><td>1</td><td class="name">Jason Rivera-Torres</td><td>+8.2</td><td>536</td></tr>
+<tr data-jersey="4" data-name="CJ Brown" data-value="4.4" data-poss="587"><td>4</td><td class="name">CJ Brown</td><td>+4.4</td><td>587</td></tr>
+<tr data-jersey="5" data-name="Trey Pearson" data-value="4.2" data-poss="285"><td>5</td><td class="name">Trey Pearson</td><td>+4.2</td><td>285</td></tr>
+<tr data-jersey="9" data-name="Conrad Martinez" data-value="3.3" data-poss="369"><td>9</td><td class="name">Conrad Martinez</td><td>+3.3</td><td>369</td></tr>
+<tr data-jersey="2" data-name="Frankquon Sherman" data-value="2.3" data-poss="426"><td>2</td><td class="name">Frankquon Sherman</td><td>+2.3</td><td>426</td></tr>
+<tr data-jersey="15" data-name="Braden Hausen" data-value="2.0" data-poss="641"><td>15</td><td class="name">Braden Hausen</td><td>+2.0</td><td>641</td></tr>
+<tr data-jersey="7" data-name="Caden Miller" data-value="-0.1" data-poss="59"><td>7</td><td class="name">Caden Miller</td><td>-0.1</td><td>59</td></tr>
+<tr data-jersey="31" data-name="Seamus McDermott" data-value="-0.8" data-poss="6"><td>31</td><td class="name">Seamus McDermott</td><td>-0.8</td><td>6</td></tr>
+<tr data-jersey="8" data-name="Jared Grey" data-value="-1.5" data-poss="110"><td>8</td><td class="name">Jared Grey</td><td>-1.5</td><td>110</td></tr>
+<tr data-jersey="23" data-name="Kasen Krueger" data-value="-1.5" data-poss="11"><td>23</td><td class="name">Kasen Krueger</td><td>-1.5</td><td>11</td></tr>
+<tr data-jersey="13" data-name="Mavrick Miller" data-value="-1.7" data-poss="9"><td>13</td><td class="name">Mavrick Miller</td><td>-1.7</td><td>9</td></tr>
+<tr data-jersey="00" data-name="Curtis Williams Jr." data-value="-2.5" data-poss="503"><td>00</td><td class="name">Curtis Williams Jr.</td><td>-2.5</td><td>503</td></tr>
+<tr data-jersey="25" data-name="Alexandros Alexakis" data-value="-3.0" data-poss="15"><td>25</td><td class="name">Alexandros Alexakis</td><td>-3.0</td><td>15</td></tr>
+<tr data-jersey="30" data-name="Filip Brankovic" data-value="-3.1" data-poss="248"><td>30</td><td class="name">Filip Brankovic</td><td>-3.1</td><td>248</td></tr>
+<tr data-jersey="11" data-name="Cam&#x27;Ron Fletcher" data-value="-4.9" data-poss="462"><td>11</td><td class="name">Cam&#x27;Ron Fletcher</td><td>-4.9</td><td>462</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Cam&#x27;Ron Fletcher, Conrad Martinez, Frankquon Sherman, Trey Pearson, Filip Brankovic<br><span class="meta">44 possessions &middot; net +65.7 per 100</span></p>
 <p class="lineup">Cam&#x27;Ron Fletcher, Curtis Williams Jr., CJ Brown, Braden Hausen, Isaac Garrett<br><span class="meta">78 possessions &middot; net +39.5 per 100</span></p>
 <p class="lineup">Curtis Williams Jr., Jason Rivera-Torres, CJ Brown, Braden Hausen, Isaac Garrett<br><span class="meta">186 possessions &middot; net +33.8 per 100</span></p>
-<p class="lineup">Jason Rivera-Torres, Frankquon Sherman, CJ Brown, Braden Hausen, Isaac Garrett<br><span class="meta">27 possessions &middot; net +29.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jason Rivera-Torres, Frankquon Sherman, CJ Brown, Braden Hausen, Isaac Garrett<br><span class="meta">27 possessions &middot; net +29.3 per 100</span></p>
-<p class="lineup">Curtis Williams Jr., Jason Rivera-Torres, CJ Brown, Braden Hausen, Isaac Garrett<br><span class="meta">186 possessions &middot; net +33.8 per 100</span></p>
-<p class="lineup">Cam&#x27;Ron Fletcher, Curtis Williams Jr., CJ Brown, Braden Hausen, Isaac Garrett<br><span class="meta">78 possessions &middot; net +39.5 per 100</span></p>
-<p class="lineup">Cam&#x27;Ron Fletcher, Conrad Martinez, Frankquon Sherman, Trey Pearson, Filip Brankovic<br><span class="meta">44 possessions &middot; net +65.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

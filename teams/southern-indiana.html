@@ -35,38 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Alem Fejzic</td><td>+10.1</td><td>152</td></tr>
-<tr><td class="name">Ari Gooch</td><td>+4.6</td><td>42</td></tr>
-<tr><td class="name">Josh Smith</td><td>+2.7</td><td>420</td></tr>
-<tr><td class="name">Malachi Knight</td><td>+0.4</td><td>76</td></tr>
-<tr><td class="name">Didier Maleng</td><td>+0.1</td><td>137</td></tr>
-<tr><td class="name">Fredy-Salam Sylla</td><td>-0.1</td><td>355</td></tr>
-<tr><td class="name">Johann Pautsch</td><td>-0.2</td><td>290</td></tr>
-<tr><td class="name">Afan Trnka</td><td>-0.3</td><td>390</td></tr>
-<tr><td class="name">Yuto Yamanouchi-Williams</td><td>-1.6</td><td>284</td></tr>
-<tr><td class="name">Donovan Hunter</td><td>-2.1</td><td>323</td></tr>
-<tr><td class="name">LA Hayes</td><td>-2.8</td><td>120</td></tr>
-<tr><td class="name">Yesan Warren</td><td>-2.9</td><td>264</td></tr>
-<tr><td class="name">Kaden Brown</td><td>-3.6</td><td>511</td></tr>
-<tr><td class="name">Maksym Hryshchuk</td><td>-6.2</td><td>48</td></tr>
-<tr><td class="name">Josiah Dunham</td><td>-8.5</td><td>342</td></tr>
+<tr data-jersey="33" data-name="Alem Fejzic" data-value="10.1" data-poss="152"><td>33</td><td class="name">Alem Fejzic</td><td>+10.1</td><td>152</td></tr>
+<tr data-jersey="2" data-name="Ari Gooch" data-value="4.6" data-poss="42"><td>2</td><td class="name">Ari Gooch</td><td>+4.6</td><td>42</td></tr>
+<tr data-jersey="1" data-name="Josh Smith" data-value="2.7" data-poss="420"><td>1</td><td class="name">Josh Smith</td><td>+2.7</td><td>420</td></tr>
+<tr data-jersey="24" data-name="Malachi Knight" data-value="0.4" data-poss="76"><td>24</td><td class="name">Malachi Knight</td><td>+0.4</td><td>76</td></tr>
+<tr data-jersey="15" data-name="Didier Maleng" data-value="0.1" data-poss="137"><td>15</td><td class="name">Didier Maleng</td><td>+0.1</td><td>137</td></tr>
+<tr data-jersey="21" data-name="Fredy-Salam Sylla" data-value="-0.1" data-poss="355"><td>21</td><td class="name">Fredy-Salam Sylla</td><td>-0.1</td><td>355</td></tr>
+<tr data-jersey="31" data-name="Johann Pautsch" data-value="-0.2" data-poss="290"><td>31</td><td class="name">Johann Pautsch</td><td>-0.2</td><td>290</td></tr>
+<tr data-jersey="4" data-name="Afan Trnka" data-value="-0.3" data-poss="390"><td>4</td><td class="name">Afan Trnka</td><td>-0.3</td><td>390</td></tr>
+<tr data-jersey="10" data-name="Yuto Yamanouchi-Williams" data-value="-1.6" data-poss="284"><td>10</td><td class="name">Yuto Yamanouchi-Williams</td><td>-1.6</td><td>284</td></tr>
+<tr data-jersey="5" data-name="Donovan Hunter" data-value="-2.1" data-poss="323"><td>5</td><td class="name">Donovan Hunter</td><td>-2.1</td><td>323</td></tr>
+<tr data-jersey="7" data-name="LA Hayes" data-value="-2.8" data-poss="120"><td>7</td><td class="name">LA Hayes</td><td>-2.8</td><td>120</td></tr>
+<tr data-jersey="3" data-name="Yesan Warren" data-value="-2.9" data-poss="264"><td>3</td><td class="name">Yesan Warren</td><td>-2.9</td><td>264</td></tr>
+<tr data-jersey="0" data-name="Kaden Brown" data-value="-3.6" data-poss="511"><td>0</td><td class="name">Kaden Brown</td><td>-3.6</td><td>511</td></tr>
+<tr data-jersey="6" data-name="Maksym Hryshchuk" data-value="-6.2" data-poss="48"><td>6</td><td class="name">Maksym Hryshchuk</td><td>-6.2</td><td>48</td></tr>
+<tr data-jersey="22" data-name="Josiah Dunham" data-value="-8.5" data-poss="342"><td>22</td><td class="name">Josiah Dunham</td><td>-8.5</td><td>342</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Kaden Brown, Afan Trnka, Fredy-Salam Sylla, Josh Smith, Johann Pautsch<br><span class="meta">55 possessions &middot; net -11.0 per 100</span></p>
 <p class="lineup">Yuto Yamanouchi-Williams, Kaden Brown, Josiah Dunham, Afan Trnka, Fredy-Salam Sylla<br><span class="meta">25 possessions &middot; net -31.8 per 100</span></p>
-<p class="lineup">Yuto Yamanouchi-Williams, Kaden Brown, Afan Trnka, Fredy-Salam Sylla, Josh Smith<br><span class="meta">46 possessions &middot; net -34.6 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Yuto Yamanouchi-Williams, Kaden Brown, Afan Trnka, Fredy-Salam Sylla, Josh Smith<br><span class="meta">46 possessions &middot; net -34.6 per 100</span></p>
-<p class="lineup">Yuto Yamanouchi-Williams, Kaden Brown, Josiah Dunham, Afan Trnka, Fredy-Salam Sylla<br><span class="meta">25 possessions &middot; net -31.8 per 100</span></p>
-<p class="lineup">Kaden Brown, Afan Trnka, Fredy-Salam Sylla, Josh Smith, Johann Pautsch<br><span class="meta">55 possessions &middot; net -11.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

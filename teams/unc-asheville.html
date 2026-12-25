@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Connor Dubsky</td><td>+7.2</td><td>453</td></tr>
-<tr><td class="name">Logan Johnson</td><td>+3.1</td><td>58</td></tr>
-<tr><td class="name">Quintin Mansfield</td><td>+2.2</td><td>6</td></tr>
-<tr><td class="name">Myles Mayfield</td><td>+1.5</td><td>659</td></tr>
-<tr><td class="name">Tylon Chatman</td><td>+0.2</td><td>405</td></tr>
-<tr><td class="name">Ja&#x27;Corey Lipkins</td><td>-0.4</td><td>498</td></tr>
-<tr><td class="name">Abou Magassa</td><td>-1.0</td><td>280</td></tr>
-<tr><td class="name">Jermaurhiyun Anderson</td><td>-2.1</td><td>213</td></tr>
-<tr><td class="name">Brayden Rivers</td><td>-3.1</td><td>18</td></tr>
-<tr><td class="name">Daniel Thomas</td><td>-4.2</td><td>638</td></tr>
-<tr><td class="name">Jaylon Johnson</td><td>-4.3</td><td>261</td></tr>
-<tr><td class="name">Khayri Dunn</td><td>-5.9</td><td>389</td></tr>
-<tr><td class="name">Ian Bailey</td><td>-6.9</td><td>75</td></tr>
-<tr><td class="name">Kelcy Phipps</td><td>-8.0</td><td>490</td></tr>
+<tr data-jersey="7" data-name="Connor Dubsky" data-value="7.2" data-poss="453"><td>7</td><td class="name">Connor Dubsky</td><td>+7.2</td><td>453</td></tr>
+<tr data-jersey="8" data-name="Logan Johnson" data-value="3.1" data-poss="58"><td>8</td><td class="name">Logan Johnson</td><td>+3.1</td><td>58</td></tr>
+<tr data-jersey="2" data-name="Quintin Mansfield" data-value="2.2" data-poss="6"><td>2</td><td class="name">Quintin Mansfield</td><td>+2.2</td><td>6</td></tr>
+<tr data-jersey="5" data-name="Myles Mayfield" data-value="1.5" data-poss="659"><td>5</td><td class="name">Myles Mayfield</td><td>+1.5</td><td>659</td></tr>
+<tr data-jersey="6" data-name="Tylon Chatman" data-value="0.2" data-poss="405"><td>6</td><td class="name">Tylon Chatman</td><td>+0.2</td><td>405</td></tr>
+<tr data-jersey="0" data-name="Ja&#x27;Corey Lipkins" data-value="-0.4" data-poss="498"><td>0</td><td class="name">Ja&#x27;Corey Lipkins</td><td>-0.4</td><td>498</td></tr>
+<tr data-jersey="10" data-name="Abou Magassa" data-value="-1.0" data-poss="280"><td>10</td><td class="name">Abou Magassa</td><td>-1.0</td><td>280</td></tr>
+<tr data-jersey="1" data-name="Jermaurhiyun Anderson" data-value="-2.1" data-poss="213"><td>1</td><td class="name">Jermaurhiyun Anderson</td><td>-2.1</td><td>213</td></tr>
+<tr data-jersey="14" data-name="Brayden Rivers" data-value="-3.1" data-poss="18"><td>14</td><td class="name">Brayden Rivers</td><td>-3.1</td><td>18</td></tr>
+<tr data-jersey="13" data-name="Daniel Thomas" data-value="-4.2" data-poss="638"><td>13</td><td class="name">Daniel Thomas</td><td>-4.2</td><td>638</td></tr>
+<tr data-jersey="23" data-name="Jaylon Johnson" data-value="-4.3" data-poss="261"><td>23</td><td class="name">Jaylon Johnson</td><td>-4.3</td><td>261</td></tr>
+<tr data-jersey="3" data-name="Khayri Dunn" data-value="-5.9" data-poss="389"><td>3</td><td class="name">Khayri Dunn</td><td>-5.9</td><td>389</td></tr>
+<tr data-jersey="9" data-name="Ian Bailey" data-value="-6.9" data-poss="75"><td>9</td><td class="name">Ian Bailey</td><td>-6.9</td><td>75</td></tr>
+<tr data-jersey="11" data-name="Kelcy Phipps" data-value="-8.0" data-poss="490"><td>11</td><td class="name">Kelcy Phipps</td><td>-8.0</td><td>490</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">Kelcy Phipps, Daniel Thomas, Khayri Dunn, Myles Mayfield, Ja&#x27;Corey Lipkins<br><span class="meta">44 possessions &middot; net -29.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Daniel Thomas, Jaylon Johnson, Khayri Dunn, Myles Mayfield, Ja&#x27;Corey Lipkins<br><span class="meta">33 possessions &middot; net -42.3 per 100</span></p>
 <p class="lineup">Connor Dubsky, Kelcy Phipps, Daniel Thomas, Jaylon Johnson, Myles Mayfield<br><span class="meta">31 possessions &middot; net -32.3 per 100</span></p>
-<p class="lineup">Kelcy Phipps, Daniel Thomas, Khayri Dunn, Myles Mayfield, Ja&#x27;Corey Lipkins<br><span class="meta">44 possessions &middot; net -29.5 per 100</span></p>
-<p class="lineup">Kelcy Phipps, Daniel Thomas, Jaylon Johnson, Myles Mayfield, Ja&#x27;Corey Lipkins<br><span class="meta">40 possessions &middot; net -2.5 per 100</span></p>
-<p class="lineup">Kelcy Phipps, Daniel Thomas, Myles Mayfield, Ja&#x27;Corey Lipkins, Tylon Chatman<br><span class="meta">37 possessions &middot; net +13.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

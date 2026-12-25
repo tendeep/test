@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Jonah Butler</td><td>+4.7</td><td>304</td></tr>
-<tr><td class="name">Quin Gorman</td><td>+3.9</td><td>156</td></tr>
-<tr><td class="name">Ozgur Cengiz</td><td>+3.7</td><td>390</td></tr>
-<tr><td class="name">Morris Ugusuk</td><td>+3.6</td><td>592</td></tr>
-<tr><td class="name">Jaden Daughtry</td><td>+0.8</td><td>484</td></tr>
-<tr><td class="name">Kenny Fields</td><td>+0.1</td><td>8</td></tr>
-<tr><td class="name">Bryan Ndjonga</td><td>-0.5</td><td>521</td></tr>
-<tr><td class="name">Ethan Simmon</td><td>-0.6</td><td>394</td></tr>
-<tr><td class="name">Kingston Price</td><td>-1.2</td><td>56</td></tr>
-<tr><td class="name">Efe Vatan</td><td>-2.1</td><td>14</td></tr>
-<tr><td class="name">Collin O&#x27;Connor</td><td>-2.4</td><td>210</td></tr>
-<tr><td class="name">Liam Dagostino</td><td>-3.3</td><td>7</td></tr>
-<tr><td class="name">Kasen Daeger</td><td>-4.0</td><td>19</td></tr>
-<tr><td class="name">Leonardo Van Elswyk</td><td>-4.5</td><td>50</td></tr>
-<tr><td class="name">Tomas Valentiny</td><td>-5.2</td><td>257</td></tr>
+<tr data-jersey="3" data-name="Jonah Butler" data-value="4.7" data-poss="304"><td>3</td><td class="name">Jonah Butler</td><td>+4.7</td><td>304</td></tr>
+<tr data-jersey="15" data-name="Quin Gorman" data-value="3.9" data-poss="156"><td>15</td><td class="name">Quin Gorman</td><td>+3.9</td><td>156</td></tr>
+<tr data-jersey="1" data-name="Ozgur Cengiz" data-value="3.7" data-poss="390"><td>1</td><td class="name">Ozgur Cengiz</td><td>+3.7</td><td>390</td></tr>
+<tr data-jersey="4" data-name="Morris Ugusuk" data-value="3.6" data-poss="592"><td>4</td><td class="name">Morris Ugusuk</td><td>+3.6</td><td>592</td></tr>
+<tr data-jersey="2" data-name="Jaden Daughtry" data-value="0.8" data-poss="484"><td>2</td><td class="name">Jaden Daughtry</td><td>+0.8</td><td>484</td></tr>
+<tr data-jersey="5" data-name="Kenny Fields" data-value="0.1" data-poss="8"><td>5</td><td class="name">Kenny Fields</td><td>+0.1</td><td>8</td></tr>
+<tr data-jersey="9" data-name="Bryan Ndjonga" data-value="-0.5" data-poss="521"><td>9</td><td class="name">Bryan Ndjonga</td><td>-0.5</td><td>521</td></tr>
+<tr data-jersey="7" data-name="Ethan Simmon" data-value="-0.6" data-poss="394"><td>7</td><td class="name">Ethan Simmon</td><td>-0.6</td><td>394</td></tr>
+<tr data-jersey="0" data-name="Kingston Price" data-value="-1.2" data-poss="56"><td>0</td><td class="name">Kingston Price</td><td>-1.2</td><td>56</td></tr>
+<tr data-jersey="34" data-name="Efe Vatan" data-value="-2.1" data-poss="14"><td>34</td><td class="name">Efe Vatan</td><td>-2.1</td><td>14</td></tr>
+<tr data-jersey="13" data-name="Collin O&#x27;Connor" data-value="-2.4" data-poss="210"><td>13</td><td class="name">Collin O&#x27;Connor</td><td>-2.4</td><td>210</td></tr>
+<tr data-jersey="6" data-name="Liam Dagostino" data-value="-3.3" data-poss="7"><td>6</td><td class="name">Liam Dagostino</td><td>-3.3</td><td>7</td></tr>
+<tr data-jersey="10" data-name="Kasen Daeger" data-value="-4.0" data-poss="19"><td>10</td><td class="name">Kasen Daeger</td><td>-4.0</td><td>19</td></tr>
+<tr data-jersey="33" data-name="Leonardo Van Elswyk" data-value="-4.5" data-poss="50"><td>33</td><td class="name">Leonardo Van Elswyk</td><td>-4.5</td><td>50</td></tr>
+<tr data-jersey="21" data-name="Tomas Valentiny" data-value="-5.2" data-poss="257"><td>21</td><td class="name">Tomas Valentiny</td><td>-5.2</td><td>257</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Ethan Simmon, Ozgur Cengiz<br><span class="meta">59 possessions &middot; net +23.6 per 100</span></p>
 <p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Jonah Butler, Ozgur Cengiz<br><span class="meta">38 possessions &middot; net +18.4 per 100</span></p>
 <p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Collin O&#x27;Connor, Ozgur Cengiz<br><span class="meta">62 possessions &middot; net +1.6 per 100</span></p>
-<p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Ethan Simmon, Tomas Valentiny<br><span class="meta">44 possessions &middot; net -34.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Ethan Simmon, Tomas Valentiny<br><span class="meta">44 possessions &middot; net -34.3 per 100</span></p>
-<p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Collin O&#x27;Connor, Ozgur Cengiz<br><span class="meta">62 possessions &middot; net +1.6 per 100</span></p>
-<p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Jonah Butler, Ozgur Cengiz<br><span class="meta">38 possessions &middot; net +18.4 per 100</span></p>
-<p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Ethan Simmon, Ozgur Cengiz<br><span class="meta">59 possessions &middot; net +23.6 per 100</span></p>
-<p class="lineup">Morris Ugusuk, Bryan Ndjonga, Jaden Daughtry, Jonah Butler, Ethan Simmon<br><span class="meta">34 possessions &middot; net +70.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

@@ -35,39 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Petar Majstorovic</td><td>+6.3</td><td>584</td></tr>
-<tr><td class="name">Evan Haywood</td><td>+6.1</td><td>607</td></tr>
-<tr><td class="name">Jahari Williamson</td><td>+4.9</td><td>592</td></tr>
-<tr><td class="name">Oren Sahar</td><td>+0.9</td><td>3</td></tr>
-<tr><td class="name">Dontae Russo-Nance</td><td>+0.8</td><td>353</td></tr>
-<tr><td class="name">Ethan Meuser</td><td>+0.4</td><td>9</td></tr>
-<tr><td class="name">David Mager</td><td>-0.2</td><td>8</td></tr>
-<tr><td class="name">Faruk Biberovic</td><td>-0.2</td><td>8</td></tr>
-<tr><td class="name">Will McClendon</td><td>-1.0</td><td>487</td></tr>
-<tr><td class="name">Oliver Kanden</td><td>-1.0</td><td>243</td></tr>
-<tr><td class="name">Youri Fritz</td><td>-1.1</td><td>44</td></tr>
-<tr><td class="name">Anto Balian</td><td>-1.2</td><td>135</td></tr>
-<tr><td class="name">Alex Constanza</td><td>-3.1</td><td>327</td></tr>
-<tr><td class="name">Anthony Robinson</td><td>-6.6</td><td>476</td></tr>
+<tr data-jersey="3" data-name="Petar Majstorovic" data-value="6.3" data-poss="584"><td>3</td><td class="name">Petar Majstorovic</td><td>+6.3</td><td>584</td></tr>
+<tr data-jersey="5" data-name="Evan Haywood" data-value="6.1" data-poss="607"><td>5</td><td class="name">Evan Haywood</td><td>+6.1</td><td>607</td></tr>
+<tr data-jersey="99" data-name="Jahari Williamson" data-value="4.9" data-poss="592"><td>99</td><td class="name">Jahari Williamson</td><td>+4.9</td><td>592</td></tr>
+<tr data-jersey="0" data-name="Oren Sahar" data-value="0.9" data-poss="3"><td>0</td><td class="name">Oren Sahar</td><td>+0.9</td><td>3</td></tr>
+<tr data-jersey="4" data-name="Dontae Russo-Nance" data-value="0.8" data-poss="353"><td>4</td><td class="name">Dontae Russo-Nance</td><td>+0.8</td><td>353</td></tr>
+<tr data-jersey="22" data-name="Ethan Meuser" data-value="0.4" data-poss="9"><td>22</td><td class="name">Ethan Meuser</td><td>+0.4</td><td>9</td></tr>
+<tr data-jersey="1" data-name="David Mager" data-value="-0.2" data-poss="8"><td>1</td><td class="name">David Mager</td><td>-0.2</td><td>8</td></tr>
+<tr data-jersey="8" data-name="Faruk Biberovic" data-value="-0.2" data-poss="8"><td>8</td><td class="name">Faruk Biberovic</td><td>-0.2</td><td>8</td></tr>
+<tr data-jersey="2" data-name="Will McClendon" data-value="-1.0" data-poss="487"><td>2</td><td class="name">Will McClendon</td><td>-1.0</td><td>487</td></tr>
+<tr data-jersey="14" data-name="Oliver Kanden" data-value="-1.0" data-poss="243"><td>14</td><td class="name">Oliver Kanden</td><td>-1.0</td><td>243</td></tr>
+<tr data-jersey="9" data-name="Youri Fritz" data-value="-1.1" data-poss="44"><td>9</td><td class="name">Youri Fritz</td><td>-1.1</td><td>44</td></tr>
+<tr data-jersey="25" data-name="Anto Balian" data-value="-1.2" data-poss="135"><td>25</td><td class="name">Anto Balian</td><td>-1.2</td><td>135</td></tr>
+<tr data-jersey="23" data-name="Alex Constanza" data-value="-3.1" data-poss="327"><td>23</td><td class="name">Alex Constanza</td><td>-3.1</td><td>327</td></tr>
+<tr data-jersey="21" data-name="Anthony Robinson" data-value="-6.6" data-poss="476"><td>21</td><td class="name">Anthony Robinson</td><td>-6.6</td><td>476</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Alex Constanza, Jahari Williamson, Evan Haywood, Petar Majstorovic, Dontae Russo-Nance<br><span class="meta">39 possessions &middot; net +25.8 per 100</span></p>
 <p class="lineup">Will McClendon, Anthony Robinson, Jahari Williamson, Evan Haywood, Petar Majstorovic<br><span class="meta">142 possessions &middot; net +15.5 per 100</span></p>
 <p class="lineup">Anthony Robinson, Jahari Williamson, Evan Haywood, Petar Majstorovic, Dontae Russo-Nance<br><span class="meta">40 possessions &middot; net +12.5 per 100</span></p>
-<p class="lineup">Will McClendon, Anthony Robinson, Evan Haywood, Petar Majstorovic, Dontae Russo-Nance<br><span class="meta">25 possessions &middot; net +11.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Will McClendon, Anthony Robinson, Evan Haywood, Petar Majstorovic, Dontae Russo-Nance<br><span class="meta">25 possessions &middot; net +11.9 per 100</span></p>
-<p class="lineup">Anthony Robinson, Jahari Williamson, Evan Haywood, Petar Majstorovic, Dontae Russo-Nance<br><span class="meta">40 possessions &middot; net +12.5 per 100</span></p>
-<p class="lineup">Will McClendon, Anthony Robinson, Jahari Williamson, Evan Haywood, Petar Majstorovic<br><span class="meta">142 possessions &middot; net +15.5 per 100</span></p>
-<p class="lineup">Alex Constanza, Jahari Williamson, Evan Haywood, Petar Majstorovic, Dontae Russo-Nance<br><span class="meta">39 possessions &middot; net +25.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -75,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

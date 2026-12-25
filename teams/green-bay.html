@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Ahmere Carson</td><td>+6.7</td><td>546</td></tr>
-<tr><td class="name">Stewart Erhart II</td><td>+4.8</td><td>152</td></tr>
-<tr><td class="name">Isaiah Sutherland</td><td>+3.5</td><td>410</td></tr>
-<tr><td class="name">Orlando Lovejoy</td><td>+2.8</td><td>504</td></tr>
-<tr><td class="name">Ne&#x27;quan Brown</td><td>+1.7</td><td>441</td></tr>
-<tr><td class="name">Aidan Hadaway</td><td>+1.2</td><td>275</td></tr>
-<tr><td class="name">Maruan Cicic</td><td>+1.1</td><td>269</td></tr>
-<tr><td class="name">Keegan Van Kauwenberg</td><td>-0.6</td><td>30</td></tr>
-<tr><td class="name">Christian Burnett</td><td>-1.9</td><td>77</td></tr>
-<tr><td class="name">Tadej Colnaric</td><td>-2.7</td><td>32</td></tr>
-<tr><td class="name">Henry Gruetzmacher</td><td>-3.3</td><td>22</td></tr>
-<tr><td class="name">Marcus Hall</td><td>-4.0</td><td>708</td></tr>
-<tr><td class="name">Mac Wrecke</td><td>-5.3</td><td>142</td></tr>
-<tr><td class="name">Clarence Payia</td><td>-5.8</td><td>197</td></tr>
-<tr><td class="name">LeBron Thomas</td><td>-13.6</td><td>200</td></tr>
+<tr data-jersey="2" data-name="Ahmere Carson" data-value="6.7" data-poss="546"><td>2</td><td class="name">Ahmere Carson</td><td>+6.7</td><td>546</td></tr>
+<tr data-jersey="1" data-name="Stewart Erhart II" data-value="4.8" data-poss="152"><td>1</td><td class="name">Stewart Erhart II</td><td>+4.8</td><td>152</td></tr>
+<tr data-jersey="24" data-name="Isaiah Sutherland" data-value="3.5" data-poss="410"><td>24</td><td class="name">Isaiah Sutherland</td><td>+3.5</td><td>410</td></tr>
+<tr data-jersey="0" data-name="Orlando Lovejoy" data-value="2.8" data-poss="504"><td>0</td><td class="name">Orlando Lovejoy</td><td>+2.8</td><td>504</td></tr>
+<tr data-jersey="7" data-name="Ne&#x27;quan Brown" data-value="1.7" data-poss="441"><td>7</td><td class="name">Ne&#x27;quan Brown</td><td>+1.7</td><td>441</td></tr>
+<tr data-jersey="6" data-name="Aidan Hadaway" data-value="1.2" data-poss="275"><td>6</td><td class="name">Aidan Hadaway</td><td>+1.2</td><td>275</td></tr>
+<tr data-jersey="20" data-name="Maruan Cicic" data-value="1.1" data-poss="269"><td>20</td><td class="name">Maruan Cicic</td><td>+1.1</td><td>269</td></tr>
+<tr data-jersey="3" data-name="Keegan Van Kauwenberg" data-value="-0.6" data-poss="30"><td>3</td><td class="name">Keegan Van Kauwenberg</td><td>-0.6</td><td>30</td></tr>
+<tr data-jersey="5" data-name="Christian Burnett" data-value="-1.9" data-poss="77"><td>5</td><td class="name">Christian Burnett</td><td>-1.9</td><td>77</td></tr>
+<tr data-jersey="36" data-name="Tadej Colnaric" data-value="-2.7" data-poss="32"><td>36</td><td class="name">Tadej Colnaric</td><td>-2.7</td><td>32</td></tr>
+<tr data-jersey="31" data-name="Henry Gruetzmacher" data-value="-3.3" data-poss="22"><td>31</td><td class="name">Henry Gruetzmacher</td><td>-3.3</td><td>22</td></tr>
+<tr data-jersey="13" data-name="Marcus Hall" data-value="-4.0" data-poss="708"><td>13</td><td class="name">Marcus Hall</td><td>-4.0</td><td>708</td></tr>
+<tr data-jersey="4" data-name="Mac Wrecke" data-value="-5.3" data-poss="142"><td>4</td><td class="name">Mac Wrecke</td><td>-5.3</td><td>142</td></tr>
+<tr data-jersey="23" data-name="Clarence Payia" data-value="-5.8" data-poss="197"><td>23</td><td class="name">Clarence Payia</td><td>-5.8</td><td>197</td></tr>
+<tr data-jersey="22" data-name="LeBron Thomas" data-value="-13.6" data-poss="200"><td>22</td><td class="name">LeBron Thomas</td><td>-13.6</td><td>200</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,12 +109,7 @@
 <p class="lineup">Aidan Hadaway, Orlando Lovejoy, Marcus Hall, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">46 possessions &middot; net +28.3 per 100</span></p>
 <p class="lineup">Marcus Hall, Maruan Cicic, Isaiah Sutherland, Stewart Erhart II, Ahmere Carson<br><span class="meta">27 possessions &middot; net +15.0 per 100</span></p>
 <p class="lineup">Orlando Lovejoy, Marcus Hall, Isaiah Sutherland, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">60 possessions &middot; net +3.3 per 100</span></p>
-<p class="lineup">Orlando Lovejoy, Marcus Hall, Maruan Cicic, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">53 possessions &middot; net +0.0 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Orlando Lovejoy, Marcus Hall, Maruan Cicic, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">53 possessions &middot; net +0.0 per 100</span></p>
-<p class="lineup">Orlando Lovejoy, Marcus Hall, Isaiah Sutherland, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">60 possessions &middot; net +3.3 per 100</span></p>
-<p class="lineup">Marcus Hall, Maruan Cicic, Isaiah Sutherland, Stewart Erhart II, Ahmere Carson<br><span class="meta">27 possessions &middot; net +15.0 per 100</span></p>
-<p class="lineup">Aidan Hadaway, Orlando Lovejoy, Marcus Hall, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">46 possessions &middot; net +28.3 per 100</span></p>
-<p class="lineup">Marcus Hall, Isaiah Sutherland, Stewart Erhart II, Ahmere Carson, Ne&#x27;quan Brown<br><span class="meta">26 possessions &middot; net +34.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

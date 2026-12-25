@@ -35,36 +35,78 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Felipe Patino</td><td>+4.7</td><td>419</td></tr>
-<tr><td class="name">Amare Allen</td><td>+4.1</td><td>57</td></tr>
-<tr><td class="name">Eli Greenberg</td><td>+3.8</td><td>424</td></tr>
-<tr><td class="name">Anquan Boldin Jr.</td><td>+3.2</td><td>416</td></tr>
-<tr><td class="name">Danny Cheng</td><td>+1.9</td><td>97</td></tr>
-<tr><td class="name">Benicio Leons</td><td>+1.5</td><td>397</td></tr>
-<tr><td class="name">Norbu Jenpa</td><td>-0.2</td><td>8</td></tr>
-<tr><td class="name">Colin Byrne</td><td>-0.7</td><td>6</td></tr>
-<tr><td class="name">Kemar Grant</td><td>-0.8</td><td>93</td></tr>
-<tr><td class="name">Will Batchelder</td><td>-2.3</td><td>105</td></tr>
-<tr><td class="name">Jack Medalie</td><td>-3.1</td><td>255</td></tr>
-<tr><td class="name">Ewan Steele</td><td>-5.6</td><td>223</td></tr>
-<tr><td class="name">Pearse McGuinn</td><td>-5.6</td><td>187</td></tr>
-<tr><td class="name">Devon Arlington</td><td>-5.9</td><td>502</td></tr>
-<tr><td class="name">Trenton Ruth</td><td>-9.4</td><td>491</td></tr>
+<tr data-jersey="12" data-name="Felipe Patino" data-value="4.7" data-poss="419"><td>12</td><td class="name">Felipe Patino</td><td>+4.7</td><td>419</td></tr>
+<tr data-jersey="11" data-name="Amare Allen" data-value="4.1" data-poss="57"><td>11</td><td class="name">Amare Allen</td><td>+4.1</td><td>57</td></tr>
+<tr data-jersey="1" data-name="Eli Greenberg" data-value="3.8" data-poss="424"><td>1</td><td class="name">Eli Greenberg</td><td>+3.8</td><td>424</td></tr>
+<tr data-jersey="4" data-name="Anquan Boldin Jr." data-value="3.2" data-poss="416"><td>4</td><td class="name">Anquan Boldin Jr.</td><td>+3.2</td><td>416</td></tr>
+<tr data-jersey="34" data-name="Danny Cheng" data-value="1.9" data-poss="97"><td>34</td><td class="name">Danny Cheng</td><td>+1.9</td><td>97</td></tr>
+<tr data-jersey="32" data-name="Benicio Leons" data-value="1.5" data-poss="397"><td>32</td><td class="name">Benicio Leons</td><td>+1.5</td><td>397</td></tr>
+<tr data-jersey="15" data-name="Norbu Jenpa" data-value="-0.2" data-poss="8"><td>15</td><td class="name">Norbu Jenpa</td><td>-0.2</td><td>8</td></tr>
+<tr data-jersey="21" data-name="Colin Byrne" data-value="-0.7" data-poss="6"><td>21</td><td class="name">Colin Byrne</td><td>-0.7</td><td>6</td></tr>
+<tr data-jersey="10" data-name="Kemar Grant" data-value="-0.8" data-poss="93"><td>10</td><td class="name">Kemar Grant</td><td>-0.8</td><td>93</td></tr>
+<tr data-jersey="3" data-name="Will Batchelder" data-value="-2.3" data-poss="105"><td>3</td><td class="name">Will Batchelder</td><td>-2.3</td><td>105</td></tr>
+<tr data-jersey="5" data-name="Jack Medalie" data-value="-3.1" data-poss="255"><td>5</td><td class="name">Jack Medalie</td><td>-3.1</td><td>255</td></tr>
+<tr data-jersey="20" data-name="Ewan Steele" data-value="-5.6" data-poss="223"><td>20</td><td class="name">Ewan Steele</td><td>-5.6</td><td>223</td></tr>
+<tr data-jersey="31" data-name="Pearse McGuinn" data-value="-5.6" data-poss="187"><td>31</td><td class="name">Pearse McGuinn</td><td>-5.6</td><td>187</td></tr>
+<tr data-jersey="22" data-name="Devon Arlington" data-value="-5.9" data-poss="502"><td>22</td><td class="name">Devon Arlington</td><td>-5.9</td><td>502</td></tr>
+<tr data-jersey="2" data-name="Trenton Ruth" data-value="-9.4" data-poss="491"><td>2</td><td class="name">Trenton Ruth</td><td>-9.4</td><td>491</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Devon Arlington, Felipe Patino, Eli Greenberg, Trenton Ruth, Benicio Leons<br><span class="meta">31 possessions &middot; net +28.9 per 100</span></p>
-<p class="lineup">Devon Arlington, Anquan Boldin Jr., Ewan Steele, Trenton Ruth, Benicio Leons<br><span class="meta">48 possessions &middot; net -31.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Devon Arlington, Anquan Boldin Jr., Ewan Steele, Trenton Ruth, Benicio Leons<br><span class="meta">48 possessions &middot; net -31.1 per 100</span></p>
-<p class="lineup">Devon Arlington, Felipe Patino, Eli Greenberg, Trenton Ruth, Benicio Leons<br><span class="meta">31 possessions &middot; net +28.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -72,7 +114,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

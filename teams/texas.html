@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Austin Goosby</td><td>+16.6</td><td>618</td></tr>
-<tr><td class="name">Matas Vokietaitis</td><td>+13.2</td><td>582</td></tr>
-<tr><td class="name">David Punch</td><td>+8.8</td><td>604</td></tr>
-<tr><td class="name">Isaiah Johnson</td><td>+5.9</td><td>635</td></tr>
-<tr><td class="name">Joe Sterling</td><td>+5.2</td><td>295</td></tr>
-<tr><td class="name">Bo Ogden</td><td>+3.2</td><td>237</td></tr>
-<tr><td class="name">Anthon McDermott</td><td>+0.8</td><td>24</td></tr>
-<tr><td class="name">Elyjah Freeman</td><td>+0.5</td><td>529</td></tr>
-<tr><td class="name">Marcus Spears Jr.</td><td>+0.2</td><td>465</td></tr>
-<tr><td class="name">Coleman Elkins</td><td>+0.2</td><td>16</td></tr>
-<tr><td class="name">Mantas Laurencikas</td><td>+0.1</td><td>17</td></tr>
-<tr><td class="name">Lewis Obiorah</td><td>-1.2</td><td>87</td></tr>
-<tr><td class="name">John Clark</td><td>-1.5</td><td>8</td></tr>
-<tr><td class="name">Amari Evans</td><td>-1.6</td><td>365</td></tr>
+<tr data-jersey="10" data-name="Austin Goosby" data-value="16.6" data-poss="618"><td>10</td><td class="name">Austin Goosby</td><td>+16.6</td><td>618</td></tr>
+<tr data-jersey="8" data-name="Matas Vokietaitis" data-value="13.2" data-poss="582"><td>8</td><td class="name">Matas Vokietaitis</td><td>+13.2</td><td>582</td></tr>
+<tr data-jersey="13" data-name="David Punch" data-value="8.8" data-poss="604"><td>13</td><td class="name">David Punch</td><td>+8.8</td><td>604</td></tr>
+<tr data-jersey="2" data-name="Isaiah Johnson" data-value="5.9" data-poss="635"><td>2</td><td class="name">Isaiah Johnson</td><td>+5.9</td><td>635</td></tr>
+<tr data-jersey="3" data-name="Joe Sterling" data-value="5.2" data-poss="295"><td>3</td><td class="name">Joe Sterling</td><td>+5.2</td><td>295</td></tr>
+<tr data-jersey="5" data-name="Bo Ogden" data-value="3.2" data-poss="237"><td>5</td><td class="name">Bo Ogden</td><td>+3.2</td><td>237</td></tr>
+<tr data-jersey="33" data-name="Anthon McDermott" data-value="0.8" data-poss="24"><td>33</td><td class="name">Anthon McDermott</td><td>+0.8</td><td>24</td></tr>
+<tr data-jersey="6" data-name="Elyjah Freeman" data-value="0.5" data-poss="529"><td>6</td><td class="name">Elyjah Freeman</td><td>+0.5</td><td>529</td></tr>
+<tr data-jersey="31" data-name="Marcus Spears Jr." data-value="0.2" data-poss="465"><td>31</td><td class="name">Marcus Spears Jr.</td><td>+0.2</td><td>465</td></tr>
+<tr data-jersey="4" data-name="Coleman Elkins" data-value="0.2" data-poss="16"><td>4</td><td class="name">Coleman Elkins</td><td>+0.2</td><td>16</td></tr>
+<tr data-jersey="25" data-name="Mantas Laurencikas" data-value="0.1" data-poss="17"><td>25</td><td class="name">Mantas Laurencikas</td><td>+0.1</td><td>17</td></tr>
+<tr data-jersey="14" data-name="Lewis Obiorah" data-value="-1.2" data-poss="87"><td>14</td><td class="name">Lewis Obiorah</td><td>-1.2</td><td>87</td></tr>
+<tr data-jersey="9" data-name="John Clark" data-value="-1.5" data-poss="8"><td>9</td><td class="name">John Clark</td><td>-1.5</td><td>8</td></tr>
+<tr data-jersey="1" data-name="Amari Evans" data-value="-1.6" data-poss="365"><td>1</td><td class="name">Amari Evans</td><td>-1.6</td><td>365</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">David Punch, Austin Goosby, Matas Vokietaitis, Isaiah Johnson, Elyjah Freeman<br><span class="meta">214 possessions &middot; net +36.4 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">David Punch, Amari Evans, Bo Ogden, Austin Goosby, Marcus Spears Jr.<br><span class="meta">27 possessions &middot; net +7.4 per 100</span></p>
 <p class="lineup">David Punch, Austin Goosby, Marcus Spears Jr., Isaiah Johnson, Elyjah Freeman<br><span class="meta">27 possessions &middot; net +33.8 per 100</span></p>
-<p class="lineup">David Punch, Austin Goosby, Matas Vokietaitis, Isaiah Johnson, Elyjah Freeman<br><span class="meta">214 possessions &middot; net +36.4 per 100</span></p>
-<p class="lineup">Austin Goosby, Marcus Spears Jr., Matas Vokietaitis, Isaiah Johnson, Elyjah Freeman<br><span class="meta">36 possessions &middot; net +60.8 per 100</span></p>
-<p class="lineup">Amari Evans, Austin Goosby, Marcus Spears Jr., Matas Vokietaitis, Isaiah Johnson<br><span class="meta">36 possessions &middot; net +67.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

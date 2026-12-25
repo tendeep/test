@@ -35,37 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kyran Tilley</td><td>+5.6</td><td>659</td></tr>
-<tr><td class="name">Braylon Wenger</td><td>+3.7</td><td>662</td></tr>
-<tr><td class="name">Izuchukwu Emelife</td><td>+3.2</td><td>71</td></tr>
-<tr><td class="name">Iyran Francis Jr.</td><td>+2.5</td><td>448</td></tr>
-<tr><td class="name">Jaylen Fenner</td><td>+1.9</td><td>715</td></tr>
-<tr><td class="name">Linwood Rowe</td><td>-0.3</td><td>44</td></tr>
-<tr><td class="name">Trashaun Combs-Pierce</td><td>-0.4</td><td>225</td></tr>
-<tr><td class="name">Jay Tyler</td><td>-3.2</td><td>379</td></tr>
-<tr><td class="name">Ethan Blackmon</td><td>-3.2</td><td>286</td></tr>
-<tr><td class="name">James Sanderson</td><td>-3.6</td><td>67</td></tr>
-<tr><td class="name">Adam Boyd</td><td>-6.1</td><td>532</td></tr>
-<tr><td class="name">Deven Bates</td><td>-9.9</td><td>156</td></tr>
+<tr data-jersey="2" data-name="Kyran Tilley" data-value="5.6" data-poss="659"><td>2</td><td class="name">Kyran Tilley</td><td>+5.6</td><td>659</td></tr>
+<tr data-jersey="11" data-name="Braylon Wenger" data-value="3.7" data-poss="662"><td>11</td><td class="name">Braylon Wenger</td><td>+3.7</td><td>662</td></tr>
+<tr data-jersey="51" data-name="Izuchukwu Emelife" data-value="3.2" data-poss="71"><td>51</td><td class="name">Izuchukwu Emelife</td><td>+3.2</td><td>71</td></tr>
+<tr data-jersey="21" data-name="Iyran Francis Jr." data-value="2.5" data-poss="448"><td>21</td><td class="name">Iyran Francis Jr.</td><td>+2.5</td><td>448</td></tr>
+<tr data-jersey="4" data-name="Jaylen Fenner" data-value="1.9" data-poss="715"><td>4</td><td class="name">Jaylen Fenner</td><td>+1.9</td><td>715</td></tr>
+<tr data-jersey="9" data-name="Linwood Rowe" data-value="-0.3" data-poss="44"><td>9</td><td class="name">Linwood Rowe</td><td>-0.3</td><td>44</td></tr>
+<tr data-jersey="15" data-name="Trashaun Combs-Pierce" data-value="-0.4" data-poss="225"><td>15</td><td class="name">Trashaun Combs-Pierce</td><td>-0.4</td><td>225</td></tr>
+<tr data-jersey="10" data-name="Jay Tyler" data-value="-3.2" data-poss="379"><td>10</td><td class="name">Jay Tyler</td><td>-3.2</td><td>379</td></tr>
+<tr data-jersey="33" data-name="Ethan Blackmon" data-value="-3.2" data-poss="286"><td>33</td><td class="name">Ethan Blackmon</td><td>-3.2</td><td>286</td></tr>
+<tr data-jersey="3" data-name="James Sanderson" data-value="-3.6" data-poss="67"><td>3</td><td class="name">James Sanderson</td><td>-3.6</td><td>67</td></tr>
+<tr data-jersey="5" data-name="Adam Boyd" data-value="-6.1" data-poss="532"><td>5</td><td class="name">Adam Boyd</td><td>-6.1</td><td>532</td></tr>
+<tr data-jersey="1" data-name="Deven Bates" data-value="-9.9" data-poss="156"><td>1</td><td class="name">Deven Bates</td><td>-9.9</td><td>156</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Jaylen Fenner, Kyran Tilley, Jay Tyler, Braylon Wenger, Iyran Francis Jr.<br><span class="meta">116 possessions &middot; net +38.8 per 100</span></p>
 <p class="lineup">Ethan Blackmon, Jaylen Fenner, Kyran Tilley, Adam Boyd, Braylon Wenger<br><span class="meta">67 possessions &middot; net +29.9 per 100</span></p>
 <p class="lineup">Ethan Blackmon, Jaylen Fenner, Kyran Tilley, Jay Tyler, Braylon Wenger<br><span class="meta">27 possessions &middot; net +14.6 per 100</span></p>
-<p class="lineup">Jaylen Fenner, Kyran Tilley, Adam Boyd, Braylon Wenger, Iyran Francis Jr.<br><span class="meta">203 possessions &middot; net +10.4 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jaylen Fenner, Kyran Tilley, Adam Boyd, Braylon Wenger, Iyran Francis Jr.<br><span class="meta">203 possessions &middot; net +10.4 per 100</span></p>
-<p class="lineup">Ethan Blackmon, Jaylen Fenner, Kyran Tilley, Jay Tyler, Braylon Wenger<br><span class="meta">27 possessions &middot; net +14.6 per 100</span></p>
-<p class="lineup">Ethan Blackmon, Jaylen Fenner, Kyran Tilley, Adam Boyd, Braylon Wenger<br><span class="meta">67 possessions &middot; net +29.9 per 100</span></p>
-<p class="lineup">Jaylen Fenner, Kyran Tilley, Jay Tyler, Braylon Wenger, Iyran Francis Jr.<br><span class="meta">116 possessions &middot; net +38.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -73,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

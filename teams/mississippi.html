@@ -35,29 +35,73 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Adam Clark</td><td>+14.5</td><td>692</td></tr>
-<tr><td class="name">Ben Henshall</td><td>+11.2</td><td>549</td></tr>
-<tr><td class="name">Ilias Kamardine</td><td>+7.7</td><td>620</td></tr>
-<tr><td class="name">Santiago Trouet</td><td>+6.3</td><td>432</td></tr>
-<tr><td class="name">Patton Pinkins</td><td>+5.7</td><td>550</td></tr>
-<tr><td class="name">Zach Day</td><td>+5.5</td><td>107</td></tr>
-<tr><td class="name">Christian Brown</td><td>+5.3</td><td>169</td></tr>
-<tr><td class="name">Corey Stephenson</td><td>+3.4</td><td>577</td></tr>
-<tr><td class="name">Micah Handlogten</td><td>+2.3</td><td>78</td></tr>
-<tr><td class="name">Dasear Haskins</td><td>+2.1</td><td>124</td></tr>
-<tr><td class="name">Roman Siulepa</td><td>+2.0</td><td>282</td></tr>
-<tr><td class="name">Yohance Connor</td><td>-2.6</td><td>131</td></tr>
-<tr><td class="name">Stefan Cicic</td><td>-3.4</td><td>39</td></tr>
-<tr><td class="name">Daniel Patton</td><td>-3.7</td><td>34</td></tr>
-<tr><td class="name">Jaron Saulsberry</td><td>-6.9</td><td>58</td></tr>
+<tr data-jersey="0" data-name="Adam Clark" data-value="14.5" data-poss="692"><td>0</td><td class="name">Adam Clark</td><td>+14.5</td><td>692</td></tr>
+<tr data-jersey="10" data-name="Ben Henshall" data-value="11.2" data-poss="549"><td>10</td><td class="name">Ben Henshall</td><td>+11.2</td><td>549</td></tr>
+<tr data-jersey="6" data-name="Ilias Kamardine" data-value="7.7" data-poss="620"><td>6</td><td class="name">Ilias Kamardine</td><td>+7.7</td><td>620</td></tr>
+<tr data-jersey="1" data-name="Santiago Trouet" data-value="6.3" data-poss="432"><td>1</td><td class="name">Santiago Trouet</td><td>+6.3</td><td>432</td></tr>
+<tr data-jersey="23" data-name="Patton Pinkins" data-value="5.7" data-poss="550"><td>23</td><td class="name">Patton Pinkins</td><td>+5.7</td><td>550</td></tr>
+<tr data-jersey="31" data-name="Zach Day" data-value="5.5" data-poss="107"><td>31</td><td class="name">Zach Day</td><td>+5.5</td><td>107</td></tr>
+<tr data-jersey="30" data-name="Christian Brown" data-value="5.3" data-poss="169"><td>30</td><td class="name">Christian Brown</td><td>+5.3</td><td>169</td></tr>
+<tr data-jersey="3" data-name="Corey Stephenson" data-value="3.4" data-poss="577"><td>3</td><td class="name">Corey Stephenson</td><td>+3.4</td><td>577</td></tr>
+<tr data-jersey="2" data-name="Micah Handlogten" data-value="2.3" data-poss="78"><td>2</td><td class="name">Micah Handlogten</td><td>+2.3</td><td>78</td></tr>
+<tr data-jersey="7" data-name="Dasear Haskins" data-value="2.1" data-poss="124"><td>7</td><td class="name">Dasear Haskins</td><td>+2.1</td><td>124</td></tr>
+<tr data-jersey="13" data-name="Roman Siulepa" data-value="2.0" data-poss="282"><td>13</td><td class="name">Roman Siulepa</td><td>+2.0</td><td>282</td></tr>
+<tr data-jersey="4" data-name="Yohance Connor" data-value="-2.6" data-poss="131"><td>4</td><td class="name">Yohance Connor</td><td>-2.6</td><td>131</td></tr>
+<tr data-jersey="14" data-name="Stefan Cicic" data-value="-3.4" data-poss="39"><td>14</td><td class="name">Stefan Cicic</td><td>-3.4</td><td>39</td></tr>
+<tr data-jersey="22" data-name="Daniel Patton" data-value="-3.7" data-poss="34"><td>22</td><td class="name">Daniel Patton</td><td>-3.7</td><td>34</td></tr>
+<tr data-jersey="5" data-name="Jaron Saulsberry" data-value="-6.9" data-poss="58"><td>5</td><td class="name">Jaron Saulsberry</td><td>-6.9</td><td>58</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,8 +113,6 @@
 <p class="lineup">Corey Stephenson, Adam Clark, Ilias Kamardine, Roman Siulepa, Ben Henshall<br><span class="meta">25 possessions &middot; net +15.8 per 100</span></p>
 <p class="lineup">Santiago Trouet, Adam Clark, Ilias Kamardine, Roman Siulepa, Ben Henshall<br><span class="meta">28 possessions &middot; net +25.0 per 100</span></p>
 <p class="lineup">Patton Pinkins, Corey Stephenson, Santiago Trouet, Adam Clark, Ben Henshall<br><span class="meta">45 possessions &middot; net +26.8 per 100</span></p>
-<p class="lineup">Patton Pinkins, Corey Stephenson, Santiago Trouet, Ilias Kamardine, Ben Henshall<br><span class="meta">44 possessions &middot; net +27.2 per 100</span></p>
-<p class="lineup">Patton Pinkins, Corey Stephenson, Adam Clark, Ilias Kamardine, Roman Siulepa<br><span class="meta">72 possessions &middot; net +27.9 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -78,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

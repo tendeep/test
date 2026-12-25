@@ -35,36 +35,77 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Drew Cooper</td><td>+8.8</td><td>290</td></tr>
-<tr><td class="name">Alonzo Clawson-Smith</td><td>+2.6</td><td>403</td></tr>
-<tr><td class="name">Axton Perry</td><td>+2.6</td><td>298</td></tr>
-<tr><td class="name">Fontaine Williams Jr.</td><td>+0.9</td><td>556</td></tr>
-<tr><td class="name">Kycen Pruett</td><td>+0.8</td><td>62</td></tr>
-<tr><td class="name">Curt Simpson</td><td>+0.7</td><td>7</td></tr>
-<tr><td class="name">Landren Blocker</td><td>-3.1</td><td>275</td></tr>
-<tr><td class="name">Clayton Jewell</td><td>-3.2</td><td>167</td></tr>
-<tr><td class="name">Trace Sadler</td><td>-3.7</td><td>97</td></tr>
-<tr><td class="name">PJ Farmer</td><td>-4.7</td><td>361</td></tr>
-<tr><td class="name">Marcus Eaves</td><td>-4.9</td><td>340</td></tr>
-<tr><td class="name">Darrion Sutton</td><td>-7.9</td><td>399</td></tr>
-<tr><td class="name">Marqueas Bell</td><td>-9.4</td><td>467</td></tr>
+<tr data-jersey="11" data-name="Drew Cooper" data-value="8.8" data-poss="290"><td>11</td><td class="name">Drew Cooper</td><td>+8.8</td><td>290</td></tr>
+<tr data-jersey="1" data-name="Alonzo Clawson-Smith" data-value="2.6" data-poss="403"><td>1</td><td class="name">Alonzo Clawson-Smith</td><td>+2.6</td><td>403</td></tr>
+<tr data-jersey="5" data-name="Axton Perry" data-value="2.6" data-poss="298"><td>5</td><td class="name">Axton Perry</td><td>+2.6</td><td>298</td></tr>
+<tr data-jersey="23" data-name="Fontaine Williams Jr." data-value="0.9" data-poss="556"><td>23</td><td class="name">Fontaine Williams Jr.</td><td>+0.9</td><td>556</td></tr>
+<tr data-jersey="9" data-name="Kycen Pruett" data-value="0.8" data-poss="62"><td>9</td><td class="name">Kycen Pruett</td><td>+0.8</td><td>62</td></tr>
+<tr data-jersey="4" data-name="Curt Simpson" data-value="0.7" data-poss="7"><td>4</td><td class="name">Curt Simpson</td><td>+0.7</td><td>7</td></tr>
+<tr data-jersey="7" data-name="Landren Blocker" data-value="-3.1" data-poss="275"><td>7</td><td class="name">Landren Blocker</td><td>-3.1</td><td>275</td></tr>
+<tr data-jersey="33" data-name="Clayton Jewell" data-value="-3.2" data-poss="167"><td>33</td><td class="name">Clayton Jewell</td><td>-3.2</td><td>167</td></tr>
+<tr data-jersey="3" data-name="Trace Sadler" data-value="-3.7" data-poss="97"><td>3</td><td class="name">Trace Sadler</td><td>-3.7</td><td>97</td></tr>
+<tr data-jersey="2" data-name="PJ Farmer" data-value="-4.7" data-poss="361"><td>2</td><td class="name">PJ Farmer</td><td>-4.7</td><td>361</td></tr>
+<tr data-jersey="0" data-name="Marcus Eaves" data-value="-4.9" data-poss="340"><td>0</td><td class="name">Marcus Eaves</td><td>-4.9</td><td>340</td></tr>
+<tr data-jersey="10" data-name="Darrion Sutton" data-value="-7.9" data-poss="399"><td>10</td><td class="name">Darrion Sutton</td><td>-7.9</td><td>399</td></tr>
+<tr data-jersey="55" data-name="Marqueas Bell" data-value="-9.4" data-poss="467"><td>55</td><td class="name">Marqueas Bell</td><td>-9.4</td><td>467</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Darrion Sutton, Marqueas Bell, Landren Blocker, Alonzo Clawson-Smith, Fontaine Williams Jr.<br><span class="meta">42 possessions &middot; net +14.4 per 100</span></p>
 <p class="lineup">Darrion Sutton, Marqueas Bell, Marcus Eaves, Drew Cooper, Fontaine Williams Jr.<br><span class="meta">27 possessions &middot; net +7.3 per 100</span></p>
-<p class="lineup">Darrion Sutton, Marqueas Bell, Landren Blocker, Fontaine Williams Jr., Clayton Jewell<br><span class="meta">35 possessions &middot; net -76.8 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Darrion Sutton, Marqueas Bell, Landren Blocker, Fontaine Williams Jr., Clayton Jewell<br><span class="meta">35 possessions &middot; net -76.8 per 100</span></p>
-<p class="lineup">Darrion Sutton, Marqueas Bell, Marcus Eaves, Drew Cooper, Fontaine Williams Jr.<br><span class="meta">27 possessions &middot; net +7.3 per 100</span></p>
-<p class="lineup">Darrion Sutton, Marqueas Bell, Landren Blocker, Alonzo Clawson-Smith, Fontaine Williams Jr.<br><span class="meta">42 possessions &middot; net +14.4 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -72,7 +113,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

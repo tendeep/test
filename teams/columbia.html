@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Hampton Sanders</td><td>+12.3</td><td>455</td></tr>
-<tr><td class="name">Gerard O&#x27;Keefe</td><td>+4.2</td><td>577</td></tr>
-<tr><td class="name">Connor Igoe</td><td>+2.8</td><td>603</td></tr>
-<tr><td class="name">Josiah Cunningham</td><td>+2.7</td><td>426</td></tr>
-<tr><td class="name">Mason Ritter</td><td>+2.0</td><td>494</td></tr>
-<tr><td class="name">Leland Coleman</td><td>+0.1</td><td>3</td></tr>
-<tr><td class="name">Douglas Langford</td><td>-0.2</td><td>376</td></tr>
-<tr><td class="name">Nino Zarkovic</td><td>-0.9</td><td>5</td></tr>
-<tr><td class="name">Michael Madueme</td><td>-1.0</td><td>299</td></tr>
-<tr><td class="name">Nigel Clarkson</td><td>-1.6</td><td>62</td></tr>
-<tr><td class="name">Richard Nweke</td><td>-1.6</td><td>28</td></tr>
-<tr><td class="name">Gabe Hornberger</td><td>-4.2</td><td>134</td></tr>
-<tr><td class="name">Trae Nunn</td><td>-4.3</td><td>88</td></tr>
-<tr><td class="name">Josh Pratt</td><td>-13.8</td><td>438</td></tr>
+<tr data-jersey="2" data-name="Hampton Sanders" data-value="12.3" data-poss="455"><td>2</td><td class="name">Hampton Sanders</td><td>+12.3</td><td>455</td></tr>
+<tr data-jersey="4" data-name="Gerard O&#x27;Keefe" data-value="4.2" data-poss="577"><td>4</td><td class="name">Gerard O&#x27;Keefe</td><td>+4.2</td><td>577</td></tr>
+<tr data-jersey="10" data-name="Connor Igoe" data-value="2.8" data-poss="603"><td>10</td><td class="name">Connor Igoe</td><td>+2.8</td><td>603</td></tr>
+<tr data-jersey="8" data-name="Josiah Cunningham" data-value="2.7" data-poss="426"><td>8</td><td class="name">Josiah Cunningham</td><td>+2.7</td><td>426</td></tr>
+<tr data-jersey="14" data-name="Mason Ritter" data-value="2.0" data-poss="494"><td>14</td><td class="name">Mason Ritter</td><td>+2.0</td><td>494</td></tr>
+<tr data-jersey="6" data-name="Leland Coleman" data-value="0.1" data-poss="3"><td>6</td><td class="name">Leland Coleman</td><td>+0.1</td><td>3</td></tr>
+<tr data-jersey="7" data-name="Douglas Langford" data-value="-0.2" data-poss="376"><td>7</td><td class="name">Douglas Langford</td><td>-0.2</td><td>376</td></tr>
+<tr data-jersey="12" data-name="Nino Zarkovic" data-value="-0.9" data-poss="5"><td>12</td><td class="name">Nino Zarkovic</td><td>-0.9</td><td>5</td></tr>
+<tr data-jersey="9" data-name="Michael Madueme" data-value="-1.0" data-poss="299"><td>9</td><td class="name">Michael Madueme</td><td>-1.0</td><td>299</td></tr>
+<tr data-jersey="11" data-name="Nigel Clarkson" data-value="-1.6" data-poss="62"><td>11</td><td class="name">Nigel Clarkson</td><td>-1.6</td><td>62</td></tr>
+<tr data-jersey="22" data-name="Richard Nweke" data-value="-1.6" data-poss="28"><td>22</td><td class="name">Richard Nweke</td><td>-1.6</td><td>28</td></tr>
+<tr data-jersey="0" data-name="Gabe Hornberger" data-value="-4.2" data-poss="134"><td>0</td><td class="name">Gabe Hornberger</td><td>-4.2</td><td>134</td></tr>
+<tr data-jersey="13" data-name="Trae Nunn" data-value="-4.3" data-poss="88"><td>13</td><td class="name">Trae Nunn</td><td>-4.3</td><td>88</td></tr>
+<tr data-jersey="1" data-name="Josh Pratt" data-value="-13.8" data-poss="438"><td>1</td><td class="name">Josh Pratt</td><td>-13.8</td><td>438</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,8 +112,6 @@
 <p class="lineup">Gerard O&#x27;Keefe, Mason Ritter, Connor Igoe, Josh Pratt, Michael Madueme<br><span class="meta">116 possessions &middot; net -21.5 per 100</span></p>
 <p class="lineup">Josiah Cunningham, Gerard O&#x27;Keefe, Mason Ritter, Connor Igoe, Josh Pratt<br><span class="meta">66 possessions &middot; net -1.5 per 100</span></p>
 <p class="lineup">Josiah Cunningham, Gerard O&#x27;Keefe, Douglas Langford, Connor Igoe, Josh Pratt<br><span class="meta">27 possessions &middot; net +14.7 per 100</span></p>
-<p class="lineup">Josiah Cunningham, Gerard O&#x27;Keefe, Douglas Langford, Hampton Sanders, Connor Igoe<br><span class="meta">29 possessions &middot; net +20.8 per 100</span></p>
-<p class="lineup">Josiah Cunningham, Gerard O&#x27;Keefe, Mason Ritter, Douglas Langford, Hampton Sanders<br><span class="meta">35 possessions &middot; net +31.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

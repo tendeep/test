@@ -35,37 +35,78 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Armelo Boone</td><td>+12.3</td><td>529</td></tr>
-<tr><td class="name">Sharron Young</td><td>+8.8</td><td>618</td></tr>
-<tr><td class="name">Teagan Moore</td><td>+7.0</td><td>586</td></tr>
-<tr><td class="name">Moussa Konare</td><td>+2.5</td><td>300</td></tr>
-<tr><td class="name">LJ Hackman</td><td>+0.5</td><td>465</td></tr>
-<tr><td class="name">Joseph Adebayo</td><td>+0.2</td><td>22</td></tr>
-<tr><td class="name">Kade Unseld</td><td>-0.6</td><td>6</td></tr>
-<tr><td class="name">Emondrek Erkins-Ford</td><td>-1.1</td><td>371</td></tr>
-<tr><td class="name">Gabe Weis</td><td>-1.4</td><td>252</td></tr>
-<tr><td class="name">Gavin Murphy</td><td>-3.1</td><td>6</td></tr>
-<tr><td class="name">Noah Norgaard</td><td>-3.3</td><td>27</td></tr>
-<tr><td class="name">EJ Walker</td><td>-4.7</td><td>386</td></tr>
-<tr><td class="name">Trevion LaBeaux</td><td>-5.8</td><td>341</td></tr>
-<tr><td class="name">Lawson Rice</td><td>-7.9</td><td>57</td></tr>
+<tr data-jersey="12" data-name="Armelo Boone" data-value="12.3" data-poss="529"><td>12</td><td class="name">Armelo Boone</td><td>+12.3</td><td>529</td></tr>
+<tr data-jersey="3" data-name="Sharron Young" data-value="8.8" data-poss="618"><td>3</td><td class="name">Sharron Young</td><td>+8.8</td><td>618</td></tr>
+<tr data-jersey="30" data-name="Teagan Moore" data-value="7.0" data-poss="586"><td>30</td><td class="name">Teagan Moore</td><td>+7.0</td><td>586</td></tr>
+<tr data-jersey="32" data-name="Moussa Konare" data-value="2.5" data-poss="300"><td>32</td><td class="name">Moussa Konare</td><td>+2.5</td><td>300</td></tr>
+<tr data-jersey="2" data-name="LJ Hackman" data-value="0.5" data-poss="465"><td>2</td><td class="name">LJ Hackman</td><td>+0.5</td><td>465</td></tr>
+<tr data-jersey="35" data-name="Joseph Adebayo" data-value="0.2" data-poss="22"><td>35</td><td class="name">Joseph Adebayo</td><td>+0.2</td><td>22</td></tr>
+<tr data-jersey="4" data-name="Kade Unseld" data-value="-0.6" data-poss="6"><td>4</td><td class="name">Kade Unseld</td><td>-0.6</td><td>6</td></tr>
+<tr data-jersey="13" data-name="Emondrek Erkins-Ford" data-value="-1.1" data-poss="371"><td>13</td><td class="name">Emondrek Erkins-Ford</td><td>-1.1</td><td>371</td></tr>
+<tr data-jersey="11" data-name="Gabe Weis" data-value="-1.4" data-poss="252"><td>11</td><td class="name">Gabe Weis</td><td>-1.4</td><td>252</td></tr>
+<tr data-jersey="1" data-name="Gavin Murphy" data-value="-3.1" data-poss="6"><td>1</td><td class="name">Gavin Murphy</td><td>-3.1</td><td>6</td></tr>
+<tr data-jersey="5" data-name="Noah Norgaard" data-value="-3.3" data-poss="27"><td>5</td><td class="name">Noah Norgaard</td><td>-3.3</td><td>27</td></tr>
+<tr data-jersey="6" data-name="EJ Walker" data-value="-4.7" data-poss="386"><td>6</td><td class="name">EJ Walker</td><td>-4.7</td><td>386</td></tr>
+<tr data-jersey="23" data-name="Trevion LaBeaux" data-value="-5.8" data-poss="341"><td>23</td><td class="name">Trevion LaBeaux</td><td>-5.8</td><td>341</td></tr>
+<tr data-jersey="24" data-name="Lawson Rice" data-value="-7.9" data-poss="57"><td>24</td><td class="name">Lawson Rice</td><td>-7.9</td><td>57</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Teagan Moore, Trevion LaBeaux, Sharron Young, LJ Hackman, Moussa Konare<br><span class="meta">34 possessions &middot; net +35.7 per 100</span></p>
 <p class="lineup">EJ Walker, Teagan Moore, Emondrek Erkins-Ford, LJ Hackman, Armelo Boone<br><span class="meta">27 possessions &middot; net +29.3 per 100</span></p>
-<p class="lineup">EJ Walker, Teagan Moore, Sharron Young, Emondrek Erkins-Ford, Armelo Boone<br><span class="meta">124 possessions &middot; net +26.7 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">EJ Walker, Teagan Moore, Sharron Young, Emondrek Erkins-Ford, Armelo Boone<br><span class="meta">124 possessions &middot; net +26.7 per 100</span></p>
-<p class="lineup">EJ Walker, Teagan Moore, Emondrek Erkins-Ford, LJ Hackman, Armelo Boone<br><span class="meta">27 possessions &middot; net +29.3 per 100</span></p>
-<p class="lineup">Teagan Moore, Trevion LaBeaux, Sharron Young, LJ Hackman, Moussa Konare<br><span class="meta">34 possessions &middot; net +35.7 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -73,7 +114,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

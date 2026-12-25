@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Al Amadou</td><td>+7.2</td><td>181</td></tr>
-<tr><td class="name">Nate Malosa</td><td>+6.8</td><td>491</td></tr>
-<tr><td class="name">Amare Hereford</td><td>+2.5</td><td>684</td></tr>
-<tr><td class="name">Chandler Jackson</td><td>+2.1</td><td>548</td></tr>
-<tr><td class="name">Dylan Omweno</td><td>+1.1</td><td>107</td></tr>
-<tr><td class="name">Jake Hansen</td><td>-1.5</td><td>130</td></tr>
-<tr><td class="name">Aaron Womack III</td><td>-2.1</td><td>496</td></tr>
-<tr><td class="name">Isaiah Dorceus</td><td>-2.3</td><td>315</td></tr>
-<tr><td class="name">Ben Akoro</td><td>-2.6</td><td>110</td></tr>
-<tr><td class="name">John Lovelace Jr.</td><td>-3.9</td><td>28</td></tr>
-<tr><td class="name">Danilo Jovanovich</td><td>-5.5</td><td>636</td></tr>
-<tr><td class="name">Simeon Murchison</td><td>-5.8</td><td>100</td></tr>
-<tr><td class="name">Tre Norman</td><td>-7.5</td><td>602</td></tr>
+<tr data-jersey="21" data-name="Al Amadou" data-value="7.2" data-poss="181"><td>21</td><td class="name">Al Amadou</td><td>+7.2</td><td>181</td></tr>
+<tr data-jersey="35" data-name="Nate Malosa" data-value="6.8" data-poss="491"><td>35</td><td class="name">Nate Malosa</td><td>+6.8</td><td>491</td></tr>
+<tr data-jersey="1" data-name="Amare Hereford" data-value="2.5" data-poss="684"><td>1</td><td class="name">Amare Hereford</td><td>+2.5</td><td>684</td></tr>
+<tr data-jersey="11" data-name="Chandler Jackson" data-value="2.1" data-poss="548"><td>11</td><td class="name">Chandler Jackson</td><td>+2.1</td><td>548</td></tr>
+<tr data-jersey="7" data-name="Dylan Omweno" data-value="1.1" data-poss="107"><td>7</td><td class="name">Dylan Omweno</td><td>+1.1</td><td>107</td></tr>
+<tr data-jersey="4" data-name="Jake Hansen" data-value="-1.5" data-poss="130"><td>4</td><td class="name">Jake Hansen</td><td>-1.5</td><td>130</td></tr>
+<tr data-jersey="24" data-name="Aaron Womack III" data-value="-2.1" data-poss="496"><td>24</td><td class="name">Aaron Womack III</td><td>-2.1</td><td>496</td></tr>
+<tr data-jersey="2" data-name="Isaiah Dorceus" data-value="-2.3" data-poss="315"><td>2</td><td class="name">Isaiah Dorceus</td><td>-2.3</td><td>315</td></tr>
+<tr data-jersey="8" data-name="Ben Akoro" data-value="-2.6" data-poss="110"><td>8</td><td class="name">Ben Akoro</td><td>-2.6</td><td>110</td></tr>
+<tr data-jersey="22" data-name="John Lovelace Jr." data-value="-3.9" data-poss="28"><td>22</td><td class="name">John Lovelace Jr.</td><td>-3.9</td><td>28</td></tr>
+<tr data-jersey="3" data-name="Danilo Jovanovich" data-value="-5.5" data-poss="636"><td>3</td><td class="name">Danilo Jovanovich</td><td>-5.5</td><td>636</td></tr>
+<tr data-jersey="9" data-name="Simeon Murchison" data-value="-5.8" data-poss="100"><td>9</td><td class="name">Simeon Murchison</td><td>-5.8</td><td>100</td></tr>
+<tr data-jersey="5" data-name="Tre Norman" data-value="-7.5" data-poss="602"><td>5</td><td class="name">Tre Norman</td><td>-7.5</td><td>602</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -66,9 +110,6 @@
 <p class="lineup">Danilo Jovanovich, Tre Norman, Al Amadou, Chandler Jackson, Amare Hereford<br><span class="meta">56 possessions &middot; net -23.2 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Danilo Jovanovich, Tre Norman, Aaron Womack III, Amare Hereford, Nate Malosa<br><span class="meta">36 possessions &middot; net -59.1 per 100</span></p>
 <p class="lineup">Danilo Jovanovich, Tre Norman, Chandler Jackson, Amare Hereford, Nate Malosa<br><span class="meta">104 possessions &middot; net -24.9 per 100</span></p>
-<p class="lineup">Danilo Jovanovich, Tre Norman, Al Amadou, Chandler Jackson, Amare Hereford<br><span class="meta">56 possessions &middot; net -23.2 per 100</span></p>
-<p class="lineup">Danilo Jovanovich, Tre Norman, Aaron Womack III, Chandler Jackson, Amare Hereford<br><span class="meta">43 possessions &middot; net -18.6 per 100</span></p>
-<p class="lineup">Danilo Jovanovich, Tre Norman, Isaiah Dorceus, Chandler Jackson, Nate Malosa<br><span class="meta">30 possessions &middot; net +0.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

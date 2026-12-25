@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Vinny Sigona</td><td>+0.6</td><td>442</td></tr>
-<tr><td class="name">Alex Mack</td><td>+0.6</td><td>358</td></tr>
-<tr><td class="name">Jerry Guerrero</td><td>+0.6</td><td>263</td></tr>
-<tr><td class="name">Dorsett Mulcahy</td><td>+0.2</td><td>34</td></tr>
-<tr><td class="name">Demarris Winters</td><td>-0.2</td><td>94</td></tr>
-<tr><td class="name">Trevor Augustine</td><td>-0.6</td><td>11</td></tr>
-<tr><td class="name">Will Taylor</td><td>-0.6</td><td>1</td></tr>
-<tr><td class="name">Nate Deer</td><td>-1.7</td><td>109</td></tr>
-<tr><td class="name">Will Fowler</td><td>-3.5</td><td>307</td></tr>
-<tr><td class="name">Nate Fouts</td><td>-4.1</td><td>578</td></tr>
-<tr><td class="name">Michael Wilson Jr.</td><td>-5.0</td><td>745</td></tr>
-<tr><td class="name">Clinton Efinda</td><td>-10.4</td><td>728</td></tr>
-<tr><td class="name">Preist Ryan</td><td>-12.0</td><td>648</td></tr>
+<tr data-jersey="1" data-name="Vinny Sigona" data-value="0.6" data-poss="442"><td>1</td><td class="name">Vinny Sigona</td><td>+0.6</td><td>442</td></tr>
+<tr data-jersey="3" data-name="Alex Mack" data-value="0.6" data-poss="358"><td>3</td><td class="name">Alex Mack</td><td>+0.6</td><td>358</td></tr>
+<tr data-jersey="14" data-name="Jerry Guerrero" data-value="0.6" data-poss="263"><td>14</td><td class="name">Jerry Guerrero</td><td>+0.6</td><td>263</td></tr>
+<tr data-jersey="95" data-name="Dorsett Mulcahy" data-value="0.2" data-poss="34"><td>95</td><td class="name">Dorsett Mulcahy</td><td>+0.2</td><td>34</td></tr>
+<tr data-jersey="2" data-name="Demarris Winters" data-value="-0.2" data-poss="94"><td>2</td><td class="name">Demarris Winters</td><td>-0.2</td><td>94</td></tr>
+<tr data-jersey="12" data-name="Trevor Augustine" data-value="-0.6" data-poss="11"><td>12</td><td class="name">Trevor Augustine</td><td>-0.6</td><td>11</td></tr>
+<tr data-jersey="13" data-name="Will Taylor" data-value="-0.6" data-poss="1"><td>13</td><td class="name">Will Taylor</td><td>-0.6</td><td>1</td></tr>
+<tr data-jersey="7" data-name="Nate Deer" data-value="-1.7" data-poss="109"><td>7</td><td class="name">Nate Deer</td><td>-1.7</td><td>109</td></tr>
+<tr data-jersey="10" data-name="Will Fowler" data-value="-3.5" data-poss="307"><td>10</td><td class="name">Will Fowler</td><td>-3.5</td><td>307</td></tr>
+<tr data-jersey="15" data-name="Nate Fouts" data-value="-4.1" data-poss="578"><td>15</td><td class="name">Nate Fouts</td><td>-4.1</td><td>578</td></tr>
+<tr data-jersey="33" data-name="Michael Wilson Jr." data-value="-5.0" data-poss="745"><td>33</td><td class="name">Michael Wilson Jr.</td><td>-5.0</td><td>745</td></tr>
+<tr data-jersey="5" data-name="Clinton Efinda" data-value="-10.4" data-poss="728"><td>5</td><td class="name">Clinton Efinda</td><td>-10.4</td><td>728</td></tr>
+<tr data-jersey="4" data-name="Preist Ryan" data-value="-12.0" data-poss="648"><td>4</td><td class="name">Preist Ryan</td><td>-12.0</td><td>648</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,7 +112,6 @@
 <p class="lineup">Vinny Sigona, Preist Ryan, Nate Fouts, Clinton Efinda, Alex Mack<br><span class="meta">26 possessions &middot; net -38.3 per 100</span></p>
 <p class="lineup">Preist Ryan, Nate Fouts, Clinton Efinda, Michael Wilson Jr., Will Fowler<br><span class="meta">58 possessions &middot; net -34.2 per 100</span></p>
 <p class="lineup">Vinny Sigona, Preist Ryan, Clinton Efinda, Michael Wilson Jr., Alex Mack<br><span class="meta">39 possessions &middot; net -33.3 per 100</span></p>
-<p class="lineup">Vinny Sigona, Preist Ryan, Nate Fouts, Clinton Efinda, Michael Wilson Jr.<br><span class="meta">165 possessions &middot; net -32.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

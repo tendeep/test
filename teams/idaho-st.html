@@ -35,40 +35,80 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Kenyon DeMuynck</td><td>+4.3</td><td>441</td></tr>
-<tr><td class="name">Ty Virgil</td><td>+3.0</td><td>82</td></tr>
-<tr><td class="name">MaCarhy Morris</td><td>+1.9</td><td>622</td></tr>
-<tr><td class="name">Landen Birley</td><td>+1.8</td><td>124</td></tr>
-<tr><td class="name">Malachi Johnson</td><td>+1.2</td><td>511</td></tr>
-<tr><td class="name">Eyal Harel</td><td>-1.8</td><td>176</td></tr>
-<tr><td class="name">Bryce Lowenbach</td><td>-4.4</td><td>74</td></tr>
-<tr><td class="name">Aden Goffe</td><td>-4.4</td><td>73</td></tr>
-<tr><td class="name">Ike Palmer</td><td>-4.5</td><td>156</td></tr>
-<tr><td class="name">Nathan Amoran</td><td>-4.7</td><td>446</td></tr>
-<tr><td class="name">Joven Dulay</td><td>-5.3</td><td>247</td></tr>
-<tr><td class="name">McKae Amundsen</td><td>-5.4</td><td>49</td></tr>
-<tr><td class="name">Quin Patterson</td><td>-5.5</td><td>67</td></tr>
-<tr><td class="name">Malik Johnson</td><td>-7.5</td><td>184</td></tr>
-<tr><td class="name">Eli Garner</td><td>-8.3</td><td>467</td></tr>
+<tr data-jersey="4" data-name="Kenyon DeMuynck" data-value="4.3" data-poss="441"><td>4</td><td class="name">Kenyon DeMuynck</td><td>+4.3</td><td>441</td></tr>
+<tr data-jersey="3" data-name="Ty Virgil" data-value="3.0" data-poss="82"><td>3</td><td class="name">Ty Virgil</td><td>+3.0</td><td>82</td></tr>
+<tr data-jersey="2" data-name="MaCarhy Morris" data-value="1.9" data-poss="622"><td>2</td><td class="name">MaCarhy Morris</td><td>+1.9</td><td>622</td></tr>
+<tr data-jersey="11" data-name="Landen Birley" data-value="1.8" data-poss="124"><td>11</td><td class="name">Landen Birley</td><td>+1.8</td><td>124</td></tr>
+<tr data-jersey="14" data-name="Malachi Johnson" data-value="1.2" data-poss="511"><td>14</td><td class="name">Malachi Johnson</td><td>+1.2</td><td>511</td></tr>
+<tr data-jersey="13" data-name="Eyal Harel" data-value="-1.8" data-poss="176"><td>13</td><td class="name">Eyal Harel</td><td>-1.8</td><td>176</td></tr>
+<tr data-jersey="15" data-name="Bryce Lowenbach" data-value="-4.4" data-poss="74"><td>15</td><td class="name">Bryce Lowenbach</td><td>-4.4</td><td>74</td></tr>
+<tr data-jersey="55" data-name="Aden Goffe" data-value="-4.4" data-poss="73"><td>55</td><td class="name">Aden Goffe</td><td>-4.4</td><td>73</td></tr>
+<tr data-jersey="23" data-name="Ike Palmer" data-value="-4.5" data-poss="156"><td>23</td><td class="name">Ike Palmer</td><td>-4.5</td><td>156</td></tr>
+<tr data-jersey="10" data-name="Nathan Amoran" data-value="-4.7" data-poss="446"><td>10</td><td class="name">Nathan Amoran</td><td>-4.7</td><td>446</td></tr>
+<tr data-jersey="5" data-name="Joven Dulay" data-value="-5.3" data-poss="247"><td>5</td><td class="name">Joven Dulay</td><td>-5.3</td><td>247</td></tr>
+<tr data-jersey="30" data-name="McKae Amundsen" data-value="-5.4" data-poss="49"><td>30</td><td class="name">McKae Amundsen</td><td>-5.4</td><td>49</td></tr>
+<tr data-jersey="21" data-name="Quin Patterson" data-value="-5.5" data-poss="67"><td>21</td><td class="name">Quin Patterson</td><td>-5.5</td><td>67</td></tr>
+<tr data-jersey="34" data-name="Malik Johnson" data-value="-7.5" data-poss="184"><td>34</td><td class="name">Malik Johnson</td><td>-7.5</td><td>184</td></tr>
+<tr data-jersey="25" data-name="Eli Garner" data-value="-8.3" data-poss="467"><td>25</td><td class="name">Eli Garner</td><td>-8.3</td><td>467</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">MaCarhy Morris, Kenyon DeMuynck, Joven Dulay, Nathan Amoran, Malachi Johnson<br><span class="meta">33 possessions &middot; net +9.1 per 100</span></p>
 <p class="lineup">MaCarhy Morris, Kenyon DeMuynck, Nathan Amoran, Malachi Johnson, Eli Garner<br><span class="meta">132 possessions &middot; net +6.8 per 100</span></p>
 <p class="lineup">MaCarhy Morris, Kenyon DeMuynck, Joven Dulay, Malachi Johnson, Eli Garner<br><span class="meta">38 possessions &middot; net +5.3 per 100</span></p>
-<p class="lineup">Malik Johnson, MaCarhy Morris, Nathan Amoran, Malachi Johnson, Eli Garner<br><span class="meta">55 possessions &middot; net -20.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Malik Johnson, MaCarhy Morris, Nathan Amoran, Malachi Johnson, Eli Garner<br><span class="meta">55 possessions &middot; net -20.1 per 100</span></p>
-<p class="lineup">MaCarhy Morris, Kenyon DeMuynck, Joven Dulay, Malachi Johnson, Eli Garner<br><span class="meta">38 possessions &middot; net +5.3 per 100</span></p>
-<p class="lineup">MaCarhy Morris, Kenyon DeMuynck, Nathan Amoran, Malachi Johnson, Eli Garner<br><span class="meta">132 possessions &middot; net +6.8 per 100</span></p>
-<p class="lineup">MaCarhy Morris, Kenyon DeMuynck, Joven Dulay, Nathan Amoran, Malachi Johnson<br><span class="meta">33 possessions &middot; net +9.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

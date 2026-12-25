@@ -35,38 +35,78 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Danny Delgardo III</td><td>+2.5</td><td>545</td></tr>
-<tr><td class="name">Antoine Hurns</td><td>+2.2</td><td>320</td></tr>
-<tr><td class="name">Uchenna Kellman-Nicholes</td><td>+1.6</td><td>4</td></tr>
-<tr><td class="name">Mujahiid Burton</td><td>+1.1</td><td>182</td></tr>
-<tr><td class="name">Brandon Ivery</td><td>+1.0</td><td>204</td></tr>
-<tr><td class="name">Will Felton</td><td>+0.6</td><td>455</td></tr>
-<tr><td class="name">Rodney Westmoreland III</td><td>-2.1</td><td>80</td></tr>
-<tr><td class="name">Ponce James</td><td>-2.2</td><td>477</td></tr>
-<tr><td class="name">Efstratios Kalliontzis</td><td>-2.5</td><td>120</td></tr>
-<tr><td class="name">Matthew Webster</td><td>-2.6</td><td>79</td></tr>
-<tr><td class="name">Saxton Simley</td><td>-2.8</td><td>291</td></tr>
-<tr><td class="name">Vasileios Pourlidas</td><td>-5.4</td><td>365</td></tr>
-<tr><td class="name">Shane Lancaster</td><td>-6.4</td><td>126</td></tr>
+<tr data-jersey="3" data-name="Danny Delgardo III" data-value="2.5" data-poss="545"><td>3</td><td class="name">Danny Delgardo III</td><td>+2.5</td><td>545</td></tr>
+<tr data-jersey="23" data-name="Antoine Hurns" data-value="2.2" data-poss="320"><td>23</td><td class="name">Antoine Hurns</td><td>+2.2</td><td>320</td></tr>
+<tr data-jersey="10" data-name="Uchenna Kellman-Nicholes" data-value="1.6" data-poss="4"><td>10</td><td class="name">Uchenna Kellman-Nicholes</td><td>+1.6</td><td>4</td></tr>
+<tr data-jersey="2" data-name="Mujahiid Burton" data-value="1.1" data-poss="182"><td>2</td><td class="name">Mujahiid Burton</td><td>+1.1</td><td>182</td></tr>
+<tr data-jersey="11" data-name="Brandon Ivery" data-value="1.0" data-poss="204"><td>11</td><td class="name">Brandon Ivery</td><td>+1.0</td><td>204</td></tr>
+<tr data-jersey="34" data-name="Will Felton" data-value="0.6" data-poss="455"><td>34</td><td class="name">Will Felton</td><td>+0.6</td><td>455</td></tr>
+<tr data-jersey="21" data-name="Rodney Westmoreland III" data-value="-2.1" data-poss="80"><td>21</td><td class="name">Rodney Westmoreland III</td><td>-2.1</td><td>80</td></tr>
+<tr data-jersey="1" data-name="Ponce James" data-value="-2.2" data-poss="477"><td>1</td><td class="name">Ponce James</td><td>-2.2</td><td>477</td></tr>
+<tr data-jersey="31" data-name="Efstratios Kalliontzis" data-value="-2.5" data-poss="120"><td>31</td><td class="name">Efstratios Kalliontzis</td><td>-2.5</td><td>120</td></tr>
+<tr data-jersey="8" data-name="Matthew Webster" data-value="-2.6" data-poss="79"><td>8</td><td class="name">Matthew Webster</td><td>-2.6</td><td>79</td></tr>
+<tr data-jersey="5" data-name="Saxton Simley" data-value="-2.8" data-poss="291"><td>5</td><td class="name">Saxton Simley</td><td>-2.8</td><td>291</td></tr>
+<tr data-jersey="6" data-name="Vasileios Pourlidas" data-value="-5.4" data-poss="365"><td>6</td><td class="name">Vasileios Pourlidas</td><td>-5.4</td><td>365</td></tr>
+<tr data-jersey="0" data-name="Shane Lancaster" data-value="-6.4" data-poss="126"><td>0</td><td class="name">Shane Lancaster</td><td>-6.4</td><td>126</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Will Felton, Ponce James, Danny Delgardo III, Brandon Ivery, Antoine Hurns<br><span class="meta">89 possessions &middot; net +14.6 per 100</span></p>
 <p class="lineup">Will Felton, Shane Lancaster, Ponce James, Danny Delgardo III, Antoine Hurns<br><span class="meta">52 possessions &middot; net +11.6 per 100</span></p>
 <p class="lineup">Will Felton, Ponce James, Danny Delgardo III, Saxton Simley, Vasileios Pourlidas<br><span class="meta">55 possessions &middot; net +7.3 per 100</span></p>
-<p class="lineup">Will Felton, Ponce James, Danny Delgardo III, Vasileios Pourlidas, Antoine Hurns<br><span class="meta">48 possessions &middot; net -10.4 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Will Felton, Ponce James, Danny Delgardo III, Vasileios Pourlidas, Antoine Hurns<br><span class="meta">48 possessions &middot; net -10.4 per 100</span></p>
-<p class="lineup">Will Felton, Ponce James, Danny Delgardo III, Saxton Simley, Vasileios Pourlidas<br><span class="meta">55 possessions &middot; net +7.3 per 100</span></p>
-<p class="lineup">Will Felton, Shane Lancaster, Ponce James, Danny Delgardo III, Antoine Hurns<br><span class="meta">52 possessions &middot; net +11.6 per 100</span></p>
-<p class="lineup">Will Felton, Ponce James, Danny Delgardo III, Brandon Ivery, Antoine Hurns<br><span class="meta">89 possessions &middot; net +14.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +114,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

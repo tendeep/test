@@ -35,31 +35,75 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">AJ Levine</td><td>+5.5</td><td>261</td></tr>
-<tr><td class="name">Michael Zanoni</td><td>+3.9</td><td>740</td></tr>
-<tr><td class="name">Augustus Gerhart</td><td>+3.7</td><td>455</td></tr>
-<tr><td class="name">Payton Kamin</td><td>+3.0</td><td>9</td></tr>
-<tr><td class="name">Dalton Scantlebury</td><td>+1.2</td><td>246</td></tr>
-<tr><td class="name">Jay Jones</td><td>+1.2</td><td>126</td></tr>
-<tr><td class="name">Finley Billy</td><td>+1.2</td><td>5</td></tr>
-<tr><td class="name">Michael Pereira</td><td>+1.2</td><td>3</td></tr>
-<tr><td class="name">TJ Power</td><td>+1.0</td><td>739</td></tr>
-<tr><td class="name">Johnny Keenan</td><td>+0.8</td><td>57</td></tr>
-<tr><td class="name">Lucas Lueth</td><td>+0.7</td><td>613</td></tr>
-<tr><td class="name">Dorian Glogovac</td><td>+0.1</td><td>32</td></tr>
-<tr><td class="name">Ethan Lin</td><td>-1.1</td><td>353</td></tr>
-<tr><td class="name">Sir Mohammed</td><td>-2.0</td><td>225</td></tr>
-<tr><td class="name">Chase Geremia</td><td>-2.2</td><td>33</td></tr>
-<tr><td class="name">Niklas Polonowski</td><td>-4.5</td><td>50</td></tr>
-<tr><td class="name">Isaiah Carroll</td><td>-5.1</td><td>229</td></tr>
+<tr data-jersey="0" data-name="AJ Levine" data-value="5.5" data-poss="261"><td>0</td><td class="name">AJ Levine</td><td>+5.5</td><td>261</td></tr>
+<tr data-jersey="7" data-name="Michael Zanoni" data-value="3.9" data-poss="740"><td>7</td><td class="name">Michael Zanoni</td><td>+3.9</td><td>740</td></tr>
+<tr data-jersey="25" data-name="Augustus Gerhart" data-value="3.7" data-poss="455"><td>25</td><td class="name">Augustus Gerhart</td><td>+3.7</td><td>455</td></tr>
+<tr data-jersey="21" data-name="Payton Kamin" data-value="3.0" data-poss="9"><td>21</td><td class="name">Payton Kamin</td><td>+3.0</td><td>9</td></tr>
+<tr data-jersey="13" data-name="Dalton Scantlebury" data-value="1.2" data-poss="246"><td>13</td><td class="name">Dalton Scantlebury</td><td>+1.2</td><td>246</td></tr>
+<tr data-jersey="4" data-name="Jay Jones" data-value="1.2" data-poss="126"><td>4</td><td class="name">Jay Jones</td><td>+1.2</td><td>126</td></tr>
+<tr data-jersey="1" data-name="Finley Billy" data-value="1.2" data-poss="5"><td>1</td><td class="name">Finley Billy</td><td>+1.2</td><td>5</td></tr>
+<tr data-jersey="23" data-name="Michael Pereira" data-value="1.2" data-poss="3"><td>23</td><td class="name">Michael Pereira</td><td>+1.2</td><td>3</td></tr>
+<tr data-jersey="12" data-name="TJ Power" data-value="1.0" data-poss="739"><td>12</td><td class="name">TJ Power</td><td>+1.0</td><td>739</td></tr>
+<tr data-jersey="5" data-name="Johnny Keenan" data-value="0.8" data-poss="57"><td>5</td><td class="name">Johnny Keenan</td><td>+0.8</td><td>57</td></tr>
+<tr data-jersey="30" data-name="Lucas Lueth" data-value="0.7" data-poss="613"><td>30</td><td class="name">Lucas Lueth</td><td>+0.7</td><td>613</td></tr>
+<tr data-jersey="24" data-name="Dorian Glogovac" data-value="0.1" data-poss="32"><td>24</td><td class="name">Dorian Glogovac</td><td>+0.1</td><td>32</td></tr>
+<tr data-jersey="8" data-name="Ethan Lin" data-value="-1.1" data-poss="353"><td>8</td><td class="name">Ethan Lin</td><td>-1.1</td><td>353</td></tr>
+<tr data-jersey="14" data-name="Sir Mohammed" data-value="-2.0" data-poss="225"><td>14</td><td class="name">Sir Mohammed</td><td>-2.0</td><td>225</td></tr>
+<tr data-jersey="2" data-name="Chase Geremia" data-value="-2.2" data-poss="33"><td>2</td><td class="name">Chase Geremia</td><td>-2.2</td><td>33</td></tr>
+<tr data-jersey="35" data-name="Niklas Polonowski" data-value="-4.5" data-poss="50"><td>35</td><td class="name">Niklas Polonowski</td><td>-4.5</td><td>50</td></tr>
+<tr data-jersey="3" data-name="Isaiah Carroll" data-value="-5.1" data-poss="229"><td>3</td><td class="name">Isaiah Carroll</td><td>-5.1</td><td>229</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -69,10 +113,6 @@
 <p class="lineup">TJ Power, Michael Zanoni, Sir Mohammed, AJ Levine, Lucas Lueth<br><span class="meta">35 possessions &middot; net +11.5 per 100</span></p>
 <p class="lineup">TJ Power, Michael Zanoni, Sir Mohammed, Augustus Gerhart, Lucas Lueth<br><span class="meta">51 possessions &middot; net +9.9 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">TJ Power, Michael Zanoni, Dalton Scantlebury, Lucas Lueth, Ethan Lin<br><span class="meta">49 possessions &middot; net -12.3 per 100</span></p>
-<p class="lineup">TJ Power, Michael Zanoni, Sir Mohammed, Augustus Gerhart, Lucas Lueth<br><span class="meta">51 possessions &middot; net +9.9 per 100</span></p>
-<p class="lineup">TJ Power, Michael Zanoni, Sir Mohammed, AJ Levine, Lucas Lueth<br><span class="meta">35 possessions &middot; net +11.5 per 100</span></p>
-<p class="lineup">TJ Power, Michael Zanoni, Augustus Gerhart, Lucas Lueth, Ethan Lin<br><span class="meta">163 possessions &middot; net +20.9 per 100</span></p>
-<p class="lineup">TJ Power, Michael Zanoni, Sir Mohammed, Augustus Gerhart, AJ Levine<br><span class="meta">36 possessions &middot; net +28.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -80,7 +120,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

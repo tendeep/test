@@ -35,34 +35,76 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Warren Keel Jr.</td><td>+10.5</td><td>536</td></tr>
-<tr><td class="name">Frederik Erichsen</td><td>+2.7</td><td>414</td></tr>
-<tr><td class="name">Caden Cantrell</td><td>+0.2</td><td>4</td></tr>
-<tr><td class="name">Mathieu Grujicic</td><td>+0.1</td><td>573</td></tr>
-<tr><td class="name">Kye Davis</td><td>-1.0</td><td>25</td></tr>
-<tr><td class="name">Tristan Gross</td><td>-1.8</td><td>539</td></tr>
-<tr><td class="name">Gabriel Ferreira</td><td>-2.3</td><td>305</td></tr>
-<tr><td class="name">Cameron Jackson</td><td>-2.5</td><td>371</td></tr>
-<tr><td class="name">Parby Kabamba</td><td>-3.4</td><td>227</td></tr>
-<tr><td class="name">Jordyn Kee</td><td>-4.0</td><td>257</td></tr>
-<tr><td class="name">Kolier Pruett</td><td>-4.5</td><td>146</td></tr>
-<tr><td class="name">Zion Walker</td><td>-5.5</td><td>129</td></tr>
-<tr><td class="name">Ja&#x27;Corey Robinson</td><td>-6.3</td><td>460</td></tr>
+<tr data-jersey="4" data-name="Warren Keel Jr." data-value="10.5" data-poss="536"><td>4</td><td class="name">Warren Keel Jr.</td><td>+10.5</td><td>536</td></tr>
+<tr data-jersey="7" data-name="Frederik Erichsen" data-value="2.7" data-poss="414"><td>7</td><td class="name">Frederik Erichsen</td><td>+2.7</td><td>414</td></tr>
+<tr data-jersey="13" data-name="Caden Cantrell" data-value="0.2" data-poss="4"><td>13</td><td class="name">Caden Cantrell</td><td>+0.2</td><td>4</td></tr>
+<tr data-jersey="9" data-name="Mathieu Grujicic" data-value="0.1" data-poss="573"><td>9</td><td class="name">Mathieu Grujicic</td><td>+0.1</td><td>573</td></tr>
+<tr data-jersey="5" data-name="Kye Davis" data-value="-1.0" data-poss="25"><td>5</td><td class="name">Kye Davis</td><td>-1.0</td><td>25</td></tr>
+<tr data-jersey="10" data-name="Tristan Gross" data-value="-1.8" data-poss="539"><td>10</td><td class="name">Tristan Gross</td><td>-1.8</td><td>539</td></tr>
+<tr data-jersey="12" data-name="Gabriel Ferreira" data-value="-2.3" data-poss="305"><td>12</td><td class="name">Gabriel Ferreira</td><td>-2.3</td><td>305</td></tr>
+<tr data-jersey="34" data-name="Cameron Jackson" data-value="-2.5" data-poss="371"><td>34</td><td class="name">Cameron Jackson</td><td>-2.5</td><td>371</td></tr>
+<tr data-jersey="15" data-name="Parby Kabamba" data-value="-3.4" data-poss="227"><td>15</td><td class="name">Parby Kabamba</td><td>-3.4</td><td>227</td></tr>
+<tr data-jersey="3" data-name="Jordyn Kee" data-value="-4.0" data-poss="257"><td>3</td><td class="name">Jordyn Kee</td><td>-4.0</td><td>257</td></tr>
+<tr data-jersey="24" data-name="Kolier Pruett" data-value="-4.5" data-poss="146"><td>24</td><td class="name">Kolier Pruett</td><td>-4.5</td><td>146</td></tr>
+<tr data-jersey="1" data-name="Zion Walker" data-value="-5.5" data-poss="129"><td>1</td><td class="name">Zion Walker</td><td>-5.5</td><td>129</td></tr>
+<tr data-jersey="23" data-name="Ja&#x27;Corey Robinson" data-value="-6.3" data-poss="460"><td>23</td><td class="name">Ja&#x27;Corey Robinson</td><td>-6.3</td><td>460</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Tristan Gross, Cameron Jackson, Mathieu Grujicic, Frederik Erichsen, Warren Keel Jr.<br><span class="meta">50 possessions &middot; net +28.1 per 100</span></p>
-<p class="lineup">Tristan Gross, Mathieu Grujicic, Ja&#x27;Corey Robinson, Frederik Erichsen, Gabriel Ferreira<br><span class="meta">82 possessions &middot; net -23.2 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Tristan Gross, Mathieu Grujicic, Ja&#x27;Corey Robinson, Frederik Erichsen, Gabriel Ferreira<br><span class="meta">82 possessions &middot; net -23.2 per 100</span></p>
-<p class="lineup">Tristan Gross, Cameron Jackson, Mathieu Grujicic, Frederik Erichsen, Warren Keel Jr.<br><span class="meta">50 possessions &middot; net +28.1 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -70,7 +112,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

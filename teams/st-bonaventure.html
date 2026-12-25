@@ -35,41 +35,81 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Benjamin Bill</td><td>+12.5</td><td>518</td></tr>
-<tr><td class="name">Zach Philipkoski</td><td>+4.5</td><td>648</td></tr>
-<tr><td class="name">Akbar Waheed III</td><td>+2.5</td><td>178</td></tr>
-<tr><td class="name">Joe Grahovac</td><td>+2.1</td><td>111</td></tr>
-<tr><td class="name">Achille Lonati</td><td>+2.0</td><td>36</td></tr>
-<tr><td class="name">Jack DeRose</td><td>+1.7</td><td>9</td></tr>
-<tr><td class="name">Ryan Heath</td><td>+0.9</td><td>152</td></tr>
-<tr><td class="name">John Ikpotokin</td><td>+0.9</td><td>20</td></tr>
-<tr><td class="name">Taj Au-Duke</td><td>+0.8</td><td>648</td></tr>
-<tr><td class="name">Chiek Diallo</td><td>+0.8</td><td>16</td></tr>
-<tr><td class="name">Ari Fulton</td><td>+0.6</td><td>583</td></tr>
-<tr><td class="name">Leo Kirk</td><td>+0.5</td><td>8</td></tr>
-<tr><td class="name">Ilia Ermakov</td><td>-0.2</td><td>611</td></tr>
-<tr><td class="name">Cameron Blankenberg</td><td>-1.0</td><td>139</td></tr>
-<tr><td class="name">Ryan Kalambay</td><td>-1.2</td><td>267</td></tr>
-<tr><td class="name">Mason Blackwood</td><td>-8.3</td><td>314</td></tr>
+<tr data-jersey="24" data-name="Benjamin Bill" data-value="12.5" data-poss="518"><td>24</td><td class="name">Benjamin Bill</td><td>+12.5</td><td>518</td></tr>
+<tr data-jersey="18" data-name="Zach Philipkoski" data-value="4.5" data-poss="648"><td>18</td><td class="name">Zach Philipkoski</td><td>+4.5</td><td>648</td></tr>
+<tr data-jersey="3" data-name="Akbar Waheed III" data-value="2.5" data-poss="178"><td>3</td><td class="name">Akbar Waheed III</td><td>+2.5</td><td>178</td></tr>
+<tr data-jersey="32" data-name="Joe Grahovac" data-value="2.1" data-poss="111"><td>32</td><td class="name">Joe Grahovac</td><td>+2.1</td><td>111</td></tr>
+<tr data-jersey="20" data-name="Achille Lonati" data-value="2.0" data-poss="36"><td>20</td><td class="name">Achille Lonati</td><td>+2.0</td><td>36</td></tr>
+<tr data-jersey="15" data-name="Jack DeRose" data-value="1.7" data-poss="9"><td>15</td><td class="name">Jack DeRose</td><td>+1.7</td><td>9</td></tr>
+<tr data-jersey="5" data-name="Ryan Heath" data-value="0.9" data-poss="152"><td>5</td><td class="name">Ryan Heath</td><td>+0.9</td><td>152</td></tr>
+<tr data-jersey="12" data-name="John Ikpotokin" data-value="0.9" data-poss="20"><td>12</td><td class="name">John Ikpotokin</td><td>+0.9</td><td>20</td></tr>
+<tr data-jersey="8" data-name="Taj Au-Duke" data-value="0.8" data-poss="648"><td>8</td><td class="name">Taj Au-Duke</td><td>+0.8</td><td>648</td></tr>
+<tr data-jersey="17" data-name="Chiek Diallo" data-value="0.8" data-poss="16"><td>17</td><td class="name">Chiek Diallo</td><td>+0.8</td><td>16</td></tr>
+<tr data-jersey="11" data-name="Ari Fulton" data-value="0.6" data-poss="583"><td>11</td><td class="name">Ari Fulton</td><td>+0.6</td><td>583</td></tr>
+<tr data-jersey="10" data-name="Leo Kirk" data-value="0.5" data-poss="8"><td>10</td><td class="name">Leo Kirk</td><td>+0.5</td><td>8</td></tr>
+<tr data-jersey="1" data-name="Ilia Ermakov" data-value="-0.2" data-poss="611"><td>1</td><td class="name">Ilia Ermakov</td><td>-0.2</td><td>611</td></tr>
+<tr data-jersey="4" data-name="Cameron Blankenberg" data-value="-1.0" data-poss="139"><td>4</td><td class="name">Cameron Blankenberg</td><td>-1.0</td><td>139</td></tr>
+<tr data-jersey="30" data-name="Ryan Kalambay" data-value="-1.2" data-poss="267"><td>30</td><td class="name">Ryan Kalambay</td><td>-1.2</td><td>267</td></tr>
+<tr data-jersey="2" data-name="Mason Blackwood" data-value="-8.3" data-poss="314"><td>2</td><td class="name">Mason Blackwood</td><td>-8.3</td><td>314</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Ari Fulton, Taj Au-Duke, Ilia Ermakov, Zach Philipkoski, Benjamin Bill<br><span class="meta">309 possessions &middot; net +24.6 per 100</span></p>
 <p class="lineup">Mason Blackwood, Ari Fulton, Taj Au-Duke, Zach Philipkoski, Benjamin Bill<br><span class="meta">27 possessions &middot; net +15.1 per 100</span></p>
 <p class="lineup">Ari Fulton, Taj Au-Duke, Ryan Kalambay, Ilia Ermakov, Zach Philipkoski<br><span class="meta">37 possessions &middot; net -5.4 per 100</span></p>
-<p class="lineup">Mason Blackwood, Taj Au-Duke, Ilia Ermakov, Zach Philipkoski, Benjamin Bill<br><span class="meta">34 possessions &middot; net -47.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Mason Blackwood, Taj Au-Duke, Ilia Ermakov, Zach Philipkoski, Benjamin Bill<br><span class="meta">34 possessions &middot; net -47.3 per 100</span></p>
-<p class="lineup">Ari Fulton, Taj Au-Duke, Ryan Kalambay, Ilia Ermakov, Zach Philipkoski<br><span class="meta">37 possessions &middot; net -5.4 per 100</span></p>
-<p class="lineup">Mason Blackwood, Ari Fulton, Taj Au-Duke, Zach Philipkoski, Benjamin Bill<br><span class="meta">27 possessions &middot; net +15.1 per 100</span></p>
-<p class="lineup">Ari Fulton, Taj Au-Duke, Ilia Ermakov, Zach Philipkoski, Benjamin Bill<br><span class="meta">309 possessions &middot; net +24.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

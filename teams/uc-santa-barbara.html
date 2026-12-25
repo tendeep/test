@@ -35,41 +35,81 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Aidan Mahaney</td><td>+10.3</td><td>449</td></tr>
-<tr><td class="name">Miro Little</td><td>+6.6</td><td>427</td></tr>
-<tr><td class="name">Koat Keat Tong</td><td>+6.5</td><td>94</td></tr>
-<tr><td class="name">CJ Shaw</td><td>+5.9</td><td>465</td></tr>
-<tr><td class="name">Antonio Chol</td><td>+4.7</td><td>165</td></tr>
-<tr><td class="name">Viljami Vartiainen</td><td>+4.3</td><td>134</td></tr>
-<tr><td class="name">Declan Duru Jr.</td><td>+0.8</td><td>104</td></tr>
-<tr><td class="name">John Simcoe</td><td>-0.4</td><td>3</td></tr>
-<tr><td class="name">Eric Dibami</td><td>-1.2</td><td>343</td></tr>
-<tr><td class="name">Marco John Wuol</td><td>-1.2</td><td>10</td></tr>
-<tr><td class="name">Bryce Bedgood</td><td>-1.2</td><td>5</td></tr>
-<tr><td class="name">Michael Simcoe</td><td>-1.9</td><td>158</td></tr>
-<tr><td class="name">Luke Zuffelato</td><td>-2.8</td><td>68</td></tr>
-<tr><td class="name">Marvin McGhee IV</td><td>-3.2</td><td>327</td></tr>
-<tr><td class="name">RJ Smith</td><td>-3.9</td><td>390</td></tr>
-<tr><td class="name">Jordan Charles</td><td>-4.4</td><td>30</td></tr>
+<tr data-jersey="20" data-name="Aidan Mahaney" data-value="10.3" data-poss="449"><td>20</td><td class="name">Aidan Mahaney</td><td>+10.3</td><td>449</td></tr>
+<tr data-jersey="1" data-name="Miro Little" data-value="6.6" data-poss="427"><td>1</td><td class="name">Miro Little</td><td>+6.6</td><td>427</td></tr>
+<tr data-jersey="00" data-name="Koat Keat Tong" data-value="6.5" data-poss="94"><td>00</td><td class="name">Koat Keat Tong</td><td>+6.5</td><td>94</td></tr>
+<tr data-jersey="3" data-name="CJ Shaw" data-value="5.9" data-poss="465"><td>3</td><td class="name">CJ Shaw</td><td>+5.9</td><td>465</td></tr>
+<tr data-jersey="12" data-name="Antonio Chol" data-value="4.7" data-poss="165"><td>12</td><td class="name">Antonio Chol</td><td>+4.7</td><td>165</td></tr>
+<tr data-jersey="8" data-name="Viljami Vartiainen" data-value="4.3" data-poss="134"><td>8</td><td class="name">Viljami Vartiainen</td><td>+4.3</td><td>134</td></tr>
+<tr data-jersey="10" data-name="Declan Duru Jr." data-value="0.8" data-poss="104"><td>10</td><td class="name">Declan Duru Jr.</td><td>+0.8</td><td>104</td></tr>
+<tr data-jersey="21" data-name="John Simcoe" data-value="-0.4" data-poss="3"><td>21</td><td class="name">John Simcoe</td><td>-0.4</td><td>3</td></tr>
+<tr data-jersey="9" data-name="Eric Dibami" data-value="-1.2" data-poss="343"><td>9</td><td class="name">Eric Dibami</td><td>-1.2</td><td>343</td></tr>
+<tr data-jersey="7" data-name="Marco John Wuol" data-value="-1.2" data-poss="10"><td>7</td><td class="name">Marco John Wuol</td><td>-1.2</td><td>10</td></tr>
+<tr data-jersey="35" data-name="Bryce Bedgood" data-value="-1.2" data-poss="5"><td>35</td><td class="name">Bryce Bedgood</td><td>-1.2</td><td>5</td></tr>
+<tr data-jersey="23" data-name="Michael Simcoe" data-value="-1.9" data-poss="158"><td>23</td><td class="name">Michael Simcoe</td><td>-1.9</td><td>158</td></tr>
+<tr data-jersey="2" data-name="Luke Zuffelato" data-value="-2.8" data-poss="68"><td>2</td><td class="name">Luke Zuffelato</td><td>-2.8</td><td>68</td></tr>
+<tr data-jersey="4" data-name="Marvin McGhee IV" data-value="-3.2" data-poss="327"><td>4</td><td class="name">Marvin McGhee IV</td><td>-3.2</td><td>327</td></tr>
+<tr data-jersey="5" data-name="RJ Smith" data-value="-3.9" data-poss="390"><td>5</td><td class="name">RJ Smith</td><td>-3.9</td><td>390</td></tr>
+<tr data-jersey="6" data-name="Jordan Charles" data-value="-4.4" data-poss="30"><td>6</td><td class="name">Jordan Charles</td><td>-4.4</td><td>30</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Aidan Mahaney, Miro Little, RJ Smith, CJ Shaw, Eric Dibami<br><span class="meta">49 possessions &middot; net +34.6 per 100</span></p>
 <p class="lineup">Aidan Mahaney, RJ Smith, CJ Shaw, Marvin McGhee IV, Eric Dibami<br><span class="meta">37 possessions &middot; net +32.5 per 100</span></p>
 <p class="lineup">Aidan Mahaney, Miro Little, CJ Shaw, Marvin McGhee IV, Eric Dibami<br><span class="meta">93 possessions &middot; net -1.1 per 100</span></p>
-<p class="lineup">Miro Little, RJ Smith, CJ Shaw, Marvin McGhee IV, Eric Dibami<br><span class="meta">30 possessions &middot; net -23.5 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Miro Little, RJ Smith, CJ Shaw, Marvin McGhee IV, Eric Dibami<br><span class="meta">30 possessions &middot; net -23.5 per 100</span></p>
-<p class="lineup">Aidan Mahaney, Miro Little, CJ Shaw, Marvin McGhee IV, Eric Dibami<br><span class="meta">93 possessions &middot; net -1.1 per 100</span></p>
-<p class="lineup">Aidan Mahaney, RJ Smith, CJ Shaw, Marvin McGhee IV, Eric Dibami<br><span class="meta">37 possessions &middot; net +32.5 per 100</span></p>
-<p class="lineup">Aidan Mahaney, Miro Little, RJ Smith, CJ Shaw, Eric Dibami<br><span class="meta">49 possessions &middot; net +34.6 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +117,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

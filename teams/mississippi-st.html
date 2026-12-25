@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Josh Hubbard</td><td>+10.5</td><td>717</td></tr>
-<tr><td class="name">Kimani Hamilton</td><td>+7.7</td><td>511</td></tr>
-<tr><td class="name">Kendyl Sanders</td><td>+7.0</td><td>217</td></tr>
-<tr><td class="name">Willie Burnett III</td><td>+6.9</td><td>162</td></tr>
-<tr><td class="name">Tristan Reed</td><td>+5.3</td><td>426</td></tr>
-<tr><td class="name">RJ Johnson</td><td>+4.6</td><td>550</td></tr>
-<tr><td class="name">Tee Bartlett</td><td>+2.4</td><td>36</td></tr>
-<tr><td class="name">Thomas Bassong</td><td>+1.2</td><td>451</td></tr>
-<tr><td class="name">King Grace</td><td>+1.0</td><td>408</td></tr>
-<tr><td class="name">Jalyn Collingwood</td><td>+0.9</td><td>151</td></tr>
-<tr><td class="name">Gai Chol</td><td>-1.0</td><td>5</td></tr>
-<tr><td class="name">Ashton Magee</td><td>-1.5</td><td>27</td></tr>
-<tr><td class="name">Tajuan Simpkins</td><td>-1.6</td><td>440</td></tr>
-<tr><td class="name">ND Okafor</td><td>-5.3</td><td>264</td></tr>
+<tr data-jersey="12" data-name="Josh Hubbard" data-value="10.5" data-poss="717"><td>12</td><td class="name">Josh Hubbard</td><td>+10.5</td><td>717</td></tr>
+<tr data-jersey="5" data-name="Kimani Hamilton" data-value="7.7" data-poss="511"><td>5</td><td class="name">Kimani Hamilton</td><td>+7.7</td><td>511</td></tr>
+<tr data-jersey="13" data-name="Kendyl Sanders" data-value="7.0" data-poss="217"><td>13</td><td class="name">Kendyl Sanders</td><td>+7.0</td><td>217</td></tr>
+<tr data-jersey="99" data-name="Willie Burnett III" data-value="6.9" data-poss="162"><td>99</td><td class="name">Willie Burnett III</td><td>+6.9</td><td>162</td></tr>
+<tr data-jersey="33" data-name="Tristan Reed" data-value="5.3" data-poss="426"><td>33</td><td class="name">Tristan Reed</td><td>+5.3</td><td>426</td></tr>
+<tr data-jersey="11" data-name="RJ Johnson" data-value="4.6" data-poss="550"><td>11</td><td class="name">RJ Johnson</td><td>+4.6</td><td>550</td></tr>
+<tr data-jersey="3" data-name="Tee Bartlett" data-value="2.4" data-poss="36"><td>3</td><td class="name">Tee Bartlett</td><td>+2.4</td><td>36</td></tr>
+<tr data-jersey="21" data-name="Thomas Bassong" data-value="1.2" data-poss="451"><td>21</td><td class="name">Thomas Bassong</td><td>+1.2</td><td>451</td></tr>
+<tr data-jersey="1" data-name="King Grace" data-value="1.0" data-poss="408"><td>1</td><td class="name">King Grace</td><td>+1.0</td><td>408</td></tr>
+<tr data-jersey="0" data-name="Jalyn Collingwood" data-value="0.9" data-poss="151"><td>0</td><td class="name">Jalyn Collingwood</td><td>+0.9</td><td>151</td></tr>
+<tr data-jersey="34" data-name="Gai Chol" data-value="-1.0" data-poss="5"><td>34</td><td class="name">Gai Chol</td><td>-1.0</td><td>5</td></tr>
+<tr data-jersey="24" data-name="Ashton Magee" data-value="-1.5" data-poss="27"><td>24</td><td class="name">Ashton Magee</td><td>-1.5</td><td>27</td></tr>
+<tr data-jersey="2" data-name="Tajuan Simpkins" data-value="-1.6" data-poss="440"><td>2</td><td class="name">Tajuan Simpkins</td><td>-1.6</td><td>440</td></tr>
+<tr data-jersey="22" data-name="ND Okafor" data-value="-5.3" data-poss="264"><td>22</td><td class="name">ND Okafor</td><td>-5.3</td><td>264</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -68,8 +112,6 @@
 <p class="lineup">Josh Hubbard, Kimani Hamilton, RJ Johnson, Tristan Reed, Thomas Bassong<br><span class="meta">38 possessions &middot; net -23.4 per 100</span></p>
 <p class="lineup">Josh Hubbard, Kimani Hamilton, ND Okafor, King Grace, Tajuan Simpkins<br><span class="meta">33 possessions &middot; net -6.1 per 100</span></p>
 <p class="lineup">Josh Hubbard, Kimani Hamilton, King Grace, Tristan Reed, Tajuan Simpkins<br><span class="meta">36 possessions &middot; net -2.8 per 100</span></p>
-<p class="lineup">Josh Hubbard, King Grace, RJ Johnson, Tristan Reed, Thomas Bassong<br><span class="meta">31 possessions &middot; net +9.8 per 100</span></p>
-<p class="lineup">Josh Hubbard, Kimani Hamilton, King Grace, RJ Johnson, Tristan Reed<br><span class="meta">54 possessions &middot; net +16.8 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +119,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

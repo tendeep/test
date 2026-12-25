@@ -35,27 +35,71 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Ayden Evans</td><td>+6.6</td><td>447</td></tr>
-<tr><td class="name">Yanis Bamba</td><td>+4.6</td><td>285</td></tr>
-<tr><td class="name">Hudson Franz</td><td>+1.9</td><td>622</td></tr>
-<tr><td class="name">Wesley Waddles</td><td>+0.2</td><td>59</td></tr>
-<tr><td class="name">Emmitt Byther</td><td>+0.0</td><td>0</td></tr>
-<tr><td class="name">Villiam Garcia Adsten</td><td>-1.8</td><td>257</td></tr>
-<tr><td class="name">Oliver Faubert</td><td>-2.2</td><td>155</td></tr>
-<tr><td class="name">Ace Flagg</td><td>-2.5</td><td>619</td></tr>
-<tr><td class="name">DeAndre Williams</td><td>-5.3</td><td>677</td></tr>
-<tr><td class="name">Darius Lopes</td><td>-5.3</td><td>562</td></tr>
-<tr><td class="name">Caleb Crawford</td><td>-5.7</td><td>350</td></tr>
-<tr><td class="name">Wyatt Triestman</td><td>-6.0</td><td>255</td></tr>
-<tr><td class="name">Killian Gribben</td><td>-12.4</td><td>345</td></tr>
+<tr data-jersey="5" data-name="Ayden Evans" data-value="6.6" data-poss="447"><td>5</td><td class="name">Ayden Evans</td><td>+6.6</td><td>447</td></tr>
+<tr data-jersey="6" data-name="Yanis Bamba" data-value="4.6" data-poss="285"><td>6</td><td class="name">Yanis Bamba</td><td>+4.6</td><td>285</td></tr>
+<tr data-jersey="23" data-name="Hudson Franz" data-value="1.9" data-poss="622"><td>23</td><td class="name">Hudson Franz</td><td>+1.9</td><td>622</td></tr>
+<tr data-jersey="14" data-name="Wesley Waddles" data-value="0.2" data-poss="59"><td>14</td><td class="name">Wesley Waddles</td><td>+0.2</td><td>59</td></tr>
+<tr data-jersey="12" data-name="Emmitt Byther" data-value="0.0" data-poss="0"><td>12</td><td class="name">Emmitt Byther</td><td>+0.0</td><td>0</td></tr>
+<tr data-jersey="1" data-name="Villiam Garcia Adsten" data-value="-1.8" data-poss="257"><td>1</td><td class="name">Villiam Garcia Adsten</td><td>-1.8</td><td>257</td></tr>
+<tr data-jersey="13" data-name="Oliver Faubert" data-value="-2.2" data-poss="155"><td>13</td><td class="name">Oliver Faubert</td><td>-2.2</td><td>155</td></tr>
+<tr data-jersey="11" data-name="Ace Flagg" data-value="-2.5" data-poss="619"><td>11</td><td class="name">Ace Flagg</td><td>-2.5</td><td>619</td></tr>
+<tr data-jersey="2" data-name="DeAndre Williams" data-value="-5.3" data-poss="677"><td>2</td><td class="name">DeAndre Williams</td><td>-5.3</td><td>677</td></tr>
+<tr data-jersey="8" data-name="Darius Lopes" data-value="-5.3" data-poss="562"><td>8</td><td class="name">Darius Lopes</td><td>-5.3</td><td>562</td></tr>
+<tr data-jersey="4" data-name="Caleb Crawford" data-value="-5.7" data-poss="350"><td>4</td><td class="name">Caleb Crawford</td><td>-5.7</td><td>350</td></tr>
+<tr data-jersey="15" data-name="Wyatt Triestman" data-value="-6.0" data-poss="255"><td>15</td><td class="name">Wyatt Triestman</td><td>-6.0</td><td>255</td></tr>
+<tr data-jersey="10" data-name="Killian Gribben" data-value="-12.4" data-poss="345"><td>10</td><td class="name">Killian Gribben</td><td>-12.4</td><td>345</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -65,10 +109,6 @@
 <p class="lineup">Ace Flagg, Killian Gribben, Villiam Garcia Adsten, Darius Lopes, Hudson Franz<br><span class="meta">28 possessions &middot; net -17.9 per 100</span></p>
 <p class="lineup">Ace Flagg, Killian Gribben, DeAndre Williams, Darius Lopes, Hudson Franz<br><span class="meta">37 possessions &middot; net -40.3 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Ace Flagg, Killian Gribben, DeAndre Williams, Villiam Garcia Adsten, Darius Lopes<br><span class="meta">47 possessions &middot; net -46.5 per 100</span></p>
-<p class="lineup">Ace Flagg, Killian Gribben, DeAndre Williams, Darius Lopes, Hudson Franz<br><span class="meta">37 possessions &middot; net -40.3 per 100</span></p>
-<p class="lineup">Ace Flagg, Killian Gribben, Villiam Garcia Adsten, Darius Lopes, Hudson Franz<br><span class="meta">28 possessions &middot; net -17.9 per 100</span></p>
-<p class="lineup">Ayden Evans, Ace Flagg, DeAndre Williams, Darius Lopes, Hudson Franz<br><span class="meta">130 possessions &middot; net -5.4 per 100</span></p>
-<p class="lineup">Ayden Evans, DeAndre Williams, Darius Lopes, Wyatt Triestman, Hudson Franz<br><span class="meta">25 possessions &middot; net +0.0 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -76,7 +116,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

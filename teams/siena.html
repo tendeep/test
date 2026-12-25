@@ -35,28 +35,72 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Tim Ibukunoluwa</td><td>+10.1</td><td>855</td></tr>
-<tr><td class="name">Trent Egbiremolen</td><td>+3.6</td><td>878</td></tr>
-<tr><td class="name">Pace Prosser</td><td>+2.1</td><td>923</td></tr>
-<tr><td class="name">Mana Martin</td><td>-1.0</td><td>76</td></tr>
-<tr><td class="name">Reid Ducharme</td><td>-1.2</td><td>675</td></tr>
-<tr><td class="name">Angelos Bratakos</td><td>-1.6</td><td>2</td></tr>
-<tr><td class="name">Sei&#x27;Mir Roberson</td><td>-1.6</td><td>2</td></tr>
-<tr><td class="name">Chris Torres</td><td>-1.7</td><td>7</td></tr>
-<tr><td class="name">Brendan Coyle</td><td>-1.8</td><td>720</td></tr>
-<tr><td class="name">Isaiah Henderson</td><td>-2.1</td><td>57</td></tr>
-<tr><td class="name">Parrish Edmond Jr.</td><td>-4.4</td><td>354</td></tr>
-<tr><td class="name">Tan Yildizoglu</td><td>-4.6</td><td>508</td></tr>
-<tr><td class="name">Owen Schlager</td><td>-5.5</td><td>69</td></tr>
-<tr><td class="name">Andres Amon</td><td>-7.2</td><td>142</td></tr>
+<tr data-jersey="13" data-name="Tim Ibukunoluwa" data-value="10.1" data-poss="855"><td>13</td><td class="name">Tim Ibukunoluwa</td><td>+10.1</td><td>855</td></tr>
+<tr data-jersey="5" data-name="Trent Egbiremolen" data-value="3.6" data-poss="878"><td>5</td><td class="name">Trent Egbiremolen</td><td>+3.6</td><td>878</td></tr>
+<tr data-jersey="22" data-name="Pace Prosser" data-value="2.1" data-poss="923"><td>22</td><td class="name">Pace Prosser</td><td>+2.1</td><td>923</td></tr>
+<tr data-jersey="8" data-name="Mana Martin" data-value="-1.0" data-poss="76"><td>8</td><td class="name">Mana Martin</td><td>-1.0</td><td>76</td></tr>
+<tr data-jersey="12" data-name="Reid Ducharme" data-value="-1.2" data-poss="675"><td>12</td><td class="name">Reid Ducharme</td><td>-1.2</td><td>675</td></tr>
+<tr data-jersey="1" data-name="Angelos Bratakos" data-value="-1.6" data-poss="2"><td>1</td><td class="name">Angelos Bratakos</td><td>-1.6</td><td>2</td></tr>
+<tr data-jersey="0" data-name="Sei&#x27;Mir Roberson" data-value="-1.6" data-poss="2"><td>0</td><td class="name">Sei&#x27;Mir Roberson</td><td>-1.6</td><td>2</td></tr>
+<tr data-jersey="33" data-name="Chris Torres" data-value="-1.7" data-poss="7"><td>33</td><td class="name">Chris Torres</td><td>-1.7</td><td>7</td></tr>
+<tr data-jersey="21" data-name="Brendan Coyle" data-value="-1.8" data-poss="720"><td>21</td><td class="name">Brendan Coyle</td><td>-1.8</td><td>720</td></tr>
+<tr data-jersey="2" data-name="Isaiah Henderson" data-value="-2.1" data-poss="57"><td>2</td><td class="name">Isaiah Henderson</td><td>-2.1</td><td>57</td></tr>
+<tr data-jersey="3" data-name="Parrish Edmond Jr." data-value="-4.4" data-poss="354"><td>3</td><td class="name">Parrish Edmond Jr.</td><td>-4.4</td><td>354</td></tr>
+<tr data-jersey="30" data-name="Tan Yildizoglu" data-value="-4.6" data-poss="508"><td>30</td><td class="name">Tan Yildizoglu</td><td>-4.6</td><td>508</td></tr>
+<tr data-jersey="11" data-name="Owen Schlager" data-value="-5.5" data-poss="69"><td>11</td><td class="name">Owen Schlager</td><td>-5.5</td><td>69</td></tr>
+<tr data-jersey="9" data-name="Andres Amon" data-value="-7.2" data-poss="142"><td>9</td><td class="name">Andres Amon</td><td>-7.2</td><td>142</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -67,9 +111,6 @@
 <p class="lineup">Reid Ducharme, Tan Yildizoglu, Parrish Edmond Jr., Tim Ibukunoluwa, Pace Prosser<br><span class="meta">30 possessions &middot; net +10.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Brendan Coyle, Tan Yildizoglu, Trent Egbiremolen, Tim Ibukunoluwa, Pace Prosser<br><span class="meta">150 possessions &middot; net +1.3 per 100</span></p>
 <p class="lineup">Reid Ducharme, Parrish Edmond Jr., Trent Egbiremolen, Tim Ibukunoluwa, Pace Prosser<br><span class="meta">51 possessions &middot; net +5.8 per 100</span></p>
-<p class="lineup">Reid Ducharme, Tan Yildizoglu, Parrish Edmond Jr., Tim Ibukunoluwa, Pace Prosser<br><span class="meta">30 possessions &middot; net +10.1 per 100</span></p>
-<p class="lineup">Reid Ducharme, Brendan Coyle, Trent Egbiremolen, Tim Ibukunoluwa, Pace Prosser<br><span class="meta">337 possessions &middot; net +11.3 per 100</span></p>
-<p class="lineup">Brendan Coyle, Parrish Edmond Jr., Trent Egbiremolen, Tim Ibukunoluwa, Pace Prosser<br><span class="meta">40 possessions &middot; net +12.5 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -77,7 +118,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

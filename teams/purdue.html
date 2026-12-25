@@ -35,30 +35,74 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Daniel Jacobsen</td><td>+9.8</td><td>630</td></tr>
-<tr><td class="name">Luke Ertel</td><td>+8.2</td><td>417</td></tr>
-<tr><td class="name">C.J. Cox</td><td>+4.5</td><td>604</td></tr>
-<tr><td class="name">Jack Benter</td><td>+4.3</td><td>546</td></tr>
-<tr><td class="name">Gicarri Harris</td><td>+3.2</td><td>484</td></tr>
-<tr><td class="name">Antione West Jr</td><td>+2.8</td><td>592</td></tr>
-<tr><td class="name">Enzo Shahrvin</td><td>+1.3</td><td>136</td></tr>
-<tr><td class="name">Caden Pierce</td><td>+0.7</td><td>496</td></tr>
-<tr><td class="name">Rivers Knight</td><td>+0.2</td><td>11</td></tr>
-<tr><td class="name">Jace Rayl</td><td>-0.5</td><td>4</td></tr>
-<tr><td class="name">Jack Lusk</td><td>-0.6</td><td>5</td></tr>
-<tr><td class="name">Sam King</td><td>-0.6</td><td>5</td></tr>
-<tr><td class="name">Sinan Huan</td><td>-1.6</td><td>15</td></tr>
-<tr><td class="name">Omer Mayer</td><td>-1.7</td><td>304</td></tr>
-<tr><td class="name">Jacob Webber</td><td>-1.7</td><td>46</td></tr>
-<tr><td class="name">Raleigh Burgess</td><td>-1.8</td><td>118</td></tr>
+<tr data-jersey="12" data-name="Daniel Jacobsen" data-value="9.8" data-poss="630"><td>12</td><td class="name">Daniel Jacobsen</td><td>+9.8</td><td>630</td></tr>
+<tr data-jersey="2" data-name="Luke Ertel" data-value="8.2" data-poss="417"><td>2</td><td class="name">Luke Ertel</td><td>+8.2</td><td>417</td></tr>
+<tr data-jersey="0" data-name="C.J. Cox" data-value="4.5" data-poss="604"><td>0</td><td class="name">C.J. Cox</td><td>+4.5</td><td>604</td></tr>
+<tr data-jersey="14" data-name="Jack Benter" data-value="4.3" data-poss="546"><td>14</td><td class="name">Jack Benter</td><td>+4.3</td><td>546</td></tr>
+<tr data-jersey="24" data-name="Gicarri Harris" data-value="3.2" data-poss="484"><td>24</td><td class="name">Gicarri Harris</td><td>+3.2</td><td>484</td></tr>
+<tr data-jersey="1" data-name="Antione West Jr" data-value="2.8" data-poss="592"><td>1</td><td class="name">Antione West Jr</td><td>+2.8</td><td>592</td></tr>
+<tr data-jersey="18" data-name="Enzo Shahrvin" data-value="1.3" data-poss="136"><td>18</td><td class="name">Enzo Shahrvin</td><td>+1.3</td><td>136</td></tr>
+<tr data-jersey="8" data-name="Caden Pierce" data-value="0.7" data-poss="496"><td>8</td><td class="name">Caden Pierce</td><td>+0.7</td><td>496</td></tr>
+<tr data-jersey="21" data-name="Rivers Knight" data-value="0.2" data-poss="11"><td>21</td><td class="name">Rivers Knight</td><td>+0.2</td><td>11</td></tr>
+<tr data-jersey="32" data-name="Jace Rayl" data-value="-0.5" data-poss="4"><td>32</td><td class="name">Jace Rayl</td><td>-0.5</td><td>4</td></tr>
+<tr data-jersey="9" data-name="Jack Lusk" data-value="-0.6" data-poss="5"><td>9</td><td class="name">Jack Lusk</td><td>-0.6</td><td>5</td></tr>
+<tr data-jersey="7" data-name="Sam King" data-value="-0.6" data-poss="5"><td>7</td><td class="name">Sam King</td><td>-0.6</td><td>5</td></tr>
+<tr data-jersey="33" data-name="Sinan Huan" data-value="-1.6" data-poss="15"><td>33</td><td class="name">Sinan Huan</td><td>-1.6</td><td>15</td></tr>
+<tr data-jersey="17" data-name="Omer Mayer" data-value="-1.7" data-poss="304"><td>17</td><td class="name">Omer Mayer</td><td>-1.7</td><td>304</td></tr>
+<tr data-jersey="11" data-name="Jacob Webber" data-value="-1.7" data-poss="46"><td>11</td><td class="name">Jacob Webber</td><td>-1.7</td><td>46</td></tr>
+<tr data-jersey="34" data-name="Raleigh Burgess" data-value="-1.8" data-poss="118"><td>34</td><td class="name">Raleigh Burgess</td><td>-1.8</td><td>118</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -79,7 +123,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

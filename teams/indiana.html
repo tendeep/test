@@ -35,30 +35,74 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Darren Harris</td><td>+11.4</td><td>677</td></tr>
-<tr><td class="name">Samet Yigitoglu</td><td>+10.8</td><td>472</td></tr>
-<tr><td class="name">Jaeden Mustaf</td><td>+10.4</td><td>586</td></tr>
-<tr><td class="name">Bryce Lindsay</td><td>+8.8</td><td>573</td></tr>
-<tr><td class="name">Sam Alexis</td><td>+7.6</td><td>400</td></tr>
-<tr><td class="name">Markus Burton</td><td>+3.4</td><td>616</td></tr>
-<tr><td class="name">Aiden Sherrell</td><td>+3.2</td><td>643</td></tr>
-<tr><td class="name">Trevor Manhertz</td><td>-0.6</td><td>275</td></tr>
-<tr><td class="name">Jordan Rayford</td><td>-1.9</td><td>7</td></tr>
-<tr><td class="name">Ben Winker</td><td>-2.0</td><td>6</td></tr>
-<tr><td class="name">Ian Stephens</td><td>-2.6</td><td>7</td></tr>
-<tr><td class="name">Justin Monden</td><td>-3.3</td><td>23</td></tr>
-<tr><td class="name">Drew Snively</td><td>-4.6</td><td>45</td></tr>
-<tr><td class="name">Trent Sisley</td><td>-5.5</td><td>207</td></tr>
-<tr><td class="name">Vaughn Karvala</td><td>-6.0</td><td>56</td></tr>
-<tr><td class="name">Clemens Sokolov</td><td>-6.3</td><td>34</td></tr>
+<tr data-jersey="1" data-name="Darren Harris" data-value="11.4" data-poss="677"><td>1</td><td class="name">Darren Harris</td><td>+11.4</td><td>677</td></tr>
+<tr data-jersey="21" data-name="Samet Yigitoglu" data-value="10.8" data-poss="472"><td>21</td><td class="name">Samet Yigitoglu</td><td>+10.8</td><td>472</td></tr>
+<tr data-jersey="3" data-name="Jaeden Mustaf" data-value="10.4" data-poss="586"><td>3</td><td class="name">Jaeden Mustaf</td><td>+10.4</td><td>586</td></tr>
+<tr data-jersey="2" data-name="Bryce Lindsay" data-value="8.8" data-poss="573"><td>2</td><td class="name">Bryce Lindsay</td><td>+8.8</td><td>573</td></tr>
+<tr data-jersey="4" data-name="Sam Alexis" data-value="7.6" data-poss="400"><td>4</td><td class="name">Sam Alexis</td><td>+7.6</td><td>400</td></tr>
+<tr data-jersey="5" data-name="Markus Burton" data-value="3.4" data-poss="616"><td>5</td><td class="name">Markus Burton</td><td>+3.4</td><td>616</td></tr>
+<tr data-jersey="22" data-name="Aiden Sherrell" data-value="3.2" data-poss="643"><td>22</td><td class="name">Aiden Sherrell</td><td>+3.2</td><td>643</td></tr>
+<tr data-jersey="0" data-name="Trevor Manhertz" data-value="-0.6" data-poss="275"><td>0</td><td class="name">Trevor Manhertz</td><td>-0.6</td><td>275</td></tr>
+<tr data-jersey="14" data-name="Jordan Rayford" data-value="-1.9" data-poss="7"><td>14</td><td class="name">Jordan Rayford</td><td>-1.9</td><td>7</td></tr>
+<tr data-jersey="33" data-name="Ben Winker" data-value="-2.0" data-poss="6"><td>33</td><td class="name">Ben Winker</td><td>-2.0</td><td>6</td></tr>
+<tr data-jersey="30" data-name="Ian Stephens" data-value="-2.6" data-poss="7"><td>30</td><td class="name">Ian Stephens</td><td>-2.6</td><td>7</td></tr>
+<tr data-jersey="12" data-name="Justin Monden" data-value="-3.3" data-poss="23"><td>12</td><td class="name">Justin Monden</td><td>-3.3</td><td>23</td></tr>
+<tr data-jersey="10" data-name="Drew Snively" data-value="-4.6" data-poss="45"><td>10</td><td class="name">Drew Snively</td><td>-4.6</td><td>45</td></tr>
+<tr data-jersey="11" data-name="Trent Sisley" data-value="-5.5" data-poss="207"><td>11</td><td class="name">Trent Sisley</td><td>-5.5</td><td>207</td></tr>
+<tr data-jersey="24" data-name="Vaughn Karvala" data-value="-6.0" data-poss="56"><td>24</td><td class="name">Vaughn Karvala</td><td>-6.0</td><td>56</td></tr>
+<tr data-jersey="17" data-name="Clemens Sokolov" data-value="-6.3" data-poss="34"><td>17</td><td class="name">Clemens Sokolov</td><td>-6.3</td><td>34</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
@@ -79,7 +123,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>

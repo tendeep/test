@@ -35,38 +35,79 @@
     
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
-    possessions versus an average player.</p>
+    possessions versus an average player. Click a column heading to
+    sort.</p>
     <div class="table-scroll">
-    <table>
-      <thead><tr><th class="name">Player</th><th>Value</th><th>Possessions</th></tr></thead>
+    <table id="roster">
+      <thead><tr>
+        <th class="sortable" data-key="jersey" data-dir="asc">#</th>
+        <th class="name sortable" data-key="name" data-dir="asc">Player</th>
+        <th class="sortable" data-key="value" data-dir="desc">Value</th>
+        <th class="sortable" data-key="poss" data-dir="desc">Possessions</th>
+      </tr></thead>
       <tbody>
-<tr><td class="name">Tristan Vukotic</td><td>+8.7</td><td>217</td></tr>
-<tr><td class="name">Jimmy Oladokun Jr.</td><td>+5.6</td><td>517</td></tr>
-<tr><td class="name">Jaxson Thompson</td><td>+3.8</td><td>605</td></tr>
-<tr><td class="name">Jacob Dar</td><td>+3.8</td><td>488</td></tr>
-<tr><td class="name">Dallas Hobbs</td><td>+2.7</td><td>402</td></tr>
-<tr><td class="name">Bodey Howell</td><td>+2.7</td><td>139</td></tr>
-<tr><td class="name">Jarne Elouna Eyenga</td><td>+2.1</td><td>267</td></tr>
-<tr><td class="name">Cam Carroll</td><td>+0.8</td><td>48</td></tr>
-<tr><td class="name">Cole Andrews-Heitz</td><td>-0.3</td><td>6</td></tr>
-<tr><td class="name">Rohan Amin</td><td>-0.6</td><td>1</td></tr>
-<tr><td class="name">Alexander Leeth</td><td>-1.7</td><td>295</td></tr>
-<tr><td class="name">Carmelo Adkins</td><td>-2.2</td><td>596</td></tr>
-<tr><td class="name">Eternity Eguagie</td><td>-2.4</td><td>442</td></tr>
-<tr><td class="name">Kaiden Myers</td><td>-3.6</td><td>227</td></tr>
-<tr><td class="name">Zalan Flasar</td><td>-3.7</td><td>81</td></tr>
+<tr data-jersey="23" data-name="Tristan Vukotic" data-value="8.7" data-poss="217"><td>23</td><td class="name">Tristan Vukotic</td><td>+8.7</td><td>217</td></tr>
+<tr data-jersey="24" data-name="Jimmy Oladokun Jr." data-value="5.6" data-poss="517"><td>24</td><td class="name">Jimmy Oladokun Jr.</td><td>+5.6</td><td>517</td></tr>
+<tr data-jersey="2" data-name="Jaxson Thompson" data-value="3.8" data-poss="605"><td>2</td><td class="name">Jaxson Thompson</td><td>+3.8</td><td>605</td></tr>
+<tr data-jersey="5" data-name="Jacob Dar" data-value="3.8" data-poss="488"><td>5</td><td class="name">Jacob Dar</td><td>+3.8</td><td>488</td></tr>
+<tr data-jersey="0" data-name="Dallas Hobbs" data-value="2.7" data-poss="402"><td>0</td><td class="name">Dallas Hobbs</td><td>+2.7</td><td>402</td></tr>
+<tr data-jersey="7" data-name="Bodey Howell" data-value="2.7" data-poss="139"><td>7</td><td class="name">Bodey Howell</td><td>+2.7</td><td>139</td></tr>
+<tr data-jersey="25" data-name="Jarne Elouna Eyenga" data-value="2.1" data-poss="267"><td>25</td><td class="name">Jarne Elouna Eyenga</td><td>+2.1</td><td>267</td></tr>
+<tr data-jersey="1" data-name="Cam Carroll" data-value="0.8" data-poss="48"><td>1</td><td class="name">Cam Carroll</td><td>+0.8</td><td>48</td></tr>
+<tr data-jersey="10" data-name="Cole Andrews-Heitz" data-value="-0.3" data-poss="6"><td>10</td><td class="name">Cole Andrews-Heitz</td><td>-0.3</td><td>6</td></tr>
+<tr data-jersey="30" data-name="Rohan Amin" data-value="-0.6" data-poss="1"><td>30</td><td class="name">Rohan Amin</td><td>-0.6</td><td>1</td></tr>
+<tr data-jersey="6" data-name="Alexander Leeth" data-value="-1.7" data-poss="295"><td>6</td><td class="name">Alexander Leeth</td><td>-1.7</td><td>295</td></tr>
+<tr data-jersey="14" data-name="Carmelo Adkins" data-value="-2.2" data-poss="596"><td>14</td><td class="name">Carmelo Adkins</td><td>-2.2</td><td>596</td></tr>
+<tr data-jersey="8" data-name="Eternity Eguagie" data-value="-2.4" data-poss="442"><td>8</td><td class="name">Eternity Eguagie</td><td>-2.4</td><td>442</td></tr>
+<tr data-jersey="4" data-name="Kaiden Myers" data-value="-3.6" data-poss="227"><td>4</td><td class="name">Kaiden Myers</td><td>-3.6</td><td>227</td></tr>
+<tr data-jersey="3" data-name="Zalan Flasar" data-value="-3.7" data-poss="81"><td>3</td><td class="name">Zalan Flasar</td><td>-3.7</td><td>81</td></tr>
       </tbody>
     </table>
     </div>
+
+<script>
+(function () {
+  var table = document.getElementById('roster');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var sortKey = 'value', sortDir = -1;
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      var x = a.getAttribute('data-' + sortKey);
+      var y = b.getAttribute('data-' + sortKey);
+      var cmp;
+      if (sortKey === 'name') {
+        cmp = String(x).localeCompare(String(y));
+      } else {
+        var nx = (x === '' || x === null) ? -1 : parseFloat(x);
+        var ny = (y === '' || y === null) ? -1 : parseFloat(y);
+        cmp = nx - ny;
+      }
+      return cmp * sortDir;
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+  }
+  table.querySelectorAll('th.sortable').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var key = th.getAttribute('data-key');
+      if (sortKey === key) { sortDir = -sortDir; }
+      else {
+        sortKey = key;
+        sortDir = th.getAttribute('data-dir') === 'desc' ? -1 : 1;
+      }
+      render();
+    });
+  });
+})();
+</script>
+
     <h2>Lineups</h2>
 <p>Five-man units, from reconstructed play-by-play stints. Net is points per 100 possessions.</p>
 <h3>Best lineups</h3>
 <p class="lineup">Jimmy Oladokun Jr., Carmelo Adkins, Eternity Eguagie, Jaxson Thompson, Tristan Vukotic<br><span class="meta">46 possessions &middot; net +47.3 per 100</span></p>
 <p class="lineup">Jacob Dar, Jimmy Oladokun Jr., Dallas Hobbs, Carmelo Adkins, Eternity Eguagie<br><span class="meta">52 possessions &middot; net +1.9 per 100</span></p>
-<p class="lineup">Jacob Dar, Jimmy Oladokun Jr., Carmelo Adkins, Eternity Eguagie, Jaxson Thompson<br><span class="meta">129 possessions &middot; net -3.1 per 100</span></p><h3>Worst lineups</h3>
 <p class="lineup">Jacob Dar, Jimmy Oladokun Jr., Carmelo Adkins, Eternity Eguagie, Jaxson Thompson<br><span class="meta">129 possessions &middot; net -3.1 per 100</span></p>
-<p class="lineup">Jacob Dar, Jimmy Oladokun Jr., Dallas Hobbs, Carmelo Adkins, Eternity Eguagie<br><span class="meta">52 possessions &middot; net +1.9 per 100</span></p>
-<p class="lineup">Jimmy Oladokun Jr., Carmelo Adkins, Eternity Eguagie, Jaxson Thompson, Tristan Vukotic<br><span class="meta">46 possessions &middot; net +47.3 per 100</span></p>
     <p><a href="../index.html">&larr; All teams</a></p>
   </div>
 </main>
@@ -74,7 +115,7 @@
   <div class="wrap">
     <img class="mark" src="../assets/mark-violet.svg" alt="">
     <div>
-      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 8:10 AM CT</p>
+      <p>Data through December 23, 2026 &middot; Built December 25, 2026, 11:35 AM CT</p>
       <p>Comparison rankings from <a href="https://barttorvik.com">barttorvik.com</a>.</p>
       <p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
     </div>
