@@ -13,20 +13,22 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page()
 
+    # state="attached": the rankings JS paginates by hiding rows, so
+    # the first row in DOM order is legitimately not visible.
     page.goto(BASE + "/index.html")
-    page.wait_for_selector("#rankings tbody tr")
+    page.wait_for_selector("#rankings tbody tr", state="attached")
     n = page.locator("#rankings tbody tr").count()
     if n != 365:
         failures.append(f"index rankings rows: {n} != 365")
 
     page.goto(BASE + "/players.html")
-    page.wait_for_selector("table tbody tr")
+    page.wait_for_selector("table tbody tr", state="attached")
     n = page.locator("table tbody tr").count()
     if n != 100:
         failures.append(f"players rows: {n} != 100")
 
     page.goto(BASE + "/teams/illinois.html")
-    page.wait_for_selector("#roster tbody tr")
+    page.wait_for_selector("#roster tbody tr", state="attached")
     n = page.locator("#roster tbody tr").count()
     if n == 0:
         failures.append("Illinois roster has no rows")
