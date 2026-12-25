@@ -30,6 +30,9 @@ jobs:
       - name: Palette check
         run: python3 .github/scripts/check_palette.py
 
+      - name: SEO and Torvik link check
+        run: python3 .github/scripts/check_seo.py
+
       - name: Install Playwright
         run: |
           pip install playwright

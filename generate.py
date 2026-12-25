@@ -97,7 +97,41 @@ def team_link(name, prefix=""):
     return f'<a href="{prefix}teams/{SLUGS[name]}.html">{esc(name)}</a>'
 
 
-def page(title, body, active="", prefix="", torvik=False, desc=""):
+CANONICAL_BASE = "https://tendeep.net/"
+OG_IMAGE = "https://tendeep.net/og-image.png"
+
+WEBSITE_JSONLD = """<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite",
+ "name": "Ten Deep", "url": "https://tendeep.net/",
+ "description": "NCAA men's basketball ratings built from five-man lineup data: every Division I team rated as-played and at full strength, and a value for every player."}
+</script>"""
+
+INDEX_JSONLD = """<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "WebSite", "name": "Ten Deep", "url": "https://tendeep.net/",
+  "description": "NCAA men's basketball ratings built from five-man lineup data: every Division I team rated as-played and at full strength, and a value for every player."},
+ {"@type": "Dataset", "name": "Ten Deep NCAA men's basketball ratings",
+  "description": "Team ratings (as-played and full-strength), player values, full-strength gaps and lineup data for all 365 Division I teams, built from five-man lineup data and updated nightly. Free to use with credit to Ten Deep.",
+  "url": "https://tendeep.net/",
+  "creator": {"@type": "Organization", "name": "Ten Deep",
+              "url": "https://tendeep.net/"},
+  "publisher": {"@type": "Organization", "name": "Ten Deep",
+                "url": "https://tendeep.net/"},
+  "keywords": "NCAA, college basketball, team ratings, player ratings, lineup data",
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/json",
+     "contentUrl": "https://tendeep.net/data/teams.json"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv",
+     "contentUrl": "https://tendeep.net/data/teams.csv"},
+    {"@type": "DataDownload", "encodingFormat": "application/json",
+     "contentUrl": "https://tendeep.net/data/players.json"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv",
+     "contentUrl": "https://tendeep.net/data/players.csv"}]}]}
+</script>"""
+
+
+def page(title, body, active="", prefix="", torvik=False, desc="",
+         path="", jsonld=""):
     nav = [
         ("index.html", "Rankings", "rankings"),
         ("players.html", "Top 100 Players", "players"),
@@ -120,7 +154,17 @@ def page(title, body, active="", prefix="", torvik=False, desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-violet-32.png">
+<link rel="canonical" href="{CANONICAL_BASE}{path}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{CANONICAL_BASE}{path}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{OG_IMAGE}">
+{jsonld}<link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-violet-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{prefix}assets/favicon-violet-16.png">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
@@ -140,7 +184,7 @@ def page(title, body, active="", prefix="", torvik=False, desc=""):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <img class="mark" src="{prefix}assets/mark-violet.svg" alt="">
+    <img class="mark" src="{prefix}assets/mark-violet.svg" alt="Ten Deep">
     <div>
       <p>{FOOTER_LINE}</p>
       {credit}<p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
@@ -245,7 +289,8 @@ def build_index():
             f'<td>{t["games"]}</td>'
             f'<td>{fmt_int(t["possessions"])}</td>'
             f'<td>{t["pace"]:.1f}</td>'
-            f'<td>{t["torvik_rank"]}</td></tr>'
+            f'<td><a href="{esc(t["torvik_url"])}" target="_blank" '
+            f'rel="noopener">{t["torvik_rank"]}</a></td></tr>'
         )
     conf_options = ['<option value="">All conferences</option>'] + [
         f'<option value="{esc(c)}">{esc(c)}</option>' for c in CONFS
@@ -303,9 +348,11 @@ def build_index():
     </div>
 {INDEX_JS}"""
     write("index.html", page(
-        "Ten Deep — Team Rankings", body, active="rankings", torvik=True,
-        desc="Ten Deep team rankings: all 365 Division I teams rated "
-             "as-played and at full strength, from lineup data."))
+        "Ten Deep — NCAA Men's Basketball Team Ratings", body,
+        active="rankings", torvik=True, path="", jsonld=INDEX_JSONLD,
+        desc="NCAA men's basketball team ratings built from five-man "
+             "lineup data — all 365 Division I teams rated as-played "
+             "and at full strength, updated nightly."))
 
 
 # -------------------------------------------------------------- players
@@ -343,8 +390,10 @@ def build_players():
     free to use with credit to Ten Deep.</p>"""
     write("players.html", page(
         "Ten Deep — Top 100 Players", body, active="players",
-        desc="Ten Deep Top 100 players: Division I players rated by "
-             "margin contribution per 100 possessions."))
+        path="players.html",
+        desc="The Top 100 players in NCAA men's basketball, rated by "
+             "Ten Deep from five-man lineup data: value per 100 "
+             "possessions, jersey numbers, and possessions played."))
 
 
 # ----------------------------------------------------------------- gaps
@@ -407,9 +456,10 @@ def build_gaps():
     </table>
     </div>"""
     write("gaps.html", page(
-        "Ten Deep — The Gap", body, active="gaps",
-        desc="The Ten Deep full-strength gap: which teams are playing "
-             "short-handed, and which are running ahead of projection."))
+        "Ten Deep — The Gap", body, active="gaps", path="gaps.html",
+        desc="The Ten Deep full-strength gap: which NCAA men's "
+             "basketball teams are playing short-handed, and which are "
+             "running ahead of their healthy-rotation projection."))
 
 
 # ---------------------------------------------------------------- teams
@@ -509,7 +559,7 @@ def build_team_pages():
       <div class="fact"><div class="k">As-Played</div><div class="v">{fmt_rating(t['as_played'])}</div><div class="subtle">rank #{t['rank']} of {len(TEAMS)}</div></div>
       <div class="fact"><div class="k">Full-Strength</div><div class="v">{fmt_rating(t['full_strength'])}</div><div class="subtle">rank #{t['full_strength_rank']} of {len(TEAMS)}</div></div>
       <div class="fact"><div class="k">Gap</div><div class="v">{fmt_rating(t['gap'])}</div><div class="subtle">availability effect</div></div>
-      <div class="fact"><div class="k">Torvik Rank</div><div class="v">{t['torvik_rank']}</div><div class="subtle">barttorvik.com</div></div>
+      <div class="fact"><div class="k">Torvik Rank</div><div class="v"><a href="{esc(t['torvik_url'])}" target="_blank" rel="noopener">{t['torvik_rank']}</a></div><div class="subtle">barttorvik.com</div></div>
     </div>
     {story_html}
     <h2>Roster</h2>
@@ -533,9 +583,11 @@ def build_team_pages():
     {lineups_html}
     <p><a href="../index.html">&larr; All teams</a></p>"""
         write(f"teams/{SLUGS[name]}.html", page(
-            f"Ten Deep — {name}", body, prefix="../", torvik=True,
-            desc=f"{name} on Ten Deep: as-played and full-strength "
-                 f"ratings, roster values, and lineups."))
+            f"{name} Basketball — Ten Deep", body, prefix="../",
+            torvik=True, path=f"teams/{SLUGS[name]}.html",
+            desc=f"{name} basketball — Ten Deep rating, roster, best "
+                 f"& worst lineups, 2026-27: as-played and "
+                 f"full-strength ratings and player values."))
 
 
 # ---------------------------------------------------------------- about
@@ -720,8 +772,29 @@ def build_about():
     </div>"""
     write("about.html", page(
         "Ten Deep — About", body, active="about", torvik=True,
-        desc="How Ten Deep works: lineup-based ratings, as-played vs "
-             "full-strength, and how to read the numbers."))
+        path="about.html", jsonld=WEBSITE_JSONLD,
+        desc="How Ten Deep works: the methodology behind its "
+             "lineup-based NCAA men's basketball ratings — as-played "
+             "vs full-strength, player values, and the gap."))
+
+
+# ------------------------------------------------------- sitemap/robots
+
+def build_sitemap():
+    lastmod = META["generated_at"][:10]  # build date (America/Chicago)
+    paths = ["", "players.html", "gaps.html", "about.html"] + [
+        f"teams/{SLUGS[t['team']]}.html" for t in TEAMS]
+    items = "\n".join(
+        f"  <url><loc>{CANONICAL_BASE}{p}</loc>"
+        f"<lastmod>{lastmod}</lastmod></url>"
+        for p in paths)
+    write("sitemap.xml",
+          '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          f"{items}\n</urlset>\n")
+    write("robots.txt",
+          "User-agent: *\nAllow: /\n\n"
+          "Sitemap: https://tendeep.net/sitemap.xml\n")
 
 
 # ----------------------------------------------------------------- main
@@ -732,11 +805,14 @@ def main():
     for name in ("teams.json", "teams.csv", "players.json", "players.csv"):
         shutil.copyfile(os.path.join(DATA_DIR, name),
                         os.path.join(ROOT, "data", name))
+    shutil.copyfile(os.path.join(ROOT, "assets", "og-image.png"),
+                    os.path.join(ROOT, "og-image.png"))
     build_index()
     build_players()
     build_gaps()
     build_about()
     build_team_pages()
+    build_sitemap()
     print(f"Built site: {len(TEAMS)} teams, {len(TOP100)} top players, "
           f"data through {META['coverage_through']}")
 
