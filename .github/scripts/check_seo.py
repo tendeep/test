@@ -57,6 +57,27 @@ for path in pages:
     if 'class="switcher"' not in h or h.count('class="seg on"') != 1:
         failures.append(f"{rel}: Men | Women switcher missing or "
                         f"active side not marked exactly once")
+    # Logo links: header lockup and footer mark both link home (the
+    # aria-label marks the two logo links).
+    if h.count('aria-label="Ten Deep — home"') != 2:
+        failures.append(f"{rel}: expected header + footer logo links "
+                        f"to the home page")
+    if 'href="mailto:info@tendeep.net"' not in h:
+        failures.append(f"{rel}: missing info@tendeep.net contact link")
+    # Footer nav: the section menu repeated as one quiet line, plus
+    # the other section's link and the contact email.
+    m = re.search(r'<p class="footer-nav">(.*?)</p>', h, re.S)
+    if not m:
+        failures.append(f"{rel}: missing footer nav line")
+    else:
+        fn = m.group(1)
+        for needle in ("Rankings", "Top 100 Players", "The Gap",
+                       "About", "mailto:info@tendeep.net"):
+            if needle not in fn:
+                failures.append(f"{rel}: footer nav lacks {needle}")
+        if ">Women<" not in fn and ">Men<" not in fn:
+            failures.append(f"{rel}: footer nav lacks the other "
+                            f"section's link")
 
 sitemap_path = os.path.join(ROOT, "sitemap.xml")
 if not os.path.exists(sitemap_path):

@@ -220,6 +220,17 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
     credit = ('<p>Comparison rankings from '
               '<a href="https://barttorvik.com">barttorvik.com</a>.</p>\n      ') \
         if torvik else ""
+    # Footer nav: a quiet single line repeating this section's menu,
+    # a link to the other section, and the contact email.
+    footer_links = [
+        f'<a href="{prefix}{href}">{label}</a>' for href, label, _ in nav
+    ]
+    if counterpart:
+        other = "Women" if section == "men" else "Men"
+        footer_links.append(f'<a href="{counterpart}">{other}</a>')
+    footer_links.append(
+        '<a href="mailto:info@tendeep.net">info@tendeep.net</a>')
+    footer_nav = " &middot; ".join(footer_links)
     if counterpart:
         if section == "men":
             switcher = ('<div class="switcher" aria-label="Men or women">'
@@ -255,11 +266,13 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="{prefix}index.html"><img class="lockup" src="{asset_prefix}assets/lockup-horizontal-violet.svg" alt="Ten Deep"></a>
+    <a href="{asset_prefix}index.html" aria-label="Ten Deep — home"><picture><source srcset="{asset_prefix}assets/lockup-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img class="lockup" src="{asset_prefix}assets/lockup-horizontal-violet.svg" alt="Ten Deep"></picture></a>
+    <div class="header-right">
+    {switcher}
     <nav class="site-nav">
         {nav_html}
     </nav>
-    {switcher}
+    </div>
   </div>
 </header>
 <main>
@@ -269,10 +282,12 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <img class="mark" src="{asset_prefix}assets/mark-violet.svg" alt="Ten Deep">
+    <a href="{asset_prefix}index.html" aria-label="Ten Deep — home"><picture><source srcset="{asset_prefix}assets/mark-white.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="{asset_prefix}assets/mark-violet.svg" alt="Ten Deep"></picture></a>
     <div>
       <p>{FOOTER_LINE}</p>
       {credit}<p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
+      <p>Contact: <a href="mailto:info@tendeep.net">info@tendeep.net</a></p>
+      <p class="footer-nav">{footer_nav}</p>
     </div>
   </div>
 </footer>
@@ -860,6 +875,9 @@ def build_about():
     play-by-play and can't be included; every rating notes the coverage
     it rests on. Comparison rankings from
     <a href="https://barttorvik.com">barttorvik.com</a>.</p>
+    <h2>Contact</h2>
+    <p>Questions, corrections, or a rating you think is wrong? Email
+    <a href="mailto:info@tendeep.net">info@tendeep.net</a>.</p>
     <div class="downloads">
       <h2>Downloads</h2>
       <p>The data behind the site, free to use with credit to Ten Deep:</p>
@@ -1063,6 +1081,9 @@ def build_about_women():
     play-by-play and can't be included; every rating notes the coverage
     it rests on. Comparison rankings from
     <a href="https://barttorvik.com">barttorvik.com</a>.</p>
+    <h2>Contact</h2>
+    <p>Questions, corrections, or a rating you think is wrong? Email
+    <a href="mailto:info@tendeep.net">info@tendeep.net</a>.</p>
     <div class="downloads">
       <h2>Downloads</h2>
       <p>The data behind the site, free to use with credit to Ten Deep:</p>

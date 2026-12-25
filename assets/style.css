@@ -33,8 +33,14 @@ a:hover { text-decoration: underline; }
   border-bottom: 3px solid var(--violet);
 }
 .site-header .wrap {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: flex-start; justify-content: flex-start;
   flex-wrap: wrap; gap: 10px 24px; padding-top: 14px; padding-bottom: 14px;
+}
+/* Right-hand header column: the Men | Women switcher sits above the
+   main nav, both right-aligned to the edge of the page. */
+.header-right {
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 9px; margin-left: auto;
 }
 .site-header .lockup { height: 46px; width: auto; display: block; }
 .site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
@@ -152,9 +158,56 @@ th.sortable .arrow { font-size: 10px; }
 .site-footer .wrap { display: flex; gap: 16px; align-items: flex-start; }
 .site-footer img.mark { height: 34px; width: auto; margin-top: 2px; }
 .site-footer p { margin: 0 0 4px; }
+.site-footer .footer-nav { margin-top: 8px; }
+.site-footer .footer-nav a { color: var(--muted); }
+.site-footer .footer-nav a:hover { color: var(--violet); }
 
 @media (max-width: 640px) {
   h1 { font-size: 25px; }
   .site-header .lockup { height: 38px; }
   th, td { padding: 6px 7px; }
+  /* On a phone the header stacks: lockup on its own row, then the
+     switcher and nav right-aligned beneath it. */
+  .header-right { width: 100%; }
+  .site-nav { justify-content: flex-end; gap: 12px 18px; }
+  .site-nav a { padding: 6px 0; }
+  .switcher .seg { padding: 7px 16px; }
+}
+
+/* Dark mode — automatic, follows the visitor's system setting
+   (prefers-color-scheme); no manual toggle. Same locked palette:
+   Ink ground, Chalk text, Deep Violet kept for the active pill,
+   accents and borders (violet body text on Ink fails contrast, so
+   links go Chalk with an underline instead). The header/footer logos
+   swap to the white brand variants via <picture> in the markup. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body { background: var(--ink); color: var(--chalk); }
+  a { color: var(--chalk); text-decoration: underline; }
+  .site-header { background: var(--ink); }
+  .site-nav a { color: var(--chalk); text-decoration: none; }
+  .site-nav a.active { color: var(--chalk); }
+  .site-nav a:hover { color: var(--chalk); }
+  .switcher { background: var(--ink); border-color: #5A564E; }
+  .switcher .seg { color: #DDD8CF; text-decoration: none; }
+  .switcher a.seg:hover { color: var(--white); }
+  .lede { color: var(--chalk); }
+  .subtle, th, .controls label, .pager, .story-card .nums,
+  .lineup .meta, .team-facts .fact .k { color: #DDD8CF; }
+  table { background: var(--ink); }
+  th, td { border-bottom-color: #5A564E; }
+  th { border-bottom: 2px solid #DDD8CF; }
+  tbody tr:hover { background: #5A564E; }
+  .pos { color: var(--white); }
+  .controls input[type="search"], .controls select {
+    background: var(--ink); color: var(--chalk); border-color: #5A564E;
+  }
+  .pager button {
+    background: var(--ink); color: var(--chalk); border-color: var(--violet);
+  }
+  .story-card, .downloads { background: var(--ink); border-color: #5A564E; }
+  .story-card { border-left-color: var(--violet); }
+  .site-footer { border-top-color: #5A564E; color: #DDD8CF; }
+  .site-footer .footer-nav a { color: #DDD8CF; }
+  .site-footer .footer-nav a:hover { color: var(--white); }
 }
