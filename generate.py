@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Ten Deep — static site generator.
 
-Reads site-data/ (meta.json, teams.json, players.json, gaps.json,
-lineups.json) and emits the static site at the repo root:
-index.html, players.html, gaps.html, about.html, teams/<slug>.html,
-plus data/ downloads. Plain static HTML/CSS/JS, no dependencies
-beyond the Python standard library.
+Reads site-data/ (men's) and site-data-women/ (women's) — each with
+meta.json, teams.json, players.json, gaps.json, lineups.json — and
+emits the static site at the repo root: the men's edition at the root
+(the default) and the women's edition under women/, each with
+index.html, players.html, gaps.html, about.html, teams/<slug>.html
+and data/ downloads. A Men | Women switcher sits in the header of
+every page. Plain static HTML/CSS/JS, no dependencies beyond the
+Python standard library.
 
 Brand: locked 2026-12-24 — Deep Violet #5B2D90 (accent only),
 Ink #141414, Chalk #F7F5F0, White. See assets/style.css.
@@ -20,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "site-data")
+WOMEN_DATA_DIR = os.path.join(ROOT, "site-data-women")
 OUT_TEAMS = os.path.join(ROOT, "teams")
 CT = ZoneInfo("America/Chicago")
 
@@ -58,39 +62,101 @@ def long_date(iso):
     return d.strftime("%B %-d, %Y")
 
 
-META = load("meta.json")
-TEAMS = load("teams.json")
-PLAYERS = load("players.json")
-GAPS = load("gaps.json")
-LINEUPS = load("lineups.json")
+def load_section(data_dir):
+    def ld(name):
+        with open(os.path.join(data_dir, name), encoding="utf-8") as f:
+            return json.load(f)
+    return {"meta": ld("meta.json"), "teams": ld("teams.json"),
+            "players": ld("players.json"), "gaps": ld("gaps.json"),
+            "lineups": ld("lineups.json")}
 
-COVERAGE = long_date(META["coverage_through"])
-_gen = datetime.fromisoformat(META["generated_at"]).astimezone(CT)
-BUILT = (f"{_gen.strftime('%B %-d, %Y')}, "
-         f"{_gen.strftime('%-I:%M %p')} CT")
-FOOTER_LINE = f"Data through {COVERAGE} &middot; Built {BUILT}"
 
-TEAM_BY_NAME = {t["team"]: t for t in TEAMS}
-SLUGS = {}
-for t in TEAMS:
-    s = slugify(t["team"])
-    assert s not in SLUGS, f"slug collision: {s}"
-    SLUGS[t["team"]] = s
+MEN_CFG = {"section": "men", "gender": "Men's", "lower": "men's",
+           "poss": "his", "path": "", "out": "",
+           "players_title": "Ten Deep — Top 100 Players",
+           "gaps_title": "Ten Deep — The Gap",
+           "team_word": "", "team_lower": ""}
+WOMEN_CFG = {"section": "women", "gender": "Women's", "lower": "women's",
+             "poss": "her", "path": "women/", "out": "women",
+             "players_title": "Ten Deep — Women's Top 100 Players",
+             "gaps_title": "Ten Deep — The Gap (Women's)",
+             "team_word": "Women's ", "team_lower": "women's "}
 
-LINEUPS_BY_TEAM = {entry["team"]: entry for entry in LINEUPS}
+SECTIONS = {}  # section name -> {"slugs": ..., "teams": set(...)}
+CFG = MEN_CFG
+SECTION_PATH = ""
+OUT_PREFIX = ""
 
-PLAYERS_BY_TEAM = {}
-for p in PLAYERS:
-    PLAYERS_BY_TEAM.setdefault(p["team"], []).append(p)
-for roster in PLAYERS_BY_TEAM.values():
-    roster.sort(key=lambda p: (-p["value"], -p["possessions"], p["name"]))
 
-TOP100 = sorted(
-    (p for p in PLAYERS if p["possessions"] >= TOP100_MIN_POSSESSIONS),
-    key=lambda p: (-p["value"], -p["possessions"], p["name"]),
-)[:100]
+def activate(cfg, raw):
+    """Bind the module-level data globals to one section's data, so the
+    builders below render that section unchanged. Also registers the
+    section's slug map, which the Men | Women switcher links use."""
+    global CFG, SECTION_PATH, OUT_PREFIX
+    global META, TEAMS, PLAYERS, GAPS, LINEUPS
+    global COVERAGE, BUILT, FOOTER_LINE, TEAM_BY_NAME, SLUGS
+    global LINEUPS_BY_TEAM, PLAYERS_BY_TEAM, TOP100, CONFS
+    CFG = cfg
+    SECTION_PATH = cfg["path"]
+    OUT_PREFIX = cfg["out"]
+    META = raw["meta"]
+    TEAMS = raw["teams"]
+    PLAYERS = raw["players"]
+    GAPS = raw["gaps"]
+    LINEUPS = raw["lineups"]
+    COVERAGE = long_date(META["coverage_through"])
+    gen = datetime.fromisoformat(META["generated_at"]).astimezone(CT)
+    BUILT = (f"{gen.strftime('%B %-d, %Y')}, "
+             f"{gen.strftime('%-I:%M %p')} CT")
+    FOOTER_LINE = f"Data through {COVERAGE} &middot; Built {BUILT}"
+    TEAM_BY_NAME = {t["team"]: t for t in TEAMS}
+    SLUGS = {}
+    for t in TEAMS:
+        s = slugify(t["team"])
+        assert s not in SLUGS, f"slug collision: {s}"
+        SLUGS[t["team"]] = s
+    LINEUPS_BY_TEAM = {entry["team"]: entry for entry in LINEUPS}
+    PLAYERS_BY_TEAM = {}
+    for p in PLAYERS:
+        PLAYERS_BY_TEAM.setdefault(p["team"], []).append(p)
+    for roster in PLAYERS_BY_TEAM.values():
+        roster.sort(key=lambda p: (-p["value"], -p["possessions"],
+                             p["name"]))
+    TOP100 = sorted(
+        (p for p in PLAYERS if p["possessions"] >= TOP100_MIN_POSSESSIONS),
+        key=lambda p: (-p["value"], -p["possessions"], p["name"]),
+    )[:100]
+    CONFS = sorted({t["conf"] for t in TEAMS})
+    SECTIONS[cfg["section"]] = {"slugs": dict(SLUGS),
+                                "teams": set(TEAM_BY_NAME)}
 
-CONFS = sorted({t["conf"] for t in TEAMS})
+
+def top_counterpart(fname):
+    """Href from a top-level page to the same page in the other section."""
+    if CFG["section"] == "men":
+        return f"women/{fname}"
+    return f"../{fname}"
+
+
+def team_counterpart(name):
+    """Href from this section's team page for `name` to the other
+    section's page for the same school — or to the other section's
+    rankings when that school has no team there."""
+    other = SECTIONS["women" if CFG["section"] == "men" else "men"]
+    if CFG["section"] == "men":
+        if name in other["teams"]:
+            return f"../women/teams/{other['slugs'][name]}.html"
+        return "../women/index.html"
+    if name in other["teams"]:
+        return f"../../teams/{other['slugs'][name]}.html"
+    return "../../index.html"
+
+
+MEN_RAW = load_section(DATA_DIR)
+WOMEN_RAW = load_section(WOMEN_DATA_DIR)
+activate(MEN_CFG, MEN_RAW)
+activate(WOMEN_CFG, WOMEN_RAW)
+activate(MEN_CFG, MEN_RAW)
 
 
 def team_link(name, prefix=""):
@@ -100,38 +166,45 @@ def team_link(name, prefix=""):
 CANONICAL_BASE = "https://tendeep.net/"
 OG_IMAGE = "https://tendeep.net/og-image.png"
 
-WEBSITE_JSONLD = """<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebSite",
- "name": "Ten Deep", "url": "https://tendeep.net/",
- "description": "NCAA men's basketball ratings built from five-man lineup data: every Division I team rated as-played and at full strength, and a value for every player."}
+def website_jsonld():
+    return f"""<script type="application/ld+json">
+{{"@context": "https://schema.org", "@type": "WebSite",
+ "name": "Ten Deep", "url": "{CANONICAL_BASE}{SECTION_PATH}",
+ "description": "NCAA {CFG['lower']} basketball ratings built from five-man lineup data: every Division I team rated as-played and at full strength, and a value for every player."}}
 </script>"""
 
-INDEX_JSONLD = """<script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [
- {"@type": "WebSite", "name": "Ten Deep", "url": "https://tendeep.net/",
-  "description": "NCAA men's basketball ratings built from five-man lineup data: every Division I team rated as-played and at full strength, and a value for every player."},
- {"@type": "Dataset", "name": "Ten Deep NCAA men's basketball ratings",
-  "description": "Team ratings (as-played and full-strength), player values, full-strength gaps and lineup data for all 365 Division I teams, built from five-man lineup data and updated nightly. Free to use with credit to Ten Deep.",
-  "url": "https://tendeep.net/",
-  "creator": {"@type": "Organization", "name": "Ten Deep",
-              "url": "https://tendeep.net/"},
-  "publisher": {"@type": "Organization", "name": "Ten Deep",
-                "url": "https://tendeep.net/"},
+
+def index_jsonld():
+    base = CANONICAL_BASE + SECTION_PATH
+    return f"""<script type="application/ld+json">
+{{"@context": "https://schema.org", "@graph": [
+ {{"@type": "WebSite", "name": "Ten Deep", "url": "{base}",
+  "description": "NCAA {CFG['lower']} basketball ratings built from five-man lineup data: every Division I team rated as-played and at full strength, and a value for every player."}},
+ {{"@type": "Dataset", "name": "Ten Deep NCAA {CFG['lower']} basketball ratings",
+  "description": "Team ratings (as-played and full-strength), player values, full-strength gaps and lineup data for all {len(TEAMS)} Division I teams, built from five-man lineup data and updated nightly. Free to use with credit to Ten Deep.",
+  "url": "{base}",
+  "creator": {{"@type": "Organization", "name": "Ten Deep",
+              "url": "https://tendeep.net/"}},
+  "publisher": {{"@type": "Organization", "name": "Ten Deep",
+                "url": "https://tendeep.net/"}},
   "keywords": "NCAA, college basketball, team ratings, player ratings, lineup data",
   "distribution": [
-    {"@type": "DataDownload", "encodingFormat": "application/json",
-     "contentUrl": "https://tendeep.net/data/teams.json"},
-    {"@type": "DataDownload", "encodingFormat": "text/csv",
-     "contentUrl": "https://tendeep.net/data/teams.csv"},
-    {"@type": "DataDownload", "encodingFormat": "application/json",
-     "contentUrl": "https://tendeep.net/data/players.json"},
-    {"@type": "DataDownload", "encodingFormat": "text/csv",
-     "contentUrl": "https://tendeep.net/data/players.csv"}]}]}
+    {{"@type": "DataDownload", "encodingFormat": "application/json",
+     "contentUrl": "{base}data/teams.json"}},
+    {{"@type": "DataDownload", "encodingFormat": "text/csv",
+     "contentUrl": "{base}data/teams.csv"}},
+    {{"@type": "DataDownload", "encodingFormat": "application/json",
+     "contentUrl": "{base}data/players.json"}},
+    {{"@type": "DataDownload", "encodingFormat": "text/csv",
+     "contentUrl": "{base}data/players.csv"}}]}}]}}
 </script>"""
 
 
 def page(title, body, active="", prefix="", torvik=False, desc="",
-         path="", jsonld=""):
+         path="", jsonld="", section="men", counterpart="",
+         asset_prefix=None):
+    if asset_prefix is None:
+        asset_prefix = prefix
     nav = [
         ("index.html", "Rankings", "rankings"),
         ("players.html", "Top 100 Players", "players"),
@@ -147,6 +220,17 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
     credit = ('<p>Comparison rankings from '
               '<a href="https://barttorvik.com">barttorvik.com</a>.</p>\n      ') \
         if torvik else ""
+    if counterpart:
+        if section == "men":
+            switcher = ('<div class="switcher" aria-label="Men or women">'
+                        '<span class="seg on">Men</span>'
+                        f'<a class="seg" href="{counterpart}">Women</a></div>')
+        else:
+            switcher = ('<div class="switcher" aria-label="Men or women">'
+                        f'<a class="seg" href="{counterpart}">Men</a>'
+                        '<span class="seg on">Women</span></div>')
+    else:
+        switcher = ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,17 +248,18 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG_IMAGE}">
-{jsonld}<link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-violet-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="{prefix}assets/favicon-violet-16.png">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+{jsonld}<link rel="icon" type="image/png" sizes="32x32" href="{asset_prefix}assets/favicon-violet-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{asset_prefix}assets/favicon-violet-16.png">
+<link rel="stylesheet" href="{asset_prefix}assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="{prefix}index.html"><img class="lockup" src="{prefix}assets/lockup-horizontal-violet.svg" alt="Ten Deep"></a>
+    <a href="{prefix}index.html"><img class="lockup" src="{asset_prefix}assets/lockup-horizontal-violet.svg" alt="Ten Deep"></a>
     <nav class="site-nav">
         {nav_html}
     </nav>
+    {switcher}
   </div>
 </header>
 <main>
@@ -184,7 +269,7 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <img class="mark" src="{prefix}assets/mark-violet.svg" alt="Ten Deep">
+    <img class="mark" src="{asset_prefix}assets/mark-violet.svg" alt="Ten Deep">
     <div>
       <p>{FOOTER_LINE}</p>
       {credit}<p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
@@ -197,7 +282,8 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 
 
 def write(relpath, content):
-    path = os.path.join(ROOT, relpath)
+    path = os.path.join(ROOT, OUT_PREFIX, relpath) if OUT_PREFIX \
+        else os.path.join(ROOT, relpath)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
@@ -348,11 +434,14 @@ def build_index():
     </div>
 {INDEX_JS}"""
     write("index.html", page(
-        "Ten Deep — NCAA Men's Basketball Team Ratings", body,
-        active="rankings", torvik=True, path="", jsonld=INDEX_JSONLD,
-        desc="NCAA men's basketball team ratings built from five-man "
-             "lineup data — all 365 Division I teams rated as-played "
-             "and at full strength, updated nightly."))
+        f"Ten Deep — NCAA {CFG['gender']} Basketball Team Ratings", body,
+        active="rankings", torvik=True, path=SECTION_PATH,
+        jsonld=index_jsonld(), section=CFG["section"],
+        counterpart=top_counterpart("index.html"),
+        asset_prefix="" if CFG["section"] == "men" else "../",
+        desc=f"NCAA {CFG['lower']} basketball team ratings built from "
+             f"five-man lineup data — all {len(TEAMS)} Division I teams "
+             "rated as-played and at full strength, updated nightly."))
 
 
 # -------------------------------------------------------------- players
@@ -370,7 +459,7 @@ def build_players():
         )
     body = f"""    <h1>Top 100 Players</h1>
     <p class="lede">The highest-rated players in Division I, by value —
-    contribution to his team's scoring margin per 100 possessions, compared
+    contribution to {CFG['poss']} team's scoring margin per 100 possessions, compared
     with an average player. Minimum {TOP100_MIN_POSSESSIONS} possessions:
     possessions are the confidence meter, and a ranking like this should
     rest on evidence. Through {COVERAGE}.</p>
@@ -389,10 +478,12 @@ def build_players():
     them — is in the <a href="data/players.json">full player data</a>,
     free to use with credit to Ten Deep.</p>"""
     write("players.html", page(
-        "Ten Deep — Top 100 Players", body, active="players",
-        path="players.html",
-        desc="The Top 100 players in NCAA men's basketball, rated by "
-             "Ten Deep from five-man lineup data: value per 100 "
+        CFG["players_title"], body, active="players",
+        path=SECTION_PATH + "players.html", section=CFG["section"],
+        counterpart=top_counterpart("players.html"),
+        asset_prefix="" if CFG["section"] == "men" else "../",
+        desc=f"The Top 100 players in NCAA {CFG['lower']} basketball, "
+             "rated by Ten Deep from five-man lineup data: value per 100 "
              "possessions, jersey numbers, and possessions played."))
 
 
@@ -456,8 +547,11 @@ def build_gaps():
     </table>
     </div>"""
     write("gaps.html", page(
-        "Ten Deep — The Gap", body, active="gaps", path="gaps.html",
-        desc="The Ten Deep full-strength gap: which NCAA men's "
+        CFG["gaps_title"], body, active="gaps",
+        path=SECTION_PATH + "gaps.html", section=CFG["section"],
+        counterpart=top_counterpart("gaps.html"),
+        asset_prefix="" if CFG["section"] == "men" else "../",
+        desc=f"The Ten Deep full-strength gap: which NCAA {CFG['lower']} "
              "basketball teams are playing short-handed, and which are "
              "running ahead of their healthy-rotation projection."))
 
@@ -583,11 +677,15 @@ def build_team_pages():
     {lineups_html}
     <p><a href="../index.html">&larr; All teams</a></p>"""
         write(f"teams/{SLUGS[name]}.html", page(
-            f"{name} Basketball — Ten Deep", body, prefix="../",
-            torvik=True, path=f"teams/{SLUGS[name]}.html",
-            desc=f"{name} basketball — Ten Deep rating, roster, best "
-                 f"& worst lineups, 2026-27: as-played and "
-                 f"full-strength ratings and player values."))
+            f"{name} {CFG['team_word']}Basketball — Ten Deep", body,
+            prefix="../", torvik=True,
+            path=f"{SECTION_PATH}teams/{SLUGS[name]}.html",
+            section=CFG["section"], counterpart=team_counterpart(name),
+            asset_prefix="../" if CFG["section"] == "men" else "../../",
+            desc=f"{name} {CFG['team_lower']}basketball — Ten Deep "
+                 f"rating, roster, best & worst lineups, 2026-27: "
+                 f"as-played and full-strength ratings and player "
+                 f"values."))
 
 
 # ---------------------------------------------------------------- about
@@ -772,49 +870,271 @@ def build_about():
     </div>"""
     write("about.html", page(
         "Ten Deep — About", body, active="about", torvik=True,
-        path="about.html", jsonld=WEBSITE_JSONLD,
+        path="about.html", jsonld=website_jsonld(), section="men",
+        counterpart="women/about.html",
         desc="How Ten Deep works: the methodology behind its "
              "lineup-based NCAA men's basketball ratings — as-played "
+             "vs full-strength, player values, and the gap."))
+
+
+def build_about_women():
+    """The women's About page: the same methodology as the men's,
+    with examples computed from the women's data (nothing hardcoded —
+    the men's page predates that discipline and keeps its examples)."""
+    top10 = sorted(TEAMS, key=lambda t: t["rank"])[:10]
+    top_rows = []
+    for t in top10:
+        top_rows.append(
+            f'<tr><td>{t["rank"]}</td>'
+            f'<td class="name">{team_link(t["team"])}</td>'
+            f'<td>{fmt_rating(t["as_played"])}</td>'
+            f'<td>{fmt_rating(t["full_strength"])}</td>'
+            f'<td>{fmt_rating(t["gap"])}</td></tr>'
+        )
+    p_rows = []
+    for i, p in enumerate(TOP100[:10], 1):
+        p_rows.append(
+            f'<tr><td>{i}</td><td class="name">{esc(p["name"])}</td>'
+            f'<td class="name">{team_link(p["team"])}</td>'
+            f'<td>{fmt_rating(p["value"])}</td>'
+            f'<td>{fmt_int(p["possessions"])}</td></tr>'
+        )
+    big = next(g for g in GAPS if g.get("story"))
+    big_t = TEAM_BY_NAME[big["team"]]
+    m = re.match(r"(.+?) \(missed (\d+) of (\d+) games\)", big["story"])
+    if m:
+        missed_line = (f"{m.group(1)} has missed {m.group(2)} of their "
+                       f"{m.group(3)} games.")
+    else:
+        missed_line = esc(big["story"]) + "."
+    neg = next(t for t in sorted(TEAMS, key=lambda t: t["rank"])
+               if t["gap"] <= -3.0 and t["rank"] <= 10
+               and t["full_strength_rank"] <= 10)
+    first = TEAM_BY_NAME[sorted(TEAMS, key=lambda t: t["rank"])[0]["team"]]
+    fifth = TEAM_BY_NAME[sorted(TEAMS, key=lambda t: t["rank"])[4]["team"]]
+    example_edge = first["as_played"] - fifth["as_played"]
+    body = f"""    <h1>About Ten Deep — Women's Edition</h1>
+    <p class="lede"><strong>College basketball, rated by the lineups that
+    actually play.</strong></p>
+    <p>Most ratings start from final scores. Ten Deep starts one level
+    down — from the five-man lineups on the floor, possession by
+    possession — and builds everything else up from there: a value for
+    every player in Division I, and two ratings for every team. All
+    {len(TEAMS)} teams, every game, updated nightly.</p>
+    <p>The women's edition uses exactly the same method as the men's —
+    the same stint reconstruction, the same adjusted plus-minus model
+    with the same settings — fit to the women's games. Nothing about
+    the method changes; only the data does.</p>
+    <p><strong>Which lineups get shown:</strong> each team page lists
+    the five-man units that have played at least 25 possessions
+    together this season — a floor that keeps one good minute from
+    counting as a lineup. A unit's net rating is the points it scored
+    minus the points it allowed, per 100 possessions, while that unit
+    was on the floor. The best and worst lists show up to five units
+    each, drawn from that qualifying pool, and a unit never appears in
+    both lists — so a team with few qualifying units may show a
+    shorter worst list, or none at all.</p>
+    <p class="subtle">All figures below are through {COVERAGE}:
+    {fmt_int(META['games_included'])} Division I vs. Division I games,
+    {fmt_int(len(PLAYERS))} players rated.</p>
+    <h2>How it works</h2>
+    <p><strong>1. Every lineup, reconstructed.</strong> Play-by-play
+    records every substitution, so we can rebuild each stint — each
+    stretch where the same ten players share the floor — along with how
+    many possessions it lasted and what the score did during it.</p>
+    <p><strong>2. Every player, separated.</strong> A single statistical
+    model (an adjusted plus-minus model, fit over all stints at once)
+    untangles those stints. When a lineup outscores its opponent, the
+    credit is divided among the five players on the floor — accounting
+    for who their teammates were and who they were guarding. What comes
+    out is a value for every player: how much she moves her team's scoring
+    margin, per 100 possessions, compared with an average player taking
+    the same minutes. Players with little playing time are pulled toward
+    average, so two good minutes off the bench can't outrank a season of
+    evidence.</p>
+    <p><strong>3. Teams, added back up.</strong> A team's rating is its
+    players' values combined — two different ways, which is where it
+    gets interesting.</p>
+    <h2>Two ratings for every team</h2>
+    <p><strong>As-played</strong> weights each player by the minutes she
+    has actually played. It is what the team has genuinely been worth
+    with the rotation it has actually used — injuries, foul trouble,
+    short benches and all.</p>
+    <p><strong>Full-strength</strong> uses the same player values but
+    deals the minutes out the way a healthy rotation would: each player
+    at her normal per-game workload across a standard game, nobody
+    stretched past 36 minutes. It answers a different question: <em>how
+    good is this team when it's whole?</em></p>
+    <p>The difference between the two — the <strong>gap</strong> — is the
+    availability effect, and it runs in both directions:</p>
+    <p><strong>{esc(big_t['team'])}</strong> rates {fmt_rating(big_t['as_played'])}
+    as-played but {fmt_rating(big_t['full_strength'])} at full strength, a gap
+    of <strong>{fmt_rating(big_t['gap'])}</strong> — the largest in the
+    country. {missed_line} The as-played
+    number describes the team that has been showing up; the full-strength
+    number describes the one that will show up when she returns.</p>
+    <p><strong>{esc(neg['team'])}</strong> runs the other way:
+    {fmt_rating(neg['as_played'])} as-played,
+    {fmt_rating(neg['full_strength'])} at full strength, a gap of
+    <strong>{fmt_rating(neg['gap'])}</strong>. Their current results
+    lean on a concentrated rotation; spread the minutes across the full
+    healthy roster and the projection comes back down. A negative gap
+    doesn't mean a team is bad — {esc(neg['team'])} is a top-ten team either
+    way — it means its current form is running ahead of its
+    healthy-rotation projection.</p>
+    <h2>The top of the board, right now</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th class="name">Team</th><th>As-Played</th>
+      <th>Full-Strength</th><th>Gap</th></tr></thead>
+      <tbody>
+{chr(10).join(top_rows)}
+      </tbody>
+    </table>
+    </div>
+    <h3>The highest-rated players in the country</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th class="name">Player</th><th class="name">Team</th>
+      <th>Value</th><th>Possessions</th></tr></thead>
+      <tbody>
+{chr(10).join(p_rows)}
+      </tbody>
+    </table>
+    </div>
+    <p class="subtle">Players with at least {TOP100_MIN_POSSESSIONS}
+    possessions. The full list is on the
+    <a href="players.html">Top 100 page</a>.</p>
+    <h2>How to gauge a team</h2>
+    <p>A Ten Deep rating is <strong>points per 100 possessions against an
+    average Division I team</strong>. {esc(first['team'])} at
+    {fmt_rating(first['as_played'])} would expect to outscore an average
+    team by about {first['as_played']:.0f} points over 100 possessions on a
+    neutral court.</p>
+    <p><strong>Comparing two teams:</strong> subtract. {esc(first['team'])}
+    ({fmt_rating(first['as_played'])}) against {esc(fifth['team'])}
+    ({fmt_rating(fifth['as_played'])}) is a {example_edge:.1f}-point edge
+    per 100 possessions. A college game runs about 70 possessions, so
+    multiply by 0.7 for a per-game expectation — roughly a
+    {example_edge * 0.7:.0f}-point {esc(first['team'])} edge on a neutral
+    floor. Home court is worth a few points on top of that; the model
+    fits it from the data rather than assuming it.</p>
+    <p><strong>The ratings are pace-free.</strong> Because everything is
+    per 100 possessions, a fast team and a slow team are compared on
+    equal footing.</p>
+    <p><strong>There are no preseason expectations baked in.</strong> Ten
+    Deep uses only games played this season — no recruiting rankings, no
+    last-year carryover. Early in the season that makes it more reactive
+    than ratings that blend in priors; by conference play the evidence
+    mostly speaks for itself. (For reference, its ordering already tracks
+    the established ratings closely — but it gets there from lineups
+    alone.)</p>
+    <h2>How to gauge a player</h2>
+    <p>A player's value is <strong>her contribution to her team's scoring
+    margin per 100 possessions, versus an average player</strong> — not
+    her scoring average. It counts everything that moves the margin:
+    scoring, passing, defense, spacing, rebounding position. A lockdown
+    defender who rarely shoots can rate highly; a high-volume scorer
+    whose team doesn't outscore anyone during her minutes will not.</p>
+    <p>Rough bands, on this season's scale:</p>
+    <ul>
+      <li><strong>+15 or better</strong> — among the best players in the country</li>
+      <li><strong>+10 to +15</strong> — a star; the player a team is built around</li>
+      <li><strong>+5 to +10</strong> — a strong starter</li>
+      <li><strong>0 to +5</strong> — a solid rotation player</li>
+      <li><strong>Around 0</strong> — an average Division I player (a real accomplishment across {len(TEAMS)} teams)</li>
+      <li><strong>Below 0</strong> — so far, her minutes have gone better with someone else — check the possessions before concluding much</li>
+    </ul>
+    <p>That last column matters: <strong>possessions are the confidence
+    meter.</strong> A value built on 800 possessions is settled; a +9
+    built on 120 possessions is a promising start, nothing more. The
+    model already discounts small samples toward average, and values move
+    as the minutes accumulate.</p>
+    <p>One honest limitation: a player's value is a single number covering
+    both ends of the floor. Ten Deep can tell you a player is worth +11;
+    it won't pretend to know exactly how much of that is her shooting and
+    how much is her defense.</p>
+    <h2>Why "Ten Deep"?</h2>
+    <p>Every stint puts ten players on the floor, and every one of them
+    is in the model. Ten Deep rates all ten — and every rotation player
+    behind them, which is how deep a college bench really has to go.</p>
+    <p class="subtle">Ten Deep is rebuilt nightly from the previous day's
+    games. A small number of games each season arrive without usable
+    play-by-play and can't be included; every rating notes the coverage
+    it rests on. Comparison rankings from
+    <a href="https://barttorvik.com">barttorvik.com</a>.</p>
+    <div class="downloads">
+      <h2>Downloads</h2>
+      <p>The data behind the site, free to use with credit to Ten Deep:</p>
+      <ul>
+        <li><a href="data/teams.json">teams.json</a> &middot; <a href="data/teams.csv">teams.csv</a></li>
+        <li><a href="data/players.json">players.json</a> &middot; <a href="data/players.csv">players.csv</a></li>
+      </ul>
+    </div>"""
+    write("about.html", page(
+        "Ten Deep — About the Women's Edition", body, active="about",
+        torvik=True, path="women/about.html", jsonld=website_jsonld(),
+        section="women", counterpart="../about.html",
+        asset_prefix="../",
+        desc="How Ten Deep works: the methodology behind its "
+             "lineup-based NCAA women's basketball ratings — as-played "
              "vs full-strength, player values, and the gap."))
 
 
 # ------------------------------------------------------- sitemap/robots
 
 def build_sitemap():
-    lastmod = META["generated_at"][:10]  # build date (America/Chicago)
-    paths = ["", "players.html", "gaps.html", "about.html"] + [
-        f"teams/{SLUGS[t['team']]}.html" for t in TEAMS]
+    """One sitemap for the whole site: men's pages at the root plus the
+    women's pages under women/, each with its own section's build date."""
+    def entries(raw, prefix):
+        lastmod = raw["meta"]["generated_at"][:10]  # build date (CT)
+        paths = [prefix, prefix + "players.html", prefix + "gaps.html",
+                 prefix + "about.html"] + [
+            prefix + f"teams/{slugify(t['team'])}.html"
+            for t in raw["teams"]]
+        return [(p, lastmod) for p in paths]
+    all_entries = entries(MEN_RAW, "") + entries(WOMEN_RAW, "women/")
     items = "\n".join(
         f"  <url><loc>{CANONICAL_BASE}{p}</loc>"
-        f"<lastmod>{lastmod}</lastmod></url>"
-        for p in paths)
-    write("sitemap.xml",
-          '<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          f"{items}\n</urlset>\n")
-    write("robots.txt",
-          "User-agent: *\nAllow: /\n\n"
-          "Sitemap: https://tendeep.net/sitemap.xml\n")
+        f"<lastmod>{lm}</lastmod></url>"
+        for p, lm in all_entries)
+    for relpath, content in (
+            ("sitemap.xml",
+             '<?xml version="1.0" encoding="UTF-8"?>\n'
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+             f"{items}\n</urlset>\n"),
+            ("robots.txt",
+             "User-agent: *\nAllow: /\n\n"
+             "Sitemap: https://tendeep.net/sitemap.xml\n")):
+        with open(os.path.join(ROOT, relpath), "w", encoding="utf-8") as f:
+            f.write(content)
 
 
 # ----------------------------------------------------------------- main
 
-def main():
-    os.makedirs(OUT_TEAMS, exist_ok=True)
-    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+def build_section(cfg, raw, data_dir, about_builder):
+    activate(cfg, raw)
+    os.makedirs(os.path.join(ROOT, cfg["out"], "teams"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, cfg["out"], "data"), exist_ok=True)
     for name in ("teams.json", "teams.csv", "players.json", "players.csv"):
-        shutil.copyfile(os.path.join(DATA_DIR, name),
-                        os.path.join(ROOT, "data", name))
-    shutil.copyfile(os.path.join(ROOT, "assets", "og-image.png"),
-                    os.path.join(ROOT, "og-image.png"))
+        shutil.copyfile(os.path.join(data_dir, name),
+                        os.path.join(ROOT, cfg["out"], "data", name))
     build_index()
     build_players()
     build_gaps()
-    build_about()
+    about_builder()
     build_team_pages()
-    build_sitemap()
-    print(f"Built site: {len(TEAMS)} teams, {len(TOP100)} top players, "
+    print(f"Built {cfg['section']}: {len(TEAMS)} teams, "
+          f"{len(TOP100)} top players, "
           f"data through {META['coverage_through']}")
+
+
+def main():
+    shutil.copyfile(os.path.join(ROOT, "assets", "og-image.png"),
+                    os.path.join(ROOT, "og-image.png"))
+    build_section(MEN_CFG, MEN_RAW, DATA_DIR, build_about)
+    build_section(WOMEN_CFG, WOMEN_RAW, WOMEN_DATA_DIR, build_about_women)
+    build_sitemap()
 
 
 if __name__ == "__main__":

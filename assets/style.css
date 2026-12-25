@@ -46,6 +46,19 @@ a:hover { text-decoration: underline; }
 .site-nav a.active { color: var(--violet); border-bottom: 2px solid var(--violet); }
 .site-nav a:hover { color: var(--violet); text-decoration: none; }
 
+/* Men | Women switcher — upper right of the header, same row as the
+   lockup. The side being viewed is a filled Deep Violet pill. */
+.switcher {
+  display: inline-flex; gap: 2px; align-items: center;
+  background: var(--chalk); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px;
+  font-family: Archivo, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700; font-size: 14px;
+}
+.switcher .seg { padding: 4px 14px; border-radius: 999px; color: var(--muted); }
+.switcher a.seg:hover { color: var(--violet); text-decoration: none; }
+.switcher .seg.on { background: var(--violet); color: var(--white); }
+
 /* Main */
 main { padding: 28px 0 40px; }
 h1 { font-size: 30px; margin: 0 0 6px; }
