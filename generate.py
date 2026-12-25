@@ -490,10 +490,15 @@ def build_team_pages():
         lu = LINEUPS_BY_TEAM.get(name)
         lineups_html = ""
         if lu:
+            n_units = lu.get("qualifying_units", 0)
+            units_phrase = (f"{n_units} unit qualifies" if n_units == 1
+                            else f"{n_units} units qualify")
             lineups_html = (
                 "<h2>Lineups</h2>\n"
-                "<p>Five-man units, from reconstructed play-by-play stints. "
-                "Net is points per 100 possessions.</p>\n"
+                '<p class="subtle">Five-man units with 25+ possessions '
+                f"together &middot; {units_phrase} &middot; Net rating "
+                "per 100 possessions &middot; A unit never appears in "
+                "both lists.</p>\n"
                 + lineup_list(lu.get("best", []), "Best lineups")
                 + lineup_list(lu.get("worst", []), "Worst lineups")
             )
@@ -567,6 +572,15 @@ def build_about():
     possession — and builds everything else up from there: a value for
     every player in Division I, and two ratings for every team. All
     {len(TEAMS)} teams, every game, updated nightly.</p>
+    <p><strong>Which lineups get shown:</strong> each team page lists
+    the five-man units that have played at least 25 possessions
+    together this season — a floor that keeps one good minute from
+    counting as a lineup. A unit's net rating is the points it scored
+    minus the points it allowed, per 100 possessions, while that unit
+    was on the floor. The best and worst lists show up to five units
+    each, drawn from that qualifying pool, and a unit never appears in
+    both lists — so a team with few qualifying units may show a
+    shorter worst list, or none at all.</p>
     <p class="subtle">All figures below are through {COVERAGE}:
     {fmt_int(META['games_included'])} Division I vs. Division I games,
     {fmt_int(len(PLAYERS))} players rated.</p>

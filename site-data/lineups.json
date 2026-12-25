@@ -1,6 +1,7 @@
 [
   {
     "team": "Abilene Christian",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -40,6 +41,7 @@
   },
   {
     "team": "Air Force",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -113,6 +115,7 @@
   },
   {
     "team": "Akron",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -197,6 +200,7 @@
   },
   {
     "team": "Alabama",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -247,6 +251,7 @@
   },
   {
     "team": "Alabama A&M",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -275,6 +280,7 @@
   },
   {
     "team": "Albany",
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -392,6 +398,7 @@
   },
   {
     "team": "Alcorn St.",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -431,6 +438,7 @@
   },
   {
     "team": "American",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -470,6 +478,7 @@
   },
   {
     "team": "Appalachian St.",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -543,6 +552,7 @@
   },
   {
     "team": "Arizona",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -660,6 +670,7 @@
   },
   {
     "team": "Arizona St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -744,6 +755,7 @@
   },
   {
     "team": "Arkansas",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -828,6 +840,7 @@
   },
   {
     "team": "Arkansas Pine Bluff",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -878,6 +891,7 @@
   },
   {
     "team": "Arkansas St.",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -917,6 +931,7 @@
   },
   {
     "team": "Army",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -956,6 +971,7 @@
   },
   {
     "team": "Auburn",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -1073,6 +1089,7 @@
   },
   {
     "team": "Austin Peay",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -1168,6 +1185,7 @@
   },
   {
     "team": "BYU",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -1207,6 +1225,7 @@
   },
   {
     "team": "Ball St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -1257,6 +1276,7 @@
   },
   {
     "team": "Baylor",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -1307,6 +1327,7 @@
   },
   {
     "team": "Bellarmine",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -1368,6 +1389,7 @@
   },
   {
     "team": "Belmont",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -1407,6 +1429,7 @@
   },
   {
     "team": "Bethune Cookman",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -1468,6 +1491,7 @@
   },
   {
     "team": "Binghamton",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -1518,6 +1542,7 @@
   },
   {
     "team": "Boise St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -1579,6 +1604,7 @@
   },
   {
     "team": "Boston College",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -1674,6 +1700,7 @@
   },
   {
     "team": "Boston University",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -1769,6 +1796,7 @@
   },
   {
     "team": "Bowling Green",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -1819,6 +1847,7 @@
   },
   {
     "team": "Bradley",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -1836,6 +1865,7 @@
   },
   {
     "team": "Brown",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -1886,6 +1916,7 @@
   },
   {
     "team": "Bryant",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -1970,6 +2001,7 @@
   },
   {
     "team": "Bucknell",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -2031,6 +2063,7 @@
   },
   {
     "team": "Buffalo",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -2115,6 +2148,7 @@
   },
   {
     "team": "Butler",
+    "qualifying_units": 12,
     "best": [
       {
         "players": [
@@ -2232,6 +2266,7 @@
   },
   {
     "team": "Cal Baptist",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -2282,6 +2317,7 @@
   },
   {
     "team": "Cal Poly",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -2310,6 +2346,7 @@
   },
   {
     "team": "Cal St. Bakersfield",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -2360,6 +2397,7 @@
   },
   {
     "team": "Cal St. Fullerton",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -2455,6 +2493,7 @@
   },
   {
     "team": "Cal St. Northridge",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -2516,6 +2555,7 @@
   },
   {
     "team": "California",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -2600,6 +2640,7 @@
   },
   {
     "team": "Campbell",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -2661,6 +2702,7 @@
   },
   {
     "team": "Canisius",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -2767,6 +2809,7 @@
   },
   {
     "team": "Central Arkansas",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -2840,6 +2883,7 @@
   },
   {
     "team": "Central Connecticut",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -2890,6 +2934,7 @@
   },
   {
     "team": "Central Michigan",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -2974,6 +3019,7 @@
   },
   {
     "team": "Charleston",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -3069,6 +3115,7 @@
   },
   {
     "team": "Charleston Southern",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -3175,6 +3222,7 @@
   },
   {
     "team": "Charlotte",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -3259,6 +3307,7 @@
   },
   {
     "team": "Chattanooga",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -3343,6 +3392,7 @@
   },
   {
     "team": "Chicago St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -3393,6 +3443,7 @@
   },
   {
     "team": "Cincinnati",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -3443,6 +3494,7 @@
   },
   {
     "team": "Clemson",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -3538,6 +3590,7 @@
   },
   {
     "team": "Cleveland St.",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -3566,6 +3619,7 @@
   },
   {
     "team": "Coastal Carolina",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -3627,6 +3681,7 @@
   },
   {
     "team": "Colgate",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -3700,6 +3755,7 @@
   },
   {
     "team": "Colorado",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -3784,6 +3840,7 @@
   },
   {
     "team": "Colorado St.",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -3857,6 +3914,7 @@
   },
   {
     "team": "Columbia",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -3952,6 +4010,7 @@
   },
   {
     "team": "Connecticut",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -4025,6 +4084,7 @@
   },
   {
     "team": "Coppin St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -4075,6 +4135,7 @@
   },
   {
     "team": "Cornell",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -4136,6 +4197,7 @@
   },
   {
     "team": "Creighton",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -4186,6 +4248,7 @@
   },
   {
     "team": "Dartmouth",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -4247,6 +4310,7 @@
   },
   {
     "team": "Davidson",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -4331,6 +4395,7 @@
   },
   {
     "team": "Dayton",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -4415,6 +4480,7 @@
   },
   {
     "team": "DePaul",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -4476,6 +4542,7 @@
   },
   {
     "team": "Delaware",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -4537,6 +4604,7 @@
   },
   {
     "team": "Delaware St.",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -4565,6 +4633,7 @@
   },
   {
     "team": "Denver",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -4649,6 +4718,7 @@
   },
   {
     "team": "Detroit Mercy",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -4699,6 +4769,7 @@
   },
   {
     "team": "Drake",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -4772,6 +4843,7 @@
   },
   {
     "team": "Drexel",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -4833,6 +4905,7 @@
   },
   {
     "team": "Duke",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -4883,6 +4956,7 @@
   },
   {
     "team": "Duquesne",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -4922,6 +4996,7 @@
   },
   {
     "team": "East Carolina",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -5039,6 +5114,7 @@
   },
   {
     "team": "East Tennessee St.",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -5145,6 +5221,7 @@
   },
   {
     "team": "East Texas A&M",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -5184,6 +5261,7 @@
   },
   {
     "team": "Eastern Illinois",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -5245,6 +5323,7 @@
   },
   {
     "team": "Eastern Kentucky",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -5273,6 +5352,7 @@
   },
   {
     "team": "Eastern Michigan",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -5334,6 +5414,7 @@
   },
   {
     "team": "Eastern Washington",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -5395,6 +5476,7 @@
   },
   {
     "team": "Elon",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -5445,6 +5527,7 @@
   },
   {
     "team": "Evansville",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -5562,6 +5645,7 @@
   },
   {
     "team": "FIU",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -5612,6 +5696,7 @@
   },
   {
     "team": "Fairfield",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -5696,6 +5781,7 @@
   },
   {
     "team": "Fairleigh Dickinson",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -5791,6 +5877,7 @@
   },
   {
     "team": "Florida",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -5886,6 +5973,7 @@
   },
   {
     "team": "Florida A&M",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -5925,6 +6013,7 @@
   },
   {
     "team": "Florida Atlantic",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -6020,6 +6109,7 @@
   },
   {
     "team": "Florida Gulf Coast",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6081,6 +6171,7 @@
   },
   {
     "team": "Florida St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -6165,6 +6256,7 @@
   },
   {
     "team": "Fordham",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -6215,6 +6307,7 @@
   },
   {
     "team": "Fresno St.",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -6254,6 +6347,7 @@
   },
   {
     "team": "Furman",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6315,6 +6409,7 @@
   },
   {
     "team": "Gardner Webb",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -6388,6 +6483,7 @@
   },
   {
     "team": "George Mason",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -6461,6 +6557,7 @@
   },
   {
     "team": "George Washington",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6522,6 +6619,7 @@
   },
   {
     "team": "Georgetown",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6583,6 +6681,7 @@
   },
   {
     "team": "Georgia",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -6633,6 +6732,7 @@
   },
   {
     "team": "Georgia Southern",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -6717,6 +6817,7 @@
   },
   {
     "team": "Georgia St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6778,6 +6879,7 @@
   },
   {
     "team": "Georgia Tech",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6839,6 +6941,7 @@
   },
   {
     "team": "Gonzaga",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -6923,6 +7026,7 @@
   },
   {
     "team": "Grambling St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -6984,6 +7088,7 @@
   },
   {
     "team": "Grand Canyon",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -7034,6 +7139,7 @@
   },
   {
     "team": "Green Bay",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -7095,6 +7201,7 @@
   },
   {
     "team": "Hampton",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -7134,6 +7241,7 @@
   },
   {
     "team": "Harvard",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -7195,6 +7303,7 @@
   },
   {
     "team": "Hawaii",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -7268,6 +7377,7 @@
   },
   {
     "team": "High Point",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -7318,6 +7428,7 @@
   },
   {
     "team": "Hofstra",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -7379,6 +7490,7 @@
   },
   {
     "team": "Holy Cross",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -7440,6 +7552,7 @@
   },
   {
     "team": "Houston",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -7535,6 +7648,7 @@
   },
   {
     "team": "Houston Christian",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -7585,6 +7699,7 @@
   },
   {
     "team": "Howard",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -7691,6 +7806,7 @@
   },
   {
     "team": "IU Indy",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -7741,6 +7857,7 @@
   },
   {
     "team": "Idaho",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -7791,6 +7908,7 @@
   },
   {
     "team": "Idaho St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -7841,6 +7959,7 @@
   },
   {
     "team": "Illinois",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -7902,6 +8021,7 @@
   },
   {
     "team": "Illinois Chicago",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -7997,6 +8117,7 @@
   },
   {
     "team": "Illinois St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -8081,6 +8202,7 @@
   },
   {
     "team": "Incarnate Word",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -8187,6 +8309,7 @@
   },
   {
     "team": "Indiana",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -8304,6 +8427,7 @@
   },
   {
     "team": "Indiana St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -8388,6 +8512,7 @@
   },
   {
     "team": "Iona",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -8461,6 +8586,7 @@
   },
   {
     "team": "Iowa",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -8511,6 +8637,7 @@
   },
   {
     "team": "Iowa St.",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -8606,6 +8733,7 @@
   },
   {
     "team": "Jackson St.",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -8634,6 +8762,7 @@
   },
   {
     "team": "Jacksonville",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -8695,6 +8824,7 @@
   },
   {
     "team": "Jacksonville St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -8756,6 +8886,7 @@
   },
   {
     "team": "James Madison",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -8851,6 +8982,7 @@
   },
   {
     "team": "Kansas",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -8912,6 +9044,7 @@
   },
   {
     "team": "Kansas St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -8973,6 +9106,7 @@
   },
   {
     "team": "Kennesaw St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -9023,6 +9157,7 @@
   },
   {
     "team": "Kent St.",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -9062,6 +9197,7 @@
   },
   {
     "team": "Kentucky",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -9112,6 +9248,7 @@
   },
   {
     "team": "LIU",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -9162,6 +9299,7 @@
   },
   {
     "team": "LSU",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -9279,6 +9417,7 @@
   },
   {
     "team": "La Salle",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -9374,6 +9513,7 @@
   },
   {
     "team": "Lafayette",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -9435,6 +9575,7 @@
   },
   {
     "team": "Lamar",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -9474,6 +9615,7 @@
   },
   {
     "team": "Le Moyne",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -9547,6 +9689,7 @@
   },
   {
     "team": "Lehigh",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -9575,6 +9718,7 @@
   },
   {
     "team": "Liberty",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -9614,6 +9758,7 @@
   },
   {
     "team": "Lindenwood",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -9642,6 +9787,7 @@
   },
   {
     "team": "Lipscomb",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -9726,6 +9872,7 @@
   },
   {
     "team": "Little Rock",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -9810,6 +9957,7 @@
   },
   {
     "team": "Long Beach St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -9871,6 +10019,7 @@
   },
   {
     "team": "Longwood",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -9955,6 +10104,7 @@
   },
   {
     "team": "Louisiana",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -9972,6 +10122,7 @@
   },
   {
     "team": "Louisiana Monroe",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -10033,6 +10184,7 @@
   },
   {
     "team": "Louisiana Tech",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -10083,6 +10235,7 @@
   },
   {
     "team": "Louisville",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -10156,6 +10309,7 @@
   },
   {
     "team": "Loyola Chicago",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -10184,6 +10338,7 @@
   },
   {
     "team": "Loyola MD",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -10245,6 +10400,7 @@
   },
   {
     "team": "Loyola Marymount",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -10362,6 +10518,7 @@
   },
   {
     "team": "Maine",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -10435,6 +10592,7 @@
   },
   {
     "team": "Manhattan",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -10508,6 +10666,7 @@
   },
   {
     "team": "Marist",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -10558,6 +10717,7 @@
   },
   {
     "team": "Marquette",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -10597,6 +10757,7 @@
   },
   {
     "team": "Marshall",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -10658,6 +10819,7 @@
   },
   {
     "team": "Maryland",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -10697,6 +10859,7 @@
   },
   {
     "team": "Maryland Eastern Shore",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -10803,6 +10966,7 @@
   },
   {
     "team": "Massachusetts",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -10853,6 +11017,7 @@
   },
   {
     "team": "McNeese St.",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -10948,6 +11113,7 @@
   },
   {
     "team": "Memphis",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -11009,6 +11175,7 @@
   },
   {
     "team": "Mercer",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -11093,6 +11260,7 @@
   },
   {
     "team": "Mercyhurst",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -11177,6 +11345,7 @@
   },
   {
     "team": "Merrimack",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -11250,6 +11419,7 @@
   },
   {
     "team": "Miami FL",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -11345,6 +11515,7 @@
   },
   {
     "team": "Miami OH",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -11418,6 +11589,7 @@
   },
   {
     "team": "Michigan",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -11513,6 +11685,7 @@
   },
   {
     "team": "Michigan St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -11563,6 +11736,7 @@
   },
   {
     "team": "Middle Tennessee",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -11624,6 +11798,7 @@
   },
   {
     "team": "Milwaukee",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -11708,6 +11883,7 @@
   },
   {
     "team": "Minnesota",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -11758,6 +11934,7 @@
   },
   {
     "team": "Mississippi",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -11853,6 +12030,7 @@
   },
   {
     "team": "Mississippi St.",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -11948,6 +12126,7 @@
   },
   {
     "team": "Mississippi Valley St.",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -12021,6 +12200,7 @@
   },
   {
     "team": "Missouri",
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -12138,6 +12318,7 @@
   },
   {
     "team": "Missouri St.",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -12155,6 +12336,7 @@
   },
   {
     "team": "Monmouth",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -12205,6 +12387,7 @@
   },
   {
     "team": "Montana",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -12233,6 +12416,7 @@
   },
   {
     "team": "Montana St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -12294,6 +12478,7 @@
   },
   {
     "team": "Morehead St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -12344,6 +12529,7 @@
   },
   {
     "team": "Morgan St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -12394,6 +12580,7 @@
   },
   {
     "team": "Mount St. Mary's",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -12455,6 +12642,7 @@
   },
   {
     "team": "Murray St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -12539,6 +12727,7 @@
   },
   {
     "team": "N.C. State",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -12656,6 +12845,7 @@
   },
   {
     "team": "NJIT",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -12762,6 +12952,7 @@
   },
   {
     "team": "Navy",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -12823,6 +13014,7 @@
   },
   {
     "team": "Nebraska",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -12929,6 +13121,7 @@
   },
   {
     "team": "Nebraska Omaha",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -12990,6 +13183,7 @@
   },
   {
     "team": "Nevada",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -13040,6 +13234,7 @@
   },
   {
     "team": "New Hampshire",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -13135,6 +13330,7 @@
   },
   {
     "team": "New Haven",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -13208,6 +13404,7 @@
   },
   {
     "team": "New Mexico",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -13303,6 +13500,7 @@
   },
   {
     "team": "New Mexico St.",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -13331,6 +13529,7 @@
   },
   {
     "team": "New Orleans",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -13404,6 +13603,7 @@
   },
   {
     "team": "Niagara",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -13454,6 +13654,7 @@
   },
   {
     "team": "Nicholls St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -13504,6 +13705,7 @@
   },
   {
     "team": "Norfolk St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -13565,6 +13767,7 @@
   },
   {
     "team": "North Alabama",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -13626,6 +13829,7 @@
   },
   {
     "team": "North Carolina",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -13687,6 +13891,7 @@
   },
   {
     "team": "North Carolina A&T",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -13737,6 +13942,7 @@
   },
   {
     "team": "North Carolina Central",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -13787,6 +13993,7 @@
   },
   {
     "team": "North Dakota",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -13871,6 +14078,7 @@
   },
   {
     "team": "North Dakota St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -13955,6 +14163,7 @@
   },
   {
     "team": "North Florida",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -14039,6 +14248,7 @@
   },
   {
     "team": "North Texas",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -14100,6 +14310,7 @@
   },
   {
     "team": "Northeastern",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -14139,6 +14350,7 @@
   },
   {
     "team": "Northern Arizona",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -14200,6 +14412,7 @@
   },
   {
     "team": "Northern Colorado",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -14250,6 +14463,7 @@
   },
   {
     "team": "Northern Illinois",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -14345,6 +14559,7 @@
   },
   {
     "team": "Northern Iowa",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -14395,6 +14610,7 @@
   },
   {
     "team": "Northern Kentucky",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -14479,6 +14695,7 @@
   },
   {
     "team": "Northwestern",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -14585,6 +14802,7 @@
   },
   {
     "team": "Northwestern St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -14646,6 +14864,7 @@
   },
   {
     "team": "Notre Dame",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -14719,6 +14938,7 @@
   },
   {
     "team": "Oakland",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -14814,6 +15034,7 @@
   },
   {
     "team": "Ohio",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -14853,6 +15074,7 @@
   },
   {
     "team": "Ohio St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -14937,6 +15159,7 @@
   },
   {
     "team": "Oklahoma",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -14987,6 +15210,7 @@
   },
   {
     "team": "Oklahoma St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -15037,6 +15261,7 @@
   },
   {
     "team": "Old Dominion",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -15087,6 +15312,7 @@
   },
   {
     "team": "Oral Roberts",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -15171,6 +15397,7 @@
   },
   {
     "team": "Oregon",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -15188,6 +15415,7 @@
   },
   {
     "team": "Oregon St.",
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -15305,6 +15533,7 @@
   },
   {
     "team": "Pacific",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -15366,6 +15595,7 @@
   },
   {
     "team": "Penn",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -15439,6 +15669,7 @@
   },
   {
     "team": "Penn St.",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -15545,6 +15776,7 @@
   },
   {
     "team": "Pepperdine",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -15595,6 +15827,7 @@
   },
   {
     "team": "Pittsburgh",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -15701,6 +15934,7 @@
   },
   {
     "team": "Portland",
+    "qualifying_units": 12,
     "best": [
       {
         "players": [
@@ -15818,6 +16052,7 @@
   },
   {
     "team": "Portland St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -15868,6 +16103,7 @@
   },
   {
     "team": "Prairie View A&M",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -15907,6 +16143,7 @@
   },
   {
     "team": "Presbyterian",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -15980,6 +16217,7 @@
   },
   {
     "team": "Princeton",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -16030,6 +16268,7 @@
   },
   {
     "team": "Providence",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -16069,6 +16308,7 @@
   },
   {
     "team": "Purdue",
+    "qualifying_units": 12,
     "best": [
       {
         "players": [
@@ -16186,6 +16426,7 @@
   },
   {
     "team": "Purdue Fort Wayne",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -16214,6 +16455,7 @@
   },
   {
     "team": "Queens",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -16309,6 +16551,7 @@
   },
   {
     "team": "Quinnipiac",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -16393,6 +16636,7 @@
   },
   {
     "team": "Radford",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -16421,6 +16665,7 @@
   },
   {
     "team": "Rhode Island",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -16482,6 +16727,7 @@
   },
   {
     "team": "Rice",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -16521,6 +16767,7 @@
   },
   {
     "team": "Richmond",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -16594,6 +16841,7 @@
   },
   {
     "team": "Rider",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -16644,6 +16892,7 @@
   },
   {
     "team": "Robert Morris",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -16750,6 +16999,7 @@
   },
   {
     "team": "Rutgers",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -16800,6 +17050,7 @@
   },
   {
     "team": "SIU Edwardsville",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -16861,6 +17112,7 @@
   },
   {
     "team": "SMU",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -16922,6 +17174,7 @@
   },
   {
     "team": "Sacramento St.",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -16950,6 +17203,7 @@
   },
   {
     "team": "Sacred Heart",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -17034,6 +17288,7 @@
   },
   {
     "team": "Saint Joseph's",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -17129,6 +17384,7 @@
   },
   {
     "team": "Saint Louis",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -17224,6 +17480,7 @@
   },
   {
     "team": "Saint Mary's",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -17330,6 +17587,7 @@
   },
   {
     "team": "Saint Peter's",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -17358,6 +17616,7 @@
   },
   {
     "team": "Sam Houston St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -17442,6 +17701,7 @@
   },
   {
     "team": "Samford",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -17492,6 +17752,7 @@
   },
   {
     "team": "San Diego",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -17587,6 +17848,7 @@
   },
   {
     "team": "San Diego St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -17648,6 +17910,7 @@
   },
   {
     "team": "San Francisco",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -17709,6 +17972,7 @@
   },
   {
     "team": "San Jose St.",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -17782,6 +18046,7 @@
   },
   {
     "team": "Santa Clara",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -17877,6 +18142,7 @@
   },
   {
     "team": "Seattle",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -17938,6 +18204,7 @@
   },
   {
     "team": "Seton Hall",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -18033,6 +18300,7 @@
   },
   {
     "team": "Siena",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -18117,6 +18385,7 @@
   },
   {
     "team": "South Alabama",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -18190,6 +18459,7 @@
   },
   {
     "team": "South Carolina",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -18263,6 +18533,7 @@
   },
   {
     "team": "South Dakota",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -18358,6 +18629,7 @@
   },
   {
     "team": "South Dakota St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -18408,6 +18680,7 @@
   },
   {
     "team": "South Florida",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -18525,6 +18798,7 @@
   },
   {
     "team": "Southeast Missouri St.",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -18564,6 +18838,7 @@
   },
   {
     "team": "Southeastern Louisiana",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -18648,6 +18923,7 @@
   },
   {
     "team": "Southern",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -18676,6 +18952,7 @@
   },
   {
     "team": "Southern Illinois",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -18715,6 +18992,7 @@
   },
   {
     "team": "Southern Indiana",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -18754,6 +19032,7 @@
   },
   {
     "team": "Southern Miss",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -18827,6 +19106,7 @@
   },
   {
     "team": "Southern Utah",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -18877,6 +19157,7 @@
   },
   {
     "team": "St. Bonaventure",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -18927,6 +19208,7 @@
   },
   {
     "team": "St. John's",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -18988,6 +19270,7 @@
   },
   {
     "team": "St. Thomas",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -19038,6 +19321,7 @@
   },
   {
     "team": "Stanford",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -19122,6 +19406,7 @@
   },
   {
     "team": "Stephen F. Austin",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -19183,6 +19468,7 @@
   },
   {
     "team": "Stetson",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -19233,6 +19519,7 @@
   },
   {
     "team": "Stonehill",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -19261,6 +19548,7 @@
   },
   {
     "team": "Stony Brook",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -19322,6 +19610,7 @@
   },
   {
     "team": "Syracuse",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -19406,6 +19695,7 @@
   },
   {
     "team": "TCU",
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -19523,6 +19813,7 @@
   },
   {
     "team": "Tarleton St.",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -19584,6 +19875,7 @@
   },
   {
     "team": "Temple",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -19668,6 +19960,7 @@
   },
   {
     "team": "Tennessee",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -19729,6 +20022,7 @@
   },
   {
     "team": "Tennessee Martin",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -19813,6 +20107,7 @@
   },
   {
     "team": "Tennessee St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -19863,6 +20158,7 @@
   },
   {
     "team": "Tennessee Tech",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -19947,6 +20243,7 @@
   },
   {
     "team": "Texas",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -20031,6 +20328,7 @@
   },
   {
     "team": "Texas A&M",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -20081,6 +20379,7 @@
   },
   {
     "team": "Texas A&M Corpus Chris",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -20098,6 +20397,7 @@
   },
   {
     "team": "Texas Southern",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -20182,6 +20482,7 @@
   },
   {
     "team": "Texas St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -20232,6 +20533,7 @@
   },
   {
     "team": "Texas Tech",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -20305,6 +20607,7 @@
   },
   {
     "team": "The Citadel",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -20355,6 +20658,7 @@
   },
   {
     "team": "Toledo",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -20450,6 +20754,7 @@
   },
   {
     "team": "Towson",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -20511,6 +20816,7 @@
   },
   {
     "team": "Troy",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -20572,6 +20878,7 @@
   },
   {
     "team": "Tulane",
+    "qualifying_units": 12,
     "best": [
       {
         "players": [
@@ -20689,6 +20996,7 @@
   },
   {
     "team": "Tulsa",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -20750,6 +21058,7 @@
   },
   {
     "team": "UAB",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -20800,6 +21109,7 @@
   },
   {
     "team": "UC Davis",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -20850,6 +21160,7 @@
   },
   {
     "team": "UC Irvine",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -20923,6 +21234,7 @@
   },
   {
     "team": "UC Riverside",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -20984,6 +21296,7 @@
   },
   {
     "team": "UC San Diego",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -21001,6 +21314,7 @@
   },
   {
     "team": "UC Santa Barbara",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -21051,6 +21365,7 @@
   },
   {
     "team": "UCF",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -21101,6 +21416,7 @@
   },
   {
     "team": "UCLA",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -21151,6 +21467,7 @@
   },
   {
     "team": "UMBC",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -21212,6 +21529,7 @@
   },
   {
     "team": "UMKC",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -21262,6 +21580,7 @@
   },
   {
     "team": "UMass Lowell",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -21357,6 +21676,7 @@
   },
   {
     "team": "UNC Asheville",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -21441,6 +21761,7 @@
   },
   {
     "team": "UNC Greensboro",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -21525,6 +21846,7 @@
   },
   {
     "team": "UNC Wilmington",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -21598,6 +21920,7 @@
   },
   {
     "team": "UNLV",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -21659,6 +21982,7 @@
   },
   {
     "team": "USC",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -21732,6 +22056,7 @@
   },
   {
     "team": "USC Upstate",
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -21849,6 +22174,7 @@
   },
   {
     "team": "UT Arlington",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -21922,6 +22248,7 @@
   },
   {
     "team": "UT Rio Grande Valley",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -21995,6 +22322,7 @@
   },
   {
     "team": "UTEP",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -22045,6 +22373,7 @@
   },
   {
     "team": "UTSA",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -22084,6 +22413,7 @@
   },
   {
     "team": "Utah",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -22168,6 +22498,7 @@
   },
   {
     "team": "Utah St.",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -22252,6 +22583,7 @@
   },
   {
     "team": "Utah Tech",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -22325,6 +22657,7 @@
   },
   {
     "team": "Utah Valley",
+    "qualifying_units": 1,
     "best": [
       {
         "players": [
@@ -22342,6 +22675,7 @@
   },
   {
     "team": "VCU",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -22403,6 +22737,7 @@
   },
   {
     "team": "VMI",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -22476,6 +22811,7 @@
   },
   {
     "team": "Valparaiso",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -22537,6 +22873,7 @@
   },
   {
     "team": "Vanderbilt",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -22598,6 +22935,7 @@
   },
   {
     "team": "Vermont",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -22682,6 +23020,7 @@
   },
   {
     "team": "Villanova",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -22755,6 +23094,7 @@
   },
   {
     "team": "Virginia",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -22816,6 +23156,7 @@
   },
   {
     "team": "Virginia Tech",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -22889,6 +23230,7 @@
   },
   {
     "team": "Wagner",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -22939,6 +23281,7 @@
   },
   {
     "team": "Wake Forest",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -23034,6 +23377,7 @@
   },
   {
     "team": "Washington",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -23095,6 +23439,7 @@
   },
   {
     "team": "Washington St.",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -23168,6 +23513,7 @@
   },
   {
     "team": "Weber St.",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -23263,6 +23609,7 @@
   },
   {
     "team": "West Florida",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -23291,6 +23638,7 @@
   },
   {
     "team": "West Georgia",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -23341,6 +23689,7 @@
   },
   {
     "team": "West Virginia",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -23436,6 +23785,7 @@
   },
   {
     "team": "Western Carolina",
+    "qualifying_units": 2,
     "best": [
       {
         "players": [
@@ -23464,6 +23814,7 @@
   },
   {
     "team": "Western Illinois",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -23503,6 +23854,7 @@
   },
   {
     "team": "Western Kentucky",
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -23542,6 +23894,7 @@
   },
   {
     "team": "Western Michigan",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -23592,6 +23945,7 @@
   },
   {
     "team": "Wichita St.",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -23665,6 +24019,7 @@
   },
   {
     "team": "William & Mary",
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -23738,6 +24093,7 @@
   },
   {
     "team": "Winthrop",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -23799,6 +24155,7 @@
   },
   {
     "team": "Wisconsin",
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -23860,6 +24217,7 @@
   },
   {
     "team": "Wofford",
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -23966,6 +24324,7 @@
   },
   {
     "team": "Wright St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -24016,6 +24375,7 @@
   },
   {
     "team": "Wyoming",
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -24111,6 +24471,7 @@
   },
   {
     "team": "Xavier",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -24195,6 +24556,7 @@
   },
   {
     "team": "Yale",
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -24279,6 +24641,7 @@
   },
   {
     "team": "Youngstown St.",
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
