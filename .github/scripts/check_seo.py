@@ -65,19 +65,31 @@ for path in pages:
     if 'href="mailto:info@tendeep.net"' not in h:
         failures.append(f"{rel}: missing info@tendeep.net contact link")
     # Footer nav: the section menu repeated as one quiet line, plus
-    # the other section's link and the contact email.
+    # the other section's link and a Contact mailto link.
     m = re.search(r'<p class="footer-nav">(.*?)</p>', h, re.S)
     if not m:
         failures.append(f"{rel}: missing footer nav line")
     else:
         fn = m.group(1)
         for needle in ("Rankings", "Top 100 Players", "The Gap",
-                       "About", "mailto:info@tendeep.net"):
+                       "About"):
             if needle not in fn:
                 failures.append(f"{rel}: footer nav lacks {needle}")
+        if '<a href="mailto:info@tendeep.net">Contact</a>' not in fn:
+            failures.append(f"{rel}: footer nav lacks the Contact "
+                            f"mailto link")
         if ">Women<" not in fn and ">Men<" not in fn:
             failures.append(f"{rel}: footer nav lacks the other "
                             f"section's link")
+    # The standalone footer "Contact: info@tendeep.net" line is gone;
+    # the footer carries contact only through the nav's Contact link.
+    # Scoped to the footer: the About pages keep their own Contact
+    # section in the page body.
+    fm = re.search(r'<footer class="site-footer">(.*?)</footer>',
+                   h, re.S)
+    if fm and "<p>Contact:" in fm.group(1):
+        failures.append(f"{rel}: footer still has the standalone "
+                        f"Contact line")
 
 sitemap_path = os.path.join(ROOT, "sitemap.xml")
 if not os.path.exists(sitemap_path):

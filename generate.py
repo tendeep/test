@@ -221,7 +221,7 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
               '<a href="https://barttorvik.com">barttorvik.com</a>.</p>\n      ') \
         if torvik else ""
     # Footer nav: a quiet single line repeating this section's menu,
-    # a link to the other section, and the contact email.
+    # a link to the other section, and a Contact mailto link.
     footer_links = [
         f'<a href="{prefix}{href}">{label}</a>' for href, label, _ in nav
     ]
@@ -229,7 +229,7 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
         other = "Women" if section == "men" else "Men"
         footer_links.append(f'<a href="{counterpart}">{other}</a>')
     footer_links.append(
-        '<a href="mailto:info@tendeep.net">info@tendeep.net</a>')
+        '<a href="mailto:info@tendeep.net">Contact</a>')
     footer_nav = " &middot; ".join(footer_links)
     if counterpart:
         if section == "men":
@@ -286,7 +286,6 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
     <div>
       <p>{FOOTER_LINE}</p>
       {credit}<p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
-      <p>Contact: <a href="mailto:info@tendeep.net">info@tendeep.net</a></p>
       <p class="footer-nav">{footer_nav}</p>
     </div>
   </div>
