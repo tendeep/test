@@ -874,7 +874,7 @@
     "as_played": 22.0,
     "full_strength": 20.3,
     "full_strength_rank": 65,
-    "gap": -1.6,
+    "gap": -1.7,
     "games": 12,
     "possessions": 857,
     "pace": 71.4,
@@ -1046,7 +1046,7 @@
     "games": 15,
     "possessions": 1004,
     "pace": 66.9,
-    "torvik_rank": 78,
+    "torvik_rank": 77,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Davidson&year=2027"
   },
   {
@@ -1214,7 +1214,7 @@
     "games": 14,
     "possessions": 1042,
     "pace": 74.4,
-    "torvik_rank": 80,
+    "torvik_rank": 81,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Houston&year=2027"
   },
   {
@@ -1242,7 +1242,7 @@
     "games": 13,
     "possessions": 916,
     "pace": 70.5,
-    "torvik_rank": 81,
+    "torvik_rank": 80,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Gonzaga&year=2027"
   },
   {
@@ -1298,7 +1298,7 @@
     "games": 13,
     "possessions": 918,
     "pace": 70.6,
-    "torvik_rank": 77,
+    "torvik_rank": 78,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Creighton&year=2027"
   },
   {
@@ -1466,7 +1466,7 @@
     "games": 11,
     "possessions": 734,
     "pace": 66.7,
-    "torvik_rank": 135,
+    "torvik_rank": 133,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Northern+Colorado&year=2027"
   },
   {
@@ -1690,7 +1690,7 @@
     "games": 15,
     "possessions": 956,
     "pace": 63.7,
-    "torvik_rank": 133,
+    "torvik_rank": 134,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Washington+St.&year=2027"
   },
   {
@@ -1853,7 +1853,7 @@
     "conf": "B12",
     "as_played": 9.7,
     "full_strength": 7.1,
-    "full_strength_rank": 150,
+    "full_strength_rank": 151,
     "gap": -2.7,
     "games": 15,
     "possessions": 1088,
@@ -1872,7 +1872,7 @@
     "games": 13,
     "possessions": 945,
     "pace": 72.7,
-    "torvik_rank": 134,
+    "torvik_rank": 135,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Loyola+Marymount&year=2027"
   },
   {
@@ -1942,7 +1942,7 @@
     "games": 11,
     "possessions": 652,
     "pace": 59.3,
-    "torvik_rank": 156,
+    "torvik_rank": 157,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Drexel&year=2027"
   },
   {
@@ -1984,7 +1984,7 @@
     "games": 13,
     "possessions": 931,
     "pace": 71.6,
-    "torvik_rank": 157,
+    "torvik_rank": 156,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Duquesne&year=2027"
   },
   {
@@ -2096,7 +2096,7 @@
     "games": 13,
     "possessions": 967,
     "pace": 74.4,
-    "torvik_rank": 131,
+    "torvik_rank": 132,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Florida+Gulf+Coast&year=2027"
   },
   {
@@ -2138,7 +2138,7 @@
     "games": 12,
     "possessions": 893,
     "pace": 74.4,
-    "torvik_rank": 147,
+    "torvik_rank": 146,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Furman&year=2027"
   },
   {
@@ -2147,7 +2147,7 @@
     "conf": "ACC",
     "as_played": 7.3,
     "full_strength": 7.1,
-    "full_strength_rank": 149,
+    "full_strength_rank": 150,
     "gap": -0.2,
     "games": 14,
     "possessions": 976,
@@ -2222,7 +2222,7 @@
     "games": 11,
     "possessions": 744,
     "pace": 67.6,
-    "torvik_rank": 172,
+    "torvik_rank": 171,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=St.+Thomas&year=2027"
   },
   {
@@ -2230,9 +2230,9 @@
     "team": "William & Mary",
     "conf": "CAA",
     "as_played": 6.3,
-    "full_strength": 7.0,
-    "full_strength_rank": 151,
-    "gap": 0.7,
+    "full_strength": 7.1,
+    "full_strength_rank": 149,
+    "gap": 0.8,
     "games": 9,
     "possessions": 588,
     "pace": 65.3,
@@ -2250,7 +2250,7 @@
     "games": 12,
     "possessions": 895,
     "pace": 74.6,
-    "torvik_rank": 132,
+    "torvik_rank": 131,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=VCU&year=2027"
   },
   {
@@ -2259,7 +2259,7 @@
     "conf": "MEAC",
     "as_played": 6.2,
     "full_strength": 5.1,
-    "full_strength_rank": 162,
+    "full_strength_rank": 161,
     "gap": -1.1,
     "games": 15,
     "possessions": 1050,
@@ -2272,9 +2272,9 @@
     "team": "Coastal Carolina",
     "conf": "SB",
     "as_played": 5.9,
-    "full_strength": 5.2,
-    "full_strength_rank": 161,
-    "gap": -0.7,
+    "full_strength": 5.1,
+    "full_strength_rank": 162,
+    "gap": -0.8,
     "games": 12,
     "possessions": 846,
     "pace": 70.5,
@@ -2292,7 +2292,7 @@
     "games": 13,
     "possessions": 841,
     "pace": 64.7,
-    "torvik_rank": 146,
+    "torvik_rank": 147,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=East+Tennessee+St.&year=2027"
   },
   {
@@ -2362,7 +2362,7 @@
     "games": 9,
     "possessions": 616,
     "pace": 68.4,
-    "torvik_rank": 168,
+    "torvik_rank": 167,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Central+Arkansas&year=2027"
   },
   {
@@ -2399,7 +2399,7 @@
     "conf": "MAC",
     "as_played": 4.1,
     "full_strength": 4.1,
-    "full_strength_rank": 169,
+    "full_strength_rank": 170,
     "gap": -0.0,
     "games": 9,
     "possessions": 649,
@@ -2427,7 +2427,7 @@
     "conf": "Horz",
     "as_played": 3.6,
     "full_strength": 4.1,
-    "full_strength_rank": 170,
+    "full_strength_rank": 169,
     "gap": 0.5,
     "games": 10,
     "possessions": 715,
@@ -2446,7 +2446,7 @@
     "games": 15,
     "possessions": 1074,
     "pace": 71.6,
-    "torvik_rank": 178,
+    "torvik_rank": 179,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Saint+Louis&year=2027"
   },
   {
@@ -2642,7 +2642,7 @@
     "games": 11,
     "possessions": 699,
     "pace": 63.5,
-    "torvik_rank": 167,
+    "torvik_rank": 168,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=South+Dakota&year=2027"
   },
   {
@@ -2712,7 +2712,7 @@
     "games": 13,
     "possessions": 1014,
     "pace": 78.0,
-    "torvik_rank": 179,
+    "torvik_rank": 178,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Arkansas+St.&year=2027"
   },
   {
@@ -2782,7 +2782,7 @@
     "games": 13,
     "possessions": 840,
     "pace": 64.6,
-    "torvik_rank": 171,
+    "torvik_rank": 172,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Florida+Atlantic&year=2027"
   },
   {
@@ -2932,7 +2932,7 @@
     "as_played": -1.0,
     "full_strength": -1.5,
     "full_strength_rank": 212,
-    "gap": -0.5,
+    "gap": -0.4,
     "games": 11,
     "possessions": 788,
     "pace": 71.6,
@@ -3155,7 +3155,7 @@
     "conf": "Pat",
     "as_played": -2.8,
     "full_strength": -3.3,
-    "full_strength_rank": 225,
+    "full_strength_rank": 226,
     "gap": -0.5,
     "games": 12,
     "possessions": 758,
@@ -3182,9 +3182,9 @@
     "team": "Georgia Southern",
     "conf": "SB",
     "as_played": -3.0,
-    "full_strength": -3.4,
-    "full_strength_rank": 226,
-    "gap": -0.4,
+    "full_strength": -3.2,
+    "full_strength_rank": 225,
+    "gap": -0.3,
     "games": 12,
     "possessions": 966,
     "pace": 80.5,
@@ -3252,9 +3252,9 @@
     "team": "Charleston",
     "conf": "CAA",
     "as_played": -3.5,
-    "full_strength": -4.2,
+    "full_strength": -4.1,
     "full_strength_rank": 234,
-    "gap": -0.7,
+    "gap": -0.6,
     "games": 9,
     "possessions": 630,
     "pace": 70.0,
@@ -3756,9 +3756,9 @@
     "team": "Northeastern",
     "conf": "CAA",
     "as_played": -8.2,
-    "full_strength": -8.4,
+    "full_strength": -8.3,
     "full_strength_rank": 273,
-    "gap": -0.2,
+    "gap": -0.1,
     "games": 10,
     "possessions": 647,
     "pace": 64.7,
@@ -4028,7 +4028,7 @@
     "games": 12,
     "possessions": 774,
     "pace": 64.5,
-    "torvik_rank": 293,
+    "torvik_rank": 292,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Cornell&year=2027"
   },
   {
@@ -4126,7 +4126,7 @@
     "games": 11,
     "possessions": 806,
     "pace": 73.3,
-    "torvik_rank": 312,
+    "torvik_rank": 311,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Queens&year=2027"
   },
   {
@@ -4140,7 +4140,7 @@
     "games": 15,
     "possessions": 1044,
     "pace": 69.6,
-    "torvik_rank": 292,
+    "torvik_rank": 293,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Eastern+Illinois&year=2027"
   },
   {
@@ -4616,7 +4616,7 @@
     "games": 10,
     "possessions": 682,
     "pace": 68.2,
-    "torvik_rank": 311,
+    "torvik_rank": 312,
     "torvik_url": "https://barttorvik.com/ncaaw/team.php?team=Lafayette&year=2027"
   },
   {

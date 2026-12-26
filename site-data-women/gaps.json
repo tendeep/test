@@ -490,6 +490,13 @@
     "story": ""
   },
   {
+    "team": "William & Mary",
+    "as_played": 6.3,
+    "full_strength": 7.1,
+    "gap": 0.8,
+    "story": ""
+  },
+  {
     "team": "Lindenwood",
     "as_played": -12.9,
     "full_strength": -12.1,
@@ -521,13 +528,6 @@
     "team": "South Alabama",
     "as_played": -18.0,
     "full_strength": -17.2,
-    "gap": 0.7,
-    "story": ""
-  },
-  {
-    "team": "William & Mary",
-    "as_played": 6.3,
-    "full_strength": 7.0,
     "gap": 0.7,
     "story": ""
   },
@@ -567,16 +567,16 @@
     "story": ""
   },
   {
-    "team": "Longwood",
-    "as_played": -0.2,
-    "full_strength": 0.4,
+    "team": "Loyola MD",
+    "as_played": -6.7,
+    "full_strength": -6.1,
     "gap": 0.6,
     "story": ""
   },
   {
-    "team": "Loyola MD",
-    "as_played": -6.7,
-    "full_strength": -6.1,
+    "team": "Longwood",
+    "as_played": -0.2,
+    "full_strength": 0.4,
     "gap": 0.6,
     "story": ""
   },
@@ -826,13 +826,6 @@
     "story": ""
   },
   {
-    "team": "Ohio",
-    "as_played": 4.1,
-    "full_strength": 4.1,
-    "gap": -0.0,
-    "story": ""
-  },
-  {
     "team": "Navy",
     "as_played": -0.3,
     "full_strength": -0.3,
@@ -882,6 +875,13 @@
     "story": ""
   },
   {
+    "team": "Ohio",
+    "as_played": 4.1,
+    "full_strength": 4.1,
+    "gap": -0.0,
+    "story": ""
+  },
+  {
     "team": "UAB",
     "as_played": -7.8,
     "full_strength": -7.9,
@@ -917,13 +917,6 @@
     "story": ""
   },
   {
-    "team": "Missouri St.",
-    "as_played": 10.1,
-    "full_strength": 10.1,
-    "gap": -0.1,
-    "story": ""
-  },
-  {
     "team": "Oral Roberts",
     "as_played": -5.9,
     "full_strength": -6.0,
@@ -934,6 +927,13 @@
     "team": "East Carolina",
     "as_played": -9.1,
     "full_strength": -9.1,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Missouri St.",
+    "as_played": 10.1,
+    "full_strength": 10.1,
     "gap": -0.1,
     "story": ""
   },
@@ -969,6 +969,13 @@
     "team": "Akron",
     "as_played": -2.6,
     "full_strength": -2.7,
+    "gap": -0.1,
+    "story": ""
+  },
+  {
+    "team": "Northeastern",
+    "as_played": -8.2,
+    "full_strength": -8.3,
     "gap": -0.1,
     "story": ""
   },
@@ -1036,13 +1043,6 @@
     "story": ""
   },
   {
-    "team": "Northeastern",
-    "as_played": -8.2,
-    "full_strength": -8.4,
-    "gap": -0.2,
-    "story": ""
-  },
-  {
     "team": "Eastern Kentucky",
     "as_played": 0.1,
     "full_strength": -0.1,
@@ -1103,6 +1103,13 @@
     "as_played": -5.3,
     "full_strength": -5.6,
     "gap": -0.2,
+    "story": ""
+  },
+  {
+    "team": "Georgia Southern",
+    "as_played": -3.0,
+    "full_strength": -3.2,
+    "gap": -0.3,
     "story": ""
   },
   {
@@ -1246,13 +1253,6 @@
     "story": ""
   },
   {
-    "team": "Georgia Southern",
-    "as_played": -3.0,
-    "full_strength": -3.4,
-    "gap": -0.4,
-    "story": ""
-  },
-  {
     "team": "Illinois",
     "as_played": 43.3,
     "full_strength": 43.0,
@@ -1277,6 +1277,13 @@
     "team": "Toledo",
     "as_played": 14.6,
     "full_strength": 14.2,
+    "gap": -0.4,
+    "story": ""
+  },
+  {
+    "team": "Hawaii",
+    "as_played": -1.0,
+    "full_strength": -1.5,
     "gap": -0.4,
     "story": ""
   },
@@ -1396,13 +1403,6 @@
     "team": "Norfolk St.",
     "as_played": -13.4,
     "full_strength": -13.9,
-    "gap": -0.5,
-    "story": ""
-  },
-  {
-    "team": "Hawaii",
-    "as_played": -1.0,
-    "full_strength": -1.5,
     "gap": -0.5,
     "story": ""
   },
@@ -1554,6 +1554,13 @@
     "story": ""
   },
   {
+    "team": "Charleston",
+    "as_played": -3.5,
+    "full_strength": -4.1,
+    "gap": -0.6,
+    "story": ""
+  },
+  {
     "team": "George Washington",
     "as_played": 9.7,
     "full_strength": 9.1,
@@ -1564,13 +1571,6 @@
     "team": "Southern Miss",
     "as_played": 8.9,
     "full_strength": 8.2,
-    "gap": -0.7,
-    "story": ""
-  },
-  {
-    "team": "Charleston",
-    "as_played": -3.5,
-    "full_strength": -4.2,
     "gap": -0.7,
     "story": ""
   },
@@ -1592,13 +1592,6 @@
     "team": "North Texas",
     "as_played": 5.2,
     "full_strength": 4.5,
-    "gap": -0.7,
-    "story": ""
-  },
-  {
-    "team": "Coastal Carolina",
-    "as_played": 5.9,
-    "full_strength": 5.2,
     "gap": -0.7,
     "story": ""
   },
@@ -1662,6 +1655,13 @@
     "team": "UNC Wilmington",
     "as_played": 8.7,
     "full_strength": 7.9,
+    "gap": -0.8,
+    "story": ""
+  },
+  {
+    "team": "Coastal Carolina",
+    "as_played": 5.9,
+    "full_strength": 5.1,
     "gap": -0.8,
     "story": ""
   },
@@ -1855,6 +1855,13 @@
     "story": ""
   },
   {
+    "team": "Belmont",
+    "as_played": 6.5,
+    "full_strength": 5.3,
+    "gap": -1.2,
+    "story": ""
+  },
+  {
     "team": "Saint Joseph's",
     "as_played": 17.5,
     "full_strength": 16.3,
@@ -1865,13 +1872,6 @@
     "team": "Arkansas St.",
     "as_played": 0.8,
     "full_strength": -0.4,
-    "gap": -1.2,
-    "story": ""
-  },
-  {
-    "team": "Belmont",
-    "as_played": 6.5,
-    "full_strength": 5.3,
     "gap": -1.2,
     "story": ""
   },
@@ -2044,13 +2044,6 @@
     "story": ""
   },
   {
-    "team": "Illinois St.",
-    "as_played": 22.0,
-    "full_strength": 20.3,
-    "gap": -1.6,
-    "story": ""
-  },
-  {
     "team": "Iona",
     "as_played": 4.4,
     "full_strength": 2.8,
@@ -2082,6 +2075,13 @@
     "team": "Providence",
     "as_played": 0.8,
     "full_strength": -0.8,
+    "gap": -1.7,
+    "story": ""
+  },
+  {
+    "team": "Illinois St.",
+    "as_played": 22.0,
+    "full_strength": 20.3,
     "gap": -1.7,
     "story": ""
   },

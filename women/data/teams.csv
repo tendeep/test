@@ -61,7 +61,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 60,Florida,SEC,22.6,22.7,57,0.0,14,956,68.3,46,https://barttorvik.com/ncaaw/team.php?team=Florida&year=2027
 61,Louisiana Tech,SB,22.6,21.0,61,-1.7,13,905,69.6,65,https://barttorvik.com/ncaaw/team.php?team=Louisiana+Tech&year=2027
 62,Villanova,BE,22.5,21.5,60,-1.1,15,1055,70.3,42,https://barttorvik.com/ncaaw/team.php?team=Villanova&year=2027
-63,Illinois St.,MVC,22.0,20.3,65,-1.6,12,857,71.4,73,https://barttorvik.com/ncaaw/team.php?team=Illinois+St.&year=2027
+63,Illinois St.,MVC,22.0,20.3,65,-1.7,12,857,71.4,73,https://barttorvik.com/ncaaw/team.php?team=Illinois+St.&year=2027
 64,Penn,Ivy,21.8,19.6,69,-2.1,12,804,67.0,71,https://barttorvik.com/ncaaw/team.php?team=Penn&year=2027
 65,James Madison,SB,21.3,20.2,66,-1.1,15,1048,69.9,67,https://barttorvik.com/ncaaw/team.php?team=James+Madison&year=2027
 66,South Florida,Amer,21.2,20.1,67,-1.2,14,909,64.9,62,https://barttorvik.com/ncaaw/team.php?team=South+Florida&year=2027
@@ -73,7 +73,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 72,Oregon St.,P12,20.0,18.0,72,-2.1,12,824,68.7,79,https://barttorvik.com/ncaaw/team.php?team=Oregon+St.&year=2027
 73,Richmond,A10,19.7,18.5,71,-1.2,14,929,66.4,99,https://barttorvik.com/ncaaw/team.php?team=Richmond&year=2027
 74,Arizona,B12,19.3,17.7,75,-1.6,13,956,73.5,68,https://barttorvik.com/ncaaw/team.php?team=Arizona&year=2027
-75,Davidson,A10,18.6,18.8,70,0.2,15,1004,66.9,78,https://barttorvik.com/ncaaw/team.php?team=Davidson&year=2027
+75,Davidson,A10,18.6,18.8,70,0.2,15,1004,66.9,77,https://barttorvik.com/ncaaw/team.php?team=Davidson&year=2027
 76,Miami OH,MAC,18.4,17.7,73,-0.7,11,752,68.4,75,https://barttorvik.com/ncaaw/team.php?team=Miami+OH&year=2027
 77,Auburn,SEC,18.1,16.8,78,-1.4,14,946,67.6,64,https://barttorvik.com/ncaaw/team.php?team=Auburn&year=2027
 78,Kansas,B12,18.1,16.3,82,-1.9,14,896,64.0,57,https://barttorvik.com/ncaaw/team.php?team=Kansas&year=2027
@@ -85,13 +85,13 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 84,Murray St.,MVC,17.0,15.2,87,-1.9,14,1035,73.9,85,https://barttorvik.com/ncaaw/team.php?team=Murray+St.&year=2027
 85,Cincinnati,B12,16.6,15.7,85,-0.8,14,966,69.0,89,https://barttorvik.com/ncaaw/team.php?team=Cincinnati&year=2027
 86,Northwestern,B10,16.2,14.5,91,-1.7,15,986,65.7,96,https://barttorvik.com/ncaaw/team.php?team=Northwestern&year=2027
-87,Houston,B12,16.1,13.2,97,-2.9,14,1042,74.4,80,https://barttorvik.com/ncaaw/team.php?team=Houston&year=2027
+87,Houston,B12,16.1,13.2,97,-2.9,14,1042,74.4,81,https://barttorvik.com/ncaaw/team.php?team=Houston&year=2027
 88,Texas St.,P12,16.0,14.7,90,-1.3,14,956,68.3,87,https://barttorvik.com/ncaaw/team.php?team=Texas+St.&year=2027
-89,Gonzaga,P12,15.9,16.1,84,0.1,13,916,70.5,81,https://barttorvik.com/ncaaw/team.php?team=Gonzaga&year=2027
+89,Gonzaga,P12,15.9,16.1,84,0.1,13,916,70.5,80,https://barttorvik.com/ncaaw/team.php?team=Gonzaga&year=2027
 90,Georgetown,BE,15.8,15.6,86,-0.1,16,1134,70.9,108,https://barttorvik.com/ncaaw/team.php?team=Georgetown&year=2027
 91,Seton Hall,BE,15.8,15.0,88,-0.8,16,1075,67.2,86,https://barttorvik.com/ncaaw/team.php?team=Seton+Hall&year=2027
 92,Xavier,BE,15.0,13.5,95,-1.5,13,943,72.5,116,https://barttorvik.com/ncaaw/team.php?team=Xavier&year=2027
-93,Creighton,BE,14.7,14.8,89,0.1,13,918,70.6,77,https://barttorvik.com/ncaaw/team.php?team=Creighton&year=2027
+93,Creighton,BE,14.7,14.8,89,0.1,13,918,70.6,78,https://barttorvik.com/ncaaw/team.php?team=Creighton&year=2027
 94,Toledo,MAC,14.6,14.2,92,-0.4,11,758,68.9,103,https://barttorvik.com/ncaaw/team.php?team=Toledo&year=2027
 95,Fresno St.,P12,14.5,14.0,94,-0.6,12,846,70.5,107,https://barttorvik.com/ncaaw/team.php?team=Fresno+St.&year=2027
 96,Illinois Chicago,MVC,14.4,12.5,101,-1.9,14,944,67.4,109,https://barttorvik.com/ncaaw/team.php?team=Illinois+Chicago&year=2027
@@ -103,7 +103,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 102,Stony Brook,CAA,13.6,13.0,98,-0.7,10,664,66.4,163,https://barttorvik.com/ncaaw/team.php?team=Stony+Brook&year=2027
 103,Eastern Washington,BSky,13.6,11.7,105,-1.9,11,791,71.9,126,https://barttorvik.com/ncaaw/team.php?team=Eastern+Washington&year=2027
 104,New Mexico St.,CUSA,13.5,6.6,154,-6.8,13,814,62.6,153,https://barttorvik.com/ncaaw/team.php?team=New+Mexico+St.&year=2027
-105,Northern Colorado,BSky,13.4,11.6,107,-1.8,11,734,66.7,135,https://barttorvik.com/ncaaw/team.php?team=Northern+Colorado&year=2027
+105,Northern Colorado,BSky,13.4,11.6,107,-1.8,11,734,66.7,133,https://barttorvik.com/ncaaw/team.php?team=Northern+Colorado&year=2027
 106,San Francisco,WCC,13.4,11.5,111,-2.0,12,908,75.7,112,https://barttorvik.com/ncaaw/team.php?team=San+Francisco&year=2027
 107,Georgia Tech,ACC,13.3,12.0,102,-1.3,14,969,69.2,91,https://barttorvik.com/ncaaw/team.php?team=Georgia+Tech&year=2027
 108,Wake Forest,ACC,13.2,12.9,99,-0.3,15,1084,72.3,104,https://barttorvik.com/ncaaw/team.php?team=Wake+Forest&year=2027
@@ -119,7 +119,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 118,Colorado St.,P12,11.9,10.4,120,-1.5,14,884,63.1,97,https://barttorvik.com/ncaaw/team.php?team=Colorado+St.&year=2027
 119,Lehigh,Pat,11.9,8.9,132,-2.9,11,728,66.2,139,https://barttorvik.com/ncaaw/team.php?team=Lehigh&year=2027
 120,Southern Indiana,OVC,11.8,10.5,117,-1.4,11,748,68.0,127,https://barttorvik.com/ncaaw/team.php?team=Southern+Indiana&year=2027
-121,Washington St.,P12,11.7,11.2,114,-0.5,15,956,63.7,133,https://barttorvik.com/ncaaw/team.php?team=Washington+St.&year=2027
+121,Washington St.,P12,11.7,11.2,114,-0.5,15,956,63.7,134,https://barttorvik.com/ncaaw/team.php?team=Washington+St.&year=2027
 122,UC Irvine,BW,11.6,11.3,113,-0.3,11,754,68.5,125,https://barttorvik.com/ncaaw/team.php?team=UC+Irvine&year=2027
 123,San Diego St.,P12,11.4,11.6,108,0.2,14,952,68.0,113,https://barttorvik.com/ncaaw/team.php?team=San+Diego+St.&year=2027
 124,Memphis,Amer,11.4,9.6,127,-1.8,11,745,67.7,118,https://barttorvik.com/ncaaw/team.php?team=Memphis&year=2027
@@ -131,16 +131,16 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 130,Liberty,CUSA,10.0,10.0,125,-0.1,11,705,64.1,136,https://barttorvik.com/ncaaw/team.php?team=Liberty&year=2027
 131,Sacramento St.,BW,9.9,8.7,134,-1.2,10,686,68.6,142,https://barttorvik.com/ncaaw/team.php?team=Sacramento+St.&year=2027
 132,George Washington,A10,9.7,9.1,130,-0.7,13,885,68.1,102,https://barttorvik.com/ncaaw/team.php?team=George+Washington&year=2027
-133,UCF,B12,9.7,7.1,150,-2.7,15,1088,72.5,123,https://barttorvik.com/ncaaw/team.php?team=UCF&year=2027
-134,Loyola Marymount,WCC,9.6,11.6,109,2.0,13,945,72.7,134,https://barttorvik.com/ncaaw/team.php?team=Loyola+Marymount&year=2027
+133,UCF,B12,9.7,7.1,151,-2.7,15,1088,72.5,123,https://barttorvik.com/ncaaw/team.php?team=UCF&year=2027
+134,Loyola Marymount,WCC,9.6,11.6,109,2.0,13,945,72.7,135,https://barttorvik.com/ncaaw/team.php?team=Loyola+Marymount&year=2027
 135,Chattanooga,SC,9.5,8.9,133,-0.6,12,825,68.8,161,https://barttorvik.com/ncaaw/team.php?team=Chattanooga&year=2027
 136,Santa Clara,WCC,9.2,8.6,135,-0.6,12,841,70.1,84,https://barttorvik.com/ncaaw/team.php?team=Santa+Clara&year=2027
 137,Binghamton,AE,9.1,7.2,148,-1.9,13,889,68.4,180,https://barttorvik.com/ncaaw/team.php?team=Binghamton&year=2027
 138,Southern Miss,SB,8.9,8.2,138,-0.7,13,964,74.2,141,https://barttorvik.com/ncaaw/team.php?team=Southern+Miss&year=2027
-139,Drexel,CAA,8.8,7.0,152,-1.8,11,652,59.3,156,https://barttorvik.com/ncaaw/team.php?team=Drexel&year=2027
+139,Drexel,CAA,8.8,7.0,152,-1.8,11,652,59.3,157,https://barttorvik.com/ncaaw/team.php?team=Drexel&year=2027
 140,UNC Wilmington,CAA,8.7,7.9,140,-0.8,8,537,67.1,151,https://barttorvik.com/ncaaw/team.php?team=UNC+Wilmington&year=2027
 141,UMBC,AE,8.7,8.3,137,-0.3,12,832,69.3,159,https://barttorvik.com/ncaaw/team.php?team=UMBC&year=2027
-142,Duquesne,A10,8.5,7.2,147,-1.4,13,931,71.6,157,https://barttorvik.com/ncaaw/team.php?team=Duquesne&year=2027
+142,Duquesne,A10,8.5,7.2,147,-1.4,13,931,71.6,156,https://barttorvik.com/ncaaw/team.php?team=Duquesne&year=2027
 143,Towson,CAA,8.4,6.4,156,-2.0,10,628,62.8,144,https://barttorvik.com/ncaaw/team.php?team=Towson&year=2027
 144,Stanford,ACC,8.4,7.7,142,-0.6,14,975,69.6,98,https://barttorvik.com/ncaaw/team.php?team=Stanford&year=2027
 145,Marquette,BE,8.3,9.0,131,0.7,15,1009,67.3,111,https://barttorvik.com/ncaaw/team.php?team=Marquette&year=2027
@@ -148,32 +148,32 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 147,Purdue,B10,8.0,7.7,143,-0.3,13,966,74.3,114,https://barttorvik.com/ncaaw/team.php?team=Purdue&year=2027
 148,Dayton,A10,7.7,6.3,158,-1.4,12,872,72.7,124,https://barttorvik.com/ncaaw/team.php?team=Dayton&year=2027
 149,Jacksonville,ASun,7.7,8.0,139,0.3,7,521,74.4,186,https://barttorvik.com/ncaaw/team.php?team=Jacksonville&year=2027
-150,Florida Gulf Coast,ASun,7.7,8.4,136,0.8,13,967,74.4,131,https://barttorvik.com/ncaaw/team.php?team=Florida+Gulf+Coast&year=2027
+150,Florida Gulf Coast,ASun,7.7,8.4,136,0.8,13,967,74.4,132,https://barttorvik.com/ncaaw/team.php?team=Florida+Gulf+Coast&year=2027
 151,Southern Illinois,MVC,7.5,6.7,153,-0.8,13,907,69.8,165,https://barttorvik.com/ncaaw/team.php?team=Southern+Illinois&year=2027
 152,East Texas A&M,Slnd,7.5,7.4,146,-0.1,11,752,68.4,208,https://barttorvik.com/ncaaw/team.php?team=East+Texas+A%26M&year=2027
-153,Furman,SC,7.3,4.4,167,-2.9,12,893,74.4,147,https://barttorvik.com/ncaaw/team.php?team=Furman&year=2027
-154,Boston College,ACC,7.3,7.1,149,-0.2,14,976,69.7,149,https://barttorvik.com/ncaaw/team.php?team=Boston+College&year=2027
+153,Furman,SC,7.3,4.4,167,-2.9,12,893,74.4,146,https://barttorvik.com/ncaaw/team.php?team=Furman&year=2027
+154,Boston College,ACC,7.3,7.1,150,-0.2,14,976,69.7,149,https://barttorvik.com/ncaaw/team.php?team=Boston+College&year=2027
 155,High Point,BSth,7.2,9.4,129,2.2,13,952,73.2,120,https://barttorvik.com/ncaaw/team.php?team=High+Point&year=2027
 156,UC San Diego,BW,6.6,9.6,128,2.9,10,753,75.3,128,https://barttorvik.com/ncaaw/team.php?team=UC+San+Diego&year=2027
 157,Belmont,MVC,6.5,5.3,159,-1.2,13,898,69.1,145,https://barttorvik.com/ncaaw/team.php?team=Belmont&year=2027
 158,Texas A&M,SEC,6.5,6.3,157,-0.1,14,983,70.2,92,https://barttorvik.com/ncaaw/team.php?team=Texas+A%26M&year=2027
-159,St. Thomas,Sum,6.5,6.5,155,-0.0,11,744,67.6,172,https://barttorvik.com/ncaaw/team.php?team=St.+Thomas&year=2027
-160,William & Mary,CAA,6.3,7.0,151,0.7,9,588,65.3,181,https://barttorvik.com/ncaaw/team.php?team=William+%26+Mary&year=2027
-161,VCU,A10,6.3,5.3,160,-1.1,12,895,74.6,132,https://barttorvik.com/ncaaw/team.php?team=VCU&year=2027
-162,Howard,MEAC,6.2,5.1,162,-1.1,15,1050,70.0,177,https://barttorvik.com/ncaaw/team.php?team=Howard&year=2027
-163,Coastal Carolina,SB,5.9,5.2,161,-0.7,12,846,70.5,164,https://barttorvik.com/ncaaw/team.php?team=Coastal+Carolina&year=2027
-164,East Tennessee St.,SC,5.8,4.9,163,-0.8,13,841,64.7,146,https://barttorvik.com/ncaaw/team.php?team=East+Tennessee+St.&year=2027
+159,St. Thomas,Sum,6.5,6.5,155,-0.0,11,744,67.6,171,https://barttorvik.com/ncaaw/team.php?team=St.+Thomas&year=2027
+160,William & Mary,CAA,6.3,7.1,149,0.8,9,588,65.3,181,https://barttorvik.com/ncaaw/team.php?team=William+%26+Mary&year=2027
+161,VCU,A10,6.3,5.3,160,-1.1,12,895,74.6,131,https://barttorvik.com/ncaaw/team.php?team=VCU&year=2027
+162,Howard,MEAC,6.2,5.1,161,-1.1,15,1050,70.0,177,https://barttorvik.com/ncaaw/team.php?team=Howard&year=2027
+163,Coastal Carolina,SB,5.9,5.1,162,-0.8,12,846,70.5,164,https://barttorvik.com/ncaaw/team.php?team=Coastal+Carolina&year=2027
+164,East Tennessee St.,SC,5.8,4.9,163,-0.8,13,841,64.7,147,https://barttorvik.com/ncaaw/team.php?team=East+Tennessee+St.&year=2027
 165,Southern Utah,BSky,5.6,4.5,165,-1.1,11,779,70.8,162,https://barttorvik.com/ncaaw/team.php?team=Southern+Utah&year=2027
 166,North Texas,Amer,5.2,4.5,166,-0.7,10,716,71.6,152,https://barttorvik.com/ncaaw/team.php?team=North+Texas&year=2027
 167,La Salle,A10,5.0,3.8,171,-1.3,11,777,70.6,197,https://barttorvik.com/ncaaw/team.php?team=La+Salle&year=2027
 168,Austin Peay,UAC,4.8,4.7,164,-0.1,11,708,64.4,175,https://barttorvik.com/ncaaw/team.php?team=Austin+Peay&year=2027
-169,Central Arkansas,UAC,4.5,2.6,180,-2.0,9,616,68.4,168,https://barttorvik.com/ncaaw/team.php?team=Central+Arkansas&year=2027
+169,Central Arkansas,UAC,4.5,2.6,180,-2.0,9,616,68.4,167,https://barttorvik.com/ncaaw/team.php?team=Central+Arkansas&year=2027
 170,Iona,Metro,4.4,2.8,177,-1.6,13,886,68.2,212,https://barttorvik.com/ncaaw/team.php?team=Iona&year=2027
 171,Air Force,MWC,4.2,3.6,172,-0.6,12,805,67.1,209,https://barttorvik.com/ncaaw/team.php?team=Air+Force&year=2027
-172,Ohio,MAC,4.1,4.1,169,-0.0,9,649,72.1,160,https://barttorvik.com/ncaaw/team.php?team=Ohio&year=2027
+172,Ohio,MAC,4.1,4.1,170,-0.0,9,649,72.1,160,https://barttorvik.com/ncaaw/team.php?team=Ohio&year=2027
 173,Pacific,WCC,4.0,3.2,175,-0.8,12,790,65.8,191,https://barttorvik.com/ncaaw/team.php?team=Pacific&year=2027
-174,Youngstown St.,Horz,3.6,4.1,170,0.5,10,715,71.5,173,https://barttorvik.com/ncaaw/team.php?team=Youngstown+St.&year=2027
-175,Saint Louis,A10,3.6,3.5,173,-0.1,15,1074,71.6,178,https://barttorvik.com/ncaaw/team.php?team=Saint+Louis&year=2027
+174,Youngstown St.,Horz,3.6,4.1,169,0.5,10,715,71.5,173,https://barttorvik.com/ncaaw/team.php?team=Youngstown+St.&year=2027
+175,Saint Louis,A10,3.6,3.5,173,-0.1,15,1074,71.6,179,https://barttorvik.com/ncaaw/team.php?team=Saint+Louis&year=2027
 176,Idaho St.,BSky,3.4,2.0,185,-1.4,12,826,68.8,190,https://barttorvik.com/ncaaw/team.php?team=Idaho+St.&year=2027
 177,Sam Houston St.,CUSA,3.3,3.0,176,-0.3,8,573,71.6,148,https://barttorvik.com/ncaaw/team.php?team=Sam+Houston+St.&year=2027
 178,Robert Morris,Horz,3.3,1.5,188,-1.8,12,818,68.2,150,https://barttorvik.com/ncaaw/team.php?team=Robert+Morris&year=2027
@@ -187,17 +187,17 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 186,New Mexico,MWC,1.8,1.7,186,-0.2,10,689,68.9,155,https://barttorvik.com/ncaaw/team.php?team=New+Mexico&year=2027
 187,Bradley,MVC,1.8,4.3,168,2.5,14,946,67.6,192,https://barttorvik.com/ncaaw/team.php?team=Bradley&year=2027
 188,Utah Valley,BW,1.7,1.5,189,-0.3,10,699,69.9,169,https://barttorvik.com/ncaaw/team.php?team=Utah+Valley&year=2027
-189,South Dakota,Sum,1.7,1.0,190,-0.7,11,699,63.5,167,https://barttorvik.com/ncaaw/team.php?team=South+Dakota&year=2027
+189,South Dakota,Sum,1.7,1.0,190,-0.7,11,699,63.5,168,https://barttorvik.com/ncaaw/team.php?team=South+Dakota&year=2027
 190,Yale,Ivy,1.6,-0.6,204,-2.2,11,750,68.2,195,https://barttorvik.com/ncaaw/team.php?team=Yale&year=2027
 191,Seattle,WCC,1.4,2.4,181,1.0,11,810,73.6,206,https://barttorvik.com/ncaaw/team.php?team=Seattle&year=2027
 192,Boise St.,P12,0.9,0.3,195,-0.5,13,935,71.9,184,https://barttorvik.com/ncaaw/team.php?team=Boise+St.&year=2027
 193,Providence,BE,0.8,-0.8,207,-1.7,15,975,65.0,196,https://barttorvik.com/ncaaw/team.php?team=Providence&year=2027
-194,Arkansas St.,SB,0.8,-0.4,202,-1.2,13,1014,78.0,179,https://barttorvik.com/ncaaw/team.php?team=Arkansas+St.&year=2027
+194,Arkansas St.,SB,0.8,-0.4,202,-1.2,13,1014,78.0,178,https://barttorvik.com/ncaaw/team.php?team=Arkansas+St.&year=2027
 195,Montana,BSky,0.5,-0.1,199,-0.6,9,648,72.0,182,https://barttorvik.com/ncaaw/team.php?team=Montana&year=2027
 196,Western Kentucky,CUSA,0.5,0.9,191,0.4,10,668,66.8,203,https://barttorvik.com/ncaaw/team.php?team=Western+Kentucky&year=2027
 197,Holy Cross,Pat,0.4,0.6,192,0.1,12,772,64.3,222,https://barttorvik.com/ncaaw/team.php?team=Holy+Cross&year=2027
 198,New Hampshire,AE,0.4,-0.8,206,-1.2,12,805,67.1,235,https://barttorvik.com/ncaaw/team.php?team=New+Hampshire&year=2027
-199,Florida Atlantic,Amer,0.4,3.2,174,2.8,13,840,64.6,171,https://barttorvik.com/ncaaw/team.php?team=Florida+Atlantic&year=2027
+199,Florida Atlantic,Amer,0.4,3.2,174,2.8,13,840,64.6,172,https://barttorvik.com/ncaaw/team.php?team=Florida+Atlantic&year=2027
 200,Charlotte,Amer,0.3,-0.2,200,-0.4,11,758,68.9,213,https://barttorvik.com/ncaaw/team.php?team=Charlotte&year=2027
 201,UTEP,MWC,0.2,0.4,193,0.3,12,800,66.7,258,https://barttorvik.com/ncaaw/team.php?team=UTEP&year=2027
 202,Delaware,CUSA,0.1,0.3,196,0.2,11,734,66.7,226,https://barttorvik.com/ncaaw/team.php?team=Delaware&year=2027
@@ -208,7 +208,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 207,Navy,Pat,-0.3,-0.3,201,-0.0,12,882,73.5,158,https://barttorvik.com/ncaaw/team.php?team=Navy&year=2027
 208,Bowling Green,MAC,-0.4,-0.9,208,-0.5,11,791,71.9,202,https://barttorvik.com/ncaaw/team.php?team=Bowling+Green&year=2027
 209,USC Upstate,BSth,-0.8,-1.3,210,-0.5,11,755,68.6,249,https://barttorvik.com/ncaaw/team.php?team=USC+Upstate&year=2027
-210,Hawaii,MWC,-1.0,-1.5,212,-0.5,11,788,71.6,176,https://barttorvik.com/ncaaw/team.php?team=Hawaii&year=2027
+210,Hawaii,MWC,-1.0,-1.5,212,-0.4,11,788,71.6,176,https://barttorvik.com/ncaaw/team.php?team=Hawaii&year=2027
 211,Fairleigh Dickinson,NEC,-1.1,-1.1,209,0.0,13,845,65.0,207,https://barttorvik.com/ncaaw/team.php?team=Fairleigh+Dickinson&year=2027
 212,Samford,SC,-1.5,-1.4,211,0.1,11,791,71.9,211,https://barttorvik.com/ncaaw/team.php?team=Samford&year=2027
 213,Western Michigan,MAC,-1.6,-1.7,215,-0.0,10,676,67.6,198,https://barttorvik.com/ncaaw/team.php?team=Western+Michigan&year=2027
@@ -224,14 +224,14 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 223,Brown,Ivy,-2.7,-1.6,214,1.1,13,894,68.8,236,https://barttorvik.com/ncaaw/team.php?team=Brown&year=2027
 224,Incarnate Word,Slnd,-2.8,-3.4,227,-0.6,11,753,68.5,251,https://barttorvik.com/ncaaw/team.php?team=Incarnate+Word&year=2027
 225,Detroit Mercy,Horz,-2.8,-3.1,222,-0.3,13,938,72.2,229,https://barttorvik.com/ncaaw/team.php?team=Detroit+Mercy&year=2027
-226,Bucknell,Pat,-2.8,-3.3,225,-0.5,12,758,63.2,253,https://barttorvik.com/ncaaw/team.php?team=Bucknell&year=2027
+226,Bucknell,Pat,-2.8,-3.3,226,-0.5,12,758,63.2,253,https://barttorvik.com/ncaaw/team.php?team=Bucknell&year=2027
 227,North Florida,ASun,-2.9,-3.2,224,-0.3,12,830,69.2,200,https://barttorvik.com/ncaaw/team.php?team=North+Florida&year=2027
-228,Georgia Southern,SB,-3.0,-3.4,226,-0.4,12,966,80.5,205,https://barttorvik.com/ncaaw/team.php?team=Georgia+Southern&year=2027
+228,Georgia Southern,SB,-3.0,-3.2,225,-0.3,12,966,80.5,205,https://barttorvik.com/ncaaw/team.php?team=Georgia+Southern&year=2027
 229,Siena,Metro,-3.1,-3.6,228,-0.5,14,981,70.1,216,https://barttorvik.com/ncaaw/team.php?team=Siena&year=2027
 230,Maine,AE,-3.3,-1.6,213,1.7,13,875,67.3,240,https://barttorvik.com/ncaaw/team.php?team=Maine&year=2027
 231,Drake,MVC,-3.3,-4.0,231,-0.6,14,961,68.6,219,https://barttorvik.com/ncaaw/team.php?team=Drake&year=2027
 232,FIU,CUSA,-3.4,-3.9,229,-0.4,10,668,66.8,210,https://barttorvik.com/ncaaw/team.php?team=FIU&year=2027
-233,Charleston,CAA,-3.5,-4.2,234,-0.7,9,630,70.0,243,https://barttorvik.com/ncaaw/team.php?team=Charleston&year=2027
+233,Charleston,CAA,-3.5,-4.1,234,-0.6,9,630,70.0,243,https://barttorvik.com/ncaaw/team.php?team=Charleston&year=2027
 234,Wichita St.,Amer,-3.6,-4.6,241,-1.0,12,892,74.3,241,https://barttorvik.com/ncaaw/team.php?team=Wichita+St.&year=2027
 235,Mercyhurst,NEC,-3.7,-3.9,230,-0.2,13,847,65.2,266,https://barttorvik.com/ncaaw/team.php?team=Mercyhurst&year=2027
 236,Dartmouth,Ivy,-3.7,-5.8,251,-2.1,11,708,64.4,261,https://barttorvik.com/ncaaw/team.php?team=Dartmouth&year=2027
@@ -267,7 +267,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 266,Cal St. Northridge,BW,-8.0,-6.6,262,1.4,8,550,68.8,265,https://barttorvik.com/ncaaw/team.php?team=Cal+St.+Northridge&year=2027
 267,Valparaiso,MVC,-8.0,-7.4,268,0.6,13,950,73.1,276,https://barttorvik.com/ncaaw/team.php?team=Valparaiso&year=2027
 268,McNeese St.,Slnd,-8.0,-6.6,261,1.5,12,804,67.0,231,https://barttorvik.com/ncaaw/team.php?team=McNeese+St.&year=2027
-269,Northeastern,CAA,-8.2,-8.4,273,-0.2,10,647,64.7,281,https://barttorvik.com/ncaaw/team.php?team=Northeastern&year=2027
+269,Northeastern,CAA,-8.2,-8.3,273,-0.1,10,647,64.7,281,https://barttorvik.com/ncaaw/team.php?team=Northeastern&year=2027
 270,Louisiana Monroe,SB,-8.4,-8.5,274,-0.0,12,896,74.7,285,https://barttorvik.com/ncaaw/team.php?team=Louisiana+Monroe&year=2027
 271,Denver,WCC,-8.7,-8.0,270,0.7,12,805,67.1,264,https://barttorvik.com/ncaaw/team.php?team=Denver&year=2027
 272,UT Rio Grande Valley,Slnd,-8.8,-9.1,276,-0.3,13,877,67.5,269,https://barttorvik.com/ncaaw/team.php?team=UT+Rio+Grande+Valley&year=2027
@@ -286,15 +286,15 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 285,New Haven,NEC,-11.0,-11.3,292,-0.3,11,777,70.6,329,https://barttorvik.com/ncaaw/team.php?team=New+Haven&year=2027
 286,Jackson St.,SWAC,-11.1,-11.2,291,-0.1,9,608,67.6,326,https://barttorvik.com/ncaaw/team.php?team=Jackson+St.&year=2027
 287,Jacksonville St.,CUSA,-11.7,-9.3,278,2.5,9,613,68.1,300,https://barttorvik.com/ncaaw/team.php?team=Jacksonville+St.&year=2027
-288,Cornell,Ivy,-11.7,-11.0,289,0.7,12,774,64.5,293,https://barttorvik.com/ncaaw/team.php?team=Cornell&year=2027
+288,Cornell,Ivy,-11.7,-11.0,289,0.7,12,774,64.5,292,https://barttorvik.com/ncaaw/team.php?team=Cornell&year=2027
 289,Lipscomb,ASun,-12.1,-12.5,301,-0.5,11,807,73.4,279,https://barttorvik.com/ncaaw/team.php?team=Lipscomb&year=2027
 290,UMass Lowell,AE,-12.2,-10.5,284,1.7,13,897,69.0,316,https://barttorvik.com/ncaaw/team.php?team=UMass+Lowell&year=2027
 291,Alabama St.,SWAC,-12.2,-10.9,288,1.3,9,644,71.6,315,https://barttorvik.com/ncaaw/team.php?team=Alabama+St.&year=2027
 292,Alabama A&M,SWAC,-12.2,-12.5,302,-0.3,9,562,62.4,267,https://barttorvik.com/ncaaw/team.php?team=Alabama+A%26M&year=2027
 293,Utah St.,P12,-12.2,-10.9,287,1.4,14,958,68.4,250,https://barttorvik.com/ncaaw/team.php?team=Utah+St.&year=2027
 294,Canisius,Metro,-12.3,-12.1,296,0.2,14,915,65.4,275,https://barttorvik.com/ncaaw/team.php?team=Canisius&year=2027
-295,Queens,ASun,-12.6,-13.0,305,-0.4,11,806,73.3,312,https://barttorvik.com/ncaaw/team.php?team=Queens&year=2027
-296,Eastern Illinois,OVC,-12.7,-12.8,304,-0.1,15,1044,69.6,292,https://barttorvik.com/ncaaw/team.php?team=Eastern+Illinois&year=2027
+295,Queens,ASun,-12.6,-13.0,305,-0.4,11,806,73.3,311,https://barttorvik.com/ncaaw/team.php?team=Queens&year=2027
+296,Eastern Illinois,OVC,-12.7,-12.8,304,-0.1,15,1044,69.6,293,https://barttorvik.com/ncaaw/team.php?team=Eastern+Illinois&year=2027
 297,Nebraska Omaha,Sum,-12.9,-11.3,293,1.5,14,955,68.2,294,https://barttorvik.com/ncaaw/team.php?team=Nebraska+Omaha&year=2027
 298,Lindenwood,OVC,-12.9,-12.1,297,0.8,13,860,66.2,301,https://barttorvik.com/ncaaw/team.php?team=Lindenwood&year=2027
 299,Wright St.,Horz,-13.0,-10.2,282,2.8,11,731,66.5,304,https://barttorvik.com/ncaaw/team.php?team=Wright+St.&year=2027
@@ -328,7 +328,7 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 327,Cal Poly,BW,-18.1,-15.4,320,2.7,8,516,64.5,307,https://barttorvik.com/ncaaw/team.php?team=Cal+Poly&year=2027
 328,Saint Peter's,Metro,-18.4,-17.4,325,1.1,10,643,64.3,338,https://barttorvik.com/ncaaw/team.php?team=Saint+Peter%27s&year=2027
 329,Northern Kentucky,Horz,-18.7,-17.5,327,1.1,13,892,68.6,317,https://barttorvik.com/ncaaw/team.php?team=Northern+Kentucky&year=2027
-330,Lafayette,Pat,-19.0,-21.4,341,-2.4,10,682,68.2,311,https://barttorvik.com/ncaaw/team.php?team=Lafayette&year=2027
+330,Lafayette,Pat,-19.0,-21.4,341,-2.4,10,682,68.2,312,https://barttorvik.com/ncaaw/team.php?team=Lafayette&year=2027
 331,South Carolina St.,MEAC,-19.4,-18.5,332,0.8,15,1097,73.1,342,https://barttorvik.com/ncaaw/team.php?team=South+Carolina+St.&year=2027
 332,Grambling St.,SWAC,-19.7,-17.9,329,1.8,12,910,75.8,296,https://barttorvik.com/ncaaw/team.php?team=Grambling+St.&year=2027
 333,Manhattan,Metro,-20.4,-19.3,334,1.2,11,764,69.5,337,https://barttorvik.com/ncaaw/team.php?team=Manhattan&year=2027
