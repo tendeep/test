@@ -21,7 +21,7 @@ for dirpath, _dirs, files in os.walk(ROOT):
         with open(path, encoding="utf-8") as f:
             content = f.read()
         for ref in ATTR.findall(content):
-            if ref.startswith(("http://", "https://", "mailto:",
+            if ref.startswith(("http://", "https://", "//", "mailto:",
                                "tel:", "#", "data:")):
                 continue
             target = ref.split("#")[0].split("?")[0]
