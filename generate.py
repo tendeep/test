@@ -262,6 +262,7 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 {jsonld}<link rel="icon" type="image/png" sizes="32x32" href="{asset_prefix}assets/favicon-violet-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{asset_prefix}assets/favicon-violet-16.png">
 <link rel="stylesheet" href="{asset_prefix}assets/style.css">
+<script data-goatcounter="https://tendeep.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="site-header">
