@@ -166,12 +166,17 @@ th.sortable .arrow { font-size: 10px; }
   h1 { font-size: 25px; }
   .site-header .lockup { height: 38px; }
   th, td { padding: 6px 7px; }
-  /* On a phone the header stacks: lockup on its own row, then the
-     switcher and nav right-aligned beneath it. */
-  .header-right { width: 100%; }
-  .site-nav { justify-content: flex-end; gap: 12px 18px; }
+  /* On a phone the lockup and the switcher share the header's top
+     row (lockup left, switcher right); the nav takes the row below,
+     right-aligned. display: contents lifts the switcher and the nav
+     out of the desktop right-hand column so they lay out as direct
+     items of the header's flex row. */
+  .site-header .wrap { gap: 10px 14px; }
+  .header-right { display: contents; }
+  .switcher { margin-left: auto; }
+  .switcher .seg { padding: 8px 12px; }
+  .site-nav { width: 100%; justify-content: flex-end; gap: 12px 18px; }
   .site-nav a { padding: 6px 0; }
-  .switcher .seg { padding: 7px 16px; }
 }
 
 /* Dark mode — automatic, follows the visitor's system setting
