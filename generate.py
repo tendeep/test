@@ -68,7 +68,8 @@ def load_section(data_dir):
             return json.load(f)
     return {"meta": ld("meta.json"), "teams": ld("teams.json"),
             "players": ld("players.json"), "gaps": ld("gaps.json"),
-            "lineups": ld("lineups.json")}
+            "lineups": ld("lineups.json"), "clutch": ld("clutch.json"),
+            "trends": ld("trends.json"), "scouting": ld("scouting.json")}
 
 
 MEN_CFG = {"section": "men", "gender": "Men's", "lower": "men's",
@@ -96,6 +97,8 @@ def activate(cfg, raw):
     global META, TEAMS, PLAYERS, GAPS, LINEUPS
     global COVERAGE, BUILT, FOOTER_LINE, TEAM_BY_NAME, SLUGS
     global LINEUPS_BY_TEAM, PLAYERS_BY_TEAM, TOP100, CONFS
+    global CLUTCH_BY_TEAM, TREND_BY_TEAM, TREND_LU_BY_TEAM, TREND_TEAMS
+    global SCOUTING
     CFG = cfg
     SECTION_PATH = cfg["path"]
     OUT_PREFIX = cfg["out"]
@@ -104,6 +107,13 @@ def activate(cfg, raw):
     PLAYERS = raw["players"]
     GAPS = raw["gaps"]
     LINEUPS = raw["lineups"]
+    CLUTCH_BY_TEAM = {c["team"]: c for c in raw["clutch"]["teams"]}
+    TREND_TEAMS = raw["trends"]["teams"]
+    TREND_BY_TEAM = {t["team"]: t for t in TREND_TEAMS}
+    TREND_LU_BY_TEAM = {team: {tuple(e["players"]): e for e in entries}
+                        for team, entries in
+                        raw["trends"]["lineups"].items()}
+    SCOUTING = raw["scouting"]
     COVERAGE = long_date(META["coverage_through"])
     gen = datetime.fromisoformat(META["generated_at"]).astimezone(CT)
     BUILT = (f"{gen.strftime('%B %-d, %Y')}, "
@@ -371,6 +381,56 @@ INDEX_JS = """
 """
 
 
+TREND_MIN_WINDOW_POSS = 250
+TREND_MIN_WINDOW_GAMES = 4
+TREND_TABLE_ROWS = 10
+
+
+def build_trending():
+    """League-wide recent form: last-5-games raw net vs season raw net
+    (both from trends.json, unadjusted — the same basis as the lineup
+    tables). Teams need a real window: 4+ games and 250+ possessions
+    in it. Up and down lists are disjoint by construction."""
+    pool = [t for t in TREND_TEAMS
+            if t.get("diff") is not None
+            and t["last5_games"] >= TREND_MIN_WINDOW_GAMES
+            and t["last5_poss"] >= TREND_MIN_WINDOW_POSS]
+    if len(pool) < 4:
+        return ""
+    up = sorted(pool, key=lambda t: (-t["diff"], -t["last5_poss"]))
+    up = up[:TREND_TABLE_ROWS]
+    up_names = {t["team"] for t in up}
+    down = sorted((t for t in pool if t["team"] not in up_names),
+                  key=lambda t: (t["diff"], -t["last5_poss"]))
+    down = down[:TREND_TABLE_ROWS]
+
+    def table(title, entries):
+        rows = []
+        for t in entries:
+            rows.append(
+                f'<tr><td class="name">{team_link(t["team"])}</td>'
+                f'<td>{fmt_rating(t["last5_net"])}</td>'
+                f'<td>{fmt_rating(t["season_net"])}</td>'
+                f'<td class="pos">{fmt_rating(t["diff"])}</td>'
+                f'<td>{fmt_int(t["last5_poss"])}</td></tr>')
+        return (f"<h3>{title}</h3>\n"
+                '<div class="table-scroll">\n<table>\n'
+                '<thead><tr><th class="name">Team</th>'
+                "<th>Last 5</th><th>Season</th><th>Swing</th>"
+                "<th>Last-5 Poss</th></tr></thead>\n<tbody>\n"
+                + "\n".join(rows) + "\n</tbody>\n</table>\n</div>")
+
+    return f"""    <h2>Trending</h2>
+    <p>Recent form: each team's raw net rating per 100 possessions
+    over its last {TREND_MIN_WINDOW_GAMES}&ndash;5 games, against its
+    full-season raw net. Raw means unadjusted for opponent strength —
+    the same basis as the lineup tables. Teams needed at least
+    {TREND_MIN_WINDOW_GAMES} games and {TREND_MIN_WINDOW_POSS}
+    possessions in the window to be listed.</p>
+{table("Trending up", up)}
+{table("Trending down", down)}"""
+
+
 def build_index():
     rows = []
     for t in TEAMS:
@@ -396,6 +456,7 @@ def build_index():
     conf_options = ['<option value="">All conferences</option>'] + [
         f'<option value="{esc(c)}">{esc(c)}</option>' for c in CONFS
     ]
+    trending_html = build_trending()
     body = f"""    <h1>Team Rankings</h1>
     <p class="lede">Every Division I team, rated two ways from the five-man
     lineups that actually play. <strong>As-played</strong> is what a team has
@@ -439,12 +500,14 @@ def build_index():
     <p class="subtle">Torvik comparison rankings from
     <a href="https://barttorvik.com">barttorvik.com</a>. Click a column
     heading to sort.</p>
+{trending_html}
     <div class="downloads">
       <h2>Downloads</h2>
       <p>The full data behind this page, free to use with credit to Ten Deep:</p>
       <ul>
         <li><a href="data/teams.json">teams.json</a> &middot; <a href="data/teams.csv">teams.csv</a></li>
         <li><a href="data/players.json">players.json</a> &middot; <a href="data/players.csv">players.csv</a></li>
+        <li><a href="data/clutch.json">clutch.json</a> &middot; <a href="data/trends.json">trends.json</a> &middot; <a href="data/scouting.json">scouting.json</a></li>
       </ul>
     </div>
 {INDEX_JS}"""
@@ -613,16 +676,292 @@ ROSTER_JS = """
 """
 
 
-def lineup_list(entries, kind):
+def lineup_list(entries, kind, trend_map=None):
+    items = []
+    for e in entries:
+        names = ", ".join(esc(n) for n in e["players"])
+        meta = (f'{fmt_int(e["poss"])} possessions &middot; '
+                f'net {fmt_rating(e["net"])} per 100')
+        if trend_map:
+            tr = trend_map.get(tuple(e["players"]))
+            if tr and tr.get("last5_net") is not None \
+                    and tr.get("last5_poss"):
+                meta += (f' &middot; last 5 games: net '
+                         f'{fmt_rating(tr["last5_net"])} '
+                         f'({fmt_int(tr["last5_poss"])} poss)')
+        items.append(
+            f'<p class="lineup">{names}<br>'
+            f'<span class="meta">{meta}</span></p>'
+        )
+    return (f"<h3>{kind}</h3>\n" + "\n".join(items)) if items else ""
+
+
+def clutch_lineup_list(entries, kind):
     items = []
     for e in entries:
         names = ", ".join(esc(n) for n in e["players"])
         items.append(
             f'<p class="lineup">{names}<br>'
-            f'<span class="meta">{fmt_int(e["poss"])} possessions &middot; '
-            f'net {fmt_rating(e["net"])} per 100</span></p>'
+            f'<span class="meta">{fmt_int(e["poss"])} critical '
+            f'possessions &middot; net {fmt_rating(e["net"])} per 100 '
+            f'&middot; scored {e["off"]:.1f}, allowed {e["def"]:.1f} '
+            f'&middot; ahead {e["ahead"]} &middot; tied {e["tied"]} '
+            f'&middot; behind {e["behind"]}</span></p>'
         )
     return (f"<h3>{kind}</h3>\n" + "\n".join(items)) if items else ""
+
+
+def build_clutch_section(name):
+    c = CLUTCH_BY_TEAM.get(name)
+    head = "<h2>Critical time</h2>\n"
+    expl = ('<p class="subtle">Possessions starting in the last 5:00 '
+            "of a period — the second period or later, including "
+            "overtime — with the margin within 5 points at the start "
+            "of the possession. Lineups need 10+ critical possessions "
+            "to be listed; the count always rides along — these are "
+            "small samples by nature.</p>\n")
+    if not c or not c.get("crit"):
+        return (head + expl + "<p>No critical possessions yet this "
+                "season — every late game has been decided by more "
+                "than five points, or not reached the last five "
+                "minutes close.</p>\n")
+    crit, nonc = c["crit"], c.get("noncrit")
+    facts = [
+        ("Critical Net", fmt_rating(crit["net"]),
+         f'{fmt_int(crit["poss"])} critical possessions'),
+        ("Critical Offense", f'{crit["off"]:.1f}',
+         "points per 100 critical possessions"),
+        ("Critical Defense", f'{crit["def"]:.1f}',
+         "points allowed per 100"),
+    ]
+    if nonc:
+        facts.append(("The Rest of the Game", fmt_rating(nonc["net"]),
+                      f'{fmt_int(nonc["poss"])} possessions'))
+    facts_html = "".join(
+        f'<div class="fact"><div class="k">{k}</div>'
+        f'<div class="v">{v}</div><div class="subtle">{s}</div></div>'
+        for k, v, s in facts)
+    st = c["states"]
+
+    def state_bit(label):
+        s = st[label]
+        if not s["poss"] or s["net"] is None:
+            return f"{label} — no possessions"
+        return (f"{label} — net {fmt_rating(s['net'])} "
+                f"({fmt_int(s['poss'])} poss)")
+
+    states_line = (
+        "<p>By game state when the possession began: "
+        + state_bit("ahead") + " &middot; " + state_bit("tied")
+        + " &middot; " + state_bit("behind") + ".</p>\n")
+    lineups = c["lineups"]
+    lists = ""
+    if lineups:
+        best = lineups[:5]
+        best_keys = {tuple(e["players"]) for e in best}
+        rest = [e for e in lineups if tuple(e["players"]) not in best_keys]
+        worst = sorted(rest, key=lambda e: (e["net"], -e["poss"]))[:5]
+        lists = (clutch_lineup_list(best, "Best critical-time lineups")
+                 + clutch_lineup_list(worst, "Worst critical-time lineups"))
+    else:
+        lists = ("<p>No lineup has reached 10 critical possessions "
+                 "yet — the sample is still spread across too many "
+                 "units.</p>\n")
+    return (head + expl + f'<div class="team-facts">{facts_html}</div>\n'
+            + states_line + lists)
+
+
+def build_self_section(name):
+    sc = SCOUTING["teams"].get(name)
+    if not sc:
+        return ""
+    s = sc["self"]
+    out = ["<h2>Self-scout</h2>\n"
+           "<p>This team the way an opponent's staff sees it: the "
+           "units they would target, the absences that hurt most, and "
+           "the game states where it leaks.</p>\n"]
+    if s["weak_units"]:
+        items = []
+        for u in s["weak_units"]:
+            meta = (f'{fmt_int(u["poss"])} possessions &middot; net '
+                    f'{fmt_rating(u["net"])} per 100')
+            if u.get("crit_poss"):
+                meta += (f' &middot; critical time: net '
+                         f'{fmt_rating(u["crit_net"])} '
+                         f'({fmt_int(u["crit_poss"])} poss)')
+            items.append(
+                f'<p class="lineup">'
+                f'{", ".join(esc(n) for n in u["players"])}<br>'
+                f'<span class="meta">{meta}</span></p>')
+        out.append("<h3>Weakest heavily-used lineups</h3>\n"
+                   + "\n".join(items))
+    if s["on_off"]:
+        rows = []
+        for o in s["on_off"]:
+            rows.append(
+                f'<tr><td class="name">{esc(o["player"])}</td>'
+                f'<td>{fmt_rating(o["on_net"])}</td>'
+                f'<td>{fmt_rating(o["off_net"])}</td>'
+                f'<td class="pos">{fmt_rating(o["drop"])}</td>'
+                f'<td>{fmt_int(o["on_poss"])}</td>'
+                f'<td>{fmt_int(o["off_poss"])}</td></tr>')
+        out.append(
+            "<h3>With and without</h3>\n"
+            "<p class=\"subtle\">Team net per 100 possessions with "
+            "each heavily-used player on the floor vs. off it. The "
+            "difference is the drop an opponent plays for when he "
+            "sits.</p>\n"
+            '<div class="table-scroll">\n<table>\n<thead><tr>'
+            '<th class="name">Player</th><th>On</th><th>Off</th>'
+            "<th>Difference</th><th>On Poss</th><th>Off Poss</th>"
+            "</tr></thead>\n<tbody>\n"
+            + "\n".join(rows) + "\n</tbody>\n</table>\n</div>")
+    sw = s.get("state_weak_units") or {}
+    state_bits = []
+    for st, label in (("ahead", "protecting a lead"),
+                      ("behind", "chasing the game")):
+        for u in sw.get(st, []):
+            state_bits.append(
+                f'<p class="lineup">'
+                f'{", ".join(esc(n) for n in u["players"])}<br>'
+                f'<span class="meta">{label} &middot; '
+                f'{fmt_int(u["poss"])} critical possessions &middot; '
+                f'net {fmt_rating(u["net"])} per 100</span></p>')
+    if state_bits:
+        out.append("<h3>Vulnerable game states</h3>\n"
+                   + "\n".join(state_bits))
+    if s["hurt_by"]:
+        items = []
+        for h in s["hurt_by"]:
+            items.append(
+                f'<p class="lineup">'
+                f'{team_link(h["team"], "../")} — '
+                f'{", ".join(esc(n) for n in h["players"])}<br>'
+                f'<span class="meta">{fmt_int(h["poss"])} head-to-head '
+                f'possessions &middot; net {fmt_rating(h["net"])} '
+                f'per 100 &middot; actual</span></p>')
+        out.append("<h3>Opponent units that have hurt this team</h3>\n"
+                   + "\n".join(items))
+    if s["projected_threats"]:
+        items = []
+        for h in s["projected_threats"]:
+            items.append(
+                f'<p class="lineup">'
+                f'{team_link(h["team"], "../")} — '
+                f'{", ".join(esc(n) for n in h["players"])}<br>'
+                f'<span class="meta">projected net '
+                f'{fmt_rating(h["net"])} per 100 against this '
+                f'team\'s most-used unit &middot; projection</span></p>')
+        out.append("<h3>Projected threats</h3>\n"
+                   "<p class=\"subtle\">Each opponent's best unit, "
+                   "projected from player values against this team's "
+                   "most-used unit. Projections are model estimates, "
+                   "not observed results.</p>\n" + "\n".join(items))
+    return "\n".join(out) + "\n"
+
+
+SCOUT_JS = """
+<script>
+(function () {
+  var dataEl = document.getElementById('scout-data');
+  var sel = document.getElementById('scout-sel');
+  var out = document.getElementById('scout-out');
+  if (!dataEl || !sel || !out) return;
+  var data = JSON.parse(dataEl.textContent);
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(x) {
+    var v = Math.round(x * 10) / 10;
+    return (v > 0 ? '+' : '') + v.toFixed(1);
+  }
+  function render() {
+    var key = sel.value;
+    if (!key) { out.innerHTML = ''; return; }
+    var opp = null;
+    data.opponents.forEach(function (o) { if (o.team === key) opp = o; });
+    if (!opp) { out.innerHTML = ''; return; }
+    var html = '<h3>' + esc(opp.team) + ' — their units</h3>';
+    opp.units.forEach(function (u) {
+      var meta = u.poss.toLocaleString('en-US') + ' possessions &middot; net '
+        + fmt(u.net) + ' per 100';
+      if (u.crit_poss) {
+        meta += ' &middot; critical time: net ' + fmt(u.crit_net)
+          + ' (' + u.crit_poss + ' poss)';
+      }
+      if (u.target) meta += ' &middot; <span class="pos">target</span>';
+      html += '<p class="lineup">' + u.players.map(esc).join(', ')
+        + '<br><span class="meta">' + meta + '</span></p>';
+    });
+    var actual = {};
+    opp.actual_counters.forEach(function (c) {
+      actual[c.players.join('|')] = c;
+    });
+    var counters = data.our_units.map(function (u) {
+      var a = actual[u.players.join('|')];
+      if (a) {
+        return { players: u.players, poss: u.poss, basis: 'actual',
+                 vs: a.vs_poss, net: a.net };
+      }
+      return { players: u.players, poss: u.poss, basis: 'projection',
+               vs: 0, net: Math.round((u.value - opp.opp_unit_value) * 10) / 10 };
+    });
+    counters.sort(function (x, y) {
+      return (y.net - x.net) || (y.poss - x.poss);
+    });
+    counters = counters.slice(0, 6);
+    if (counters.length) {
+      html += '<h3>Our counters</h3>';
+      html += '<p class="subtle">Our qualifying units against '
+        + esc(opp.team) + "'s most-used units. Rows marked "
+        + '<strong>actual</strong> are real head-to-head possessions '
+        + 'from this season; rows marked <strong>projection</strong> '
+        + 'are estimated from player values.</p>';
+      counters.forEach(function (c) {
+        var meta = c.poss.toLocaleString('en-US')
+          + ' season possessions &middot; net ' + fmt(c.net)
+          + ' per 100 &middot; ' + c.basis;
+        if (c.basis === 'actual') {
+          meta += ' (' + c.vs + ' head-to-head poss)';
+        }
+        html += '<p class="lineup">' + c.players.map(esc).join(', ')
+          + '<br><span class="meta">' + meta + '</span></p>';
+      });
+    }
+    out.innerHTML = html;
+  }
+  sel.addEventListener('change', render);
+})();
+</script>
+"""
+
+
+def build_scout_section(name):
+    sc = SCOUTING["teams"].get(name)
+    if not sc or not sc["opponents"]:
+        return ""
+    opps = sorted(sc["opponents"],
+                  key=lambda o: (not o["played"], o["team"]))
+    options = ['<option value="">Choose an opponent…</option>']
+    for o in opps:
+        tag = "played" if o["played"] else "conference"
+        options.append(f'<option value="{esc(o["team"])}">'
+                       f'{esc(o["team"])} ({tag})</option>')
+    payload = {"our_units": sc["our_units"],
+               "opponents": sc["opponents"]}
+    payload_json = json.dumps(payload).replace("</", "<\\/")
+    return f"""    <h2>Scouting</h2>
+    <p>Pick an opponent — one this team has played, or a conference
+    opponent — to see the five-man units they actually lean on, the
+    ones to target, and the units of ours that answer them.</p>
+    <div class="controls">
+      <label>Opponent <select id="scout-sel">{''.join(options)}</select></label>
+    </div>
+    <div id="scout-out"></div>
+<script type="application/json" id="scout-data">{payload_json}</script>
+{SCOUT_JS}
+"""
 
 
 def build_team_pages():
@@ -658,9 +997,25 @@ def build_team_pages():
                 f"together &middot; {units_phrase} &middot; Net rating "
                 "per 100 possessions &middot; A unit never appears in "
                 "both lists.</p>\n"
-                + lineup_list(lu.get("best", []), "Best lineups")
-                + lineup_list(lu.get("worst", []), "Worst lineups")
+                + lineup_list(lu.get("best", []), "Best lineups",
+                              TREND_LU_BY_TEAM.get(name))
+                + lineup_list(lu.get("worst", []), "Worst lineups",
+                              TREND_LU_BY_TEAM.get(name))
             )
+        tr = TREND_BY_TEAM.get(name)
+        form_html = ""
+        if tr and tr.get("last5_net") is not None:
+            form_html = (
+                f'<p><strong>Recent form:</strong> raw net '
+                f'{fmt_rating(tr["last5_net"])} per 100 over the last '
+                f'{tr["last5_games"]} games '
+                f'({fmt_int(tr["last5_poss"])} possessions), against '
+                f'{fmt_rating(tr["season_net"])} for the season — a '
+                f'swing of {fmt_rating(tr["diff"])}. Raw net is '
+                f'unadjusted for opponent strength.</p>')
+        clutch_html = build_clutch_section(name)
+        self_html = build_self_section(name)
+        scout_html = build_scout_section(name)
         body = f"""    <h1>{esc(name)}</h1>
     <p class="subtle">{esc(t['conf'])} &middot; {t['games']} games &middot;
     {fmt_int(t['possessions'])} team possessions &middot; through {COVERAGE}</p>
@@ -671,6 +1026,7 @@ def build_team_pages():
       <div class="fact"><div class="k">Torvik Rank</div><div class="v"><a href="{esc(t['torvik_url'])}" target="_blank" rel="noopener">{t['torvik_rank']}</a></div><div class="subtle">barttorvik.com</div></div>
     </div>
     {story_html}
+    {form_html}
     <h2>Roster</h2>
     <p>Every rated player, by value — margin contribution per 100
     possessions versus an average player. Click a column heading to
@@ -690,6 +1046,9 @@ def build_team_pages():
     </div>
 {ROSTER_JS}
     {lineups_html}
+    {clutch_html}
+    {self_html}
+    {scout_html}
     <p><a href="../index.html">&larr; All teams</a></p>"""
         write(f"teams/{SLUGS[name]}.html", page(
             f"{name} {CFG['team_word']}Basketball — Ten Deep", body,
@@ -884,6 +1243,7 @@ def build_about():
       <ul>
         <li><a href="data/teams.json">teams.json</a> &middot; <a href="data/teams.csv">teams.csv</a></li>
         <li><a href="data/players.json">players.json</a> &middot; <a href="data/players.csv">players.csv</a></li>
+        <li><a href="data/clutch.json">clutch.json</a> &middot; <a href="data/trends.json">trends.json</a> &middot; <a href="data/scouting.json">scouting.json</a></li>
       </ul>
     </div>"""
     write("about.html", page(
@@ -1090,6 +1450,7 @@ def build_about_women():
       <ul>
         <li><a href="data/teams.json">teams.json</a> &middot; <a href="data/teams.csv">teams.csv</a></li>
         <li><a href="data/players.json">players.json</a> &middot; <a href="data/players.csv">players.csv</a></li>
+        <li><a href="data/clutch.json">clutch.json</a> &middot; <a href="data/trends.json">trends.json</a> &middot; <a href="data/scouting.json">scouting.json</a></li>
       </ul>
     </div>"""
     write("about.html", page(
@@ -1137,7 +1498,8 @@ def build_section(cfg, raw, data_dir, about_builder):
     activate(cfg, raw)
     os.makedirs(os.path.join(ROOT, cfg["out"], "teams"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, cfg["out"], "data"), exist_ok=True)
-    for name in ("teams.json", "teams.csv", "players.json", "players.csv"):
+    for name in ("teams.json", "teams.csv", "players.json", "players.csv",
+                 "clutch.json", "trends.json", "scouting.json"):
         shutil.copyfile(os.path.join(data_dir, name),
                         os.path.join(ROOT, cfg["out"], "data", name))
     build_index()
