@@ -252,6 +252,11 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
                         '<span class="seg on">Women</span></div>')
     else:
         switcher = ""
+    # The logo/home link stays inside the edition being browsed:
+    # asset_prefix walks back to the site root, so women's pages add
+    # the women/ segment to reach their own home, not the men's.
+    home_href = (f"{asset_prefix}women/index.html" if section == "women"
+                 else f"{asset_prefix}index.html")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -277,7 +282,7 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a href="{asset_prefix}index.html" aria-label="Ten Deep — home"><picture><source srcset="{asset_prefix}assets/lockup-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img class="lockup" src="{asset_prefix}assets/lockup-horizontal-violet.svg" alt="Ten Deep"></picture></a>
+    <a href="{home_href}" aria-label="Ten Deep — home"><picture><source srcset="{asset_prefix}assets/lockup-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img class="lockup" src="{asset_prefix}assets/lockup-horizontal-violet.svg" alt="Ten Deep"></picture></a>
     <div class="header-right">
     {switcher}
     <nav class="site-nav">
@@ -293,7 +298,7 @@ def page(title, body, active="", prefix="", torvik=False, desc="",
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <a href="{asset_prefix}index.html" aria-label="Ten Deep — home"><picture><source srcset="{asset_prefix}assets/mark-white.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="{asset_prefix}assets/mark-violet.svg" alt="Ten Deep"></picture></a>
+    <a href="{home_href}" aria-label="Ten Deep — home"><picture><source srcset="{asset_prefix}assets/mark-white.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="{asset_prefix}assets/mark-violet.svg" alt="Ten Deep"></picture></a>
     <div>
       <p>{FOOTER_LINE}</p>
       {credit}<p>Ten Deep — college basketball, rated by the lineups that actually play.</p>
