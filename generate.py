@@ -714,9 +714,13 @@ def clutch_lineup_list(entries, kind):
 def build_clutch_section(name):
     c = CLUTCH_BY_TEAM.get(name)
     head = "<h2>Critical time</h2>\n"
+    if CFG["section"] == "women":
+        window = ("the fourth quarter or overtime")
+    else:
+        window = ("the second period or later, including overtime")
     expl = ('<p class="subtle">Possessions starting in the last 5:00 '
-            "of a period — the second period or later, including "
-            "overtime — with the margin within 5 points at the start "
+            f"of a period — {window} — "
+            "with the margin within 5 points at the start "
             "of the possession. Lineups need 10+ critical possessions "
             "to be listed; the count always rides along — these are "
             "small samples by nature.</p>\n")
