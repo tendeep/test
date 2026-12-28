@@ -327,7 +327,7 @@
   },
   {
     "team": "Alcorn St.",
-    "qualifying_units": 2,
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -339,6 +339,17 @@
         ],
         "poss": 27,
         "net": -47.7
+      },
+      {
+        "players": [
+          "Jada Morgan",
+          "Chrishunti Walker",
+          "Lauren Nelson",
+          "Dekyra Mitchell",
+          "Jae'la Smith"
+        ],
+        "poss": 30,
+        "net": -54.2
       },
       {
         "players": [
@@ -9551,8 +9562,8 @@
           "Grace Knox",
           "Anna Minaeva"
         ],
-        "poss": 26,
-        "net": 124.2
+        "poss": 28,
+        "net": 123.0
       },
       {
         "players": [
@@ -9573,19 +9584,19 @@
           "Grace Knox",
           "ZaKiyah Johnson"
         ],
-        "poss": 286,
-        "net": 81.5
+        "poss": 310,
+        "net": 80.9
       },
       {
         "players": [
-          "Laila Reynolds",
-          "Mikaylah Williams",
-          "MiLaysia Fulwiley",
-          "Grace Knox",
-          "ZaKiyah Johnson"
+          "Chloe Larry",
+          "Meghan Yarnevich",
+          "Lola Lampley",
+          "Noa Morro",
+          "Anna Minaeva"
         ],
-        "poss": 31,
-        "net": 42.1
+        "poss": 37,
+        "net": 54.0
       },
       {
         "players": [
@@ -9595,8 +9606,8 @@
           "Noa Morro",
           "Anna Minaeva"
         ],
-        "poss": 32,
-        "net": 34.7
+        "poss": 37,
+        "net": 50.9
       }
     ],
     "worst": [
@@ -9613,17 +9624,6 @@
       },
       {
         "players": [
-          "Chloe Larry",
-          "Meghan Yarnevich",
-          "Lola Lampley",
-          "Noa Morro",
-          "Anna Minaeva"
-        ],
-        "poss": 27,
-        "net": 22.3
-      },
-      {
-        "players": [
           "Laila Reynolds",
           "Jada Williams",
           "Lola Lampley",
@@ -9632,6 +9632,17 @@
         ],
         "poss": 31,
         "net": 26.1
+      },
+      {
+        "players": [
+          "Laila Reynolds",
+          "Mikaylah Williams",
+          "MiLaysia Fulwiley",
+          "Grace Knox",
+          "ZaKiyah Johnson"
+        ],
+        "poss": 33,
+        "net": 45.9
       }
     ]
   },
@@ -12319,7 +12330,7 @@
   },
   {
     "team": "Mississippi",
-    "qualifying_units": 5,
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -12329,8 +12340,8 @@
           "Jada Richard",
           "Jaida Civil"
         ],
-        "poss": 64,
-        "net": 73.2
+        "poss": 71,
+        "net": 66.0
       },
       {
         "players": [
@@ -12341,6 +12352,17 @@
           "Rachael Okokoh"
         ],
         "poss": 50,
+        "net": 57.4
+      },
+      {
+        "players": [
+          "Jade Tillman",
+          "Jada Richard",
+          "Jaida Civil",
+          "Lauren Jacobs",
+          "Rachael Okokoh"
+        ],
+        "poss": 26,
         "net": 57.4
       },
       {
@@ -12362,9 +12384,11 @@
           "Doneelah Washington",
           "Jaida Civil"
         ],
-        "poss": 60,
-        "net": 46.7
-      },
+        "poss": 65,
+        "net": 44.3
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Talaysia Cooper",
@@ -12376,8 +12400,7 @@
         "poss": 31,
         "net": 26.1
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Mississippi St.",
@@ -12481,13 +12504,13 @@
       {
         "players": [
           "Bryana Block",
+          "Ja'la Douglas",
           "Joyce Mulumba",
           "Sydnei Marshall",
-          "I'Xana Winters",
-          "Te'Lynn Lee-Rose"
+          "I'Xana Winters"
         ],
-        "poss": 45,
-        "net": -53.1
+        "poss": 51,
+        "net": -53.3
       },
       {
         "players": [
@@ -12506,23 +12529,23 @@
         "players": [
           "Bryana Block",
           "Ja'la Douglas",
-          "Joyce Mulumba",
-          "Sydnei Marshall",
-          "I'Xana Winters"
-        ],
-        "poss": 36,
-        "net": -71.6
-      },
-      {
-        "players": [
-          "Bryana Block",
-          "Ja'la Douglas",
           "Keanna Coburn",
           "Sydnei Marshall",
           "I'Xana Winters"
         ],
-        "poss": 28,
-        "net": -60.9
+        "poss": 32,
+        "net": -59.7
+      },
+      {
+        "players": [
+          "Bryana Block",
+          "Joyce Mulumba",
+          "Sydnei Marshall",
+          "I'Xana Winters",
+          "Te'Lynn Lee-Rose"
+        ],
+        "poss": 50,
+        "net": -58.4
       }
     ]
   },
