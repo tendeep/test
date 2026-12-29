@@ -93,12 +93,12 @@
     },
     {
       "team": "Arizona",
-      "season_net": 21.7,
-      "season_poss": 940,
-      "last5_net": 27.8,
-      "last5_poss": 370,
+      "season_net": 23.1,
+      "season_poss": 1015,
+      "last5_net": 27.0,
+      "last5_poss": 366,
       "last5_games": 5,
-      "diff": 6.1
+      "diff": 4.0
     },
     {
       "team": "Arizona St.",
@@ -372,12 +372,12 @@
     },
     {
       "team": "Campbell",
-      "season_net": -3.2,
-      "season_poss": 865,
-      "last5_net": 1.2,
-      "last5_poss": 334,
+      "season_net": -5.4,
+      "season_poss": 930,
+      "last5_net": -8.9,
+      "last5_poss": 338,
       "last5_games": 5,
-      "diff": 4.4
+      "diff": -3.5
     },
     {
       "team": "Canisius",
@@ -390,12 +390,12 @@
     },
     {
       "team": "Central Arkansas",
-      "season_net": -6.7,
-      "season_poss": 699,
-      "last5_net": -4.0,
-      "last5_poss": 349,
+      "season_net": -5.9,
+      "season_poss": 765,
+      "last5_net": -7.6,
+      "last5_poss": 343,
       "last5_games": 5,
-      "diff": 2.7
+      "diff": -1.7
     },
     {
       "team": "Central Connecticut",
@@ -426,12 +426,12 @@
     },
     {
       "team": "Charleston Southern",
-      "season_net": -7.3,
-      "season_poss": 860,
-      "last5_net": -5.6,
+      "season_net": -6.9,
+      "season_poss": 927,
+      "last5_net": -6.5,
       "last5_poss": 356,
       "last5_games": 5,
-      "diff": 1.7
+      "diff": 0.4
     },
     {
       "team": "Charlotte",
@@ -552,12 +552,12 @@
     },
     {
       "team": "Cornell",
-      "season_net": 2.9,
-      "season_poss": 726,
-      "last5_net": 10.7,
-      "last5_poss": 364,
+      "season_net": 0.0,
+      "season_poss": 796,
+      "last5_net": -0.8,
+      "last5_poss": 361,
       "last5_games": 5,
-      "diff": 7.8
+      "diff": -0.8
     },
     {
       "team": "Creighton",
@@ -858,12 +858,12 @@
     },
     {
       "team": "Gardner Webb",
-      "season_net": -27.1,
-      "season_poss": 731,
-      "last5_net": -17.5,
-      "last5_poss": 331,
+      "season_net": -26.6,
+      "season_poss": 792,
+      "last5_net": -25.8,
+      "last5_poss": 326,
       "last5_games": 5,
-      "diff": 9.6
+      "diff": 0.8
     },
     {
       "team": "George Mason",
@@ -1101,12 +1101,12 @@
     },
     {
       "team": "Incarnate Word",
-      "season_net": -24.0,
-      "season_poss": 889,
-      "last5_net": -23.9,
-      "last5_poss": 330,
+      "season_net": -25.2,
+      "season_poss": 963,
+      "last5_net": -30.5,
+      "last5_poss": 338,
       "last5_games": 5,
-      "diff": 0.0
+      "diff": -5.2
     },
     {
       "team": "Indiana",
@@ -1155,12 +1155,12 @@
     },
     {
       "team": "Jackson St.",
-      "season_net": -34.1,
-      "season_poss": 928,
+      "season_net": -36.0,
+      "season_poss": 1002,
       "last5_net": -39.9,
-      "last5_poss": 334,
+      "last5_poss": 341,
       "last5_games": 5,
-      "diff": -5.8
+      "diff": -3.9
     },
     {
       "team": "Jacksonville",
@@ -1227,12 +1227,12 @@
     },
     {
       "team": "Kentucky",
-      "season_net": 15.5,
-      "season_poss": 877,
-      "last5_net": 31.0,
-      "last5_poss": 329,
+      "season_net": 15.9,
+      "season_poss": 938,
+      "last5_net": 31.5,
+      "last5_poss": 330,
       "last5_games": 5,
-      "diff": 15.5
+      "diff": 15.6
     },
     {
       "team": "LIU",
@@ -1245,12 +1245,12 @@
     },
     {
       "team": "LSU",
-      "season_net": 29.3,
-      "season_poss": 939,
-      "last5_net": 28.9,
-      "last5_poss": 332,
+      "season_net": 29.5,
+      "season_poss": 1011,
+      "last5_net": 34.2,
+      "last5_poss": 336,
       "last5_games": 5,
-      "diff": -0.4
+      "diff": 4.8
     },
     {
       "team": "La Salle",
@@ -1362,12 +1362,12 @@
     },
     {
       "team": "Louisiana Monroe",
-      "season_net": -26.3,
-      "season_poss": 855,
-      "last5_net": -19.8,
-      "last5_poss": 339,
+      "season_net": -25.6,
+      "season_poss": 916,
+      "last5_net": -16.9,
+      "last5_poss": 332,
       "last5_games": 5,
-      "diff": 6.6
+      "diff": 8.7
     },
     {
       "team": "Louisiana Tech",
@@ -1596,30 +1596,30 @@
     },
     {
       "team": "Mississippi",
-      "season_net": 33.0,
-      "season_poss": 902,
-      "last5_net": 37.5,
-      "last5_poss": 334,
+      "season_net": 35.1,
+      "season_poss": 976,
+      "last5_net": 44.3,
+      "last5_poss": 336,
       "last5_games": 5,
-      "diff": 4.4
+      "diff": 9.2
     },
     {
       "team": "Mississippi St.",
-      "season_net": 16.9,
-      "season_poss": 893,
-      "last5_net": 20.7,
-      "last5_poss": 338,
+      "season_net": 18.0,
+      "season_poss": 958,
+      "last5_net": 24.7,
+      "last5_poss": 331,
       "last5_games": 5,
-      "diff": 3.8
+      "diff": 6.7
     },
     {
       "team": "Mississippi Valley St.",
-      "season_net": -35.6,
-      "season_poss": 812,
-      "last5_net": -33.1,
-      "last5_poss": 330,
+      "season_net": -37.3,
+      "season_poss": 876,
+      "last5_net": -42.7,
+      "last5_poss": 328,
       "last5_games": 5,
-      "diff": 2.5
+      "diff": -5.4
     },
     {
       "team": "Missouri",
@@ -2010,12 +2010,12 @@
     },
     {
       "team": "Oklahoma",
-      "season_net": 12.8,
-      "season_poss": 853,
-      "last5_net": 18.4,
-      "last5_poss": 326,
+      "season_net": 12.9,
+      "season_poss": 913,
+      "last5_net": 22.6,
+      "last5_poss": 327,
       "last5_games": 5,
-      "diff": 5.6
+      "diff": 9.7
     },
     {
       "team": "Oklahoma St.",
@@ -2028,12 +2028,12 @@
     },
     {
       "team": "Old Dominion",
-      "season_net": 7.2,
-      "season_poss": 761,
-      "last5_net": 7.1,
-      "last5_poss": 323,
+      "season_net": 6.8,
+      "season_poss": 828,
+      "last5_net": 4.2,
+      "last5_poss": 330,
       "last5_games": 5,
-      "diff": -0.1
+      "diff": -2.5
     },
     {
       "team": "Oral Roberts",
@@ -2586,12 +2586,12 @@
     },
     {
       "team": "Stetson",
-      "season_net": -29.5,
-      "season_poss": 752,
-      "last5_net": -24.2,
-      "last5_poss": 351,
+      "season_net": -27.4,
+      "season_poss": 819,
+      "last5_net": -13.2,
+      "last5_poss": 349,
       "last5_games": 5,
-      "diff": 5.3
+      "diff": 14.2
     },
     {
       "team": "Stonehill",
@@ -2631,12 +2631,12 @@
     },
     {
       "team": "Tarleton St.",
-      "season_net": -8.4,
-      "season_poss": 714,
-      "last5_net": -4.4,
-      "last5_poss": 339,
+      "season_net": -6.8,
+      "season_poss": 782,
+      "last5_net": -8.6,
+      "last5_poss": 338,
       "last5_games": 5,
-      "diff": 4.0
+      "diff": -1.8
     },
     {
       "team": "Temple",
@@ -2730,12 +2730,12 @@
     },
     {
       "team": "Texas Tech",
-      "season_net": 26.6,
-      "season_poss": 793,
-      "last5_net": 19.4,
-      "last5_poss": 320,
+      "season_net": 29.1,
+      "season_poss": 857,
+      "last5_net": 30.5,
+      "last5_poss": 318,
       "last5_games": 5,
-      "diff": -7.2
+      "diff": 1.4
     },
     {
       "team": "The Citadel",
@@ -3108,21 +3108,21 @@
     },
     {
       "team": "Washington",
-      "season_net": 3.7,
-      "season_poss": 809,
-      "last5_net": -3.5,
-      "last5_poss": 341,
+      "season_net": 5.8,
+      "season_poss": 879,
+      "last5_net": 4.1,
+      "last5_poss": 340,
       "last5_games": 5,
-      "diff": -7.2
+      "diff": -1.7
     },
     {
       "team": "Washington St.",
-      "season_net": -5.1,
-      "season_poss": 941,
-      "last5_net": -8.2,
-      "last5_poss": 340,
+      "season_net": -7.0,
+      "season_poss": 1013,
+      "last5_net": -12.2,
+      "last5_poss": 345,
       "last5_games": 5,
-      "diff": -3.1
+      "diff": -5.2
     },
     {
       "team": "Weber St.",
@@ -3135,12 +3135,12 @@
     },
     {
       "team": "West Florida",
-      "season_net": -12.6,
-      "season_poss": 793,
-      "last5_net": -17.5,
+      "season_net": -12.4,
+      "season_poss": 861,
+      "last5_net": -9.1,
       "last5_poss": 320,
       "last5_games": 5,
-      "diff": -4.9
+      "diff": 3.4
     },
     {
       "team": "West Georgia",
@@ -3900,10 +3900,10 @@
           "Motiejus Krivas",
           "Ivan Kharchenkov"
         ],
-        "season_net": 31.3,
-        "season_poss": 48,
-        "last5_net": null,
-        "last5_poss": 0
+        "season_net": 27.4,
+        "season_poss": 51,
+        "last5_net": -31.1,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -3978,10 +3978,10 @@
           "Motiejus Krivas",
           "Ivan Kharchenkov"
         ],
-        "season_net": 32.5,
-        "season_poss": 249,
-        "last5_net": 8.4,
-        "last5_poss": 48
+        "season_net": 40.7,
+        "season_poss": 270,
+        "last5_net": 48.3,
+        "last5_poss": 68
       },
       {
         "players": [
@@ -3991,10 +3991,10 @@
           "Motiejus Krivas",
           "Maksim Brnovic"
         ],
-        "season_net": 67.2,
-        "season_poss": 55,
-        "last5_net": 94.8,
-        "last5_poss": 41
+        "season_net": 53.9,
+        "season_poss": 59,
+        "last5_net": 71.1,
+        "last5_poss": 34
       },
       {
         "players": [
@@ -4017,10 +4017,10 @@
           "Motiejus Krivas",
           "Ivan Kharchenkov"
         ],
-        "season_net": 35.3,
-        "season_poss": 26,
-        "last5_net": 81.0,
-        "last5_poss": 5
+        "season_net": 28.6,
+        "season_poss": 28,
+        "last5_net": 40.7,
+        "last5_poss": 7
       }
     ],
     "Arizona St.": [
@@ -6198,10 +6198,10 @@
           "Rashawn Inglemon",
           "Jack Browder"
         ],
-        "season_net": -12.8,
-        "season_poss": 110,
-        "last5_net": -11.3,
-        "last5_poss": 106
+        "season_net": -14.6,
+        "season_poss": 123,
+        "last5_net": -24.8,
+        "last5_poss": 85
       },
       {
         "players": [
@@ -6237,10 +6237,10 @@
           "Jack Browder",
           "Sentinel Moore"
         ],
-        "season_net": -43.2,
-        "season_poss": 44,
-        "last5_net": -43.2,
-        "last5_poss": 44
+        "season_net": -40.5,
+        "season_poss": 54,
+        "last5_net": -48.7,
+        "last5_poss": 49
       }
     ],
     "Canisius": [
@@ -6371,10 +6371,10 @@
           "Malchiah Marable",
           "Luke Moore"
         ],
-        "season_net": -5.6,
-        "season_poss": 36,
-        "last5_net": -14.7,
-        "last5_poss": 34
+        "season_net": -6.0,
+        "season_poss": 50,
+        "last5_net": -12.4,
+        "last5_poss": 48
       },
       {
         "players": [
@@ -6384,10 +6384,10 @@
           "Luke Moore",
           "Simm-Marten Saadi"
         ],
-        "season_net": -18.9,
-        "season_poss": 53,
-        "last5_net": -13.9,
-        "last5_poss": 43
+        "season_net": 0.0,
+        "season_poss": 64,
+        "last5_net": 7.3,
+        "last5_poss": 54
       },
       {
         "players": [
@@ -6397,10 +6397,10 @@
           "Simm-Marten Saadi",
           "R.J. Young"
         ],
-        "season_net": 77.2,
-        "season_poss": 27,
-        "last5_net": 66.3,
-        "last5_poss": 17
+        "season_net": 57.5,
+        "season_poss": 31,
+        "last5_net": 31.3,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -6410,10 +6410,10 @@
           "Malchiah Marable",
           "Luke Moore"
         ],
-        "season_net": 1.0,
-        "season_poss": 103,
-        "last5_net": -35.2,
-        "last5_poss": 31
+        "season_net": 0.0,
+        "season_poss": 105,
+        "last5_net": -27.1,
+        "last5_poss": 22
       },
       {
         "players": [
@@ -6423,10 +6423,10 @@
           "Luke Moore",
           "Simm-Marten Saadi"
         ],
-        "season_net": 25.6,
-        "season_poss": 47,
-        "last5_net": -11.4,
-        "last5_poss": 26
+        "season_net": 24.8,
+        "season_poss": 48,
+        "last5_net": -19.3,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -6436,10 +6436,10 @@
           "Simm-Marten Saadi",
           "R.J. Young"
         ],
-        "season_net": -58.6,
-        "season_poss": 39,
-        "last5_net": -63.6,
-        "last5_poss": 14
+        "season_net": -65.9,
+        "season_poss": 44,
+        "last5_net": -74.8,
+        "last5_poss": 17
       }
     ],
     "Central Connecticut": [
@@ -6706,8 +6706,8 @@
         ],
         "season_net": -17.3,
         "season_poss": 40,
-        "last5_net": 14.1,
-        "last5_poss": 7
+        "last5_net": -63.3,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -6717,10 +6717,10 @@
           "Anthony Ruffolo",
           "DJ Hubbard"
         ],
-        "season_net": -14.8,
-        "season_poss": 27,
-        "last5_net": -30.7,
-        "last5_poss": 16
+        "season_net": -2.9,
+        "season_poss": 34,
+        "last5_net": -8.6,
+        "last5_poss": 23
       },
       {
         "players": [
@@ -6732,8 +6732,8 @@
         ],
         "season_net": 20.5,
         "season_poss": 34,
-        "last5_net": -12.0,
-        "last5_poss": 17
+        "last5_net": -18.4,
+        "last5_poss": 11
       },
       {
         "players": [
@@ -6745,8 +6745,8 @@
         ],
         "season_net": -31.0,
         "season_poss": 35,
-        "last5_net": -68.3,
-        "last5_poss": 19
+        "last5_net": -79.8,
+        "last5_poss": 18
       },
       {
         "players": [
@@ -6756,10 +6756,10 @@
           "Jackson Crawford",
           "Anthony Ruffolo"
         ],
-        "season_net": -12.0,
-        "season_poss": 58,
-        "last5_net": -24.1,
-        "last5_poss": 21
+        "season_net": 2.9,
+        "season_poss": 70,
+        "last5_net": 0.0,
+        "last5_poss": 22
       },
       {
         "players": [
@@ -6769,10 +6769,10 @@
           "Anthony Ruffolo",
           "DJ Hubbard"
         ],
-        "season_net": 25.3,
-        "season_poss": 44,
-        "last5_net": 42.7,
-        "last5_poss": 30
+        "season_net": 10.9,
+        "season_poss": 46,
+        "last5_net": 9.8,
+        "last5_poss": 31
       },
       {
         "players": [
@@ -6782,10 +6782,10 @@
           "Anthony Ruffolo",
           "DJ Hubbard"
         ],
-        "season_net": 43.4,
-        "season_poss": 60,
-        "last5_net": 65.4,
-        "last5_poss": 18
+        "season_net": 26.2,
+        "season_poss": 84,
+        "last5_net": 19.4,
+        "last5_poss": 41
       },
       {
         "players": [
@@ -6797,8 +6797,8 @@
         ],
         "season_net": -46.7,
         "season_poss": 30,
-        "last5_net": -118.8,
-        "last5_poss": 10
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -6810,8 +6810,8 @@
         ],
         "season_net": 46.8,
         "season_poss": 26,
-        "last5_net": 59.6,
-        "last5_poss": 15
+        "last5_net": 16.2,
+        "last5_poss": 6
       }
     ],
     "Charlotte": [
@@ -7813,8 +7813,8 @@
         ],
         "season_net": -36.5,
         "season_poss": 41,
-        "last5_net": -36.2,
-        "last5_poss": 30
+        "last5_net": -43.0,
+        "last5_poss": 28
       },
       {
         "players": [
@@ -7826,8 +7826,8 @@
         ],
         "season_net": 26.3,
         "season_poss": 42,
-        "last5_net": 9.1,
-        "last5_poss": 22
+        "last5_net": 52.7,
+        "last5_poss": 11
       },
       {
         "players": [
@@ -7839,8 +7839,8 @@
         ],
         "season_net": 3.3,
         "season_poss": 120,
-        "last5_net": 22.1,
-        "last5_poss": 54
+        "last5_net": 0.0,
+        "last5_poss": 39
       },
       {
         "players": [
@@ -7850,10 +7850,10 @@
           "Mikehi Williams",
           "Quinn Gibson"
         ],
-        "season_net": 10.9,
-        "season_poss": 28,
-        "last5_net": 24.3,
-        "last5_poss": 25
+        "season_net": -16.0,
+        "season_poss": 44,
+        "last5_net": -9.8,
+        "last5_poss": 41
       },
       {
         "players": [
@@ -10271,10 +10271,10 @@
           "Jamias Ferere",
           "Seth Brown"
         ],
-        "season_net": -17.2,
-        "season_poss": 35,
-        "last5_net": 37.7,
-        "last5_poss": 19
+        "season_net": -2.3,
+        "season_poss": 44,
+        "last5_net": 41.2,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -10284,10 +10284,23 @@
           "Jamias Ferere",
           "DJ Daniel"
         ],
-        "season_net": -21.6,
-        "season_poss": 32,
+        "season_net": -39.2,
+        "season_poss": 38,
+        "last5_net": -93.0,
+        "last5_poss": 9
+      },
+      {
+        "players": [
+          "Jackson Skipper",
+          "Ace Talbert",
+          "Sam Nosakhare",
+          "Jamias Ferere",
+          "David Gaymon"
+        ],
+        "season_net": -10.7,
+        "season_poss": 28,
         "last5_net": 0.0,
-        "last5_poss": 11
+        "last5_poss": 27
       },
       {
         "players": [
@@ -10323,10 +10336,10 @@
           "Seth Brown",
           "Rue Wells"
         ],
-        "season_net": -9.3,
-        "season_poss": 32,
-        "last5_net": -89.6,
-        "last5_poss": 7
+        "season_net": -14.2,
+        "season_poss": 35,
+        "last5_net": -82.5,
+        "last5_poss": 10
       },
       {
         "players": [
@@ -10336,10 +10349,23 @@
           "DJ Daniel",
           "Rue Wells"
         ],
-        "season_net": 9.9,
-        "season_poss": 71,
-        "last5_net": 13.0,
-        "last5_poss": 54
+        "season_net": -3.7,
+        "season_poss": 81,
+        "last5_net": -3.5,
+        "last5_poss": 57
+      },
+      {
+        "players": [
+          "Mikhail Pocknett",
+          "Seth Brown",
+          "DJ Daniel",
+          "Rue Wells",
+          "Brave Rutsindura"
+        ],
+        "season_net": -26.9,
+        "season_poss": 26,
+        "last5_net": -38.1,
+        "last5_poss": 24
       }
     ],
     "George Mason": [
@@ -12210,10 +12236,10 @@
           "Mekhi Connor",
           "D'Arrae Goodwin"
         ],
-        "season_net": -32.4,
-        "season_poss": 92,
-        "last5_net": -33.9,
-        "last5_poss": 24
+        "season_net": -35.3,
+        "season_poss": 99,
+        "last5_net": -51.5,
+        "last5_poss": 19
       },
       {
         "players": [
@@ -12251,8 +12277,8 @@
         ],
         "season_net": -56.7,
         "season_poss": 79,
-        "last5_net": -56.8,
-        "last5_poss": 72
+        "last5_net": -87.8,
+        "last5_poss": 50
       },
       {
         "players": [
@@ -12262,10 +12288,23 @@
           "Jayden Thomas",
           "Krisnan-Cole Ioane"
         ],
-        "season_net": 10.4,
-        "season_poss": 38,
-        "last5_net": 5.7,
-        "last5_poss": 35
+        "season_net": -2.5,
+        "season_poss": 41,
+        "last5_net": -8.9,
+        "last5_poss": 34
+      },
+      {
+        "players": [
+          "Ismail Habib",
+          "Godswill Erheriene",
+          "Mekhi Connor",
+          "Max Garcia-Plata",
+          "Krisnan-Cole Ioane"
+        ],
+        "season_net": -38.2,
+        "season_poss": 31,
+        "last5_net": -73.7,
+        "last5_poss": 18
       },
       {
         "players": [
@@ -12277,8 +12316,21 @@
         ],
         "season_net": -15.2,
         "season_poss": 39,
-        "last5_net": 7.2,
-        "last5_poss": 14
+        "last5_net": -22.5,
+        "last5_poss": 9
+      },
+      {
+        "players": [
+          "Ismail Habib",
+          "Brandon McCreesh",
+          "Mekhi Connor",
+          "Krisnan-Cole Ioane",
+          "Christophe Pare"
+        ],
+        "season_net": 6.9,
+        "season_poss": 29,
+        "last5_net": -10.7,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -12303,8 +12355,8 @@
         ],
         "season_net": -17.1,
         "season_poss": 29,
-        "last5_net": -15.0,
-        "last5_poss": 27
+        "last5_net": -39.0,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -12809,8 +12861,8 @@
         ],
         "season_net": -49.9,
         "season_poss": 34,
-        "last5_net": -70.3,
-        "last5_poss": 18
+        "last5_net": -105.5,
+        "last5_poss": 9
       }
     ],
     "Jacksonville": [
@@ -13304,10 +13356,10 @@
           "Malachi Moreno",
           "Mason Williams"
         ],
-        "season_net": 49.5,
-        "season_poss": 34,
-        "last5_net": 67.6,
-        "last5_poss": 27
+        "season_net": 44.1,
+        "season_poss": 43,
+        "last5_net": 61.8,
+        "last5_poss": 31
       },
       {
         "players": [
@@ -13317,10 +13369,36 @@
           "Malachi Moreno",
           "Alex Wilkins"
         ],
-        "season_net": 48.3,
-        "season_poss": 75,
-        "last5_net": 55.8,
-        "last5_poss": 70
+        "season_net": 40.3,
+        "season_poss": 94,
+        "last5_net": 53.4,
+        "last5_poss": 84
+      },
+      {
+        "players": [
+          "Milan Momcilovic",
+          "Kam Williams",
+          "Malachi Moreno",
+          "Mason Williams",
+          "Alex Wilkins"
+        ],
+        "season_net": 3.9,
+        "season_poss": 26,
+        "last5_net": 7.8,
+        "last5_poss": 13
+      },
+      {
+        "players": [
+          "Milan Momcilovic",
+          "Zoom Diallo",
+          "Braydon Hawthorne",
+          "Malachi Moreno",
+          "Mason Williams"
+        ],
+        "season_net": 3.8,
+        "season_poss": 26,
+        "last5_net": 58.1,
+        "last5_poss": 7
       },
       {
         "players": [
@@ -13330,10 +13408,10 @@
           "Alex Wilkins",
           "Ousmane N'Diaye"
         ],
-        "season_net": 12.4,
-        "season_poss": 194,
-        "last5_net": -6.2,
-        "last5_poss": 49
+        "season_net": 12.3,
+        "season_poss": 195,
+        "last5_net": -5.6,
+        "last5_poss": 35
       }
     ],
     "LIU": [
@@ -13401,8 +13479,8 @@
         ],
         "season_net": 61.5,
         "season_poss": 47,
-        "last5_net": 37.7,
-        "last5_poss": 34
+        "last5_net": 27.7,
+        "last5_poss": 29
       },
       {
         "players": [
@@ -13414,8 +13492,8 @@
         ],
         "season_net": -13.3,
         "season_poss": 38,
-        "last5_net": 11.0,
-        "last5_poss": 18
+        "last5_net": 26.6,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -13425,10 +13503,10 @@
           "Abdi Bashir Jr.",
           "Michael Ruzic"
         ],
-        "season_net": 51.9,
-        "season_poss": 106,
-        "last5_net": 14.0,
-        "last5_poss": 29
+        "season_net": 47.7,
+        "season_poss": 111,
+        "last5_net": 6.8,
+        "last5_poss": 30
       },
       {
         "players": [
@@ -13440,8 +13518,8 @@
         ],
         "season_net": 52.9,
         "season_poss": 60,
-        "last5_net": 94.5,
-        "last5_poss": 13
+        "last5_net": 24.4,
+        "last5_poss": 4
       },
       {
         "players": [
@@ -13451,10 +13529,10 @@
           "Saliou Niang",
           "Brice Dessert"
         ],
-        "season_net": 17.3,
-        "season_poss": 225,
-        "last5_net": 22.4,
-        "last5_poss": 80
+        "season_net": 21.8,
+        "season_poss": 248,
+        "last5_net": 36.2,
+        "last5_poss": 86
       },
       {
         "players": [
@@ -13466,8 +13544,21 @@
         ],
         "season_net": 4.0,
         "season_poss": 25,
-        "last5_net": -170.1,
-        "last5_poss": 3
+        "last5_net": 0.0,
+        "last5_poss": 1
+      },
+      {
+        "players": [
+          "Divine Ugochukwu",
+          "Skyy Clark",
+          "Donovan Dent",
+          "Saliou Niang",
+          "Brice Dessert"
+        ],
+        "season_net": 3.7,
+        "season_poss": 27,
+        "last5_net": 35.8,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -13477,10 +13568,10 @@
           "Saliou Niang",
           "Michael Ruzic"
         ],
-        "season_net": 18.7,
-        "season_poss": 69,
-        "last5_net": 45.1,
-        "last5_poss": 27
+        "season_net": 13.9,
+        "season_poss": 79,
+        "last5_net": 25.9,
+        "last5_poss": 35
       },
       {
         "players": [
@@ -13492,8 +13583,8 @@
         ],
         "season_net": 16.7,
         "season_poss": 36,
-        "last5_net": -60.6,
-        "last5_poss": 7
+        "last5_net": -75.2,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -13505,8 +13596,8 @@
         ],
         "season_net": 41.9,
         "season_poss": 43,
-        "last5_net": -85.9,
-        "last5_poss": 6
+        "last5_net": 73.5,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -13516,10 +13607,10 @@
           "Saliou Niang",
           "Brice Dessert"
         ],
-        "season_net": 25.4,
-        "season_poss": 55,
-        "last5_net": 52.4,
-        "last5_poss": 29
+        "season_net": 35.2,
+        "season_poss": 60,
+        "last5_net": 72.7,
+        "last5_poss": 32
       }
     ],
     "La Salle": [
@@ -14285,8 +14376,8 @@
         ],
         "season_net": 4.2,
         "season_poss": 71,
-        "last5_net": -63.6,
-        "last5_poss": 5
+        "last5_net": -80.6,
+        "last5_poss": 4
       },
       {
         "players": [
@@ -14296,10 +14387,10 @@
           "Lance Carr",
           "Phillip Tillman"
         ],
-        "season_net": 28.1,
+        "season_net": 27.8,
         "season_poss": 50,
-        "last5_net": 32.4,
-        "last5_poss": 40
+        "last5_net": 32.0,
+        "last5_poss": 41
       },
       {
         "players": [
@@ -14309,10 +14400,10 @@
           "Phillip Tillman",
           "Ziyade Ndancky"
         ],
-        "season_net": -27.4,
-        "season_poss": 33,
-        "last5_net": 4.2,
-        "last5_poss": 24
+        "season_net": -35.3,
+        "season_poss": 37,
+        "last5_net": -10.7,
+        "last5_poss": 28
       },
       {
         "players": [
@@ -14324,8 +14415,8 @@
         ],
         "season_net": 5.1,
         "season_poss": 40,
-        "last5_net": -10.9,
-        "last5_poss": 9
+        "last5_net": -13.1,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -14337,8 +14428,8 @@
         ],
         "season_net": -55.9,
         "season_poss": 38,
-        "last5_net": -39.2,
-        "last5_poss": 8
+        "last5_net": 17.7,
+        "last5_poss": 6
       }
     ],
     "Louisiana Tech": [
@@ -16246,10 +16337,10 @@
           "Ilias Kamardine",
           "Ben Henshall"
         ],
-        "season_net": 55.1,
-        "season_poss": 27,
-        "last5_net": 55.1,
-        "last5_poss": 27
+        "season_net": 82.3,
+        "season_poss": 40,
+        "last5_net": 82.3,
+        "last5_poss": 40
       },
       {
         "players": [
@@ -16259,10 +16350,10 @@
           "Adam Clark",
           "Ilias Kamardine"
         ],
-        "season_net": 35.8,
-        "season_poss": 101,
-        "last5_net": 33.4,
-        "last5_poss": 42
+        "season_net": 35.9,
+        "season_poss": 103,
+        "last5_net": 52.3,
+        "last5_poss": 36
       },
       {
         "players": [
@@ -16272,10 +16363,10 @@
           "Adam Clark",
           "Ben Henshall"
         ],
-        "season_net": 26.8,
-        "season_poss": 45,
-        "last5_net": 31.1,
-        "last5_poss": 13
+        "season_net": 25.1,
+        "season_poss": 48,
+        "last5_net": 47.7,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -16305,16 +16396,29 @@
       },
       {
         "players": [
+          "Dasear Haskins",
+          "Jaron Saulsberry",
+          "Zach Day",
+          "Stefan Cicic",
+          "Daniel Patton"
+        ],
+        "season_net": -18.7,
+        "season_poss": 27,
+        "last5_net": 12.9,
+        "last5_poss": 8
+      },
+      {
+        "players": [
           "Corey Stephenson",
           "Santiago Trouet",
           "Adam Clark",
           "Ilias Kamardine",
           "Ben Henshall"
         ],
-        "season_net": 29.6,
-        "season_poss": 61,
-        "last5_net": 40.7,
-        "last5_poss": 22
+        "season_net": 32.8,
+        "season_poss": 64,
+        "last5_net": 53.2,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -16354,8 +16458,8 @@
         ],
         "season_net": -6.1,
         "season_poss": 33,
-        "last5_net": -19.0,
-        "last5_poss": 26
+        "last5_net": -35.5,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -16380,8 +16484,8 @@
         ],
         "season_net": 16.8,
         "season_poss": 54,
-        "last5_net": -23.9,
-        "last5_poss": 34
+        "last5_net": -66.1,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -16393,8 +16497,8 @@
         ],
         "season_net": -2.8,
         "season_poss": 36,
-        "last5_net": -40.1,
-        "last5_poss": 15
+        "last5_net": -18.1,
+        "last5_poss": 11
       },
       {
         "players": [
@@ -16404,10 +16508,10 @@
           "Tristan Reed",
           "Tajuan Simpkins"
         ],
-        "season_net": 20.0,
-        "season_poss": 45,
-        "last5_net": 24.4,
-        "last5_poss": 25
+        "season_net": 19.3,
+        "season_poss": 52,
+        "last5_net": 23.7,
+        "last5_poss": 30
       },
       {
         "players": [
@@ -16417,10 +16521,10 @@
           "Tristan Reed",
           "Thomas Bassong"
         ],
-        "season_net": -23.4,
-        "season_poss": 38,
-        "last5_net": null,
-        "last5_poss": 0
+        "season_net": -2.0,
+        "season_poss": 50,
+        "last5_net": 72.1,
+        "last5_poss": 11
       },
       {
         "players": [
@@ -16445,8 +16549,21 @@
         ],
         "season_net": 22.4,
         "season_poss": 27,
-        "last5_net": 58.7,
-        "last5_poss": 12
+        "last5_net": 66.8,
+        "last5_poss": 7
+      },
+      {
+        "players": [
+          "Josh Hubbard",
+          "RJ Johnson",
+          "Tristan Reed",
+          "Tajuan Simpkins",
+          "Thomas Bassong"
+        ],
+        "season_net": 50.2,
+        "season_poss": 28,
+        "last5_net": 50.2,
+        "last5_poss": 28
       }
     ],
     "Mississippi Valley St.": [
@@ -16460,8 +16577,8 @@
         ],
         "season_net": -6.6,
         "season_poss": 45,
-        "last5_net": 14.7,
-        "last5_poss": 7
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -16471,10 +16588,10 @@
           "Caleb Cameron",
           "Gabriel Martinez"
         ],
-        "season_net": -53.2,
-        "season_poss": 137,
-        "last5_net": -87.6,
-        "last5_poss": 21
+        "season_net": -53.7,
+        "season_poss": 142,
+        "last5_net": -144.1,
+        "last5_poss": 7
       },
       {
         "players": [
@@ -16484,10 +16601,10 @@
           "Tymias Williams",
           "Gabriel Martinez"
         ],
-        "season_net": -92.5,
-        "season_poss": 29,
-        "last5_net": null,
-        "last5_poss": 0
+        "season_net": -73.3,
+        "season_poss": 37,
+        "last5_net": 0.0,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -16499,8 +16616,8 @@
         ],
         "season_net": 13.8,
         "season_poss": 36,
-        "last5_net": 11.3,
-        "last5_poss": 35
+        "last5_net": -44.1,
+        "last5_poss": 18
       },
       {
         "players": [
@@ -16510,10 +16627,10 @@
           "Caleb Cameron",
           "Gabriel Martinez"
         ],
-        "season_net": -32.3,
-        "season_poss": 96,
-        "last5_net": -49.0,
-        "last5_poss": 69
+        "season_net": -32.0,
+        "season_poss": 100,
+        "last5_net": -49.8,
+        "last5_poss": 58
       },
       {
         "players": [
@@ -19757,10 +19874,10 @@
           "Pop Isaacs",
           "Xzayvier Brown"
         ],
-        "season_net": -37.4,
-        "season_poss": 51,
-        "last5_net": -53.8,
-        "last5_poss": 4
+        "season_net": -35.5,
+        "season_poss": 56,
+        "last5_net": -32.0,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -19772,8 +19889,8 @@
         ],
         "season_net": 20.5,
         "season_poss": 112,
-        "last5_net": 3.3,
-        "last5_poss": 30
+        "last5_net": -22.7,
+        "last5_poss": 9
       }
     ],
     "Oklahoma St.": [
@@ -19839,10 +19956,10 @@
           "Scottie Hubbard",
           "Zacch Wiggins"
         ],
-        "season_net": 43.9,
-        "season_poss": 25,
-        "last5_net": 41.1,
-        "last5_poss": 24
+        "season_net": 41.9,
+        "season_poss": 36,
+        "last5_net": 39.9,
+        "last5_poss": 35
       },
       {
         "players": [
@@ -19852,10 +19969,10 @@
           "Zacch Wiggins",
           "Kylan Howze"
         ],
-        "season_net": 16.8,
-        "season_poss": 148,
-        "last5_net": 2.4,
-        "last5_poss": 85
+        "season_net": 17.6,
+        "season_poss": 165,
+        "last5_net": 1.2,
+        "last5_poss": 81
       },
       {
         "players": [
@@ -24456,13 +24573,26 @@
           "Magnus Entenmann",
           "Collin Kuhl",
           "Alex Doyle",
+          "Mason Fuentes",
+          "Thiago Sucatzky"
+        ],
+        "season_net": 23.5,
+        "season_poss": 26,
+        "last5_net": 35.5,
+        "last5_poss": 17
+      },
+      {
+        "players": [
+          "Magnus Entenmann",
+          "Collin Kuhl",
+          "Alex Doyle",
           "Makhi Myles",
           "Thiago Sucatzky"
         ],
-        "season_net": -21.1,
-        "season_poss": 52,
-        "last5_net": null,
-        "last5_poss": 0
+        "season_net": -4.5,
+        "season_poss": 67,
+        "last5_net": 53.6,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -24474,8 +24604,8 @@
         ],
         "season_net": -5.9,
         "season_poss": 51,
-        "last5_net": -14.3,
-        "last5_poss": 21
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -24848,8 +24978,8 @@
         ],
         "season_net": 8.3,
         "season_poss": 36,
-        "last5_net": 0.0,
-        "last5_poss": 19
+        "last5_net": -13.2,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -24861,8 +24991,8 @@
         ],
         "season_net": -10.9,
         "season_poss": 27,
-        "last5_net": 57.5,
-        "last5_poss": 5
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -24874,8 +25004,8 @@
         ],
         "season_net": 7.2,
         "season_poss": 42,
-        "last5_net": -26.4,
-        "last5_poss": 19
+        "last5_net": -91.3,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -24885,10 +25015,10 @@
           "Josh Hayes",
           "TJ Cope"
         ],
-        "season_net": -26.4,
-        "season_poss": 57,
-        "last5_net": -26.4,
-        "last5_poss": 57
+        "season_net": -6.8,
+        "season_poss": 73,
+        "last5_net": -6.8,
+        "last5_poss": 73
       },
       {
         "players": [
@@ -24900,8 +25030,8 @@
         ],
         "season_net": -5.9,
         "season_poss": 51,
-        "last5_net": 44.2,
-        "last5_poss": 9
+        "last5_net": -32.9,
+        "last5_poss": 3
       }
     ],
     "Temple": [
@@ -25624,8 +25754,8 @@
         ],
         "season_net": 14.8,
         "season_poss": 47,
-        "last5_net": -36.5,
-        "last5_poss": 16
+        "last5_net": -20.2,
+        "last5_poss": 5
       },
       {
         "players": [
@@ -25637,8 +25767,8 @@
         ],
         "season_net": 17.4,
         "season_poss": 132,
-        "last5_net": 24.9,
-        "last5_poss": 64
+        "last5_net": 33.3,
+        "last5_poss": 45
       },
       {
         "players": [
@@ -25652,6 +25782,19 @@
         "season_poss": 26,
         "last5_net": -14.3,
         "last5_poss": 7
+      },
+      {
+        "players": [
+          "Dra Gibbs-Lawhorn",
+          "Darrion Williams",
+          "Donovan Atwell",
+          "Jamichael Stillwell",
+          "Damarion Dennis"
+        ],
+        "season_net": 53.5,
+        "season_poss": 36,
+        "last5_net": 46.5,
+        "last5_poss": 30
       },
       {
         "players": [
@@ -25676,8 +25819,8 @@
         ],
         "season_net": 22.0,
         "season_poss": 32,
-        "last5_net": 128.8,
-        "last5_poss": 5
+        "last5_net": 180.7,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -25689,8 +25832,8 @@
         ],
         "season_net": 78.7,
         "season_poss": 25,
-        "last5_net": 47.1,
-        "last5_poss": 17
+        "last5_net": 27.5,
+        "last5_poss": 15
       }
     ],
     "The Citadel": [
@@ -28719,13 +28862,26 @@
           "Steele Venters",
           "Lathan Sommerville",
           "Tayshawn Comer",
+          "LeJuan Watts",
+          "Ryan Beasley"
+        ],
+        "season_net": 7.0,
+        "season_poss": 28,
+        "last5_net": 18.1,
+        "last5_poss": 11
+      },
+      {
+        "players": [
+          "Steele Venters",
+          "Lathan Sommerville",
+          "Tayshawn Comer",
           "Ryan Beasley",
           "Nikola Dzepina"
         ],
         "season_net": -19.0,
         "season_poss": 32,
         "last5_net": 0.0,
-        "last5_poss": 6
+        "last5_poss": 2
       },
       {
         "players": [
@@ -28735,10 +28891,10 @@
           "Ryan Beasley",
           "Nikola Dzepina"
         ],
-        "season_net": -3.8,
-        "season_poss": 79,
-        "last5_net": 37.8,
-        "last5_poss": 37
+        "season_net": 11.8,
+        "season_poss": 85,
+        "last5_net": 63.2,
+        "last5_poss": 43
       },
       {
         "players": [
@@ -28748,10 +28904,10 @@
           "Ryan Beasley",
           "Nikola Dzepina"
         ],
-        "season_net": 8.4,
-        "season_poss": 107,
-        "last5_net": -53.9,
-        "last5_poss": 24
+        "season_net": 12.8,
+        "season_poss": 109,
+        "last5_net": -30.4,
+        "last5_poss": 10
       },
       {
         "players": [
@@ -28828,9 +28984,9 @@
           "Dominik Robinson",
           "Lazerek Houston"
         ],
-        "season_net": 51.0,
-        "season_poss": 43,
-        "last5_net": 25.4,
+        "season_net": 43.2,
+        "season_poss": 46,
+        "last5_net": -6.3,
         "last5_poss": 16
       },
       {
@@ -28841,10 +28997,10 @@
           "Lazerek Houston",
           "Mohamed Sankhe"
         ],
-        "season_net": 32.1,
-        "season_poss": 44,
-        "last5_net": 28.1,
-        "last5_poss": 39
+        "season_net": 3.2,
+        "season_poss": 63,
+        "last5_net": 3.6,
+        "last5_poss": 55
       },
       {
         "players": [
@@ -28856,8 +29012,8 @@
         ],
         "season_net": -8.6,
         "season_poss": 93,
-        "last5_net": -59.2,
-        "last5_poss": 12
+        "last5_net": null,
+        "last5_poss": 0
       }
     ],
     "Weber St.": [
@@ -28971,14 +29127,27 @@
         "players": [
           "Isaiah Alexander",
           "DJ Shine",
+          "Daylon Dickerson",
+          "Alex Godley Jr.",
+          "Christian Valarezo"
+        ],
+        "season_net": 25.3,
+        "season_poss": 32,
+        "last5_net": 21.7,
+        "last5_poss": 28
+      },
+      {
+        "players": [
+          "Isaiah Alexander",
+          "DJ Shine",
           "Eze Wali",
           "Alex Godley Jr.",
           "Sano Rutatika"
         ],
-        "season_net": 12.0,
-        "season_poss": 75,
-        "last5_net": 15.6,
-        "last5_poss": 13
+        "season_net": 0.0,
+        "season_poss": 83,
+        "last5_net": -34.1,
+        "last5_poss": 21
       },
       {
         "players": [
@@ -28988,10 +29157,10 @@
           "Sano Rutatika",
           "Christian Valarezo"
         ],
-        "season_net": -48.2,
-        "season_poss": 35,
-        "last5_net": -19.9,
-        "last5_poss": 20
+        "season_net": -43.1,
+        "season_poss": 42,
+        "last5_net": -8.3,
+        "last5_poss": 24
       }
     ],
     "West Georgia": [

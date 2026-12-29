@@ -693,8 +693,8 @@
           "Whitley Rogers",
           "Kyiah Prestridge"
         ],
-        "poss": 162,
-        "net": 8.0
+        "poss": 173,
+        "net": 9.8
       },
       {
         "players": [
@@ -704,8 +704,8 @@
           "Whitley Rogers",
           "Kyiah Prestridge"
         ],
-        "poss": 28,
-        "net": -7.3
+        "poss": 33,
+        "net": -24.1
       },
       {
         "players": [
@@ -715,8 +715,8 @@
           "Whitley Rogers",
           "Kyiah Prestridge"
         ],
-        "poss": 26,
-        "net": -57.9
+        "poss": 28,
+        "net": -59.9
       }
     ],
     "worst": []
@@ -999,8 +999,8 @@
           "Danielle Osho",
           "Ashley Knox"
         ],
-        "poss": 27,
-        "net": 47.9
+        "poss": 42,
+        "net": 63.8
       },
       {
         "players": [
@@ -1465,23 +1465,23 @@
         "players": [
           "Amiyah Ferguson",
           "Akilah Shelton",
-          "Tahjae Hawes",
-          "Alannah Nerocker",
-          "Marley Bell"
-        ],
-        "poss": 27,
-        "net": 44.7
-      },
-      {
-        "players": [
-          "Amiyah Ferguson",
-          "Akilah Shelton",
           "Jarahle Daniels",
           "Tahjae Hawes",
           "Kiera Neal"
         ],
         "poss": 37,
         "net": -5.4
+      },
+      {
+        "players": [
+          "Amiyah Ferguson",
+          "Akilah Shelton",
+          "Tahjae Hawes",
+          "Alannah Nerocker",
+          "Marley Bell"
+        ],
+        "poss": 40,
+        "net": -10.1
       }
     ],
     "worst": []
@@ -1859,8 +1859,8 @@
           "Mafalda Monteiro",
           "Sara Caetano"
         ],
-        "poss": 50,
-        "net": 33.7
+        "poss": 59,
+        "net": 32.0
       },
       {
         "players": [
@@ -1870,8 +1870,8 @@
           "Mafalda Monteiro",
           "Sara Caetano"
         ],
-        "poss": 152,
-        "net": 22.3
+        "poss": 166,
+        "net": 21.7
       },
       {
         "players": [
@@ -1903,8 +1903,8 @@
           "Carol Silva",
           "Sara Caetano"
         ],
-        "poss": 47,
-        "net": -25.8
+        "poss": 56,
+        "net": -26.8
       }
     ],
     "worst": []
@@ -2515,8 +2515,8 @@
           "Maddy Tauro",
           "Dessi Ulmer"
         ],
-        "poss": 31,
-        "net": -3.3
+        "poss": 32,
+        "net": 3.1
       }
     ],
     "worst": []
@@ -3072,8 +3072,8 @@
           "Mia James",
           "Janna Vogelaar"
         ],
-        "poss": 160,
-        "net": 14.4
+        "poss": 169,
+        "net": 10.1
       },
       {
         "players": [
@@ -3083,19 +3083,8 @@
           "Mia James",
           "Janna Vogelaar"
         ],
-        "poss": 28,
-        "net": 7.1
-      },
-      {
-        "players": [
-          "Abby Jegede",
-          "Anilys Rolon",
-          "Mia James",
-          "Janna Vogelaar",
-          "Chanel Ndi"
-        ],
-        "poss": 29,
-        "net": -37.8
+        "poss": 31,
+        "net": 6.4
       },
       {
         "players": [
@@ -3107,6 +3096,17 @@
         ],
         "poss": 47,
         "net": -40.3
+      },
+      {
+        "players": [
+          "Abby Jegede",
+          "Anilys Rolon",
+          "Mia James",
+          "Janna Vogelaar",
+          "Chanel Ndi"
+        ],
+        "poss": 32,
+        "net": -40.5
       }
     ],
     "worst": []
@@ -3402,19 +3402,8 @@
           "Taliyah Henderson",
           "Kimora Fields"
         ],
-        "poss": 43,
-        "net": 32.8
-      },
-      {
-        "players": [
-          "Mackenzie Nelson",
-          "Mia Moore",
-          "Taliyah Henderson",
-          "Kimora Fields",
-          "Julia Scott"
-        ],
-        "poss": 35,
-        "net": 31.2
+        "poss": 49,
+        "net": 39.1
       },
       {
         "players": [
@@ -3426,6 +3415,17 @@
         ],
         "poss": 114,
         "net": 15.8
+      },
+      {
+        "players": [
+          "Mackenzie Nelson",
+          "Mia Moore",
+          "Taliyah Henderson",
+          "Kimora Fields",
+          "Julia Scott"
+        ],
+        "poss": 46,
+        "net": 15.2
       }
     ],
     "worst": []
@@ -4145,8 +4145,8 @@
           "Zeynep Ozel",
           "Peyton Hoblock"
         ],
-        "poss": 62,
-        "net": 9.7
+        "poss": 77,
+        "net": 1.3
       },
       {
         "players": [
@@ -4173,19 +4173,6 @@
       {
         "players": [
           "Catherine MacDonald",
-          "Magda Freire",
-          "Tahira Muhammad",
-          "Olivia Austin",
-          "Zeynep Ozel"
-        ],
-        "poss": 46,
-        "net": -17.2
-      }
-    ],
-    "worst": [
-      {
-        "players": [
-          "Catherine MacDonald",
           "Sierra Carson",
           "Alexandra Eldredge",
           "Olivia Austin",
@@ -4193,6 +4180,19 @@
         ],
         "poss": 66,
         "net": -21.1
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Catherine MacDonald",
+          "Magda Freire",
+          "Tahira Muhammad",
+          "Olivia Austin",
+          "Zeynep Ozel"
+        ],
+        "poss": 57,
+        "net": -28.1
       }
     ]
   },
@@ -4885,8 +4885,8 @@
           "Molly Rullo",
           "Bria Watkins"
         ],
-        "poss": 242,
-        "net": 21.9
+        "poss": 257,
+        "net": 19.9
       },
       {
         "players": [
@@ -4907,15 +4907,26 @@
           "Bria Watkins"
         ],
         "poss": 90,
-        "net": -10.1
+        "net": -10.0
       }
     ],
     "worst": []
   },
   {
     "team": "Duke",
-    "qualifying_units": 4,
+    "qualifying_units": 6,
     "best": [
+      {
+        "players": [
+          "Delaney Thomas",
+          "Toby Fournier",
+          "Aaliyah Crump",
+          "Emilee Skinner",
+          "Bella Flemings"
+        ],
+        "poss": 27,
+        "net": 55.6
+      },
       {
         "players": [
           "Riley Nelson",
@@ -4940,6 +4951,17 @@
       },
       {
         "players": [
+          "Arianna Roberson",
+          "Toby Fournier",
+          "Aaliyah Crump",
+          "Emilee Skinner",
+          "Autumn Fleary"
+        ],
+        "poss": 26,
+        "net": 34.7
+      },
+      {
+        "players": [
           "Riley Nelson",
           "Delaney Thomas",
           "Toby Fournier",
@@ -4948,7 +4970,9 @@
         ],
         "poss": 51,
         "net": 29.2
-      },
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Delaney Thomas",
@@ -4957,11 +4981,10 @@
           "Autumn Fleary",
           "Bella Flemings"
         ],
-        "poss": 28,
-        "net": -17.6
+        "poss": 35,
+        "net": -14.3
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Duquesne",
@@ -6275,19 +6298,8 @@
   },
   {
     "team": "Fresno St.",
-    "qualifying_units": 15,
+    "qualifying_units": 16,
     "best": [
-      {
-        "players": [
-          "Lola Donez",
-          "Ashlyn Rean",
-          "Ava Marr",
-          "Mekhia Chase",
-          "Ivy Brown"
-        ],
-        "poss": 48,
-        "net": 75.0
-      },
       {
         "players": [
           "Lola Donez",
@@ -6296,8 +6308,19 @@
           "Ashlyn Rean",
           "Mekhia Chase"
         ],
-        "poss": 45,
-        "net": 71.9
+        "poss": 49,
+        "net": 72.8
+      },
+      {
+        "players": [
+          "Lola Donez",
+          "Ashlyn Rean",
+          "Ava Marr",
+          "Mekhia Chase",
+          "Ivy Brown"
+        ],
+        "poss": 50,
+        "net": 72.1
       },
       {
         "players": [
@@ -6307,8 +6330,8 @@
           "Mekhia Chase",
           "Ivy Brown"
         ],
-        "poss": 35,
-        "net": 59.5
+        "poss": 38,
+        "net": 58.2
       },
       {
         "players": [
@@ -6318,19 +6341,19 @@
           "Mekhia Chase",
           "Ivy Brown"
         ],
-        "poss": 29,
-        "net": 51.7
+        "poss": 36,
+        "net": 41.7
       },
       {
         "players": [
           "Lola Donez",
-          "Zawadi Ogot",
-          "Ashlyn Rean",
+          "Rubi Gray",
           "Ava Marr",
-          "Mekhia Chase"
+          "Mekhia Chase",
+          "Ivy Brown"
         ],
-        "poss": 42,
-        "net": 28.4
+        "poss": 29,
+        "net": 34.6
       }
     ],
     "worst": [
@@ -6375,8 +6398,8 @@
           "Ava Marr",
           "Mekhia Chase"
         ],
-        "poss": 30,
-        "net": -13.5
+        "poss": 32,
+        "net": -12.5
       },
       {
         "players": [
@@ -6738,8 +6761,19 @@
           "Blessing Adebanjo",
           "Dakota Howard"
         ],
-        "poss": 88,
-        "net": 47.7
+        "poss": 119,
+        "net": 46.0
+      },
+      {
+        "players": [
+          "Jailyn Banks",
+          "Nya Smith",
+          "Aubrey Beckham",
+          "Blessing Adebanjo",
+          "Dakota Howard"
+        ],
+        "poss": 82,
+        "net": 40.1
       },
       {
         "players": [
@@ -6760,19 +6794,8 @@
           "Milan Brown",
           "Blessing Adebanjo"
         ],
-        "poss": 27,
-        "net": 33.5
-      },
-      {
-        "players": [
-          "Jailyn Banks",
-          "Nya Smith",
-          "Aubrey Beckham",
-          "Blessing Adebanjo",
-          "Dakota Howard"
-        ],
-        "poss": 69,
-        "net": 30.6
+        "poss": 29,
+        "net": 31.3
       },
       {
         "players": [
@@ -6795,8 +6818,8 @@
           "Aubrey Beckham",
           "Harmonie Ware"
         ],
-        "poss": 36,
-        "net": 2.8
+        "poss": 41,
+        "net": -2.4
       },
       {
         "players": [
@@ -6845,8 +6868,8 @@
           "Unique Horton",
           "Markayla Holland"
         ],
-        "poss": 151,
-        "net": 11.3
+        "poss": 157,
+        "net": 6.4
       },
       {
         "players": [
@@ -6867,8 +6890,8 @@
           "Jailyn Williams",
           "Unique Horton"
         ],
-        "poss": 32,
-        "net": -12.5
+        "poss": 35,
+        "net": -11.6
       }
     ],
     "worst": []
@@ -7389,8 +7412,8 @@
           "Lydia Chatira",
           "Olivia Jones"
         ],
-        "poss": 146,
-        "net": 30.1
+        "poss": 162,
+        "net": 19.8
       },
       {
         "players": [
@@ -8872,8 +8895,8 @@
           "Rhianna Battles",
           "Taler Thornton"
         ],
-        "poss": 27,
-        "net": 3.7
+        "poss": 28,
+        "net": -3.5
       },
       {
         "players": [
@@ -8883,8 +8906,8 @@
           "Taler Thornton",
           "Madison Eddings"
         ],
-        "poss": 74,
-        "net": -18.9
+        "poss": 87,
+        "net": -33.4
       }
     ],
     "worst": []
@@ -9310,17 +9333,6 @@
           "Tracey Bershers",
           "Kaelyn Flowers",
           "Riley Talbert",
-          "Madyson Elliott",
-          "Cameron Wade"
-        ],
-        "poss": 29,
-        "net": 10.4
-      },
-      {
-        "players": [
-          "Tracey Bershers",
-          "Kaelyn Flowers",
-          "Riley Talbert",
           "Shania Nichols",
           "Madyson Elliott"
         ],
@@ -9333,10 +9345,21 @@
           "Kaelyn Flowers",
           "Riley Talbert",
           "Madyson Elliott",
+          "Cameron Wade"
+        ],
+        "poss": 38,
+        "net": 2.6
+      },
+      {
+        "players": [
+          "Tracey Bershers",
+          "Kaelyn Flowers",
+          "Riley Talbert",
+          "Madyson Elliott",
           "Kayla Sullivan"
         ],
-        "poss": 37,
-        "net": -24.3
+        "poss": 39,
+        "net": -17.7
       },
       {
         "players": [
@@ -9365,8 +9388,19 @@
   },
   {
     "team": "Kent St.",
-    "qualifying_units": 5,
+    "qualifying_units": 6,
     "best": [
+      {
+        "players": [
+          "Emory Klatt",
+          "Talia Harris",
+          "Anna Campanelli",
+          "Whitney Stafford",
+          "Sini Luukkonen"
+        ],
+        "poss": 29,
+        "net": 24.0
+      },
       {
         "players": [
           "Emory Klatt",
@@ -9375,8 +9409,8 @@
           "Sini Luukkonen",
           "Maddie Kiper"
         ],
-        "poss": 30,
-        "net": 23.4
+        "poss": 31,
+        "net": 16.2
       },
       {
         "players": [
@@ -9408,9 +9442,11 @@
           "Whitney Stafford",
           "Sini Luukkonen"
         ],
-        "poss": 41,
-        "net": -29.2
-      },
+        "poss": 53,
+        "net": -45.3
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Corynne Hauser",
@@ -9422,13 +9458,23 @@
         "poss": 39,
         "net": -61.9
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Kentucky",
-    "qualifying_units": 4,
+    "qualifying_units": 6,
     "best": [
+      {
+        "players": [
+          "Clara Strack",
+          "Me'Arah O'Neal",
+          "Emily McDonald",
+          "Savvy Swords",
+          "Maddyn Greenway"
+        ],
+        "poss": 27,
+        "net": 85.1
+      },
       {
         "players": [
           "Clara Strack",
@@ -9437,8 +9483,19 @@
           "Me'Arah O'Neal",
           "Ajsa Sivka"
         ],
-        "poss": 212,
-        "net": 78.0
+        "poss": 224,
+        "net": 79.8
+      },
+      {
+        "players": [
+          "Me'Arah O'Neal",
+          "Emily McDonald",
+          "Ajsa Sivka",
+          "Savvy Swords",
+          "Maddyn Greenway"
+        ],
+        "poss": 28,
+        "net": 58.1
       },
       {
         "players": [
@@ -9460,8 +9517,10 @@
           "Savvy Swords"
         ],
         "poss": 97,
-        "net": 37.3
-      },
+        "net": 37.1
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Asia Boone",
@@ -9470,11 +9529,10 @@
           "Savvy Swords",
           "Maddyn Greenway"
         ],
-        "poss": 29,
-        "net": -10.2
+        "poss": 31,
+        "net": -9.5
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "LIU",
@@ -10180,8 +10238,8 @@
           "Mya Cotto",
           "Neso Anisiobi"
         ],
-        "poss": 26,
-        "net": -60.6
+        "poss": 54,
+        "net": -61.3
       },
       {
         "players": [
@@ -10375,8 +10433,30 @@
   },
   {
     "team": "Louisiana Monroe",
-    "qualifying_units": 5,
+    "qualifying_units": 8,
     "best": [
+      {
+        "players": [
+          "Kylee Hunt",
+          "Kayla Lindsey",
+          "Nevaeh Scott",
+          "Lea Nadolny",
+          "Nuria Mucongo"
+        ],
+        "poss": 28,
+        "net": 32.6
+      },
+      {
+        "players": [
+          "Kylee Hunt",
+          "Nevaeh Scott",
+          "Lea Nadolny",
+          "Summer Faleafa",
+          "Nuria Mucongo"
+        ],
+        "poss": 48,
+        "net": 18.6
+      },
       {
         "players": [
           "Kylee Hunt",
@@ -10409,6 +10489,19 @@
         ],
         "poss": 42,
         "net": -16.5
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Erin Henry",
+          "Kylee Hunt",
+          "Kayla Lindsey",
+          "Nevaeh Scott",
+          "Roge'Ne' Hillard"
+        ],
+        "poss": 26,
+        "net": -45.5
       },
       {
         "players": [
@@ -10423,17 +10516,16 @@
       },
       {
         "players": [
-          "Erin Henry",
           "Kylee Hunt",
           "Kayla Lindsey",
           "Nevaeh Scott",
-          "Roge'Ne' Hillard"
+          "Lea Nadolny",
+          "Summer Faleafa"
         ],
-        "poss": 26,
-        "net": -45.5
+        "poss": 34,
+        "net": -20.3
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Louisiana Tech",
@@ -11837,8 +11929,8 @@
           "Natalie Wetzel",
           "Jess-Mine Zodia"
         ],
-        "poss": 152,
-        "net": 52.1
+        "poss": 162,
+        "net": 54.2
       },
       {
         "players": [
@@ -11865,13 +11957,13 @@
       {
         "players": [
           "Amarachi Kimpson",
-          "Dayana Mendes",
+          "Ahnay Adams",
           "Gal Raviv",
           "Gianna Corbitt",
-          "Soma Okolo"
+          "Anna Liepina"
         ],
-        "poss": 28,
-        "net": 32.7
+        "poss": 35,
+        "net": 34.7
       }
     ],
     "worst": [
@@ -11916,19 +12008,19 @@
           "Gianna Corbitt",
           "Jess-Mine Zodia"
         ],
-        "poss": 139,
-        "net": 23.8
+        "poss": 159,
+        "net": 31.5
       },
       {
         "players": [
           "Amarachi Kimpson",
-          "Ahnay Adams",
+          "Dayana Mendes",
           "Gal Raviv",
           "Gianna Corbitt",
-          "Anna Liepina"
+          "Soma Okolo"
         ],
-        "poss": 34,
-        "net": 29.3
+        "poss": 28,
+        "net": 32.7
       }
     ]
   },
@@ -12419,6 +12511,17 @@
       },
       {
         "players": [
+          "Favour Nwaedozi",
+          "Madison Francis",
+          "Macie Phifer",
+          "Reese Beaty",
+          "Melissa Guillet"
+        ],
+        "poss": 103,
+        "net": 43.6
+      },
+      {
+        "players": [
           "Cali Smallwood",
           "Favour Nwaedozi",
           "Madison Francis",
@@ -12426,7 +12529,7 @@
           "Melissa Guillet"
         ],
         "poss": 130,
-        "net": 42.5
+        "net": 42.3
       },
       {
         "players": [
@@ -12438,17 +12541,6 @@
         ],
         "poss": 87,
         "net": 36.8
-      },
-      {
-        "players": [
-          "Favour Nwaedozi",
-          "Madison Francis",
-          "Macie Phifer",
-          "Reese Beaty",
-          "Melissa Guillet"
-        ],
-        "poss": 89,
-        "net": 34.8
       },
       {
         "players": [
@@ -13342,8 +13434,8 @@
           "Mia Gestosani",
           "Ava Locklear"
         ],
-        "poss": 117,
-        "net": 13.6
+        "poss": 136,
+        "net": 12.5
       },
       {
         "players": [
@@ -13566,7 +13658,7 @@
   },
   {
     "team": "New Hampshire",
-    "qualifying_units": 8,
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -13606,22 +13698,22 @@
           "Maggie Cavanaugh",
           "Anya McKenzie",
           "Kassidy Thompson",
-          "Erin Edmonds",
+          "Elizabeth Lavoie",
           "Maya Braxton-Young"
         ],
-        "poss": 39,
-        "net": 23.2
+        "poss": 48,
+        "net": 10.5
       },
       {
         "players": [
           "Maggie Cavanaugh",
-          "Anya McKenzie",
-          "Kassidy Thompson",
-          "Elizabeth Lavoie",
+          "Carolina Williams",
+          "Alia Cordone",
+          "Erin Edmonds",
           "Maya Braxton-Young"
         ],
-        "poss": 40,
-        "net": 17.6
+        "poss": 32,
+        "net": 6.2
       }
     ],
     "worst": [
@@ -13644,8 +13736,19 @@
           "Averie Harding",
           "Erin Edmonds"
         ],
-        "poss": 42,
-        "net": -9.6
+        "poss": 44,
+        "net": -13.5
+      },
+      {
+        "players": [
+          "Maggie Cavanaugh",
+          "Anya McKenzie",
+          "Kassidy Thompson",
+          "Erin Edmonds",
+          "Maya Braxton-Young"
+        ],
+        "poss": 44,
+        "net": 2.3
       },
       {
         "players": [
@@ -14212,6 +14315,17 @@
         "players": [
           "Reniya Kelly",
           "Sophie Burrows",
+          "Blanca Thomas",
+          "Nyla Brooks",
+          "Kate Harpring"
+        ],
+        "poss": 78,
+        "net": 24.5
+      },
+      {
+        "players": [
+          "Reniya Kelly",
+          "Sophie Burrows",
           "Nyla Brooks",
           "Taissa Queiroz",
           "Kate Harpring"
@@ -14229,17 +14343,6 @@
         ],
         "poss": 79,
         "net": 20.3
-      },
-      {
-        "players": [
-          "Reniya Kelly",
-          "Sophie Burrows",
-          "Blanca Thomas",
-          "Nyla Brooks",
-          "Kate Harpring"
-        ],
-        "poss": 61,
-        "net": 14.8
       }
     ],
     "worst": [
@@ -15142,8 +15245,8 @@
           "Bella Ragone",
           "Jenica Lewis"
         ],
-        "poss": 26,
-        "net": 57.9
+        "poss": 32,
+        "net": 56.6
       },
       {
         "players": [
@@ -15153,8 +15256,8 @@
           "Jacy Abii",
           "Jenica Lewis"
         ],
-        "poss": 186,
-        "net": 57.0
+        "poss": 188,
+        "net": 56.4
       },
       {
         "players": [
@@ -15164,8 +15267,8 @@
           "Jacy Abii",
           "Jenica Lewis"
         ],
-        "poss": 92,
-        "net": 32.7
+        "poss": 95,
+        "net": 37.9
       },
       {
         "players": [
@@ -15175,8 +15278,8 @@
           "Leah Macy",
           "Jenica Lewis"
         ],
-        "poss": 113,
-        "net": 25.6
+        "poss": 130,
+        "net": 27.7
       }
     ],
     "worst": [
@@ -15188,8 +15291,8 @@
           "Bella Ragone",
           "Jenica Lewis"
         ],
-        "poss": 31,
-        "net": -29.0
+        "poss": 32,
+        "net": -25.4
       },
       {
         "players": [
@@ -15199,8 +15302,8 @@
           "Bella Ragone",
           "Jenica Lewis"
         ],
-        "poss": 34,
-        "net": 5.9
+        "poss": 38,
+        "net": 2.7
       },
       {
         "players": [
@@ -15210,8 +15313,8 @@
           "Leah Macy",
           "Jacy Abii"
         ],
-        "poss": 220,
-        "net": 15.0
+        "poss": 249,
+        "net": 17.3
       }
     ]
   },
@@ -15569,6 +15672,28 @@
           "Dalanna Carter",
           "Riley Stack",
           "Shadasia Brackens",
+          "Mia Davis",
+          "Ar'Jayla Elder"
+        ],
+        "poss": 54,
+        "net": 14.9
+      },
+      {
+        "players": [
+          "Dalanna Carter",
+          "Riley Stack",
+          "Shadasia Brackens",
+          "Mia Davis",
+          "Vanessa Sepulveda"
+        ],
+        "poss": 33,
+        "net": 9.0
+      },
+      {
+        "players": [
+          "Dalanna Carter",
+          "Riley Stack",
+          "Shadasia Brackens",
           "Trinity Vance",
           "Vanessa Sepulveda"
         ],
@@ -15585,28 +15710,6 @@
         ],
         "poss": 180,
         "net": 6.1
-      },
-      {
-        "players": [
-          "Dalanna Carter",
-          "Riley Stack",
-          "Shadasia Brackens",
-          "Mia Davis",
-          "Ar'Jayla Elder"
-        ],
-        "poss": 44,
-        "net": 4.6
-      },
-      {
-        "players": [
-          "Dalanna Carter",
-          "Riley Stack",
-          "Shadasia Brackens",
-          "Mia Davis",
-          "Vanessa Sepulveda"
-        ],
-        "poss": 28,
-        "net": -3.6
       },
       {
         "players": [
@@ -16228,7 +16331,7 @@
   },
   {
     "team": "Pittsburgh",
-    "qualifying_units": 9,
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -16240,17 +16343,6 @@
         ],
         "poss": 46,
         "net": 71.5
-      },
-      {
-        "players": [
-          "Avery Watkins",
-          "Taylor Barbot",
-          "Taryn Barbot",
-          "Maysen Hill",
-          "Meredith Venner"
-        ],
-        "poss": 45,
-        "net": 57.8
       },
       {
         "players": [
@@ -16284,9 +16376,42 @@
         ],
         "poss": 61,
         "net": 29.6
+      },
+      {
+        "players": [
+          "Avery Watkins",
+          "Taylor Barbot",
+          "Taryn Barbot",
+          "Maysen Hill",
+          "Meredith Venner"
+        ],
+        "poss": 57,
+        "net": 29.6
       }
     ],
     "worst": [
+      {
+        "players": [
+          "Avery Watkins",
+          "Taylor Barbot",
+          "Jamisen Hill",
+          "Taryn Barbot",
+          "Macie Arzner"
+        ],
+        "poss": 30,
+        "net": -26.9
+      },
+      {
+        "players": [
+          "Avery Watkins",
+          "Taylor Barbot",
+          "Jamisen Hill",
+          "Taryn Barbot",
+          "Meredith Venner"
+        ],
+        "poss": 27,
+        "net": -22.3
+      },
       {
         "players": [
           "Alancia Ramsey",
@@ -16303,17 +16428,6 @@
           "Taylor Barbot",
           "Jamisen Hill",
           "Taryn Barbot",
-          "Macie Arzner",
-          "Meredith Venner"
-        ],
-        "poss": 29,
-        "net": 6.9
-      },
-      {
-        "players": [
-          "Taylor Barbot",
-          "Jamisen Hill",
-          "Taryn Barbot",
           "Maysen Hill",
           "Meredith Venner"
         ],
@@ -16322,14 +16436,14 @@
       },
       {
         "players": [
-          "Avery Watkins",
-          "Alancia Ramsey",
           "Taylor Barbot",
+          "Jamisen Hill",
           "Taryn Barbot",
-          "Macie Arzner"
+          "Macie Arzner",
+          "Meredith Venner"
         ],
-        "poss": 26,
-        "net": 19.3
+        "poss": 58,
+        "net": 15.5
       }
     ]
   },
@@ -18977,8 +19091,8 @@
           "Jaida Redwine",
           "Cam Golston"
         ],
-        "poss": 46,
-        "net": -51.8
+        "poss": 65,
+        "net": -66.6
       },
       {
         "players": [
@@ -18995,8 +19109,19 @@
   },
   {
     "team": "South Carolina",
-    "qualifying_units": 9,
+    "qualifying_units": 10,
     "best": [
+      {
+        "players": [
+          "Ashlyn Watkins",
+          "Brooke Quarles Daniels",
+          "Alicia Tournebize",
+          "Jerzy Robinson",
+          "Justine Loubens"
+        ],
+        "poss": 30,
+        "net": 87.4
+      },
       {
         "players": [
           "Ashlyn Watkins",
@@ -19027,8 +19152,8 @@
           "Jordan Lee",
           "Agot Makeer"
         ],
-        "poss": 260,
-        "net": 45.7
+        "poss": 292,
+        "net": 53.0
       },
       {
         "players": [
@@ -19040,17 +19165,6 @@
         ],
         "poss": 33,
         "net": 36.2
-      },
-      {
-        "players": [
-          "Ashlyn Watkins",
-          "Joyce Edwards",
-          "Jordan Lee",
-          "Agot Makeer",
-          "Jerzy Robinson"
-        ],
-        "poss": 28,
-        "net": 21.4
       }
     ],
     "worst": [
@@ -19064,17 +19178,6 @@
         ],
         "poss": 42,
         "net": 2.4
-      },
-      {
-        "players": [
-          "Brooke Quarles Daniels",
-          "Ayla McDowell",
-          "Oliviyah Edwards",
-          "Kelsi Andrews",
-          "Justine Loubens"
-        ],
-        "poss": 45,
-        "net": 13.2
       },
       {
         "players": [
@@ -19097,6 +19200,28 @@
         ],
         "poss": 30,
         "net": 16.6
+      },
+      {
+        "players": [
+          "Ashlyn Watkins",
+          "Joyce Edwards",
+          "Jordan Lee",
+          "Agot Makeer",
+          "Jerzy Robinson"
+        ],
+        "poss": 28,
+        "net": 21.4
+      },
+      {
+        "players": [
+          "Brooke Quarles Daniels",
+          "Ayla McDowell",
+          "Oliviyah Edwards",
+          "Kelsi Andrews",
+          "Justine Loubens"
+        ],
+        "poss": 54,
+        "net": 22.3
       }
     ]
   },
@@ -20093,6 +20218,17 @@
         "players": [
           "Shay Ijiwoye",
           "Ines Sotelo Miguez",
+          "Ilse de Vries",
+          "Hailee Swain",
+          "Nora Ezike"
+        ],
+        "poss": 43,
+        "net": 2.3
+      },
+      {
+        "players": [
+          "Shay Ijiwoye",
+          "Ines Sotelo Miguez",
           "Hailee Swain",
           "Alexandra Eschmeyer",
           "Charlotte Tuhy"
@@ -20108,19 +20244,8 @@
           "Alexandra Eschmeyer",
           "Nora Ezike"
         ],
-        "poss": 191,
-        "net": 1.0
-      },
-      {
-        "players": [
-          "Shay Ijiwoye",
-          "Kennedy Umeh",
-          "Ines Sotelo Miguez",
-          "Hailee Swain",
-          "Nora Ezike"
-        ],
-        "poss": 67,
-        "net": -12.0
+        "poss": 198,
+        "net": 0.0
       }
     ],
     "worst": [
@@ -20149,13 +20274,13 @@
       {
         "players": [
           "Shay Ijiwoye",
+          "Kennedy Umeh",
           "Ines Sotelo Miguez",
-          "Ilse de Vries",
           "Hailee Swain",
           "Nora Ezike"
         ],
-        "poss": 39,
-        "net": -12.7
+        "poss": 69,
+        "net": -8.6
       }
     ]
   },
@@ -20296,8 +20421,8 @@
           "Ella Pelletier",
           "Reese Roggenburk"
         ],
-        "poss": 33,
-        "net": 12.3
+        "poss": 35,
+        "net": 11.6
       },
       {
         "players": [
@@ -20307,8 +20432,8 @@
           "Ella Pelletier",
           "Reese Roggenburk"
         ],
-        "poss": 62,
-        "net": -1.6
+        "poss": 66,
+        "net": -6.1
       },
       {
         "players": [
@@ -20324,27 +20449,14 @@
       {
         "players": [
           "Brooke Paquette",
-          "Megan Sias",
-          "Ella Pelletier",
-          "Reese Roggenburk",
-          "Skyler Walker"
-        ],
-        "poss": 25,
-        "net": -20.0
-      },
-      {
-        "players": [
-          "Brooke Paquette",
           "Breana Delaney",
           "Megan Sias",
           "Julia Webster",
           "Ella Pelletier"
         ],
-        "poss": 78,
-        "net": -26.9
-      }
-    ],
-    "worst": [
+        "poss": 92,
+        "net": -16.3
+      },
       {
         "players": [
           "Brooke Paquette",
@@ -20353,8 +20465,21 @@
           "Ella Pelletier",
           "Reese Roggenburk"
         ],
-        "poss": 67,
-        "net": -34.2
+        "poss": 72,
+        "net": -31.9
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Brooke Paquette",
+          "Megan Sias",
+          "Ella Pelletier",
+          "Reese Roggenburk",
+          "Skyler Walker"
+        ],
+        "poss": 31,
+        "net": -32.8
       }
     ]
   },
@@ -20467,8 +20592,19 @@
   },
   {
     "team": "Syracuse",
-    "qualifying_units": 2,
+    "qualifying_units": 4,
     "best": [
+      {
+        "players": [
+          "Angelica Velez",
+          "Sarah Rambus",
+          "Keira Scott",
+          "Emely Rodriguez",
+          "Uche Izoje"
+        ],
+        "poss": 27,
+        "net": 59.9
+      },
       {
         "players": [
           "Tyi Skinner",
@@ -20488,8 +20624,19 @@
           "Emely Rodriguez",
           "Uche Izoje"
         ],
-        "poss": 129,
-        "net": 34.9
+        "poss": 140,
+        "net": 29.9
+      },
+      {
+        "players": [
+          "Tyi Skinner",
+          "Angelica Velez",
+          "Sarah Rambus",
+          "Uche Izoje",
+          "Madison Howard"
+        ],
+        "poss": 28,
+        "net": -28.4
       }
     ],
     "worst": []
@@ -21021,8 +21168,8 @@
           "Bryanna Preston",
           "Jayda Clark"
         ],
-        "poss": 216,
-        "net": 55.2
+        "poss": 243,
+        "net": 56.8
       },
       {
         "players": [
@@ -22486,7 +22633,7 @@
   },
   {
     "team": "UNC Wilmington",
-    "qualifying_units": 2,
+    "qualifying_units": 3,
     "best": [
       {
         "players": [
@@ -22509,6 +22656,17 @@
         ],
         "poss": 79,
         "net": 1.3
+      },
+      {
+        "players": [
+          "Bella Toomey",
+          "Ebbony Wilson",
+          "Leah Keyes",
+          "Promise Njoku",
+          "Alva H\u00e4gerstr\u00f6m"
+        ],
+        "poss": 28,
+        "net": -35.3
       }
     ],
     "worst": []
@@ -23271,7 +23429,7 @@
   },
   {
     "team": "Vanderbilt",
-    "qualifying_units": 9,
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -23283,6 +23441,28 @@
         ],
         "poss": 25,
         "net": 103.4
+      },
+      {
+        "players": [
+          "Saniyah Glenn-Bello",
+          "Mia Woolfolk",
+          "Mikayla Blakes",
+          "Aubrey Galvan",
+          "Jhai Johnson"
+        ],
+        "poss": 27,
+        "net": 81.2
+      },
+      {
+        "players": [
+          "Mia Woolfolk",
+          "Mikayla Blakes",
+          "Vernell Atamah",
+          "Aubrey Galvan",
+          "Jhai Johnson"
+        ],
+        "poss": 31,
+        "net": 71.7
       },
       {
         "players": [
@@ -23305,28 +23485,6 @@
         ],
         "poss": 55,
         "net": 67.6
-      },
-      {
-        "players": [
-          "Mia Woolfolk",
-          "Mikayla Blakes",
-          "Vernell Atamah",
-          "Aubrey Galvan",
-          "Olivia Jones"
-        ],
-        "poss": 112,
-        "net": 52.0
-      },
-      {
-        "players": [
-          "Madison Greene",
-          "Aiyana Mitchell",
-          "Mikayla Blakes",
-          "Aubrey Galvan",
-          "Olivia Jones"
-        ],
-        "poss": 35,
-        "net": 51.6
       }
     ],
     "worst": [
@@ -23338,8 +23496,8 @@
           "Aubrey Galvan",
           "Olivia Jones"
         ],
-        "poss": 136,
-        "net": 22.8
+        "poss": 154,
+        "net": 30.5
       },
       {
         "players": [
@@ -23349,8 +23507,8 @@
           "Olivia Jones",
           "Jhai Johnson"
         ],
-        "poss": 73,
-        "net": 26.1
+        "poss": 77,
+        "net": 35.0
       },
       {
         "players": [
@@ -23371,8 +23529,19 @@
           "Olivia Jones",
           "Jhai Johnson"
         ],
-        "poss": 34,
-        "net": 46.9
+        "poss": 36,
+        "net": 44.9
+      },
+      {
+        "players": [
+          "Madison Greene",
+          "Aiyana Mitchell",
+          "Mikayla Blakes",
+          "Aubrey Galvan",
+          "Olivia Jones"
+        ],
+        "poss": 35,
+        "net": 51.6
       }
     ]
   },
@@ -23385,22 +23554,22 @@
           "Catherine Gilwee",
           "Malia Lenz",
           "Emma Haan",
-          "Savanna Creal",
+          "Meja Jaegerskog",
           "Jacklynn Hosier"
         ],
-        "poss": 60,
-        "net": 56.9
+        "poss": 35,
+        "net": 57.0
       },
       {
         "players": [
           "Catherine Gilwee",
           "Malia Lenz",
           "Emma Haan",
-          "Meja Jaegerskog",
+          "Savanna Creal",
           "Jacklynn Hosier"
         ],
-        "poss": 30,
-        "net": 43.8
+        "poss": 72,
+        "net": 47.1
       },
       {
         "players": [
@@ -23557,8 +23726,19 @@
           "Caterina Piatti",
           "Sintija Aukstikalnyte"
         ],
-        "poss": 76,
-        "net": 30.2
+        "poss": 81,
+        "net": 26.0
+      },
+      {
+        "players": [
+          "Mary-Anna Asare",
+          "Kymora Johnson",
+          "Breona Hurd",
+          "Eris Lester",
+          "Caterina Piatti"
+        ],
+        "poss": 116,
+        "net": 15.5
       },
       {
         "players": [
@@ -23581,17 +23761,6 @@
         ],
         "poss": 56,
         "net": 8.9
-      },
-      {
-        "players": [
-          "Mary-Anna Asare",
-          "Kymora Johnson",
-          "Breona Hurd",
-          "Eris Lester",
-          "Caterina Piatti"
-        ],
-        "poss": 103,
-        "net": 2.9
       }
     ],
     "worst": [
@@ -23631,8 +23800,8 @@
           "Jessica Dimaro",
           "Kaleo Anderson"
         ],
-        "poss": 28,
-        "net": 71.4
+        "poss": 33,
+        "net": 72.8
       },
       {
         "players": [
@@ -23653,19 +23822,19 @@
           "Aniya Trent",
           "Jessica Dimaro"
         ],
-        "poss": 111,
-        "net": 51.2
+        "poss": 124,
+        "net": 54.2
       },
       {
         "players": [
-          "Carleigh Wenzel",
+          "Alyssa Latham",
           "Samyha Suffren",
           "Leila Wells",
-          "Aniya Trent",
+          "Kate Sears",
           "Jessica Dimaro"
         ],
-        "poss": 83,
-        "net": 48.4
+        "poss": 38,
+        "net": 49.8
       }
     ],
     "worst": [
@@ -23677,8 +23846,8 @@
           "Kate Sears",
           "Aniya Trent"
         ],
-        "poss": 53,
-        "net": -1.9
+        "poss": 57,
+        "net": 3.5
       },
       {
         "players": [
@@ -23688,19 +23857,8 @@
           "Aniya Trent",
           "Kaleo Anderson"
         ],
-        "poss": 30,
-        "net": 6.6
-      },
-      {
-        "players": [
-          "Amani Jenkins",
-          "Natalee Goff",
-          "Francesca Baldassarre",
-          "Kaleo Anderson",
-          "Arianna Harris-Mott"
-        ],
-        "poss": 46,
-        "net": 21.8
+        "poss": 32,
+        "net": 6.2
       },
       {
         "players": [
@@ -23710,19 +23868,30 @@
           "Jessica Dimaro",
           "Kaleo Anderson"
         ],
-        "poss": 39,
-        "net": 28.4
+        "poss": 40,
+        "net": 27.3
       },
       {
         "players": [
-          "Alyssa Latham",
+          "Amani Jenkins",
+          "Natalee Goff",
+          "Francesca Baldassarre",
+          "Kaleo Anderson",
+          "Arianna Harris-Mott"
+        ],
+        "poss": 49,
+        "net": 28.7
+      },
+      {
+        "players": [
+          "Carleigh Wenzel",
           "Samyha Suffren",
           "Leila Wells",
-          "Kate Sears",
+          "Aniya Trent",
           "Jessica Dimaro"
         ],
-        "poss": 34,
-        "net": 38.1
+        "poss": 83,
+        "net": 48.4
       }
     ]
   },
@@ -24027,8 +24196,8 @@
           "Annarose Tyre",
           "Finley Kennedy"
         ],
-        "poss": 42,
-        "net": 26.1
+        "poss": 44,
+        "net": 23.0
       },
       {
         "players": [
@@ -24038,8 +24207,8 @@
           "Sinaya Gibson",
           "Finley Kennedy"
         ],
-        "poss": 51,
-        "net": 9.9
+        "poss": 69,
+        "net": 4.3
       },
       {
         "players": [
@@ -24049,8 +24218,8 @@
           "Annarose Tyre",
           "Finley Kennedy"
         ],
-        "poss": 52,
-        "net": -26.9
+        "poss": 54,
+        "net": -24.1
       },
       {
         "players": [
@@ -24060,8 +24229,8 @@
           "Annarose Tyre",
           "Finley Kennedy"
         ],
-        "poss": 128,
-        "net": -32.9
+        "poss": 142,
+        "net": -26.1
       }
     ],
     "worst": [
