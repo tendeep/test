@@ -41,7 +41,7 @@
   },
   {
     "team": "Air Force",
-    "qualifying_units": 6,
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -51,8 +51,8 @@
           "Lucas Hobin",
           "Grant Best"
         ],
-        "poss": 72,
-        "net": 43.3
+        "poss": 92,
+        "net": 43.6
       },
       {
         "players": [
@@ -62,8 +62,8 @@
           "Lucas Hobin",
           "Grant Best"
         ],
-        "poss": 27,
-        "net": 25.8
+        "poss": 32,
+        "net": 30.9
       },
       {
         "players": [
@@ -73,8 +73,8 @@
           "Lucas Hobin",
           "Grant Best"
         ],
-        "poss": 44,
-        "net": -2.3
+        "poss": 46,
+        "net": -4.3
       },
       {
         "players": [
@@ -85,18 +85,18 @@
           "Grant Best"
         ],
         "poss": 105,
-        "net": -19.1
+        "net": -18.1
       },
       {
         "players": [
+          "Josh Gatete",
           "Caleb Walker",
-          "A.J. Patterson",
           "Kam Sanders",
-          "Lucas Hobin",
-          "Grant Best"
+          "Ethan Greenberg",
+          "Lucas Hobin"
         ],
-        "poss": 35,
-        "net": -20.0
+        "poss": 26,
+        "net": -19.4
       }
     ],
     "worst": [
@@ -110,6 +110,17 @@
         ],
         "poss": 29,
         "net": -34.4
+      },
+      {
+        "players": [
+          "Caleb Walker",
+          "A.J. Patterson",
+          "Kam Sanders",
+          "Lucas Hobin",
+          "Grant Best"
+        ],
+        "poss": 37,
+        "net": -27.1
       }
     ]
   },
@@ -352,17 +363,6 @@
       },
       {
         "players": [
-          "Miles Rose",
-          "Zacharie Matulu",
-          "Tyler Jones",
-          "Ollie Engen",
-          "U-Mier Graham"
-        ],
-        "poss": 37,
-        "net": -32.7
-      },
-      {
-        "players": [
           "Kean Webb",
           "Pedro Santos",
           "Abdoulaye Fall",
@@ -371,6 +371,17 @@
         ],
         "poss": 30,
         "net": -30.4
+      },
+      {
+        "players": [
+          "Miles Rose",
+          "Zacharie Matulu",
+          "Tyler Jones",
+          "Ollie Engen",
+          "U-Mier Graham"
+        ],
+        "poss": 68,
+        "net": -25.1
       },
       {
         "players": [
@@ -386,19 +397,19 @@
       {
         "players": [
           "Zacharie Matulu",
-          "Kean Webb",
-          "Pedro Santos",
+          "Tyler Jones",
           "Ollie Engen",
+          "Erwann Bussing",
           "U-Mier Graham"
         ],
-        "poss": 36,
-        "net": 2.8
+        "poss": 37,
+        "net": -2.7
       }
     ]
   },
   {
     "team": "Alcorn St.",
-    "qualifying_units": 3,
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -410,6 +421,17 @@
         ],
         "poss": 32,
         "net": -37.5
+      },
+      {
+        "players": [
+          "Trey Thomas",
+          "Josh Powell",
+          "Calvin Sirmans III",
+          "Ma'Kye Taylor",
+          "Christian Richardson"
+        ],
+        "poss": 49,
+        "net": -63.6
       },
       {
         "players": [
@@ -680,8 +702,8 @@
           "Joel Foxwell",
           "JRob Croy"
         ],
-        "poss": 146,
-        "net": 45.3
+        "poss": 149,
+        "net": 42.4
       },
       {
         "players": [
@@ -713,19 +735,19 @@
           "Joel Foxwell",
           "JRob Croy"
         ],
-        "poss": 89,
-        "net": 21.3
+        "poss": 98,
+        "net": 23.5
       },
       {
         "players": [
           "Paulius Murauskas",
           "Emmanuel Innocenti",
-          "Ben Defty",
+          "Jonathan Griman",
           "Dillan Shaw",
           "Joel Foxwell"
         ],
-        "poss": 134,
-        "net": 10.4
+        "poss": 139,
+        "net": 14.4
       }
     ],
     "worst": [
@@ -744,18 +766,18 @@
         "players": [
           "Paulius Murauskas",
           "Emmanuel Innocenti",
-          "Jonathan Griman",
+          "Ben Defty",
           "Dillan Shaw",
           "Joel Foxwell"
         ],
-        "poss": 121,
-        "net": 9.1
+        "poss": 154,
+        "net": 10.4
       }
     ]
   },
   {
     "team": "Arkansas",
-    "qualifying_units": 7,
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -765,8 +787,8 @@
           "Miikka Muurinen",
           "Davion Thompson"
         ],
-        "poss": 37,
-        "net": 61.5
+        "poss": 39,
+        "net": 66.4
       },
       {
         "players": [
@@ -776,8 +798,19 @@
           "Cooper Bowser",
           "Davion Thompson"
         ],
-        "poss": 97,
-        "net": 50.5
+        "poss": 111,
+        "net": 47.0
+      },
+      {
+        "players": [
+          "Billy Richmond III",
+          "JJ Andrews",
+          "Jeremiah Wilkinson",
+          "Cooper Bowser",
+          "Davion Thompson"
+        ],
+        "poss": 52,
+        "net": 44.4
       },
       {
         "players": [
@@ -787,19 +820,8 @@
           "Jeremiah Wilkinson",
           "Cooper Bowser"
         ],
-        "poss": 32,
-        "net": 37.6
-      },
-      {
-        "players": [
-          "Billy Richmond III",
-          "JJ Andrews",
-          "Jeremiah Wilkinson",
-          "Cooper Bowser",
-          "Davion Thompson"
-        ],
-        "poss": 48,
-        "net": 35.2
+        "poss": 45,
+        "net": 40.0
       },
       {
         "players": [
@@ -809,11 +831,22 @@
           "Miikka Muurinen",
           "Davion Thompson"
         ],
-        "poss": 90,
-        "net": 22.1
+        "poss": 93,
+        "net": 28.0
       }
     ],
     "worst": [
+      {
+        "players": [
+          "Billy Richmond III",
+          "JJ Andrews",
+          "Jordan Smith Jr.",
+          "Davion Thompson",
+          "Caleb Ourigou"
+        ],
+        "poss": 30,
+        "net": -32.8
+      },
       {
         "players": [
           "Billy Richmond III",
@@ -833,8 +866,8 @@
           "Cooper Bowser",
           "Miikka Muurinen"
         ],
-        "poss": 74,
-        "net": -14.8
+        "poss": 79,
+        "net": -8.9
       }
     ]
   },
@@ -971,19 +1004,8 @@
   },
   {
     "team": "Auburn",
-    "qualifying_units": 10,
+    "qualifying_units": 12,
     "best": [
-      {
-        "players": [
-          "Tahaad Pettiford",
-          "Kolby King",
-          "Thomas Dowd",
-          "Caleb Williams",
-          "Narcisse Ngoy"
-        ],
-        "poss": 28,
-        "net": 105.4
-      },
       {
         "players": [
           "Kolby King",
@@ -992,8 +1014,30 @@
           "Caleb Williams",
           "Narcisse Ngoy"
         ],
+        "poss": 34,
+        "net": 98.4
+      },
+      {
+        "players": [
+          "Tahaad Pettiford",
+          "Kolby King",
+          "Thomas Dowd",
+          "Caleb Williams",
+          "Narcisse Ngoy"
+        ],
         "poss": 31,
-        "net": 96.7
+        "net": 89.0
+      },
+      {
+        "players": [
+          "Kolby King",
+          "Thomas Dowd",
+          "George Kimble III",
+          "Adam Olsen",
+          "Narcisse Ngoy"
+        ],
+        "poss": 34,
+        "net": 76.2
       },
       {
         "players": [
@@ -1009,24 +1053,13 @@
       {
         "players": [
           "Tahaad Pettiford",
-          "Kevin Overton",
+          "Kolby King",
           "Thomas Dowd",
           "Adam Olsen",
           "Narcisse Ngoy"
         ],
-        "poss": 135,
-        "net": 35.7
-      },
-      {
-        "players": [
-          "Tahaad Pettiford",
-          "Kevin Overton",
-          "Bukky Oboye",
-          "Thomas Dowd",
-          "Caleb Williams"
-        ],
-        "poss": 26,
-        "net": 19.0
+        "poss": 29,
+        "net": 38.5
       }
     ],
     "worst": [
@@ -1077,13 +1110,13 @@
       {
         "players": [
           "Tahaad Pettiford",
-          "Kolby King",
+          "Kevin Overton",
           "Bukky Oboye",
           "Thomas Dowd",
           "Caleb Williams"
         ],
-        "poss": 33,
-        "net": 15.2
+        "poss": 26,
+        "net": 19.0
       }
     ]
   },
@@ -1276,8 +1309,19 @@
   },
   {
     "team": "Baylor",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
+      {
+        "players": [
+          "Elijah Williams",
+          "Dylan Mingo",
+          "Juslin Bodo Bodo",
+          "Brett Decker Jr.",
+          "Isaac Williams IV"
+        ],
+        "poss": 26,
+        "net": 68.9
+      },
       {
         "players": [
           "Elijah Williams",
@@ -1286,8 +1330,8 @@
           "Juslin Bodo Bodo",
           "Brett Decker Jr."
         ],
-        "poss": 108,
-        "net": 28.7
+        "poss": 128,
+        "net": 33.6
       },
       {
         "players": [
@@ -1297,8 +1341,8 @@
           "Isaac Williams IV",
           "Evan Chatman"
         ],
-        "poss": 91,
-        "net": 24.2
+        "poss": 103,
+        "net": 29.2
       },
       {
         "players": [
@@ -1389,7 +1433,7 @@
   },
   {
     "team": "Belmont",
-    "qualifying_units": 3,
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -1399,8 +1443,8 @@
           "Jack Smiley",
           "Vincent Neugebauer"
         ],
-        "poss": 77,
-        "net": 39.0
+        "poss": 91,
+        "net": 27.4
       },
       {
         "players": [
@@ -1410,8 +1454,19 @@
           "Vincent Neugebauer",
           "Ethan Sage"
         ],
-        "poss": 67,
-        "net": 16.5
+        "poss": 68,
+        "net": 19.1
+      },
+      {
+        "players": [
+          "Isaiah West",
+          "Eoin Dillon",
+          "Jack Smiley",
+          "Vincent Neugebauer",
+          "Matthew Zobrist"
+        ],
+        "poss": 27,
+        "net": 14.7
       },
       {
         "players": [
@@ -1421,8 +1476,8 @@
           "Jabez Jenkins",
           "Jack Smiley"
         ],
-        "poss": 31,
-        "net": -52.1
+        "poss": 35,
+        "net": -45.2
       }
     ],
     "worst": []
@@ -1472,8 +1527,8 @@
           "Daniel Johnson",
           "Vuk Boskovic"
         ],
-        "poss": 36,
-        "net": -16.9
+        "poss": 37,
+        "net": -21.9
       },
       {
         "players": [
@@ -1483,8 +1538,8 @@
           "Vuk Boskovic",
           "Melian Martinez"
         ],
-        "poss": 64,
-        "net": -36.1
+        "poss": 83,
+        "net": -39.9
       }
     ],
     "worst": []
@@ -1547,24 +1602,24 @@
       {
         "players": [
           "Damari Wheeler-Thomas",
-          "Spencer Ahrens",
-          "Dovydas Butka",
-          "Julian Bowie",
-          "Aginaldo Neto"
-        ],
-        "poss": 106,
-        "net": 37.7
-      },
-      {
-        "players": [
-          "Damari Wheeler-Thomas",
           "Pearson Carmichael",
           "Spencer Ahrens",
           "Dovydas Butka",
           "Aginaldo Neto"
         ],
-        "poss": 124,
-        "net": 37.1
+        "poss": 134,
+        "net": 37.3
+      },
+      {
+        "players": [
+          "Damari Wheeler-Thomas",
+          "Spencer Ahrens",
+          "Dovydas Butka",
+          "Julian Bowie",
+          "Aginaldo Neto"
+        ],
+        "poss": 140,
+        "net": 30.1
       },
       {
         "players": [
@@ -1916,7 +1971,7 @@
   },
   {
     "team": "Bryant",
-    "qualifying_units": 7,
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -1954,13 +2009,13 @@
       {
         "players": [
           "Keegan Harvey",
+          "Duane Thompson",
           "Onyx Nnani",
-          "Ty Tabales",
-          "Andre Pasha",
-          "Elijah Hayeems"
+          "Elijah Crispin",
+          "Roi Behar"
         ],
-        "poss": 30,
-        "net": 3.3
+        "poss": 25,
+        "net": 11.9
       },
       {
         "players": [
@@ -1968,13 +2023,35 @@
           "Onyx Nnani",
           "Ty Tabales",
           "Andre Pasha",
-          "Roi Behar"
+          "Elijah Hayeems"
         ],
-        "poss": 78,
-        "net": -1.3
+        "poss": 30,
+        "net": 3.3
       }
     ],
     "worst": [
+      {
+        "players": [
+          "Keegan Harvey",
+          "Duane Thompson",
+          "Onyx Nnani",
+          "Ty Tabales",
+          "Roi Behar"
+        ],
+        "poss": 38,
+        "net": -24.0
+      },
+      {
+        "players": [
+          "Duane Thompson",
+          "Onyx Nnani",
+          "Ty Tabales",
+          "Andre Pasha",
+          "Roi Behar"
+        ],
+        "poss": 28,
+        "net": -17.7
+      },
       {
         "players": [
           "Keegan Harvey",
@@ -1989,13 +2066,13 @@
       {
         "players": [
           "Keegan Harvey",
-          "Duane Thompson",
           "Onyx Nnani",
           "Ty Tabales",
+          "Andre Pasha",
           "Roi Behar"
         ],
-        "poss": 30,
-        "net": -10.0
+        "poss": 92,
+        "net": -7.6
       }
     ]
   },
@@ -3464,8 +3541,8 @@
           "Tyler Tejada",
           "Elijah Perryman"
         ],
-        "poss": 50,
-        "net": 56.5
+        "poss": 55,
+        "net": 49.3
       },
       {
         "players": [
@@ -3486,15 +3563,15 @@
           "Adlan Elamin",
           "Elijah Perryman"
         ],
-        "poss": 43,
-        "net": 16.4
+        "poss": 51,
+        "net": 27.5
       }
     ],
     "worst": []
   },
   {
     "team": "Clemson",
-    "qualifying_units": 8,
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -3511,12 +3588,23 @@
         "players": [
           "Dallas Thomas",
           "Cole Certa",
+          "David Fuchs",
+          "Ace Buckner",
+          "Liutauras Lelevicius"
+        ],
+        "poss": 26,
+        "net": 46.3
+      },
+      {
+        "players": [
+          "Honor Huff",
+          "Cole Certa",
           "Dylan Faulkner",
           "Ace Buckner",
           "Liutauras Lelevicius"
         ],
-        "poss": 51,
-        "net": 41.0
+        "poss": 29,
+        "net": 37.7
       },
       {
         "players": [
@@ -3531,25 +3619,14 @@
       },
       {
         "players": [
+          "Dallas Thomas",
           "Cole Certa",
           "Dylan Faulkner",
           "Ace Buckner",
-          "Chase Thompson",
           "Liutauras Lelevicius"
         ],
-        "poss": 156,
-        "net": 21.2
-      },
-      {
-        "players": [
-          "Dallas Thomas",
-          "Dylan Faulkner",
-          "Ace Buckner",
-          "Chase Thompson",
-          "Liutauras Lelevicius"
-        ],
-        "poss": 72,
-        "net": -4.1
+        "poss": 60,
+        "net": 33.5
       }
     ],
     "worst": [
@@ -3585,6 +3662,28 @@
         ],
         "poss": 76,
         "net": -9.2
+      },
+      {
+        "players": [
+          "Dallas Thomas",
+          "Dylan Faulkner",
+          "Ace Buckner",
+          "Chase Thompson",
+          "Liutauras Lelevicius"
+        ],
+        "poss": 72,
+        "net": -4.1
+      },
+      {
+        "players": [
+          "Cole Certa",
+          "Dylan Faulkner",
+          "Ace Buckner",
+          "Chase Thompson",
+          "Liutauras Lelevicius"
+        ],
+        "poss": 156,
+        "net": 22.4
       }
     ]
   },
@@ -3771,6 +3870,17 @@
       {
         "players": [
           "Barrington Hargress",
+          "Noah Feddersen",
+          "Jalin Holland",
+          "Ian Inman",
+          "Alex Dickeson"
+        ],
+        "poss": 41,
+        "net": 26.9
+      },
+      {
+        "players": [
+          "Barrington Hargress",
           "Justin Neely",
           "Jalin Holland",
           "Josiah Sanders",
@@ -3783,12 +3893,12 @@
         "players": [
           "Barrington Hargress",
           "Noah Feddersen",
-          "Jalin Holland",
           "Ian Inman",
+          "Josiah Sanders",
           "Alex Dickeson"
         ],
-        "poss": 38,
-        "net": 15.9
+        "poss": 65,
+        "net": 15.3
       },
       {
         "players": [
@@ -3800,17 +3910,6 @@
         ],
         "poss": 27,
         "net": 15.1
-      },
-      {
-        "players": [
-          "Barrington Hargress",
-          "Noah Feddersen",
-          "Jalin Holland",
-          "Ian Inman",
-          "Josiah Sanders"
-        ],
-        "poss": 35,
-        "net": 14.1
       }
     ],
     "worst": [
@@ -3822,19 +3921,19 @@
           "Josiah Sanders",
           "Alex Dickeson"
         ],
-        "poss": 108,
-        "net": -7.4
+        "poss": 112,
+        "net": -10.7
       },
       {
         "players": [
           "Barrington Hargress",
           "Noah Feddersen",
+          "Jalin Holland",
           "Ian Inman",
-          "Josiah Sanders",
-          "Alex Dickeson"
+          "Josiah Sanders"
         ],
-        "poss": 62,
-        "net": 8.1
+        "poss": 35,
+        "net": 14.1
       }
     ]
   },
@@ -3946,8 +4045,8 @@
           "Hampton Sanders",
           "Connor Igoe"
         ],
-        "poss": 60,
-        "net": 53.7
+        "poss": 62,
+        "net": 53.3
       },
       {
         "players": [
@@ -3968,8 +4067,8 @@
           "Hampton Sanders",
           "Connor Igoe"
         ],
-        "poss": 29,
-        "net": 20.8
+        "poss": 30,
+        "net": 13.3
       }
     ],
     "worst": [
@@ -3981,19 +4080,8 @@
           "Josh Pratt",
           "Michael Madueme"
         ],
-        "poss": 116,
-        "net": -21.5
-      },
-      {
-        "players": [
-          "Josiah Cunningham",
-          "Gerard O'Keefe",
-          "Mason Ritter",
-          "Connor Igoe",
-          "Josh Pratt"
-        ],
-        "poss": 66,
-        "net": -1.5
+        "poss": 121,
+        "net": -14.8
       },
       {
         "players": [
@@ -4003,8 +4091,19 @@
           "Connor Igoe",
           "Josh Pratt"
         ],
-        "poss": 27,
-        "net": 14.7
+        "poss": 30,
+        "net": -3.3
+      },
+      {
+        "players": [
+          "Josiah Cunningham",
+          "Gerard O'Keefe",
+          "Mason Ritter",
+          "Connor Igoe",
+          "Josh Pratt"
+        ],
+        "poss": 87,
+        "net": 5.7
       }
     ]
   },
@@ -4084,8 +4183,19 @@
   },
   {
     "team": "Coppin St.",
-    "qualifying_units": 4,
+    "qualifying_units": 6,
     "best": [
+      {
+        "players": [
+          "Tafara Gapare",
+          "Brendan Johnson",
+          "Baasil Saunders",
+          "Hussain Williams",
+          "Daveyon Lydner"
+        ],
+        "poss": 26,
+        "net": 19.4
+      },
       {
         "players": [
           "Tafara Gapare",
@@ -4105,8 +4215,19 @@
           "Baasil Saunders",
           "Hussain Williams"
         ],
-        "poss": 49,
-        "net": -22.3
+        "poss": 67,
+        "net": -11.9
+      },
+      {
+        "players": [
+          "Camaren Sparrow",
+          "Brendan Johnson",
+          "Baasil Saunders",
+          "Hussain Williams",
+          "Daveyon Lydner"
+        ],
+        "poss": 32,
+        "net": -12.4
       },
       {
         "players": [
@@ -4116,9 +4237,11 @@
           "Hussain Williams",
           "Daveyon Lydner"
         ],
-        "poss": 30,
-        "net": -37.3
-      },
+        "poss": 34,
+        "net": -35.3
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Favour Aire",
@@ -4130,8 +4253,7 @@
         "poss": 47,
         "net": -59.6
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Cornell",
@@ -4248,7 +4370,7 @@
   },
   {
     "team": "Dartmouth",
-    "qualifying_units": 5,
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -4258,8 +4380,8 @@
           "Anton Strelnikov",
           "Cam Hiatt"
         ],
-        "poss": 31,
-        "net": 34.9
+        "poss": 37,
+        "net": 40.7
       },
       {
         "players": [
@@ -4269,8 +4391,8 @@
           "Ernas Valauskas",
           "Acen Jimenez"
         ],
-        "poss": 159,
-        "net": 3.8
+        "poss": 184,
+        "net": 1.6
       },
       {
         "players": [
@@ -4299,14 +4421,26 @@
           "Nikola Abusara",
           "Cameron McNamee",
           "Landon Williams",
+          "Anton Strelnikov",
+          "Cam Hiatt"
+        ],
+        "poss": 27,
+        "net": -15.1
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Nikola Abusara",
+          "Cameron McNamee",
+          "Landon Williams",
           "Cam Hiatt",
           "Dan Civello"
         ],
-        "poss": 207,
-        "net": -16.0
+        "poss": 221,
+        "net": -17.7
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Davidson",
@@ -4654,8 +4788,8 @@
           "Carson Johnson",
           "Harry Bates"
         ],
-        "poss": 26,
-        "net": 19.4
+        "poss": 30,
+        "net": 16.7
       },
       {
         "players": [
@@ -4665,8 +4799,19 @@
           "Harry Bates",
           "Oskar Stumer"
         ],
-        "poss": 192,
-        "net": 8.8
+        "poss": 204,
+        "net": 5.4
+      },
+      {
+        "players": [
+          "Spencer Mahoney",
+          "Kam Martin",
+          "Shaun Wysocki",
+          "Carson Johnson",
+          "Oskar Stumer"
+        ],
+        "poss": 53,
+        "net": 3.8
       },
       {
         "players": [
@@ -4678,7 +4823,9 @@
         ],
         "poss": 134,
         "net": -13.4
-      },
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Logan Threatt",
@@ -4687,11 +4834,9 @@
           "Harry Bates",
           "Oskar Stumer"
         ],
-        "poss": 35,
-        "net": -14.1
-      }
-    ],
-    "worst": [
+        "poss": 41,
+        "net": -22.1
+      },
       {
         "players": [
           "Baba Mbengue",
@@ -4700,19 +4845,8 @@
           "Carson Johnson",
           "Oskar Stumer"
         ],
-        "poss": 31,
-        "net": -19.2
-      },
-      {
-        "players": [
-          "Spencer Mahoney",
-          "Kam Martin",
-          "Shaun Wysocki",
-          "Carson Johnson",
-          "Oskar Stumer"
-        ],
-        "poss": 33,
-        "net": -15.3
+        "poss": 37,
+        "net": -18.8
       }
     ]
   },
@@ -4795,25 +4929,25 @@
       },
       {
         "players": [
-          "Eli Shetlar",
-          "Owen Larson",
-          "Dre Kindell",
-          "Jon Carroll",
-          "Gabe Oldham"
-        ],
-        "poss": 106,
-        "net": 0.9
-      },
-      {
-        "players": [
           "Andrew Alia",
           "Owen Larson",
           "Dre Kindell",
           "Jon Carroll",
           "Gabe Oldham"
         ],
-        "poss": 137,
+        "poss": 140,
         "net": -0.7
+      },
+      {
+        "players": [
+          "Eli Shetlar",
+          "Owen Larson",
+          "Dre Kindell",
+          "Jon Carroll",
+          "Gabe Oldham"
+        ],
+        "poss": 114,
+        "net": -2.6
       },
       {
         "players": [
@@ -4823,8 +4957,8 @@
           "Jon Carroll",
           "Justin Burns"
         ],
-        "poss": 48,
-        "net": -8.3
+        "poss": 53,
+        "net": -13.2
       }
     ],
     "worst": [
@@ -4836,8 +4970,8 @@
           "Jon Carroll",
           "Gabe Oldham"
         ],
-        "poss": 32,
-        "net": -37.4
+        "poss": 35,
+        "net": -39.9
       }
     ]
   },
@@ -5527,7 +5661,7 @@
   },
   {
     "team": "Evansville",
-    "qualifying_units": 10,
+    "qualifying_units": 11,
     "best": [
       {
         "players": [
@@ -5594,8 +5728,8 @@
           "Bryce Quinet",
           "Gustav Winther"
         ],
-        "poss": 31,
-        "net": -82.7
+        "poss": 47,
+        "net": -59.1
       },
       {
         "players": [
@@ -5739,8 +5873,8 @@
           "Declan Wucherpfennig",
           "Jah Hatchett"
         ],
-        "poss": 148,
-        "net": 2.0
+        "poss": 179,
+        "net": 4.5
       },
       {
         "players": [
@@ -5774,8 +5908,8 @@
           "Declan Wucherpfennig",
           "Jah Hatchett"
         ],
-        "poss": 37,
-        "net": -5.5
+        "poss": 40,
+        "net": -15.2
       }
     ]
   },
@@ -5813,8 +5947,8 @@
           "Bol Agu",
           "Diing Maiwen"
         ],
-        "poss": 90,
-        "net": 5.5
+        "poss": 105,
+        "net": -3.8
       },
       {
         "players": [
@@ -5835,8 +5969,8 @@
           "Bol Agu",
           "Vophcy Prophete"
         ],
-        "poss": 54,
-        "net": -7.3
+        "poss": 62,
+        "net": -12.9
       }
     ],
     "worst": [
@@ -5859,8 +5993,8 @@
           "David Jevtic",
           "Vophcy Prophete"
         ],
-        "poss": 38,
-        "net": -79.3
+        "poss": 40,
+        "net": -72.4
       },
       {
         "players": [
@@ -5870,14 +6004,14 @@
           "Vophcy Prophete",
           "Diing Maiwen"
         ],
-        "poss": 27,
-        "net": -40.4
+        "poss": 30,
+        "net": -36.8
       }
     ]
   },
   {
     "team": "Florida",
-    "qualifying_units": 8,
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -5887,8 +6021,19 @@
           "Alex Condon",
           "Rueben Chinyelu"
         ],
-        "poss": 35,
-        "net": 67.7
+        "poss": 38,
+        "net": 81.8
+      },
+      {
+        "players": [
+          "Thomas Haugh",
+          "Denzel Aberdeen",
+          "Alex Condon",
+          "Rueben Chinyelu",
+          "Urban Klavzar"
+        ],
+        "poss": 178,
+        "net": 34.9
       },
       {
         "players": [
@@ -5903,17 +6048,6 @@
       },
       {
         "players": [
-          "Thomas Haugh",
-          "Denzel Aberdeen",
-          "Alex Condon",
-          "Rueben Chinyelu",
-          "Urban Klavzar"
-        ],
-        "poss": 165,
-        "net": 30.2
-      },
-      {
-        "players": [
           "Alex Lloyd",
           "Thomas Haugh",
           "Denzel Aberdeen",
@@ -5925,14 +6059,14 @@
       },
       {
         "players": [
-          "Thomas Haugh",
           "Denzel Aberdeen",
           "Isaiah Brown",
+          "Alex Condon",
           "Rueben Chinyelu",
           "Urban Klavzar"
         ],
-        "poss": 37,
-        "net": 26.8
+        "poss": 25,
+        "net": 27.9
       }
     ],
     "worst": [
@@ -5955,8 +6089,8 @@
           "Rueben Chinyelu",
           "Boogie Fland"
         ],
-        "poss": 78,
-        "net": -2.6
+        "poss": 89,
+        "net": 5.6
       },
       {
         "players": [
@@ -5966,8 +6100,19 @@
           "Urban Klavzar",
           "Jones Lay"
         ],
-        "poss": 48,
-        "net": 22.7
+        "poss": 52,
+        "net": 25.1
+      },
+      {
+        "players": [
+          "Thomas Haugh",
+          "Denzel Aberdeen",
+          "Isaiah Brown",
+          "Rueben Chinyelu",
+          "Urban Klavzar"
+        ],
+        "poss": 37,
+        "net": 26.8
       }
     ]
   },
@@ -6171,7 +6316,7 @@
   },
   {
     "team": "Florida St.",
-    "qualifying_units": 7,
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -6208,6 +6353,17 @@
       },
       {
         "players": [
+          "Anthony Robinson II",
+          "Marcis Ponder",
+          "Cooper Schwieger",
+          "Kam Taylor",
+          "Elisee Assui"
+        ],
+        "poss": 26,
+        "net": 19.4
+      },
+      {
+        "players": [
           "Sebastian Rancik",
           "Kam Taylor",
           "Alex Steen",
@@ -6216,17 +6372,6 @@
         ],
         "poss": 45,
         "net": 15.7
-      },
-      {
-        "players": [
-          "Anthony Robinson II",
-          "Sebastian Rancik",
-          "Brandon Bass Jr.",
-          "Marcis Ponder",
-          "Kam Taylor"
-        ],
-        "poss": 50,
-        "net": 7.9
       }
     ],
     "worst": [
@@ -6251,6 +6396,17 @@
         ],
         "poss": 50,
         "net": 6.0
+      },
+      {
+        "players": [
+          "Anthony Robinson II",
+          "Sebastian Rancik",
+          "Brandon Bass Jr.",
+          "Marcis Ponder",
+          "Kam Taylor"
+        ],
+        "poss": 50,
+        "net": 7.9
       }
     ]
   },
@@ -6703,8 +6859,19 @@
   },
   {
     "team": "Georgia",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
+      {
+        "players": [
+          "Brady Dunlap",
+          "James Scott",
+          "Freddie Dilione V",
+          "Blue Cain",
+          "Kanon Catchings"
+        ],
+        "poss": 30,
+        "net": 52.7
+      },
       {
         "players": [
           "Brady Dunlap",
@@ -6724,8 +6891,8 @@
           "Marcus Millender",
           "Kanon Catchings"
         ],
-        "poss": 173,
-        "net": 27.1
+        "poss": 186,
+        "net": 29.0
       },
       {
         "players": [
@@ -6746,8 +6913,8 @@
           "Marcus Millender",
           "Kanon Catchings"
         ],
-        "poss": 60,
-        "net": -10.0
+        "poss": 63,
+        "net": -1.6
       }
     ],
     "worst": []
@@ -7295,8 +7462,8 @@
           "Ben Eisendrath",
           "Tey Barbour"
         ],
-        "poss": 140,
-        "net": -15.7
+        "poss": 146,
+        "net": -13.7
       },
       {
         "players": [
@@ -7574,8 +7741,19 @@
   },
   {
     "team": "Houston",
-    "qualifying_units": 8,
+    "qualifying_units": 10,
     "best": [
+      {
+        "players": [
+          "Dedan Thomas Jr.",
+          "Joseph Tugler",
+          "Chase McCarty",
+          "Corey Hadnot II",
+          "Arafan Diane"
+        ],
+        "poss": 25,
+        "net": 99.0
+      },
       {
         "players": [
           "Mercy Miller",
@@ -7589,6 +7767,17 @@
       },
       {
         "players": [
+          "Mercy Miller",
+          "Dedan Thomas Jr.",
+          "Joseph Tugler",
+          "Chase McCarty",
+          "Arafan Diane"
+        ],
+        "poss": 44,
+        "net": 56.6
+      },
+      {
+        "players": [
           "Dedan Thomas Jr.",
           "Joseph Tugler",
           "Chase McCarty",
@@ -7596,18 +7785,7 @@
           "Corey Hadnot II"
         ],
         "poss": 27,
-        "net": 63.4
-      },
-      {
-        "players": [
-          "Mercy Miller",
-          "Dedan Thomas Jr.",
-          "Joseph Tugler",
-          "Chase McCarty",
-          "Arafan Diane"
-        ],
-        "poss": 41,
-        "net": 53.4
+        "net": 54.9
       },
       {
         "players": [
@@ -7617,19 +7795,8 @@
           "Chase McCarty",
           "Delrecco Gillespie"
         ],
-        "poss": 133,
-        "net": 48.2
-      },
-      {
-        "players": [
-          "Mercy Miller",
-          "Dedan Thomas Jr.",
-          "Joseph Tugler",
-          "Chendall Weaver",
-          "Braden East"
-        ],
-        "poss": 36,
-        "net": 41.4
+        "poss": 138,
+        "net": 45.8
       }
     ],
     "worst": [
@@ -7652,8 +7819,8 @@
           "Chendall Weaver",
           "Delrecco Gillespie"
         ],
-        "poss": 36,
-        "net": 2.8
+        "poss": 41,
+        "net": 0.0
       },
       {
         "players": [
@@ -7665,24 +7832,35 @@
         ],
         "poss": 46,
         "net": 26.1
+      },
+      {
+        "players": [
+          "Mercy Miller",
+          "Dedan Thomas Jr.",
+          "Chase McCarty",
+          "Delrecco Gillespie",
+          "Arafan Diane"
+        ],
+        "poss": 28,
+        "net": 31.9
+      },
+      {
+        "players": [
+          "Mercy Miller",
+          "Dedan Thomas Jr.",
+          "Joseph Tugler",
+          "Chendall Weaver",
+          "Braden East"
+        ],
+        "poss": 36,
+        "net": 41.4
       }
     ]
   },
   {
     "team": "Houston Christian",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
-      {
-        "players": [
-          "Kris Keinys",
-          "Mambourou Mara",
-          "Bubz Alvarez",
-          "D'Aundre Samuels",
-          "Max Alexander"
-        ],
-        "poss": 33,
-        "net": 47.9
-      },
       {
         "players": [
           "Shawn Simmons II",
@@ -7693,6 +7871,17 @@
         ],
         "poss": 39,
         "net": 43.5
+      },
+      {
+        "players": [
+          "Kris Keinys",
+          "Mambourou Mara",
+          "Bubz Alvarez",
+          "D'Aundre Samuels",
+          "Max Alexander"
+        ],
+        "poss": 39,
+        "net": 30.9
       },
       {
         "players": [
@@ -7707,6 +7896,17 @@
       },
       {
         "players": [
+          "Shawn Simmons II",
+          "Kris Keinys",
+          "Chris Mubiru",
+          "D'Aundre Samuels",
+          "Max Alexander"
+        ],
+        "poss": 26,
+        "net": -11.5
+      },
+      {
+        "players": [
           "Kris Keinys",
           "Chris Mubiru",
           "Mambourou Mara",
@@ -7714,7 +7914,7 @@
           "Max Alexander"
         ],
         "poss": 42,
-        "net": -14.4
+        "net": -14.2
       }
     ],
     "worst": []
@@ -7981,8 +8181,19 @@
   },
   {
     "team": "Illinois",
-    "qualifying_units": 5,
+    "qualifying_units": 8,
     "best": [
+      {
+        "players": [
+          "Zvonimir Ivisic",
+          "Andrej Stojakovic",
+          "Quentin Coleman",
+          "Stefan Vaaks",
+          "Zavier Zens"
+        ],
+        "poss": 26,
+        "net": 79.3
+      },
       {
         "players": [
           "Andrej Stojakovic",
@@ -8002,8 +8213,8 @@
           "Ethan Brown",
           "Zavier Zens"
         ],
-        "poss": 30,
-        "net": 56.3
+        "poss": 36,
+        "net": 61.7
       },
       {
         "players": [
@@ -8013,20 +8224,22 @@
           "Lincoln Williams",
           "Ethan Brown"
         ],
-        "poss": 112,
-        "net": 37.6
+        "poss": 118,
+        "net": 45.1
       },
       {
         "players": [
-          "Zvonimir Ivisic",
           "Andrej Stojakovic",
-          "Stefan Vaaks",
-          "Ethan Brown",
-          "Zavier Zens"
+          "Tomislav Ivisic",
+          "Quentin Coleman",
+          "David Mirkovic",
+          "Ethan Brown"
         ],
-        "poss": 46,
-        "net": 6.5
-      },
+        "poss": 33,
+        "net": 33.5
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Andrej Stojakovic",
@@ -8037,9 +8250,30 @@
         ],
         "poss": 32,
         "net": -37.7
+      },
+      {
+        "players": [
+          "Zvonimir Ivisic",
+          "Andrej Stojakovic",
+          "Stefan Vaaks",
+          "Ethan Brown",
+          "Zavier Zens"
+        ],
+        "poss": 49,
+        "net": 14.2
+      },
+      {
+        "players": [
+          "Andrej Stojakovic",
+          "Tomislav Ivisic",
+          "Quentin Coleman",
+          "Lincoln Williams",
+          "Stefan Vaaks"
+        ],
+        "poss": 31,
+        "net": 26.1
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Illinois Chicago",
@@ -8049,12 +8283,12 @@
         "players": [
           "Benny Gealer",
           "Jayce Nathaniel",
-          "Lucas Scroggins",
-          "Ahmad Henderson II",
-          "Rashund Washington Jr."
+          "Mekhi Lowery",
+          "Rashund Washington Jr.",
+          "DJ Hudson"
         ],
-        "poss": 30,
-        "net": 43.3
+        "poss": 36,
+        "net": 49.5
       },
       {
         "players": [
@@ -8071,12 +8305,12 @@
         "players": [
           "Benny Gealer",
           "Jayce Nathaniel",
-          "Mekhi Lowery",
-          "Rashund Washington Jr.",
-          "DJ Hudson"
+          "Lucas Scroggins",
+          "Ahmad Henderson II",
+          "Rashund Washington Jr."
         ],
-        "poss": 32,
-        "net": 34.7
+        "poss": 33,
+        "net": 24.1
       },
       {
         "players": [
@@ -8098,7 +8332,7 @@
           "Rashund Washington Jr."
         ],
         "poss": 34,
-        "net": 5.9
+        "net": 8.8
       }
     ],
     "worst": [
@@ -8132,14 +8366,14 @@
           "Rashund Washington Jr.",
           "DJ Hudson"
         ],
-        "poss": 65,
-        "net": -1.5
+        "poss": 84,
+        "net": -11.9
       }
     ]
   },
   {
     "team": "Illinois St.",
-    "qualifying_units": 7,
+    "qualifying_units": 8,
     "best": [
       {
         "players": [
@@ -8178,23 +8412,23 @@
         "players": [
           "Malik Messina-Moore",
           "Johnny Kinziger",
-          "Chase Walker",
-          "Deng Garang",
-          "Mason Klabo"
+          "Louie Semona III",
+          "Mason Klabo",
+          "Noah Cleveland"
         ],
-        "poss": 41,
-        "net": 21.7
+        "poss": 40,
+        "net": 22.3
       },
       {
         "players": [
           "Malik Messina-Moore",
           "Johnny Kinziger",
-          "Louie Semona III",
-          "Mason Klabo",
-          "Noah Cleveland"
+          "Chase Walker",
+          "Deng Garang",
+          "Mason Klabo"
         ],
-        "poss": 35,
-        "net": 11.5
+        "poss": 43,
+        "net": 14.0
       }
     ],
     "worst": [
@@ -8203,11 +8437,22 @@
           "Malik Messina-Moore",
           "Johnny Kinziger",
           "Chase Walker",
+          "Louie Semona III",
+          "Zaxton King"
+        ],
+        "poss": 25,
+        "net": -27.8
+      },
+      {
+        "players": [
+          "Malik Messina-Moore",
+          "Johnny Kinziger",
+          "Chase Walker",
           "Mason Klabo",
           "Noah Cleveland"
         ],
-        "poss": 97,
-        "net": -4.1
+        "poss": 106,
+        "net": 0.0
       },
       {
         "players": [
@@ -8460,7 +8705,7 @@
   },
   {
     "team": "Indiana St.",
-    "qualifying_units": 7,
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -8470,8 +8715,19 @@
           "Maguire Mitchell",
           "Duce Paschal"
         ],
-        "poss": 55,
-        "net": 47.2
+        "poss": 59,
+        "net": 42.3
+      },
+      {
+        "players": [
+          "Jackson Cooper",
+          "Chance Puryear",
+          "Karmani Gregory",
+          "Meechie White",
+          "Maguire Mitchell"
+        ],
+        "poss": 33,
+        "net": 27.4
       },
       {
         "players": [
@@ -8481,8 +8737,8 @@
           "Duce Paschal",
           "Alessio Calamita"
         ],
-        "poss": 45,
-        "net": 22.4
+        "poss": 47,
+        "net": 19.3
       },
       {
         "players": [
@@ -8492,8 +8748,8 @@
           "Duce Paschal",
           "Alessio Calamita"
         ],
-        "poss": 38,
-        "net": 5.3
+        "poss": 39,
+        "net": 5.2
       },
       {
         "players": [
@@ -8501,21 +8757,10 @@
           "Karmani Gregory",
           "Meechie White",
           "Maguire Mitchell",
-          "Kade Speckman"
-        ],
-        "poss": 26,
-        "net": 0.0
-      },
-      {
-        "players": [
-          "Jackson Cooper",
-          "Karmani Gregory",
-          "EJ McQuillan",
-          "Maguire Mitchell",
           "Alessio Calamita"
         ],
-        "poss": 47,
-        "net": -21.1
+        "poss": 32,
+        "net": 3.2
       }
     ],
     "worst": [
@@ -8540,6 +8785,28 @@
         ],
         "poss": 31,
         "net": -22.5
+      },
+      {
+        "players": [
+          "Jackson Cooper",
+          "Karmani Gregory",
+          "EJ McQuillan",
+          "Maguire Mitchell",
+          "Alessio Calamita"
+        ],
+        "poss": 47,
+        "net": -21.1
+      },
+      {
+        "players": [
+          "Chance Puryear",
+          "Karmani Gregory",
+          "Meechie White",
+          "Maguire Mitchell",
+          "Kade Speckman"
+        ],
+        "poss": 34,
+        "net": 0.0
       }
     ]
   },
@@ -8566,8 +8833,8 @@
           "Aiden Disu",
           "Nathan Kirk"
         ],
-        "poss": 53,
-        "net": 32.2
+        "poss": 75,
+        "net": 26.7
       },
       {
         "players": [
@@ -8588,8 +8855,8 @@
           "Kevon Vanderhorst",
           "Aiden Disu"
         ],
-        "poss": 33,
-        "net": -18.4
+        "poss": 34,
+        "net": -20.8
       },
       {
         "players": [
@@ -8612,14 +8879,14 @@
           "Kevon Vanderhorst",
           "Aiden Disu"
         ],
-        "poss": 50,
-        "net": -38.2
+        "poss": 51,
+        "net": -37.4
       }
     ]
   },
   {
     "team": "Iowa",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -8640,8 +8907,8 @@
           "Isaia Howard",
           "Tate Sage"
         ],
-        "poss": 43,
-        "net": 62.5
+        "poss": 47,
+        "net": 61.8
       },
       {
         "players": [
@@ -8651,8 +8918,8 @@
           "Tate Sage",
           "Trevin Jirak"
         ],
-        "poss": 145,
-        "net": 44.8
+        "poss": 159,
+        "net": 44.1
       },
       {
         "players": [
@@ -8664,6 +8931,17 @@
         ],
         "poss": 55,
         "net": 39.9
+      },
+      {
+        "players": [
+          "Cooper Koch",
+          "Isaia Howard",
+          "Peyton McCollum",
+          "Trevin Jirak",
+          "Ty'Reek Coleman"
+        ],
+        "poss": 26,
+        "net": 26.8
       }
     ],
     "worst": []
@@ -8713,8 +8991,8 @@
           "Jamarion Batemon",
           "Tre Singleton"
         ],
-        "poss": 47,
-        "net": 27.4
+        "poss": 50,
+        "net": 34.1
       },
       {
         "players": [
@@ -9022,6 +9300,17 @@
           "Trey Kaufman-Renn",
           "Keanu Dawes",
           "Tre White",
+          "Tyran Stokes",
+          "Taylen Kinney"
+        ],
+        "poss": 34,
+        "net": 67.3
+      },
+      {
+        "players": [
+          "Trey Kaufman-Renn",
+          "Keanu Dawes",
+          "Tre White",
           "Trent Perry",
           "Leroy Blyden Jr."
         ],
@@ -9044,17 +9333,6 @@
           "Trey Kaufman-Renn",
           "Keanu Dawes",
           "Tre White",
-          "Tyran Stokes",
-          "Taylen Kinney"
-        ],
-        "poss": 27,
-        "net": 55.1
-      },
-      {
-        "players": [
-          "Trey Kaufman-Renn",
-          "Keanu Dawes",
-          "Tre White",
           "Taylen Kinney",
           "Leroy Blyden Jr."
         ],
@@ -9069,8 +9347,8 @@
           "Taylen Kinney",
           "Leroy Blyden Jr."
         ],
-        "poss": 182,
-        "net": 20.9
+        "poss": 198,
+        "net": 22.2
       }
     ],
     "worst": []
@@ -9082,13 +9360,13 @@
       {
         "players": [
           "Jaden Schutt",
+          "Isaiah Abraham",
           "Brandon Rechsteiner",
           "Brock Vice",
-          "Timo Malovec",
           "Jaylen Alexander"
         ],
-        "poss": 56,
-        "net": 25.0
+        "poss": 37,
+        "net": 26.8
       },
       {
         "players": [
@@ -9098,19 +9376,19 @@
           "Brock Vice",
           "Timo Malovec"
         ],
-        "poss": 121,
-        "net": 19.8
+        "poss": 129,
+        "net": 22.4
       },
       {
         "players": [
           "Jaden Schutt",
-          "Isaiah Abraham",
           "Brandon Rechsteiner",
           "Brock Vice",
+          "Timo Malovec",
           "Jaylen Alexander"
         ],
-        "poss": 35,
-        "net": 17.0
+        "poss": 62,
+        "net": 17.7
       },
       {
         "players": [
@@ -9120,8 +9398,8 @@
           "Pape N'Diaye",
           "Dez Lindsay"
         ],
-        "poss": 31,
-        "net": -19.3
+        "poss": 35,
+        "net": -17.4
       },
       {
         "players": [
@@ -9131,8 +9409,8 @@
           "Brock Vice",
           "Dez Lindsay"
         ],
-        "poss": 29,
-        "net": -30.9
+        "poss": 31,
+        "net": -29.2
       }
     ],
     "worst": []
@@ -10466,8 +10744,8 @@
           "Andy Sigiscar",
           "Zion Sensley"
         ],
-        "poss": 32,
-        "net": 50.7
+        "poss": 36,
+        "net": 25.0
       },
       {
         "players": [
@@ -10488,8 +10766,8 @@
           "Mazi Mosley",
           "Zion Sensley"
         ],
-        "poss": 76,
-        "net": 18.3
+        "poss": 78,
+        "net": 18.0
       },
       {
         "players": [
@@ -10499,8 +10777,8 @@
           "Andy Sigiscar",
           "Zion Sensley"
         ],
-        "poss": 84,
-        "net": 7.2
+        "poss": 85,
+        "net": 7.1
       },
       {
         "players": [
@@ -10510,8 +10788,8 @@
           "All Wright",
           "Zion Sensley"
         ],
-        "poss": 42,
-        "net": 0.0
+        "poss": 43,
+        "net": 4.6
       }
     ],
     "worst": [
@@ -10523,8 +10801,8 @@
           "Andy Sigiscar",
           "Zion Sensley"
         ],
-        "poss": 43,
-        "net": -60.1
+        "poss": 46,
+        "net": -60.6
       },
       {
         "players": [
@@ -10578,17 +10856,6 @@
     "best": [
       {
         "players": [
-          "Ace Flagg",
-          "DeAndre Williams",
-          "Darius Lopes",
-          "Oliver Faubert",
-          "Hudson Franz"
-        ],
-        "poss": 25,
-        "net": 3.9
-      },
-      {
-        "players": [
           "Ayden Evans",
           "DeAndre Williams",
           "Darius Lopes",
@@ -10600,14 +10867,25 @@
       },
       {
         "players": [
+          "Ace Flagg",
+          "DeAndre Williams",
+          "Darius Lopes",
+          "Oliver Faubert",
+          "Hudson Franz"
+        ],
+        "poss": 27,
+        "net": -3.8
+      },
+      {
+        "players": [
           "Ayden Evans",
           "Ace Flagg",
           "DeAndre Williams",
           "Darius Lopes",
           "Hudson Franz"
         ],
-        "poss": 130,
-        "net": -5.4
+        "poss": 144,
+        "net": -9.0
       },
       {
         "players": [
@@ -10628,8 +10906,8 @@
           "Darius Lopes",
           "Hudson Franz"
         ],
-        "poss": 37,
-        "net": -40.3
+        "poss": 54,
+        "net": -35.3
       }
     ],
     "worst": [
@@ -10743,8 +11021,8 @@
           "Jordan Gabriel",
           "Dywane Chess"
         ],
-        "poss": 63,
-        "net": 11.2
+        "poss": 66,
+        "net": 6.1
       },
       {
         "players": [
@@ -10754,8 +11032,8 @@
           "Edward Onyia",
           "Dywane Chess"
         ],
-        "poss": 162,
-        "net": -5.5
+        "poss": 195,
+        "net": -10.8
       },
       {
         "players": [
@@ -10885,8 +11163,8 @@
           "Baba Oladotun",
           "Tomislav Buljan"
         ],
-        "poss": 61,
-        "net": 55.6
+        "poss": 70,
+        "net": 48.5
       },
       {
         "players": [
@@ -10896,8 +11174,8 @@
           "Baba Oladotun",
           "Tomislav Buljan"
         ],
-        "poss": 42,
-        "net": 43.1
+        "poss": 43,
+        "net": 37.1
       },
       {
         "players": [
@@ -11401,8 +11679,19 @@
   },
   {
     "team": "Merrimack",
-    "qualifying_units": 6,
+    "qualifying_units": 7,
     "best": [
+      {
+        "players": [
+          "AJ Lesburt Jr.",
+          "Jeremiah Anderson",
+          "Elijah Wilborn",
+          "Todd Brogna",
+          "Ayden Johnson"
+        ],
+        "poss": 33,
+        "net": 69.2
+      },
       {
         "players": [
           "Denver Anglin",
@@ -11422,8 +11711,8 @@
           "Jacob Moore",
           "Ayden Johnson"
         ],
-        "poss": 92,
-        "net": 19.5
+        "poss": 109,
+        "net": 5.5
       },
       {
         "players": [
@@ -11444,19 +11733,8 @@
           "Todd Brogna",
           "Ayden Johnson"
         ],
-        "poss": 103,
-        "net": -19.5
-      },
-      {
-        "players": [
-          "Denver Anglin",
-          "AJ Lesburt Jr.",
-          "Jeremiah Anderson",
-          "Todd Brogna",
-          "Jacob Moore"
-        ],
-        "poss": 55,
-        "net": -19.9
+        "poss": 110,
+        "net": -13.7
       }
     ],
     "worst": [
@@ -11468,8 +11746,19 @@
           "Elijah Wilborn",
           "Todd Brogna"
         ],
-        "poss": 34,
-        "net": -26.4
+        "poss": 39,
+        "net": -28.6
+      },
+      {
+        "players": [
+          "Denver Anglin",
+          "AJ Lesburt Jr.",
+          "Jeremiah Anderson",
+          "Todd Brogna",
+          "Jacob Moore"
+        ],
+        "poss": 65,
+        "net": -20.1
       }
     ]
   },
@@ -11491,13 +11780,24 @@
       {
         "players": [
           "Shelton Henderson",
+          "Malik Reneau",
+          "Caleb Gaskins",
+          "Acaden Lewis",
+          "Somto Cyril"
+        ],
+        "poss": 76,
+        "net": 49.8
+      },
+      {
+        "players": [
+          "Shelton Henderson",
           "Dante Allen",
           "Caleb Gaskins",
           "Acaden Lewis",
           "Somto Cyril"
         ],
-        "poss": 72,
-        "net": 54.4
+        "poss": 76,
+        "net": 47.6
       },
       {
         "players": [
@@ -11507,19 +11807,8 @@
           "Nick Dorn",
           "Somto Cyril"
         ],
-        "poss": 36,
-        "net": 53.5
-      },
-      {
-        "players": [
-          "Shelton Henderson",
-          "Malik Reneau",
-          "Caleb Gaskins",
-          "Acaden Lewis",
-          "Somto Cyril"
-        ],
-        "poss": 76,
-        "net": 49.8
+        "poss": 37,
+        "net": 43.3
       },
       {
         "players": [
@@ -11547,17 +11836,6 @@
       },
       {
         "players": [
-          "Shelton Henderson",
-          "Malik Reneau",
-          "Dante Allen",
-          "Acaden Lewis",
-          "Somto Cyril"
-        ],
-        "poss": 90,
-        "net": 6.6
-      },
-      {
-        "players": [
           "Robert Miller III",
           "Shelton Henderson",
           "Malik Reneau",
@@ -11566,6 +11844,17 @@
         ],
         "poss": 36,
         "net": 14.0
+      },
+      {
+        "players": [
+          "Shelton Henderson",
+          "Malik Reneau",
+          "Dante Allen",
+          "Acaden Lewis",
+          "Somto Cyril"
+        ],
+        "poss": 111,
+        "net": 14.4
       }
     ]
   },
@@ -11741,7 +12030,7 @@
   },
   {
     "team": "Michigan St.",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -11751,8 +12040,8 @@
           "Jasiah Jervis",
           "Jesse McCulloch"
         ],
-        "poss": 29,
-        "net": 55.9
+        "poss": 34,
+        "net": 53.3
       },
       {
         "players": [
@@ -11762,8 +12051,19 @@
           "Jasiah Jervis",
           "Anton Bonke"
         ],
-        "poss": 116,
-        "net": 24.2
+        "poss": 129,
+        "net": 31.0
+      },
+      {
+        "players": [
+          "Jeremy Fears Jr.",
+          "Coen Carr",
+          "Kur Teng",
+          "Cam Ward",
+          "Jordan Scott"
+        ],
+        "poss": 25,
+        "net": 27.7
       },
       {
         "players": [
@@ -11939,7 +12239,7 @@
   },
   {
     "team": "Minnesota",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -11956,23 +12256,34 @@
         "players": [
           "Jaylen Crocker-Johnson",
           "Kyan Evans",
-          "Cade Tyson",
-          "Isaac Asuma",
-          "Malick Kordel"
-        ],
-        "poss": 32,
-        "net": 49.9
-      },
-      {
-        "players": [
-          "Jaylen Crocker-Johnson",
-          "Kyan Evans",
           "Isaac Asuma",
           "Bobby Durkin",
           "Malick Kordel"
         ],
         "poss": 34,
         "net": 44.3
+      },
+      {
+        "players": [
+          "Jaylen Crocker-Johnson",
+          "Kyan Evans",
+          "Cade Tyson",
+          "Isaac Asuma",
+          "Malick Kordel"
+        ],
+        "poss": 43,
+        "net": 40.0
+      },
+      {
+        "players": [
+          "Jaylen Crocker-Johnson",
+          "Cade Tyson",
+          "Isaac Asuma",
+          "Bobby Durkin",
+          "Kai Shinholster"
+        ],
+        "poss": 28,
+        "net": 29.0
       },
       {
         "players": [
@@ -12204,7 +12515,7 @@
   },
   {
     "team": "Mississippi Valley St.",
-    "qualifying_units": 6,
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -12230,6 +12541,17 @@
       },
       {
         "players": [
+          "Tory James Jr.",
+          "Eli Pippins",
+          "Caleb Cameron",
+          "Tianhao Wu",
+          "Gabriel Martinez"
+        ],
+        "poss": 35,
+        "net": -17.1
+      },
+      {
+        "players": [
           "Eli Pippins",
           "AJ Abrams",
           "Tymias Williams",
@@ -12249,17 +12571,6 @@
         ],
         "poss": 142,
         "net": -53.7
-      },
-      {
-        "players": [
-          "AJ Abrams",
-          "Matt Anglo",
-          "Tymias Williams",
-          "Caleb Cameron",
-          "Gabriel Martinez"
-        ],
-        "poss": 82,
-        "net": -55.1
       }
     ],
     "worst": [
@@ -12273,6 +12584,17 @@
         ],
         "poss": 37,
         "net": -73.3
+      },
+      {
+        "players": [
+          "AJ Abrams",
+          "Matt Anglo",
+          "Tymias Williams",
+          "Caleb Cameron",
+          "Gabriel Martinez"
+        ],
+        "poss": 82,
+        "net": -55.1
       }
     ]
   },
@@ -12628,8 +12950,8 @@
           "Ibrahima Traore",
           "Alfred Worrell Jr."
         ],
-        "poss": 128,
-        "net": -15.6
+        "poss": 140,
+        "net": -22.2
       },
       {
         "players": [
@@ -12658,7 +12980,7 @@
   },
   {
     "team": "Mount St. Mary's",
-    "qualifying_units": 5,
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -12690,8 +13012,8 @@
           "Abdou Khadre Kebe",
           "Yakhya Diop"
         ],
-        "poss": 258,
-        "net": -18.2
+        "poss": 272,
+        "net": -15.1
       },
       {
         "players": [
@@ -12701,9 +13023,22 @@
           "Abdou Khadre Kebe",
           "Noah Limol"
         ],
-        "poss": 47,
-        "net": -44.9
+        "poss": 52,
+        "net": -26.7
       },
+      {
+        "players": [
+          "Redd Thompson Jr.",
+          "Wilguens Junior Exacte",
+          "Anthony Arrington Jr.",
+          "Cade Orness",
+          "Yakhya Diop"
+        ],
+        "poss": 25,
+        "net": -43.7
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Anthony Arrington Jr.",
@@ -12715,8 +13050,7 @@
         "poss": 26,
         "net": -58.4
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Murray St.",
@@ -12730,8 +13064,8 @@
           "Pavle Nikolic",
           "Jonas Boulefaa"
         ],
-        "poss": 26,
-        "net": 92.6
+        "poss": 27,
+        "net": 84.1
       },
       {
         "players": [
@@ -12741,8 +13075,8 @@
           "Talis Soulhac",
           "Pavle Nikolic"
         ],
-        "poss": 33,
-        "net": 70.7
+        "poss": 38,
+        "net": 65.0
       },
       {
         "players": [
@@ -12787,8 +13121,8 @@
           "Roman Domon",
           "Talis Soulhac"
         ],
-        "poss": 221,
-        "net": 25.8
+        "poss": 235,
+        "net": 27.6
       },
       {
         "players": [
@@ -12805,19 +13139,8 @@
   },
   {
     "team": "N.C. State",
-    "qualifying_units": 10,
+    "qualifying_units": 12,
     "best": [
-      {
-        "players": [
-          "Paul McNeil Jr.",
-          "Kyle Evans",
-          "Eemeli Yalaho",
-          "Christian Hammond",
-          "Preston Edmead"
-        ],
-        "poss": 28,
-        "net": 71.8
-      },
       {
         "players": [
           "Paul McNeil Jr.",
@@ -12826,8 +13149,19 @@
           "Christian Hammond",
           "Darius Adams"
         ],
-        "poss": 26,
-        "net": 61.3
+        "poss": 27,
+        "net": 62.2
+      },
+      {
+        "players": [
+          "Paul McNeil Jr.",
+          "Kyle Evans",
+          "Eemeli Yalaho",
+          "Christian Hammond",
+          "Preston Edmead"
+        ],
+        "poss": 36,
+        "net": 55.8
       },
       {
         "players": [
@@ -12848,8 +13182,8 @@
           "Christian Hammond",
           "Preston Edmead"
         ],
-        "poss": 38,
-        "net": 36.7
+        "poss": 42,
+        "net": 43.2
       },
       {
         "players": [
@@ -12864,6 +13198,17 @@
       }
     ],
     "worst": [
+      {
+        "players": [
+          "R.J. Keene II",
+          "Ven-Allen Lubin",
+          "Paul McNeil Jr.",
+          "Kyle Evans",
+          "Preston Edmead"
+        ],
+        "poss": 31,
+        "net": -25.5
+      },
       {
         "players": [
           "Ven-Allen Lubin",
@@ -12901,23 +13246,12 @@
         "players": [
           "Ven-Allen Lubin",
           "Paul McNeil Jr.",
-          "Kyle Evans",
-          "Preston Edmead",
-          "Darius Adams"
-        ],
-        "poss": 101,
-        "net": 21.8
-      },
-      {
-        "players": [
-          "Ven-Allen Lubin",
-          "Paul McNeil Jr.",
           "Zymicah Wilkins",
           "Christian Hammond",
-          "Preston Edmead"
+          "Darius Adams"
         ],
-        "poss": 59,
-        "net": 22.0
+        "poss": 25,
+        "net": 8.0
       }
     ]
   },
@@ -13261,7 +13595,7 @@
   },
   {
     "team": "Nevada",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -13271,8 +13605,8 @@
           "Simon Majok",
           "Vaughn Weems"
         ],
-        "poss": 184,
-        "net": 27.1
+        "poss": 206,
+        "net": 28.7
       },
       {
         "players": [
@@ -13282,8 +13616,8 @@
           "Vaughn Weems",
           "Peyton White"
         ],
-        "poss": 93,
-        "net": 21.6
+        "poss": 104,
+        "net": 27.9
       },
       {
         "players": [
@@ -13293,8 +13627,19 @@
           "Peter Bandelj",
           "Vaughn Weems"
         ],
-        "poss": 35,
-        "net": 5.6
+        "poss": 39,
+        "net": 15.4
+      },
+      {
+        "players": [
+          "Keyon Kensie Jr.",
+          "Simon Majok",
+          "Myles Walker",
+          "Peyton White",
+          "TJ Coulter"
+        ],
+        "poss": 28,
+        "net": 7.1
       },
       {
         "players": [
@@ -13304,8 +13649,8 @@
           "Peyton White",
           "TJ Coulter"
         ],
-        "poss": 36,
-        "net": -41.4
+        "poss": 38,
+        "net": -34.5
       }
     ],
     "worst": []
@@ -13339,17 +13684,6 @@
       {
         "players": [
           "Ryan Zan",
-          "Erik Oliver-Bush",
-          "Tyler Bike",
-          "Giannos Xanthopoulos",
-          "Josiah Coleman"
-        ],
-        "poss": 65,
-        "net": 12.3
-      },
-      {
-        "players": [
-          "Ryan Zan",
           "John Squire",
           "Erik Oliver-Bush",
           "Tyler Bike",
@@ -13368,6 +13702,17 @@
         ],
         "poss": 144,
         "net": -0.7
+      },
+      {
+        "players": [
+          "Ryan Zan",
+          "John Squire",
+          "Erik Oliver-Bush",
+          "Tyler Bike",
+          "Josiah Coleman"
+        ],
+        "poss": 94,
+        "net": -4.3
       }
     ],
     "worst": [
@@ -13396,13 +13741,13 @@
       {
         "players": [
           "Ryan Zan",
-          "John Squire",
           "Erik Oliver-Bush",
           "Tyler Bike",
+          "Giannos Xanthopoulos",
           "Josiah Coleman"
         ],
-        "poss": 94,
-        "net": -4.3
+        "poss": 76,
+        "net": -5.3
       }
     ]
   },
@@ -13661,8 +14006,8 @@
           "Nick Jones",
           "Walter Campbell"
         ],
-        "poss": 48,
-        "net": -27.2
+        "poss": 64,
+        "net": -34.2
       }
     ],
     "worst": [
@@ -14262,8 +14607,8 @@
           "Ayuba Bryant Jr.",
           "BJ Plummer"
         ],
-        "poss": 98,
-        "net": 19.4
+        "poss": 110,
+        "net": 16.3
       },
       {
         "players": [
@@ -14284,32 +14629,8 @@
           "Mason Watkins",
           "JR Bartelus"
         ],
-        "poss": 60,
-        "net": -11.6
-      },
-      {
-        "players": [
-          "Elijah Elliott",
-          "Kent Jackson",
-          "Mason Watkins",
-          "Isaiah Brown",
-          "JR Bartelus"
-        ],
-        "poss": 31,
-        "net": -32.6
-      }
-    ],
-    "worst": [
-      {
-        "players": [
-          "Eddie Placer",
-          "Elijah Elliott",
-          "Kent Jackson",
-          "Ayuba Bryant Jr.",
-          "JR Bartelus"
-        ],
-        "poss": 25,
-        "net": -63.8
+        "poss": 66,
+        "net": -13.5
       },
       {
         "players": [
@@ -14321,6 +14642,30 @@
         ],
         "poss": 26,
         "net": -46.7
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Eddie Placer",
+          "Elijah Elliott",
+          "Kent Jackson",
+          "Ayuba Bryant Jr.",
+          "JR Bartelus"
+        ],
+        "poss": 26,
+        "net": -62.5
+      },
+      {
+        "players": [
+          "Elijah Elliott",
+          "Kent Jackson",
+          "Mason Watkins",
+          "Isaiah Brown",
+          "JR Bartelus"
+        ],
+        "poss": 34,
+        "net": -47.5
       }
     ]
   },
@@ -14637,7 +14982,7 @@
   },
   {
     "team": "Northern Iowa",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -14649,6 +14994,17 @@
         ],
         "poss": 27,
         "net": 7.5
+      },
+      {
+        "players": [
+          "Isaiah Johnson-Arigu",
+          "Kyle Pock",
+          "Tate McCubbin",
+          "Greyson Uelmen",
+          "Carson Vis"
+        ],
+        "poss": 26,
+        "net": -7.8
       },
       {
         "players": [
@@ -14669,8 +15025,8 @@
           "Greyson Uelmen",
           "Carson Vis"
         ],
-        "poss": 67,
-        "net": -22.5
+        "poss": 80,
+        "net": -10.0
       },
       {
         "players": [
@@ -14805,8 +15161,8 @@
           "Jake West",
           "Phoenix Gill"
         ],
-        "poss": 34,
-        "net": 23.7
+        "poss": 36,
+        "net": 27.6
       },
       {
         "players": [
@@ -14816,19 +15172,19 @@
           "Angelo Ciaravino",
           "Phoenix Gill"
         ],
-        "poss": 29,
-        "net": 17.1
+        "poss": 31,
+        "net": 22.5
       },
       {
         "players": [
           "LA Pratt",
           "Jack Karasinski",
           "Okku Federiko",
-          "Angelo Ciaravino",
-          "Phoenix Gill"
+          "Jake West",
+          "Angelo Ciaravino"
         ],
-        "poss": 37,
-        "net": 5.4
+        "poss": 167,
+        "net": 6.6
       }
     ],
     "worst": [
@@ -14870,11 +15226,11 @@
           "LA Pratt",
           "Jack Karasinski",
           "Okku Federiko",
-          "Jake West",
-          "Angelo Ciaravino"
+          "Angelo Ciaravino",
+          "Phoenix Gill"
         ],
-        "poss": 164,
-        "net": 3.7
+        "poss": 37,
+        "net": 5.4
       }
     ]
   },
@@ -14890,8 +15246,8 @@
           "Kai Simpson",
           "Antoine Almuttar"
         ],
-        "poss": 26,
-        "net": 49.9
+        "poss": 28,
+        "net": 39.9
       },
       {
         "players": [
@@ -14923,8 +15279,8 @@
           "Kai Simpson",
           "Antoine Almuttar"
         ],
-        "poss": 106,
-        "net": -11.4
+        "poss": 123,
+        "net": -14.7
       },
       {
         "players": [
@@ -15292,6 +15648,17 @@
     "best": [
       {
         "players": [
+          "Kashie Natt",
+          "Julius Halaifonua",
+          "Jacob Walker",
+          "Anthony Felesi",
+          "Latrell Allmond"
+        ],
+        "poss": 43,
+        "net": 71.5
+      },
+      {
+        "players": [
           "Jordan Burks",
           "Julius Halaifonua",
           "Luka Bogavac",
@@ -15300,17 +15667,6 @@
         ],
         "poss": 32,
         "net": 58.8
-      },
-      {
-        "players": [
-          "Kashie Natt",
-          "Julius Halaifonua",
-          "Jacob Walker",
-          "Anthony Felesi",
-          "Latrell Allmond"
-        ],
-        "poss": 28,
-        "net": 50.8
       },
       {
         "players": [
@@ -15395,6 +15751,17 @@
       {
         "players": [
           "Connor Dow",
+          "Chase Martin",
+          "Boden Williams",
+          "Cal Furnish",
+          "Thomas Zorbas"
+        ],
+        "poss": 48,
+        "net": 10.4
+      },
+      {
+        "players": [
+          "Connor Dow",
           "Luke Gray",
           "Boden Williams",
           "Cal Furnish",
@@ -15411,19 +15778,8 @@
           "Boden Williams",
           "Cal Furnish"
         ],
-        "poss": 94,
-        "net": -5.3
-      },
-      {
-        "players": [
-          "Connor Dow",
-          "Chase Martin",
-          "Boden Williams",
-          "Alex Couto",
-          "Thomas Zorbas"
-        ],
-        "poss": 34,
-        "net": -11.6
+        "poss": 106,
+        "net": -1.9
       },
       {
         "players": [
@@ -15433,19 +15789,19 @@
           "Boden Williams",
           "Alex Couto"
         ],
-        "poss": 31,
-        "net": -13.1
+        "poss": 34,
+        "net": -5.9
       },
       {
         "players": [
+          "Connor Dow",
           "Chase Martin",
-          "Amire Robinson",
-          "Luke Gray",
           "Boden Williams",
-          "Cal Furnish"
+          "Alex Couto",
+          "Thomas Zorbas"
         ],
-        "poss": 28,
-        "net": -18.1
+        "poss": 35,
+        "net": -11.5
       }
     ],
     "worst": [
@@ -15462,14 +15818,14 @@
       },
       {
         "players": [
-          "Connor Dow",
           "Chase Martin",
+          "Amire Robinson",
+          "Luke Gray",
           "Boden Williams",
-          "Cal Furnish",
-          "Thomas Zorbas"
+          "Cal Furnish"
         ],
-        "poss": 32,
-        "net": -25.1
+        "poss": 28,
+        "net": -18.1
       }
     ]
   },
@@ -15616,28 +15972,6 @@
       {
         "players": [
           "Jaion Pitt",
-          "Dug McDaniel",
-          "CJ Jones",
-          "Gavin Ripp",
-          "Adriel Nyorha"
-        ],
-        "poss": 62,
-        "net": 29.0
-      },
-      {
-        "players": [
-          "Jaion Pitt",
-          "CJ Jones",
-          "Gavin Ripp",
-          "Adriel Nyorha",
-          "Damarion Vann-Kelly"
-        ],
-        "poss": 39,
-        "net": 23.1
-      },
-      {
-        "players": [
-          "Jaion Pitt",
           "Jaylen Thompson",
           "Jaden Winston",
           "Gavin Ripp",
@@ -15661,6 +15995,28 @@
         "players": [
           "Jaion Pitt",
           "CJ Jones",
+          "Gavin Ripp",
+          "Adriel Nyorha",
+          "Damarion Vann-Kelly"
+        ],
+        "poss": 42,
+        "net": 14.4
+      },
+      {
+        "players": [
+          "Jaion Pitt",
+          "Dug McDaniel",
+          "CJ Jones",
+          "Gavin Ripp",
+          "Adriel Nyorha"
+        ],
+        "poss": 75,
+        "net": 10.6
+      },
+      {
+        "players": [
+          "Jaion Pitt",
+          "CJ Jones",
           "Jaden Winston",
           "Gavin Ripp",
           "Adriel Nyorha"
@@ -15673,7 +16029,7 @@
   },
   {
     "team": "Penn",
-    "qualifying_units": 6,
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -15736,12 +16092,23 @@
         "players": [
           "TJ Power",
           "Michael Zanoni",
+          "Augustus Gerhart",
+          "Niklas Polonowski",
+          "AJ Levine"
+        ],
+        "poss": 25,
+        "net": -43.3
+      },
+      {
+        "players": [
+          "TJ Power",
+          "Michael Zanoni",
           "Dalton Scantlebury",
           "Lucas Lueth",
           "Ethan Lin"
         ],
-        "poss": 49,
-        "net": -12.3
+        "poss": 55,
+        "net": -30.7
       }
     ]
   },
@@ -15854,7 +16221,7 @@
   },
   {
     "team": "Pepperdine",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -15871,12 +16238,23 @@
         "players": [
           "Will McClendon",
           "Anthony Robinson",
+          "Evan Haywood",
+          "Petar Majstorovic",
+          "Dontae Russo-Nance"
+        ],
+        "poss": 27,
+        "net": 14.6
+      },
+      {
+        "players": [
+          "Will McClendon",
+          "Anthony Robinson",
           "Jahari Williamson",
           "Evan Haywood",
           "Petar Majstorovic"
         ],
-        "poss": 142,
-        "net": 15.5
+        "poss": 152,
+        "net": 13.8
       },
       {
         "players": [
@@ -15893,12 +16271,12 @@
         "players": [
           "Will McClendon",
           "Anthony Robinson",
-          "Evan Haywood",
+          "Jahari Williamson",
           "Petar Majstorovic",
           "Dontae Russo-Nance"
         ],
-        "poss": 25,
-        "net": 11.9
+        "poss": 29,
+        "net": -34.9
       }
     ],
     "worst": []
@@ -16295,7 +16673,7 @@
   },
   {
     "team": "Princeton",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -16305,8 +16683,8 @@
           "Louis O'Keefe",
           "Christopher Kirkpatrick"
         ],
-        "poss": 50,
-        "net": 40.2
+        "poss": 57,
+        "net": 33.1
       },
       {
         "players": [
@@ -16316,8 +16694,8 @@
           "Jack Stanton",
           "Christopher Kirkpatrick"
         ],
-        "poss": 33,
-        "net": 21.1
+        "poss": 36,
+        "net": 14.0
       },
       {
         "players": [
@@ -16338,8 +16716,19 @@
           "Jack Stanton",
           "Christopher Kirkpatrick"
         ],
-        "poss": 97,
-        "net": 6.2
+        "poss": 102,
+        "net": 4.9
+      },
+      {
+        "players": [
+          "Jacob Huggins",
+          "Jackson Hicke",
+          "Landon Clark",
+          "Jack Stanton",
+          "Christopher Kirkpatrick"
+        ],
+        "poss": 29,
+        "net": -17.2
       }
     ],
     "worst": []
@@ -16650,19 +17039,8 @@
           "Nas Hart",
           "Lucas Sekasi"
         ],
-        "poss": 28,
-        "net": 10.7
-      },
-      {
-        "players": [
-          "Mike Parrotta",
-          "Keith McKnight",
-          "Nas Hart",
-          "Lucas Sekasi",
-          "Tayeshawn Cunningham-Pemberton"
-        ],
-        "poss": 34,
-        "net": 2.9
+        "poss": 30,
+        "net": 6.6
       },
       {
         "players": [
@@ -16672,8 +17050,8 @@
           "Lucas Sekasi",
           "Tayeshawn Cunningham-Pemberton"
         ],
-        "poss": 36,
-        "net": 0.0
+        "poss": 37,
+        "net": 5.4
       },
       {
         "players": [
@@ -16683,8 +17061,19 @@
           "Lucas Sekasi",
           "Tayeshawn Cunningham-Pemberton"
         ],
-        "poss": 58,
-        "net": -6.9
+        "poss": 62,
+        "net": -4.8
+      },
+      {
+        "players": [
+          "Mike Parrotta",
+          "Keith McKnight",
+          "Nas Hart",
+          "Lucas Sekasi",
+          "Tayeshawn Cunningham-Pemberton"
+        ],
+        "poss": 36,
+        "net": -8.4
       }
     ],
     "worst": [
@@ -16707,8 +17096,8 @@
           "Lucas Sekasi",
           "Tayeshawn Cunningham-Pemberton"
         ],
-        "poss": 46,
-        "net": -28.1
+        "poss": 64,
+        "net": -12.6
       }
     ]
   },
@@ -16929,8 +17318,8 @@
           "Richie Rosa",
           "Rich Brisco"
         ],
-        "poss": 28,
-        "net": 0.0
+        "poss": 39,
+        "net": -7.7
       },
       {
         "players": [
@@ -16940,8 +17329,8 @@
           "Rich Brisco",
           "Kam Wylie"
         ],
-        "poss": 34,
-        "net": -14.8
+        "poss": 42,
+        "net": -16.7
       },
       {
         "players": [
@@ -16951,8 +17340,8 @@
           "Mark Butler",
           "Rich Brisco"
         ],
-        "poss": 213,
-        "net": -23.9
+        "poss": 221,
+        "net": -24.0
       },
       {
         "players": [
@@ -17077,8 +17466,19 @@
   },
   {
     "team": "Rutgers",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
+      {
+        "players": [
+          "Rasheed Jones",
+          "Jamichael Davis",
+          "Darin Smith Jr.",
+          "Mervedi Miteo",
+          "Diego Garavaglia"
+        ],
+        "poss": 27,
+        "net": 84.6
+      },
       {
         "players": [
           "Christian Gurdak",
@@ -17098,8 +17498,8 @@
           "Tariq Francis",
           "Lino Mark"
         ],
-        "poss": 42,
-        "net": 24.0
+        "poss": 60,
+        "net": 28.2
       },
       {
         "players": [
@@ -17558,7 +17958,7 @@
   },
   {
     "team": "Saint Mary's",
-    "qualifying_units": 9,
+    "qualifying_units": 10,
     "best": [
       {
         "players": [
@@ -17568,8 +17968,8 @@
           "Salih Altuntas",
           "Mantas Juzenas"
         ],
-        "poss": 60,
-        "net": 51.6
+        "poss": 77,
+        "net": 44.3
       },
       {
         "players": [
@@ -17609,11 +18009,11 @@
           "Thomas Ndong",
           "Joshua Dent",
           "Jeremy Dent-Smith",
-          "Darius Bivins",
+          "Vangelis Zougris",
           "Mantas Juzenas"
         ],
-        "poss": 45,
-        "net": 24.6
+        "poss": 25,
+        "net": 15.9
       }
     ],
     "worst": [
@@ -17631,35 +18031,46 @@
       {
         "players": [
           "Kevin Gad",
-          "Joshua Dent",
-          "Darius Bivins",
-          "Vangelis Zougris",
-          "Mantas Juzenas"
-        ],
-        "poss": 40,
-        "net": 0.0
-      },
-      {
-        "players": [
-          "Joshua Dent",
           "Jeremy Dent-Smith",
           "Darius Bivins",
           "Vangelis Zougris",
           "Mantas Juzenas"
         ],
-        "poss": 191,
-        "net": 12.6
+        "poss": 28,
+        "net": -7.3
+      },
+      {
+        "players": [
+          "Kevin Gad",
+          "Joshua Dent",
+          "Darius Bivins",
+          "Vangelis Zougris",
+          "Mantas Juzenas"
+        ],
+        "poss": 41,
+        "net": 2.5
       },
       {
         "players": [
           "Thomas Ndong",
           "Joshua Dent",
           "Jeremy Dent-Smith",
+          "Darius Bivins",
+          "Mantas Juzenas"
+        ],
+        "poss": 68,
+        "net": 14.6
+      },
+      {
+        "players": [
+          "Joshua Dent",
+          "Jeremy Dent-Smith",
+          "Darius Bivins",
           "Vangelis Zougris",
           "Mantas Juzenas"
         ],
-        "poss": 25,
-        "net": 15.9
+        "poss": 211,
+        "net": 14.7
       }
     ]
   },
@@ -17789,30 +18200,8 @@
           "Ty Davis",
           "Cade Norris"
         ],
-        "poss": 127,
-        "net": 8.7
-      },
-      {
-        "players": [
-          "Will Shaver",
-          "Cooper Noard",
-          "Ty Davis",
-          "Cade Norris",
-          "Najimi George"
-        ],
-        "poss": 87,
-        "net": 4.6
-      },
-      {
-        "players": [
-          "Will Shaver",
-          "Cooper Noard",
-          "Ty Davis",
-          "Brandon Fussell",
-          "Cade Norris"
-        ],
-        "poss": 46,
-        "net": 4.4
+        "poss": 144,
+        "net": 7.6
       },
       {
         "players": [
@@ -17824,6 +18213,28 @@
         ],
         "poss": 29,
         "net": 3.4
+      },
+      {
+        "players": [
+          "Will Shaver",
+          "Cooper Noard",
+          "Ty Davis",
+          "Cade Norris",
+          "Najimi George"
+        ],
+        "poss": 94,
+        "net": 0.0
+      },
+      {
+        "players": [
+          "Will Shaver",
+          "Cooper Noard",
+          "Ty Davis",
+          "Brandon Fussell",
+          "Cade Norris"
+        ],
+        "poss": 50,
+        "net": 0.0
       }
     ],
     "worst": []
@@ -17926,7 +18337,7 @@
   },
   {
     "team": "San Diego St.",
-    "qualifying_units": 5,
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -17964,6 +18375,17 @@
       {
         "players": [
           "Latrell Davis",
+          "Isaiah Sy",
+          "Bear Cherry",
+          "Tae Simmons",
+          "Chance Gladden"
+        ],
+        "poss": 41,
+        "net": 4.9
+      },
+      {
+        "players": [
+          "Latrell Davis",
           "Elzie Harrington",
           "Tae Simmons",
           "Chance Gladden",
@@ -17971,7 +18393,9 @@
         ],
         "poss": 35,
         "net": -17.4
-      },
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Latrell Davis",
@@ -17983,12 +18407,11 @@
         "poss": 48,
         "net": -22.9
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "San Francisco",
-    "qualifying_units": 5,
+    "qualifying_units": 6,
     "best": [
       {
         "players": [
@@ -18025,6 +18448,17 @@
       },
       {
         "players": [
+          "Ismaila Diagne",
+          "Yoav Vitlem",
+          "Dylan Bordon",
+          "Ziga Daneu",
+          "Andrew Hilman"
+        ],
+        "poss": 36,
+        "net": 25.2
+      },
+      {
+        "players": [
           "Ben Oosterbaan",
           "Ismaila Diagne",
           "Yoav Vitlem",
@@ -18033,7 +18467,9 @@
         ],
         "poss": 94,
         "net": 4.3
-      },
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Ismaila Diagne",
@@ -18045,8 +18481,7 @@
         "poss": 54,
         "net": -5.6
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "San Jose St.",
@@ -18220,7 +18655,7 @@
   },
   {
     "team": "Seattle",
-    "qualifying_units": 5,
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -18230,8 +18665,8 @@
           "Halvine Dzellat",
           "Tyler Boston"
         ],
-        "poss": 53,
-        "net": 63.9
+        "poss": 57,
+        "net": 56.2
       },
       {
         "players": [
@@ -18241,8 +18676,8 @@
           "Tyler Boston",
           "Jaden Bailes"
         ],
-        "poss": 100,
-        "net": 44.8
+        "poss": 105,
+        "net": 39.0
       },
       {
         "players": [
@@ -18252,8 +18687,43 @@
           "Halvine Dzellat",
           "Tyler Boston"
         ],
-        "poss": 92,
-        "net": 5.4
+        "poss": 96,
+        "net": 5.2
+      },
+      {
+        "players": [
+          "Maleek Arington",
+          "Will Heimbrodt",
+          "Halvine Dzellat",
+          "Tyler Boston",
+          "Jaden Bailes"
+        ],
+        "poss": 25,
+        "net": 4.0
+      },
+      {
+        "players": [
+          "Mason Williams",
+          "Junseok Yeo",
+          "Halvine Dzellat",
+          "Tyler Boston",
+          "Jaden Bailes"
+        ],
+        "poss": 26,
+        "net": 3.8
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Maleek Arington",
+          "Junseok Yeo",
+          "Will Heimbrodt",
+          "Halvine Dzellat",
+          "Tyler Boston"
+        ],
+        "poss": 27,
+        "net": -3.7
       },
       {
         "players": [
@@ -18265,20 +18735,8 @@
         ],
         "poss": 26,
         "net": 0.0
-      },
-      {
-        "players": [
-          "Maleek Arington",
-          "Junseok Yeo",
-          "Will Heimbrodt",
-          "Halvine Dzellat",
-          "Tyler Boston"
-        ],
-        "poss": 27,
-        "net": -3.7
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Seton Hall",
@@ -18378,18 +18836,29 @@
   },
   {
     "team": "Siena",
-    "qualifying_units": 7,
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
+          "Reid Ducharme",
+          "Brendan Coyle",
           "Tan Yildizoglu",
-          "Parrish Edmond Jr.",
-          "Trent Egbiremolen",
           "Tim Ibukunoluwa",
           "Pace Prosser"
         ],
-        "poss": 44,
-        "net": 15.9
+        "poss": 28,
+        "net": 71.4
+      },
+      {
+        "players": [
+          "Brendan Coyle",
+          "Tan Yildizoglu",
+          "Parrish Edmond Jr.",
+          "Tim Ibukunoluwa",
+          "Pace Prosser"
+        ],
+        "poss": 26,
+        "net": 42.5
       },
       {
         "players": [
@@ -18399,8 +18868,19 @@
           "Tim Ibukunoluwa",
           "Pace Prosser"
         ],
-        "poss": 95,
-        "net": 14.7
+        "poss": 100,
+        "net": 15.0
+      },
+      {
+        "players": [
+          "Tan Yildizoglu",
+          "Parrish Edmond Jr.",
+          "Trent Egbiremolen",
+          "Tim Ibukunoluwa",
+          "Pace Prosser"
+        ],
+        "poss": 45,
+        "net": 13.4
       },
       {
         "players": [
@@ -18412,28 +18892,6 @@
         ],
         "poss": 40,
         "net": 12.5
-      },
-      {
-        "players": [
-          "Reid Ducharme",
-          "Brendan Coyle",
-          "Trent Egbiremolen",
-          "Tim Ibukunoluwa",
-          "Pace Prosser"
-        ],
-        "poss": 337,
-        "net": 11.3
-      },
-      {
-        "players": [
-          "Reid Ducharme",
-          "Tan Yildizoglu",
-          "Parrish Edmond Jr.",
-          "Tim Ibukunoluwa",
-          "Pace Prosser"
-        ],
-        "poss": 30,
-        "net": 10.1
       }
     ],
     "worst": [
@@ -18445,8 +18903,8 @@
           "Tim Ibukunoluwa",
           "Pace Prosser"
         ],
-        "poss": 150,
-        "net": 1.3
+        "poss": 159,
+        "net": 0.0
       },
       {
         "players": [
@@ -18458,6 +18916,28 @@
         ],
         "poss": 51,
         "net": 5.8
+      },
+      {
+        "players": [
+          "Reid Ducharme",
+          "Tan Yildizoglu",
+          "Parrish Edmond Jr.",
+          "Tim Ibukunoluwa",
+          "Pace Prosser"
+        ],
+        "poss": 31,
+        "net": 6.4
+      },
+      {
+        "players": [
+          "Reid Ducharme",
+          "Brendan Coyle",
+          "Trent Egbiremolen",
+          "Tim Ibukunoluwa",
+          "Pace Prosser"
+        ],
+        "poss": 364,
+        "net": 11.3
       }
     ]
   },
@@ -18537,8 +19017,19 @@
   },
   {
     "team": "South Carolina",
-    "qualifying_units": 6,
+    "qualifying_units": 7,
     "best": [
+      {
+        "players": [
+          "Davion Hannah",
+          "Jakub Necas",
+          "Kory Mincy",
+          "Grant Polk",
+          "Juan Fernandez"
+        ],
+        "poss": 38,
+        "net": 47.3
+      },
       {
         "players": [
           "Marcus Johnson",
@@ -18563,25 +19054,14 @@
       },
       {
         "players": [
-          "Davion Hannah",
-          "Jakub Necas",
-          "Kory Mincy",
-          "Grant Polk",
-          "Juan Fernandez"
-        ],
-        "poss": 33,
-        "net": 33.2
-      },
-      {
-        "players": [
           "Camden Heide",
           "Marcus Johnson",
           "Kory Mincy",
           "Aleksas Bieliauskas",
           "Juan Fernandez"
         ],
-        "poss": 131,
-        "net": 14.5
+        "poss": 144,
+        "net": 15.9
       },
       {
         "players": [
@@ -18591,8 +19071,8 @@
           "Kory Mincy",
           "Aleksas Bieliauskas"
         ],
-        "poss": 43,
-        "net": 4.7
+        "poss": 45,
+        "net": 11.2
       }
     ],
     "worst": [
@@ -18604,14 +19084,25 @@
           "Kory Mincy",
           "Juan Fernandez"
         ],
-        "poss": 34,
-        "net": -5.9
+        "poss": 41,
+        "net": -7.4
+      },
+      {
+        "players": [
+          "Davion Hannah",
+          "Camden Heide",
+          "Jakub Necas",
+          "Kory Mincy",
+          "Juan Fernandez"
+        ],
+        "poss": 26,
+        "net": -3.8
       }
     ]
   },
   {
     "team": "South Dakota",
-    "qualifying_units": 8,
+    "qualifying_units": 9,
     "best": [
       {
         "players": [
@@ -18626,14 +19117,14 @@
       },
       {
         "players": [
-          "Kajus Kublickas",
+          "Stef van Bussel",
           "Cade Kelderman",
-          "Josh Townley-Thomas",
           "Jahni Summers",
+          "Vince Buzelis",
           "Iliam Fevry"
         ],
-        "poss": 31,
-        "net": 48.7
+        "poss": 37,
+        "net": 54.8
       },
       {
         "players": [
@@ -18641,10 +19132,21 @@
           "Cade Kelderman",
           "Josh Townley-Thomas",
           "Jahni Summers",
-          "Vince Buzelis"
+          "Iliam Fevry"
         ],
-        "poss": 40,
-        "net": -7.5
+        "poss": 34,
+        "net": 31.9
+      },
+      {
+        "players": [
+          "Kajus Kublickas",
+          "Cade Kelderman",
+          "Josh Townley-Thomas",
+          "Vince Buzelis",
+          "Iliam Fevry"
+        ],
+        "poss": 33,
+        "net": -9.0
       },
       {
         "players": [
@@ -18656,7 +19158,9 @@
         ],
         "poss": 53,
         "net": -18.9
-      },
+      }
+    ],
+    "worst": [
       {
         "players": [
           "Stef van Bussel",
@@ -18665,21 +19169,8 @@
           "Jahni Summers",
           "Vince Buzelis"
         ],
-        "poss": 51,
-        "net": -25.7
-      }
-    ],
-    "worst": [
-      {
-        "players": [
-          "Kajus Kublickas",
-          "Cade Kelderman",
-          "Josh Townley-Thomas",
-          "Vince Buzelis",
-          "Iliam Fevry"
-        ],
-        "poss": 27,
-        "net": -36.7
+        "poss": 55,
+        "net": -28.9
       },
       {
         "players": [
@@ -18702,12 +19193,23 @@
         ],
         "poss": 46,
         "net": -26.2
+      },
+      {
+        "players": [
+          "Kajus Kublickas",
+          "Cade Kelderman",
+          "Josh Townley-Thomas",
+          "Jahni Summers",
+          "Vince Buzelis"
+        ],
+        "poss": 43,
+        "net": -21.0
       }
     ]
   },
   {
     "team": "South Dakota St.",
-    "qualifying_units": 4,
+    "qualifying_units": 5,
     "best": [
       {
         "players": [
@@ -18741,6 +19243,17 @@
         ],
         "poss": 57,
         "net": 10.5
+      },
+      {
+        "players": [
+          "Jon Mekonnen",
+          "EJ Ryans",
+          "Davis Kern",
+          "Semaj Stampley",
+          "Blake Ellwein"
+        ],
+        "poss": 34,
+        "net": 5.8
       },
       {
         "players": [
@@ -19040,8 +19553,8 @@
           "Jeremiah Jackson",
           "Luke Susko"
         ],
-        "poss": 59,
-        "net": 35.5
+        "poss": 65,
+        "net": 29.2
       },
       {
         "players": [
@@ -19062,8 +19575,8 @@
           "Jalen Haynes",
           "Jeremiah Jackson"
         ],
-        "poss": 152,
-        "net": 12.5
+        "poss": 167,
+        "net": 10.8
       }
     ],
     "worst": []
@@ -19527,8 +20040,8 @@
           "Kobi Pearson",
           "Erik Makke"
         ],
-        "poss": 29,
-        "net": 3.5
+        "poss": 30,
+        "net": 3.3
       },
       {
         "players": [
@@ -19725,17 +20238,6 @@
       },
       {
         "players": [
-          "Sadiq White Jr.",
-          "Amarri Monroe",
-          "Luke Wilson",
-          "Ryan Moesch",
-          "Mark Morano"
-        ],
-        "poss": 81,
-        "net": 61.6
-      },
-      {
-        "players": [
           "Amarri Monroe",
           "Kiyan Anthony",
           "Gavin Doty",
@@ -19747,14 +20249,25 @@
       },
       {
         "players": [
+          "Sadiq White Jr.",
+          "Amarri Monroe",
+          "Luke Wilson",
+          "Ryan Moesch",
+          "Mark Morano"
+        ],
+        "poss": 111,
+        "net": 43.2
+      },
+      {
+        "players": [
           "Amarri Monroe",
           "Kiyan Anthony",
           "Luke Wilson",
           "Ryan Moesch",
           "Mark Morano"
         ],
-        "poss": 28,
-        "net": 42.6
+        "poss": 32,
+        "net": 31.2
       }
     ],
     "worst": [
@@ -19794,8 +20307,8 @@
           "Tanner Toolson",
           "DJ Thomas"
         ],
-        "poss": 29,
-        "net": 48.0
+        "poss": 35,
+        "net": 54.3
       },
       {
         "players": [
@@ -19821,6 +20334,17 @@
       },
       {
         "players": [
+          "Robbie Avila",
+          "Micah Robinson",
+          "Brock Harding",
+          "Tanner Toolson",
+          "Xavier Edmonds"
+        ],
+        "poss": 118,
+        "net": 28.0
+      },
+      {
+        "players": [
           "Micah Robinson",
           "Brock Harding",
           "Gavin Sykes",
@@ -19828,18 +20352,7 @@
           "DJ Thomas"
         ],
         "poss": 64,
-        "net": 28.3
-      },
-      {
-        "players": [
-          "Robbie Avila",
-          "Micah Robinson",
-          "Brock Harding",
-          "Tanner Toolson",
-          "Xavier Edmonds"
-        ],
-        "poss": 92,
-        "net": 28.2
+        "net": 26.4
       }
     ],
     "worst": [
@@ -19895,8 +20408,8 @@
           "Xavier Edmonds",
           "DJ Thomas"
         ],
-        "poss": 75,
-        "net": 20.0
+        "poss": 82,
+        "net": 19.4
       }
     ]
   },
@@ -20059,8 +20572,8 @@
           "Miles Rubin",
           "Jalen Haralson"
         ],
-        "poss": 52,
-        "net": 57.4
+        "poss": 56,
+        "net": 62.0
       },
       {
         "players": [
@@ -20081,8 +20594,8 @@
           "DeWayne Brown II",
           "Miles Rubin"
         ],
-        "poss": 43,
-        "net": 16.2
+        "poss": 46,
+        "net": 17.3
       },
       {
         "players": [
@@ -20332,19 +20845,8 @@
   },
   {
     "team": "Texas",
-    "qualifying_units": 7,
+    "qualifying_units": 9,
     "best": [
-      {
-        "players": [
-          "David Punch",
-          "Bo Ogden",
-          "Matas Vokietaitis",
-          "Isaiah Johnson",
-          "Elyjah Freeman"
-        ],
-        "poss": 31,
-        "net": 73.7
-      },
       {
         "players": [
           "David Punch",
@@ -20354,7 +20856,18 @@
           "Marcus Spears Jr."
         ],
         "poss": 27,
-        "net": 69.9
+        "net": 73.0
+      },
+      {
+        "players": [
+          "David Punch",
+          "Joe Sterling",
+          "Matas Vokietaitis",
+          "Isaiah Johnson",
+          "Elyjah Freeman"
+        ],
+        "poss": 28,
+        "net": 67.3
       },
       {
         "players": [
@@ -20364,7 +20877,7 @@
           "Matas Vokietaitis",
           "Isaiah Johnson"
         ],
-        "poss": 36,
+        "poss": 37,
         "net": 67.0
       },
       {
@@ -20375,19 +20888,19 @@
           "Isaiah Johnson",
           "Elyjah Freeman"
         ],
-        "poss": 36,
-        "net": 60.8
+        "poss": 37,
+        "net": 64.3
       },
       {
         "players": [
           "David Punch",
-          "Austin Goosby",
+          "Bo Ogden",
           "Matas Vokietaitis",
           "Isaiah Johnson",
           "Elyjah Freeman"
         ],
-        "poss": 214,
-        "net": 36.4
+        "poss": 33,
+        "net": 62.9
       }
     ],
     "worst": [
@@ -20399,8 +20912,19 @@
           "Austin Goosby",
           "Marcus Spears Jr."
         ],
+        "poss": 29,
+        "net": -6.9
+      },
+      {
+        "players": [
+          "David Punch",
+          "Amari Evans",
+          "Austin Goosby",
+          "Marcus Spears Jr.",
+          "Isaiah Johnson"
+        ],
         "poss": 27,
-        "net": 7.4
+        "net": 25.9
       },
       {
         "players": [
@@ -20412,6 +20936,17 @@
         ],
         "poss": 27,
         "net": 33.8
+      },
+      {
+        "players": [
+          "David Punch",
+          "Austin Goosby",
+          "Matas Vokietaitis",
+          "Isaiah Johnson",
+          "Elyjah Freeman"
+        ],
+        "poss": 231,
+        "net": 35.1
       }
     ]
   },
@@ -20427,8 +20962,8 @@
           "Jordan Pope",
           "PJ Haggerty"
         ],
-        "poss": 86,
-        "net": 74.7
+        "poss": 91,
+        "net": 71.7
       },
       {
         "players": [
@@ -20449,8 +20984,8 @@
           "Jordan Pope",
           "PJ Haggerty"
         ],
-        "poss": 67,
-        "net": 3.0
+        "poss": 74,
+        "net": 14.8
       },
       {
         "players": [
@@ -20478,8 +21013,8 @@
           "Desmond Kent Jr.",
           "CJ Worsham"
         ],
-        "poss": 66,
-        "net": 7.5
+        "poss": 75,
+        "net": 6.7
       }
     ],
     "worst": []
@@ -21264,6 +21799,17 @@
     "best": [
       {
         "players": [
+          "Langston Redfield",
+          "Nils Cooper",
+          "Olivier Rioux",
+          "Jovan Jester Jr.",
+          "Tama Isaac"
+        ],
+        "poss": 180,
+        "net": 29.5
+      },
+      {
+        "players": [
           "Torian Lee",
           "Nes Emeneke",
           "Josiah Johnson",
@@ -21275,14 +21821,14 @@
       },
       {
         "players": [
-          "Langston Redfield",
           "Nils Cooper",
-          "Olivier Rioux",
-          "Jovan Jester Jr.",
+          "Torian Lee",
+          "Nes Emeneke",
+          "Josiah Johnson",
           "Tama Isaac"
         ],
-        "poss": 168,
-        "net": 22.1
+        "poss": 27,
+        "net": 11.0
       },
       {
         "players": [
@@ -21293,18 +21839,7 @@
           "Tama Isaac"
         ],
         "poss": 29,
-        "net": 17.3
-      },
-      {
-        "players": [
-          "Nils Cooper",
-          "Torian Lee",
-          "Nes Emeneke",
-          "Josiah Johnson",
-          "Tama Isaac"
-        ],
-        "poss": 27,
-        "net": 11.0
+        "net": 6.8
       },
       {
         "players": [
@@ -21548,8 +22083,8 @@
           "Jaylen Petty",
           "Nikola Kusturica"
         ],
-        "poss": 50,
-        "net": 27.9
+        "poss": 59,
+        "net": 25.6
       },
       {
         "players": [
@@ -21559,8 +22094,8 @@
           "Jaylen Petty",
           "Nikola Kusturica"
         ],
-        "poss": 98,
-        "net": -4.1
+        "poss": 132,
+        "net": 7.6
       }
     ],
     "worst": []
@@ -21593,25 +22128,25 @@
       },
       {
         "players": [
-          "Devin Ceaser",
-          "Jovan Ristic",
-          "Flash Burton",
-          "Riley Jacobs",
-          "Aidan Able"
-        ],
-        "poss": 105,
-        "net": -17.1
-      },
-      {
-        "players": [
           "Regimantas Ciunys",
           "Flash Burton",
           "Riley Jacobs",
           "Evan Morton",
           "Aidan Able"
         ],
-        "poss": 30,
-        "net": -19.9
+        "poss": 51,
+        "net": -9.8
+      },
+      {
+        "players": [
+          "Devin Ceaser",
+          "Jovan Ristic",
+          "Flash Burton",
+          "Riley Jacobs",
+          "Aidan Able"
+        ],
+        "poss": 108,
+        "net": -20.3
       },
       {
         "players": [
@@ -22348,7 +22883,7 @@
   },
   {
     "team": "UT Rio Grande Valley",
-    "qualifying_units": 6,
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -22369,8 +22904,8 @@
           "Caden Bell",
           "Bobby Crawford Jr."
         ],
-        "poss": 37,
-        "net": 40.4
+        "poss": 50,
+        "net": 41.6
       },
       {
         "players": [
@@ -22380,8 +22915,8 @@
           "Caden Bell",
           "Terrell Wright"
         ],
-        "poss": 35,
-        "net": 31.1
+        "poss": 36,
+        "net": 25.1
       },
       {
         "players": [
@@ -22391,8 +22926,8 @@
           "Caden Bell",
           "Bobby Crawford Jr."
         ],
-        "poss": 45,
-        "net": 11.1
+        "poss": 50,
+        "net": 0.0
       },
       {
         "players": [
@@ -22417,6 +22952,17 @@
         ],
         "poss": 29,
         "net": -58.0
+      },
+      {
+        "players": [
+          "T'Johnn Brown",
+          "Jace Posey",
+          "Devon Pryor",
+          "Caden Bell",
+          "Terrell Wright"
+        ],
+        "poss": 27,
+        "net": -32.9
       }
     ]
   },
@@ -22473,7 +23019,7 @@
   },
   {
     "team": "UTSA",
-    "qualifying_units": 3,
+    "qualifying_units": 4,
     "best": [
       {
         "players": [
@@ -22500,13 +23046,24 @@
       {
         "players": [
           "Isaiah Watts",
+          "KJ Tenner",
+          "Josiah LeGree",
+          "JJ Kelly",
+          "Jayson Peterson"
+        ],
+        "poss": 29,
+        "net": -6.8
+      },
+      {
+        "players": [
+          "Isaiah Watts",
           "Shey Eberwein",
           "KJ Tenner",
           "JJ Kelly",
           "Jayson Peterson"
         ],
-        "poss": 74,
-        "net": -14.9
+        "poss": 79,
+        "net": -20.3
       }
     ],
     "worst": []
@@ -22523,8 +23080,8 @@
           "Jaxon Johnson",
           "Fynn Schott"
         ],
-        "poss": 32,
-        "net": 59.3
+        "poss": 42,
+        "net": 36.1
       },
       {
         "players": [
@@ -22534,8 +23091,19 @@
           "Alec Anigbata",
           "Zati Loubaki"
         ],
-        "poss": 51,
-        "net": 25.3
+        "poss": 52,
+        "net": 28.8
+      },
+      {
+        "players": [
+          "Taison Chatman",
+          "Trey Campbell",
+          "Jackson Holcombe",
+          "Fynn Schott",
+          "Alec Anigbata"
+        ],
+        "poss": 78,
+        "net": 23.2
       },
       {
         "players": [
@@ -22547,17 +23115,6 @@
         ],
         "poss": 62,
         "net": 22.4
-      },
-      {
-        "players": [
-          "Taison Chatman",
-          "Trey Campbell",
-          "Jackson Holcombe",
-          "Fynn Schott",
-          "Alec Anigbata"
-        ],
-        "poss": 74,
-        "net": 16.2
       },
       {
         "players": [
@@ -22580,8 +23137,8 @@
           "Malek Gomma",
           "Alec Anigbata"
         ],
-        "poss": 51,
-        "net": -53.1
+        "poss": 52,
+        "net": -57.3
       },
       {
         "players": [
@@ -22591,15 +23148,26 @@
           "Fynn Schott",
           "Alec Anigbata"
         ],
-        "poss": 32,
-        "net": 3.2
+        "poss": 33,
+        "net": 0.0
       }
     ]
   },
   {
     "team": "Utah St.",
-    "qualifying_units": 7,
+    "qualifying_units": 8,
     "best": [
+      {
+        "players": [
+          "Dallin Hall",
+          "Mason Falslev",
+          "Brayden Boe",
+          "Kingston Tosi",
+          "Will Hornseth"
+        ],
+        "poss": 38,
+        "net": 60.5
+      },
       {
         "players": [
           "Connor Turnbull",
@@ -22615,23 +23183,12 @@
         "players": [
           "Dallin Hall",
           "Mason Falslev",
-          "Brayden Boe",
-          "Kingston Tosi",
-          "Will Hornseth"
-        ],
-        "poss": 37,
-        "net": 54.3
-      },
-      {
-        "players": [
-          "Dallin Hall",
-          "Mason Falslev",
           "Kingston Tosi",
           "Karson Templin",
           "Will Hornseth"
         ],
-        "poss": 61,
-        "net": 52.5
+        "poss": 65,
+        "net": 44.5
       },
       {
         "players": [
@@ -22641,8 +23198,8 @@
           "Solomon Callaghan",
           "Will Hornseth"
         ],
-        "poss": 238,
-        "net": 40.3
+        "poss": 248,
+        "net": 43.2
       },
       {
         "players": [
@@ -22652,8 +23209,8 @@
           "Solomon Callaghan",
           "Will Hornseth"
         ],
-        "poss": 97,
-        "net": 26.9
+        "poss": 112,
+        "net": 22.3
       }
     ],
     "worst": [
@@ -22665,8 +23222,8 @@
           "Ace Reiser",
           "Sean Felts"
         ],
-        "poss": 29,
-        "net": -47.9
+        "poss": 33,
+        "net": -40.0
       },
       {
         "players": [
@@ -22678,6 +23235,17 @@
         ],
         "poss": 62,
         "net": -6.4
+      },
+      {
+        "players": [
+          "Dallin Hall",
+          "Brayden Boe",
+          "Kingston Tosi",
+          "Solomon Callaghan",
+          "Will Hornseth"
+        ],
+        "poss": 29,
+        "net": 20.5
       }
     ]
   },
@@ -22921,8 +23489,8 @@
           "Sader Servilus",
           "Terron Garrett"
         ],
-        "poss": 53,
-        "net": 33.8
+        "poss": 67,
+        "net": 25.4
       },
       {
         "players": [
@@ -22954,8 +23522,8 @@
           "JT Pettigrew",
           "Carter Hopoi"
         ],
-        "poss": 67,
-        "net": 0.0
+        "poss": 70,
+        "net": -2.8
       },
       {
         "players": [
@@ -22973,7 +23541,7 @@
   },
   {
     "team": "Vanderbilt",
-    "qualifying_units": 5,
+    "qualifying_units": 7,
     "best": [
       {
         "players": [
@@ -22994,8 +23562,19 @@
           "Tyler Tanner",
           "Ant Brown Jr."
         ],
-        "poss": 29,
-        "net": 62.6
+        "poss": 30,
+        "net": 67.2
+      },
+      {
+        "players": [
+          "Sebastian Williams-Adams",
+          "T.O. Barrett",
+          "Berke Buyuktuncel",
+          "Tyler Tanner",
+          "Chandler Bing"
+        ],
+        "poss": 25,
+        "net": 47.5
       },
       {
         "players": [
@@ -23005,8 +23584,8 @@
           "Chandler Bing",
           "Ace Glass"
         ],
-        "poss": 214,
-        "net": 41.7
+        "poss": 234,
+        "net": 43.2
       },
       {
         "players": [
@@ -23016,8 +23595,21 @@
           "Ant Brown Jr.",
           "Jayden Leverett"
         ],
-        "poss": 36,
-        "net": 24.7
+        "poss": 40,
+        "net": 37.7
+      }
+    ],
+    "worst": [
+      {
+        "players": [
+          "Ethan Mgbako",
+          "Jackson Sheffield",
+          "Mavrick Hawkins",
+          "Baylor Allen",
+          "Chase Byington"
+        ],
+        "poss": 27,
+        "net": -58.4
       },
       {
         "players": [
@@ -23027,11 +23619,10 @@
           "Ant Brown Jr.",
           "Chandler Bing"
         ],
-        "poss": 30,
-        "net": 13.4
+        "poss": 32,
+        "net": 15.8
       }
-    ],
-    "worst": []
+    ]
   },
   {
     "team": "Vermont",
@@ -23141,8 +23732,8 @@
           "Tyler Perkins",
           "Luigi Suigo"
         ],
-        "poss": 100,
-        "net": 17.0
+        "poss": 128,
+        "net": 25.1
       },
       {
         "players": [
@@ -23215,8 +23806,8 @@
           "Thijs De Ridder",
           "Nolan Adekunle"
         ],
-        "poss": 207,
-        "net": 29.9
+        "poss": 232,
+        "net": 29.2
       },
       {
         "players": [
@@ -23226,8 +23817,8 @@
           "Johann Grunloh",
           "Thijs De Ridder"
         ],
-        "poss": 49,
-        "net": 28.6
+        "poss": 54,
+        "net": 26.1
       },
       {
         "players": [
@@ -23248,8 +23839,8 @@
           "Thijs De Ridder",
           "Nolan Adekunle"
         ],
-        "poss": 40,
-        "net": -5.0
+        "poss": 41,
+        "net": 2.4
       }
     ],
     "worst": []
@@ -24700,8 +25291,8 @@
           "Courtney Wallace",
           "Daniel Ogunyemi"
         ],
-        "poss": 30,
-        "net": 20.0
+        "poss": 34,
+        "net": 20.9
       },
       {
         "players": [
@@ -24722,8 +25313,8 @@
           "Daniel Ogunyemi",
           "Connor May"
         ],
-        "poss": 33,
-        "net": -9.1
+        "poss": 34,
+        "net": -8.7
       },
       {
         "players": [
@@ -24757,8 +25348,8 @@
           "Jack Sullivan",
           "Daniel Ogunyemi"
         ],
-        "poss": 149,
-        "net": -19.4
+        "poss": 162,
+        "net": -21.0
       }
     ]
   },

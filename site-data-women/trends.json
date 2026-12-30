@@ -201,12 +201,12 @@
     },
     {
       "team": "Belmont",
-      "season_net": -12.6,
-      "season_poss": 914,
-      "last5_net": 3.5,
-      "last5_poss": 348,
+      "season_net": -11.0,
+      "season_poss": 982,
+      "last5_net": 0.6,
+      "last5_poss": 351,
       "last5_games": 5,
-      "diff": 16.0
+      "diff": 11.6
     },
     {
       "team": "Bethune Cookman",
@@ -300,12 +300,12 @@
     },
     {
       "team": "Buffalo",
-      "season_net": -15.6,
-      "season_poss": 871,
-      "last5_net": -29.1,
-      "last5_poss": 358,
+      "season_net": -13.2,
+      "season_poss": 942,
+      "last5_net": -22.8,
+      "last5_poss": 355,
       "last5_games": 5,
-      "diff": -13.5
+      "diff": -9.7
     },
     {
       "team": "Butler",
@@ -390,12 +390,12 @@
     },
     {
       "team": "Central Arkansas",
-      "season_net": -5.3,
-      "season_poss": 628,
-      "last5_net": -2.9,
-      "last5_poss": 347,
+      "season_net": -3.7,
+      "season_poss": 698,
+      "last5_net": -2.3,
+      "last5_poss": 348,
       "last5_games": 5,
-      "diff": 2.4
+      "diff": 1.4
     },
     {
       "team": "Central Connecticut",
@@ -444,21 +444,21 @@
     },
     {
       "team": "Chattanooga",
-      "season_net": 11.3,
-      "season_poss": 834,
-      "last5_net": 19.0,
-      "last5_poss": 353,
+      "season_net": 10.8,
+      "season_poss": 900,
+      "last5_net": 6.3,
+      "last5_poss": 350,
       "last5_games": 5,
-      "diff": 7.7
+      "diff": -4.5
     },
     {
       "team": "Chicago St.",
-      "season_net": -38.3,
-      "season_poss": 1005,
-      "last5_net": -44.9,
-      "last5_poss": 374,
+      "season_net": -36.3,
+      "season_poss": 1080,
+      "last5_net": -37.1,
+      "last5_poss": 369,
       "last5_games": 5,
-      "diff": -6.6
+      "diff": -0.9
     },
     {
       "team": "Cincinnati",
@@ -525,12 +525,12 @@
     },
     {
       "team": "Columbia",
-      "season_net": 9.4,
-      "season_poss": 971,
-      "last5_net": 23.1,
-      "last5_poss": 347,
+      "season_net": 10.5,
+      "season_poss": 1039,
+      "last5_net": 24.0,
+      "last5_poss": 341,
       "last5_games": 5,
-      "diff": 13.7
+      "diff": 13.5
     },
     {
       "team": "Connecticut",
@@ -552,12 +552,12 @@
     },
     {
       "team": "Cornell",
-      "season_net": -12.3,
-      "season_poss": 789,
-      "last5_net": -3.0,
-      "last5_poss": 331,
+      "season_net": -12.7,
+      "season_poss": 860,
+      "last5_net": -5.4,
+      "last5_poss": 335,
       "last5_games": 5,
-      "diff": 9.3
+      "diff": 7.3
     },
     {
       "team": "Creighton",
@@ -687,12 +687,12 @@
     },
     {
       "team": "East Tennessee St.",
-      "season_net": 6.8,
-      "season_poss": 856,
-      "last5_net": 7.2,
-      "last5_poss": 318,
+      "season_net": 9.1,
+      "season_poss": 920,
+      "last5_net": 17.1,
+      "last5_poss": 315,
       "last5_games": 5,
-      "diff": 0.4
+      "diff": 8.0
     },
     {
       "team": "East Texas A&M",
@@ -750,12 +750,12 @@
     },
     {
       "team": "Evansville",
-      "season_net": -35.1,
-      "season_poss": 916,
-      "last5_net": -40.8,
-      "last5_poss": 338,
+      "season_net": -35.4,
+      "season_poss": 976,
+      "last5_net": -44.1,
+      "last5_poss": 336,
       "last5_games": 5,
-      "diff": -5.7
+      "diff": -8.7
     },
     {
       "team": "FIU",
@@ -768,12 +768,12 @@
     },
     {
       "team": "Fairfield",
-      "season_net": 20.8,
-      "season_poss": 968,
-      "last5_net": 40.6,
-      "last5_poss": 354,
+      "season_net": 22.2,
+      "season_poss": 1041,
+      "last5_net": 39.9,
+      "last5_poss": 361,
       "last5_games": 5,
-      "diff": 19.9
+      "diff": 17.7
     },
     {
       "team": "Fairleigh Dickinson",
@@ -849,12 +849,12 @@
     },
     {
       "team": "Furman",
-      "season_net": 9.8,
-      "season_poss": 907,
-      "last5_net": 17.4,
-      "last5_poss": 384,
+      "season_net": 8.8,
+      "season_poss": 985,
+      "last5_net": 11.1,
+      "last5_poss": 388,
       "last5_games": 5,
-      "diff": 7.6
+      "diff": 2.3
     },
     {
       "team": "Gardner Webb",
@@ -1038,12 +1038,12 @@
     },
     {
       "team": "Howard",
-      "season_net": -4.7,
-      "season_poss": 1071,
-      "last5_net": -5.2,
-      "last5_poss": 344,
+      "season_net": -3.8,
+      "season_poss": 1146,
+      "last5_net": -8.7,
+      "last5_poss": 345,
       "last5_games": 5,
-      "diff": -0.6
+      "diff": -4.9
     },
     {
       "team": "IU Indy",
@@ -1074,30 +1074,30 @@
     },
     {
       "team": "Illinois",
-      "season_net": 57.8,
-      "season_poss": 914,
-      "last5_net": 55.7,
-      "last5_poss": 359,
+      "season_net": 51.3,
+      "season_poss": 984,
+      "last5_net": 43.7,
+      "last5_poss": 361,
       "last5_games": 5,
-      "diff": -2.2
+      "diff": -7.6
     },
     {
       "team": "Illinois Chicago",
-      "season_net": 12.3,
-      "season_poss": 956,
-      "last5_net": 15.8,
-      "last5_poss": 348,
+      "season_net": 14.0,
+      "season_poss": 1016,
+      "last5_net": 22.1,
+      "last5_poss": 344,
       "last5_games": 5,
-      "diff": 3.5
+      "diff": 8.1
     },
     {
       "team": "Illinois St.",
-      "season_net": 16.9,
-      "season_poss": 871,
-      "last5_net": 6.6,
-      "last5_poss": 348,
+      "season_net": 14.9,
+      "season_poss": 939,
+      "last5_net": 4.8,
+      "last5_poss": 354,
       "last5_games": 5,
-      "diff": -10.3
+      "diff": -10.1
     },
     {
       "team": "Incarnate Word",
@@ -1110,39 +1110,39 @@
     },
     {
       "team": "Indiana",
-      "season_net": 31.9,
-      "season_poss": 979,
-      "last5_net": 28.1,
-      "last5_poss": 345,
+      "season_net": 31.1,
+      "season_poss": 1055,
+      "last5_net": 27.0,
+      "last5_poss": 352,
       "last5_games": 5,
-      "diff": -3.8
+      "diff": -4.1
     },
     {
       "team": "Indiana St.",
-      "season_net": -7.7,
-      "season_poss": 1071,
-      "last5_net": -31.3,
-      "last5_poss": 390,
+      "season_net": -8.6,
+      "season_poss": 1146,
+      "last5_net": -27.5,
+      "last5_poss": 388,
       "last5_games": 5,
-      "diff": -23.7
+      "diff": -18.9
     },
     {
       "team": "Iona",
-      "season_net": 3.1,
-      "season_poss": 897,
-      "last5_net": 17.8,
-      "last5_poss": 348,
+      "season_net": 5.6,
+      "season_poss": 968,
+      "last5_net": 19.7,
+      "last5_poss": 355,
       "last5_games": 5,
-      "diff": 14.7
+      "diff": 14.1
     },
     {
       "team": "Iowa",
-      "season_net": 35.5,
-      "season_poss": 928,
-      "last5_net": 41.1,
-      "last5_poss": 348,
+      "season_net": 35.4,
+      "season_poss": 997,
+      "last5_net": 38.1,
+      "last5_poss": 346,
       "last5_games": 5,
-      "diff": 5.6
+      "diff": 2.7
     },
     {
       "team": "Iowa St.",
@@ -1425,21 +1425,21 @@
     },
     {
       "team": "Manhattan",
-      "season_net": -15.6,
-      "season_poss": 774,
-      "last5_net": -28.3,
-      "last5_poss": 357,
+      "season_net": -12.6,
+      "season_poss": 841,
+      "last5_net": -16.7,
+      "last5_poss": 347,
       "last5_games": 5,
-      "diff": -12.6
+      "diff": -4.1
     },
     {
       "team": "Marist",
-      "season_net": -9.5,
-      "season_poss": 855,
-      "last5_net": -7.7,
-      "last5_poss": 312,
+      "season_net": -7.7,
+      "season_poss": 921,
+      "last5_net": -4.8,
+      "last5_poss": 315,
       "last5_games": 5,
-      "diff": 1.8
+      "diff": 3.0
     },
     {
       "team": "Marquette",
@@ -1470,12 +1470,12 @@
     },
     {
       "team": "Maryland Eastern Shore",
-      "season_net": -34.9,
-      "season_poss": 875,
-      "last5_net": -19.4,
-      "last5_poss": 350,
+      "season_net": -34.2,
+      "season_poss": 946,
+      "last5_net": -15.3,
+      "last5_poss": 347,
       "last5_games": 5,
-      "diff": 15.5
+      "diff": 19.0
     },
     {
       "team": "Massachusetts",
@@ -1506,12 +1506,12 @@
     },
     {
       "team": "Mercer",
-      "season_net": -8.1,
-      "season_poss": 762,
-      "last5_net": -8.0,
-      "last5_poss": 339,
+      "season_net": -10.5,
+      "season_poss": 827,
+      "last5_net": -17.4,
+      "last5_poss": 346,
       "last5_games": 5,
-      "diff": 0.2
+      "diff": -6.8
     },
     {
       "team": "Mercyhurst",
@@ -1524,12 +1524,12 @@
     },
     {
       "team": "Merrimack",
-      "season_net": -34.2,
-      "season_poss": 831,
-      "last5_net": -34.9,
-      "last5_poss": 330,
+      "season_net": -34.4,
+      "season_poss": 902,
+      "last5_net": -36.9,
+      "last5_poss": 338,
       "last5_games": 5,
-      "diff": -0.7
+      "diff": -2.6
     },
     {
       "team": "Miami FL",
@@ -1551,21 +1551,21 @@
     },
     {
       "team": "Michigan",
-      "season_net": 60.4,
-      "season_poss": 908,
-      "last5_net": 61.0,
-      "last5_poss": 390,
+      "season_net": 56.6,
+      "season_poss": 987,
+      "last5_net": 51.0,
+      "last5_poss": 394,
       "last5_games": 5,
-      "diff": 0.6
+      "diff": -5.6
     },
     {
       "team": "Michigan St.",
-      "season_net": 39.7,
-      "season_poss": 956,
-      "last5_net": 42.3,
-      "last5_poss": 359,
+      "season_net": 35.6,
+      "season_poss": 1035,
+      "last5_net": 29.8,
+      "last5_poss": 369,
       "last5_games": 5,
-      "diff": 2.6
+      "diff": -5.8
     },
     {
       "team": "Middle Tennessee",
@@ -1686,21 +1686,21 @@
     },
     {
       "team": "Mount St. Mary's",
-      "season_net": -35.8,
-      "season_poss": 964,
-      "last5_net": -24.5,
-      "last5_poss": 375,
+      "season_net": -34.4,
+      "season_poss": 1031,
+      "last5_net": -23.4,
+      "last5_poss": 363,
       "last5_games": 5,
-      "diff": 11.2
+      "diff": 11.0
     },
     {
       "team": "Murray St.",
-      "season_net": 18.9,
-      "season_poss": 1058,
-      "last5_net": 32.3,
-      "last5_poss": 375,
+      "season_net": 19.4,
+      "season_poss": 1136,
+      "last5_net": 25.8,
+      "last5_poss": 380,
       "last5_games": 5,
-      "diff": 13.4
+      "diff": 6.5
     },
     {
       "team": "N.C. State",
@@ -1731,12 +1731,12 @@
     },
     {
       "team": "Nebraska",
-      "season_net": 48.6,
-      "season_poss": 860,
-      "last5_net": 35.8,
-      "last5_poss": 349,
+      "season_net": 44.6,
+      "season_poss": 932,
+      "last5_net": 22.8,
+      "last5_poss": 350,
       "last5_games": 5,
-      "diff": -12.8
+      "diff": -21.8
     },
     {
       "team": "Nebraska Omaha",
@@ -1884,12 +1884,12 @@
     },
     {
       "team": "North Florida",
-      "season_net": -7.3,
-      "season_poss": 835,
-      "last5_net": -21.6,
-      "last5_poss": 348,
+      "season_net": -7.4,
+      "season_poss": 910,
+      "last5_net": -21.8,
+      "last5_poss": 349,
       "last5_games": 5,
-      "diff": -14.3
+      "diff": -14.4
     },
     {
       "team": "North Texas",
@@ -2001,12 +2001,12 @@
     },
     {
       "team": "Ohio St.",
-      "season_net": 32.5,
-      "season_poss": 956,
-      "last5_net": 36.7,
-      "last5_poss": 349,
+      "season_net": 33.9,
+      "season_poss": 1031,
+      "last5_net": 33.1,
+      "last5_poss": 357,
       "last5_games": 5,
-      "diff": 4.1
+      "diff": -0.8
     },
     {
       "team": "Oklahoma",
@@ -2046,21 +2046,21 @@
     },
     {
       "team": "Oregon",
-      "season_net": 18.2,
-      "season_poss": 1084,
-      "last5_net": 17.2,
-      "last5_poss": 367,
+      "season_net": 13.7,
+      "season_poss": 1160,
+      "last5_net": -7.7,
+      "last5_poss": 375,
       "last5_games": 5,
-      "diff": -1.0
+      "diff": -21.4
     },
     {
       "team": "Oregon St.",
-      "season_net": 7.9,
-      "season_poss": 840,
-      "last5_net": 15.4,
-      "last5_poss": 344,
+      "season_net": 5.3,
+      "season_poss": 908,
+      "last5_net": 7.8,
+      "last5_poss": 345,
       "last5_games": 5,
-      "diff": 7.6
+      "diff": 2.5
     },
     {
       "team": "Pacific",
@@ -2082,12 +2082,12 @@
     },
     {
       "team": "Penn St.",
-      "season_net": -23.1,
-      "season_poss": 880,
-      "last5_net": -24.4,
-      "last5_poss": 328,
+      "season_net": -22.6,
+      "season_poss": 948,
+      "last5_net": -20.8,
+      "last5_poss": 332,
       "last5_games": 5,
-      "diff": -1.3
+      "diff": 1.8
     },
     {
       "team": "Pepperdine",
@@ -2163,12 +2163,12 @@
     },
     {
       "team": "Purdue",
-      "season_net": 7.9,
-      "season_poss": 974,
-      "last5_net": 5.1,
-      "last5_poss": 370,
+      "season_net": 8.4,
+      "season_poss": 1042,
+      "last5_net": 11.5,
+      "last5_poss": 366,
       "last5_games": 5,
-      "diff": -2.8
+      "diff": 3.0
     },
     {
       "team": "Purdue Fort Wayne",
@@ -2190,12 +2190,12 @@
     },
     {
       "team": "Quinnipiac",
-      "season_net": -14.1,
-      "season_poss": 849,
-      "last5_net": -10.9,
-      "last5_poss": 359,
+      "season_net": -15.6,
+      "season_poss": 910,
+      "last5_net": -15.0,
+      "last5_poss": 354,
       "last5_games": 5,
-      "diff": 3.3
+      "diff": 0.6
     },
     {
       "team": "Radford",
@@ -2235,12 +2235,12 @@
     },
     {
       "team": "Rider",
-      "season_net": -2.2,
-      "season_poss": 687,
-      "last5_net": 8.5,
-      "last5_poss": 308,
+      "season_net": 0.9,
+      "season_poss": 748,
+      "last5_net": 20.2,
+      "last5_poss": 307,
       "last5_games": 5,
-      "diff": 10.6
+      "diff": 19.3
     },
     {
       "team": "Robert Morris",
@@ -2253,12 +2253,12 @@
     },
     {
       "team": "Rutgers",
-      "season_net": 31.5,
-      "season_poss": 1111,
-      "last5_net": 38.8,
-      "last5_poss": 366,
+      "season_net": 28.1,
+      "season_poss": 1187,
+      "last5_net": 20.3,
+      "last5_poss": 369,
       "last5_games": 5,
-      "diff": 7.3
+      "diff": -7.8
     },
     {
       "team": "SIU Edwardsville",
@@ -2325,12 +2325,12 @@
     },
     {
       "team": "Saint Peter's",
-      "season_net": -32.4,
-      "season_poss": 649,
-      "last5_net": -25.7,
-      "last5_poss": 319,
+      "season_net": -31.4,
+      "season_poss": 715,
+      "last5_net": -28.3,
+      "last5_poss": 329,
       "last5_games": 5,
-      "diff": 6.7
+      "diff": 3.2
     },
     {
       "team": "Sam Houston St.",
@@ -2343,12 +2343,12 @@
     },
     {
       "team": "Samford",
-      "season_net": -11.2,
-      "season_poss": 801,
-      "last5_net": 10.6,
-      "last5_poss": 359,
+      "season_net": -10.7,
+      "season_poss": 867,
+      "last5_net": 4.9,
+      "last5_poss": 349,
       "last5_games": 5,
-      "diff": 21.8
+      "diff": 15.6
     },
     {
       "team": "San Diego",
@@ -2415,12 +2415,12 @@
     },
     {
       "team": "Siena",
-      "season_net": 1.7,
-      "season_poss": 998,
-      "last5_net": 7.1,
-      "last5_poss": 351,
+      "season_net": -1.2,
+      "season_poss": 1071,
+      "last5_net": -4.6,
+      "last5_poss": 349,
       "last5_games": 5,
-      "diff": 5.4
+      "diff": -3.4
     },
     {
       "team": "South Alabama",
@@ -2505,12 +2505,12 @@
     },
     {
       "team": "Southern Illinois",
-      "season_net": 7.8,
-      "season_poss": 925,
-      "last5_net": 5.9,
-      "last5_poss": 340,
+      "season_net": 5.2,
+      "season_poss": 1004,
+      "last5_net": 2.3,
+      "last5_poss": 353,
       "last5_games": 5,
-      "diff": -1.9
+      "diff": -2.9
     },
     {
       "team": "Southern Indiana",
@@ -2586,12 +2586,12 @@
     },
     {
       "team": "Stetson",
-      "season_net": -21.6,
-      "season_poss": 855,
-      "last5_net": -18.8,
+      "season_net": -20.8,
+      "season_poss": 925,
+      "last5_net": -22.0,
       "last5_poss": 346,
       "last5_games": 5,
-      "diff": 2.8
+      "diff": -1.2
     },
     {
       "team": "Stonehill",
@@ -2631,12 +2631,12 @@
     },
     {
       "team": "Tarleton St.",
-      "season_net": -14.9,
-      "season_poss": 545,
-      "last5_net": 0.9,
-      "last5_poss": 336,
+      "season_net": -12.1,
+      "season_poss": 620,
+      "last5_net": 4.1,
+      "last5_poss": 344,
       "last5_games": 5,
-      "diff": 15.8
+      "diff": 16.2
     },
     {
       "team": "Temple",
@@ -2676,12 +2676,12 @@
     },
     {
       "team": "Tennessee Tech",
-      "season_net": -5.4,
-      "season_poss": 817,
-      "last5_net": 10.6,
-      "last5_poss": 369,
+      "season_net": -8.0,
+      "season_poss": 880,
+      "last5_net": 0.3,
+      "last5_poss": 352,
       "last5_games": 5,
-      "diff": 16.0
+      "diff": 8.2
     },
     {
       "team": "Texas",
@@ -2748,12 +2748,12 @@
     },
     {
       "team": "Towson",
-      "season_net": -1.7,
-      "season_poss": 646,
-      "last5_net": 1.2,
-      "last5_poss": 328,
+      "season_net": 1.1,
+      "season_poss": 718,
+      "last5_net": 8.6,
+      "last5_poss": 338,
       "last5_games": 5,
-      "diff": 2.9
+      "diff": 7.5
     },
     {
       "team": "Troy",
@@ -2892,12 +2892,12 @@
     },
     {
       "team": "UNC Greensboro",
-      "season_net": -13.9,
-      "season_poss": 541,
-      "last5_net": -14.6,
-      "last5_poss": 342,
+      "season_net": -11.8,
+      "season_poss": 619,
+      "last5_net": -17.5,
+      "last5_poss": 354,
       "last5_games": 5,
-      "diff": -0.8
+      "diff": -5.7
     },
     {
       "team": "UNC Wilmington",
@@ -2919,12 +2919,12 @@
     },
     {
       "team": "USC",
-      "season_net": 40.1,
-      "season_poss": 1073,
-      "last5_net": 35.7,
-      "last5_poss": 392,
+      "season_net": 39.6,
+      "season_poss": 1146,
+      "last5_net": 25.7,
+      "last5_poss": 386,
       "last5_games": 5,
-      "diff": -4.4
+      "diff": -13.9
     },
     {
       "team": "USC Upstate",
@@ -3018,12 +3018,12 @@
     },
     {
       "team": "Valparaiso",
-      "season_net": -16.8,
-      "season_poss": 952,
-      "last5_net": -17.3,
-      "last5_poss": 365,
+      "season_net": -13.9,
+      "season_poss": 1027,
+      "last5_net": -11.1,
+      "last5_poss": 361,
       "last5_games": 5,
-      "diff": -0.5
+      "diff": 2.8
     },
     {
       "team": "Vanderbilt",
@@ -3090,12 +3090,12 @@
     },
     {
       "team": "Washington",
-      "season_net": 43.4,
-      "season_poss": 887,
-      "last5_net": 40.7,
-      "last5_poss": 341,
+      "season_net": 40.3,
+      "season_poss": 959,
+      "last5_net": 46.8,
+      "last5_poss": 342,
       "last5_games": 5,
-      "diff": -2.7
+      "diff": 6.5
     },
     {
       "team": "Washington St.",
@@ -3144,12 +3144,12 @@
     },
     {
       "team": "Western Carolina",
-      "season_net": 6.8,
-      "season_poss": 734,
-      "last5_net": 7.3,
-      "last5_poss": 331,
+      "season_net": 9.4,
+      "season_poss": 799,
+      "last5_net": 10.7,
+      "last5_poss": 328,
       "last5_games": 5,
-      "diff": 0.4
+      "diff": 1.3
     },
     {
       "team": "Western Illinois",
@@ -3207,12 +3207,12 @@
     },
     {
       "team": "Wisconsin",
-      "season_net": 34.7,
-      "season_poss": 1010,
-      "last5_net": 52.9,
-      "last5_poss": 350,
+      "season_net": 30.1,
+      "season_poss": 1083,
+      "last5_net": 33.5,
+      "last5_poss": 355,
       "last5_games": 5,
-      "diff": 18.3
+      "diff": 3.4
     },
     {
       "team": "Wofford",
@@ -4792,10 +4792,10 @@
           "Quinn Eubank",
           "Chelby Jordan"
         ],
-        "season_net": 24.4,
-        "season_poss": 78,
-        "last5_net": -29.2,
-        "last5_poss": 10
+        "season_net": 26.8,
+        "season_poss": 86,
+        "last5_net": 19.0,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -4805,10 +4805,10 @@
           "Kate McGinnis",
           "Chelby Jordan"
         ],
-        "season_net": -48.4,
-        "season_poss": 37,
-        "last5_net": 0.0,
-        "last5_poss": 6
+        "season_net": -40.9,
+        "season_poss": 39,
+        "last5_net": 23.7,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -4831,10 +4831,10 @@
           "Tatum Woodson",
           "Chelby Jordan"
         ],
-        "season_net": 22.5,
-        "season_poss": 107,
-        "last5_net": 21.6,
-        "last5_poss": 97
+        "season_net": 30.3,
+        "season_poss": 129,
+        "last5_net": 23.6,
+        "last5_poss": 110
       },
       {
         "players": [
@@ -4846,8 +4846,8 @@
         ],
         "season_net": -1.4,
         "season_poss": 73,
-        "last5_net": 15.5,
-        "last5_poss": 13
+        "last5_net": 101.0,
+        "last5_poss": 6
       },
       {
         "players": [
@@ -4857,10 +4857,10 @@
           "Chelby Jordan",
           "Samiya Jones"
         ],
-        "season_net": -27.4,
-        "season_poss": 33,
-        "last5_net": -72.7,
-        "last5_poss": 12
+        "season_net": -23.3,
+        "season_poss": 43,
+        "last5_net": -44.5,
+        "last5_poss": 22
       },
       {
         "players": [
@@ -4870,10 +4870,10 @@
           "Chelby Jordan",
           "Samiya Jones"
         ],
-        "season_net": 86.1,
-        "season_poss": 27,
-        "last5_net": 115.0,
-        "last5_poss": 23
+        "season_net": 67.8,
+        "season_poss": 28,
+        "last5_net": 58.5,
+        "last5_poss": 19
       }
     ],
     "Bethune Cookman": [
@@ -5757,16 +5757,29 @@
     "Buffalo": [
       {
         "players": [
+          "Aniya Rowe",
+          "Ella Corry",
+          "Meg Lucas",
+          "Ava LaMonica",
+          "Briana Young"
+        ],
+        "season_net": 15.9,
+        "season_poss": 31,
+        "last5_net": 15.9,
+        "last5_poss": 31
+      },
+      {
+        "players": [
           "Ella Corry",
           "Diann Jackson",
           "Meg Lucas",
           "Asia Wilson",
           "Ava LaMonica"
         ],
-        "season_net": -23.1,
-        "season_poss": 87,
-        "last5_net": -45.5,
-        "last5_poss": 15
+        "season_net": -23.8,
+        "season_poss": 93,
+        "last5_net": -66.7,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -5791,8 +5804,8 @@
         ],
         "season_net": -25.8,
         "season_poss": 89,
-        "last5_net": -58.1,
-        "last5_poss": 16
+        "last5_net": -83.3,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -5804,8 +5817,8 @@
         ],
         "season_net": 16.9,
         "season_poss": 83,
-        "last5_net": -16.9,
-        "last5_poss": 18
+        "last5_net": -128.6,
+        "last5_poss": 6
       },
       {
         "players": [
@@ -5817,8 +5830,8 @@
         ],
         "season_net": -2.8,
         "season_poss": 36,
-        "last5_net": -63.5,
-        "last5_poss": 17
+        "last5_net": -42.4,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -5828,8 +5841,8 @@
           "Ava LaMonica",
           "Ella Wickstrom"
         ],
-        "season_net": 23.5,
-        "season_poss": 34,
+        "season_net": 18.6,
+        "season_poss": 38,
         "last5_net": 0.0,
         "last5_poss": 6
       },
@@ -5843,8 +5856,8 @@
         ],
         "season_net": -47.6,
         "season_poss": 34,
-        "last5_net": -55.1,
-        "last5_poss": 24
+        "last5_net": -65.4,
+        "last5_poss": 14
       }
     ],
     "Butler": [
@@ -6485,10 +6498,10 @@
           "Laylah Reese",
           "Tiani Ellison"
         ],
-        "season_net": -32.5,
-        "season_poss": 58,
-        "last5_net": -28.4,
-        "last5_poss": 53
+        "season_net": -27.6,
+        "season_poss": 69,
+        "last5_net": -26.9,
+        "last5_poss": 45
       },
       {
         "players": [
@@ -6498,10 +6511,10 @@
           "Laylah Reese",
           "Tiani Ellison"
         ],
-        "season_net": -28.1,
-        "season_poss": 28,
-        "last5_net": -12.5,
-        "last5_poss": 24
+        "season_net": -25.9,
+        "season_poss": 39,
+        "last5_net": -9.4,
+        "last5_poss": 32
       },
       {
         "players": [
@@ -6511,10 +6524,10 @@
           "Tiani Ellison",
           "Faith McCallop"
         ],
-        "season_net": 22.6,
-        "season_poss": 35,
-        "last5_net": 37.6,
-        "last5_poss": 29
+        "season_net": 31.6,
+        "season_poss": 44,
+        "last5_net": 42.5,
+        "last5_poss": 31
       },
       {
         "players": [
@@ -6539,7 +6552,7 @@
         ],
         "season_net": 28.1,
         "season_poss": 28,
-        "last5_net": 26.5,
+        "last5_net": 19.6,
         "last5_poss": 26
       }
     ],
@@ -6822,10 +6835,10 @@
           "TaTianna Stovall",
           "Sarah Owona"
         ],
-        "season_net": 9.4,
-        "season_poss": 223,
-        "last5_net": 26.8,
-        "last5_poss": 115
+        "season_net": 9.0,
+        "season_poss": 256,
+        "last5_net": 9.5,
+        "last5_poss": 126
       },
       {
         "players": [
@@ -6856,15 +6869,28 @@
       {
         "players": [
           "Gabbie Grooms",
+          "Ava Card",
+          "TaTianna Stovall",
+          "Sarah Owona",
+          "Lydia Ledford"
+        ],
+        "season_net": 19.1,
+        "season_poss": 26,
+        "last5_net": 29.5,
+        "last5_poss": 24
+      },
+      {
+        "players": [
+          "Gabbie Grooms",
           "Evie Bruce",
           "London Weaver",
           "Falon Bedke",
           "Lydia Ledford"
         ],
-        "season_net": -3.2,
-        "season_poss": 32,
-        "last5_net": -17.3,
-        "last5_poss": 23
+        "season_net": 2.9,
+        "season_poss": 35,
+        "last5_net": 0.0,
+        "last5_poss": 22
       },
       {
         "players": [
@@ -6874,10 +6900,10 @@
           "Sarah Owona",
           "Lydia Ledford"
         ],
-        "season_net": -8.3,
-        "season_poss": 36,
-        "last5_net": -3.8,
-        "last5_poss": 26
+        "season_net": -14.9,
+        "season_poss": 40,
+        "last5_net": -13.4,
+        "last5_poss": 30
       },
       {
         "players": [
@@ -6887,10 +6913,10 @@
           "Falon Bedke",
           "Lydia Ledford"
         ],
-        "season_net": -15.9,
-        "season_poss": 57,
-        "last5_net": -4.2,
-        "last5_poss": 24
+        "season_net": -17.5,
+        "season_poss": 63,
+        "last5_net": -22.2,
+        "last5_poss": 23
       }
     ],
     "Chicago St.": [
@@ -7399,10 +7425,10 @@
           "Riley Weiss",
           "Mia Broom"
         ],
-        "season_net": 20.3,
-        "season_poss": 227,
-        "last5_net": 17.8,
-        "last5_poss": 90
+        "season_net": 25.1,
+        "season_poss": 243,
+        "last5_net": 34.8,
+        "last5_poss": 83
       },
       {
         "players": [
@@ -7425,10 +7451,10 @@
           "Mia Broom",
           "Nasi Simmons"
         ],
-        "season_net": -3.4,
-        "season_poss": 29,
-        "last5_net": 39.2,
-        "last5_poss": 15
+        "season_net": 2.9,
+        "season_poss": 35,
+        "last5_net": 40.9,
+        "last5_poss": 20
       },
       {
         "players": [
@@ -7438,9 +7464,9 @@
           "Mia Broom",
           "Alicia Mitchell"
         ],
-        "season_net": 7.4,
-        "season_poss": 27,
-        "last5_net": 89.1,
+        "season_net": 6.9,
+        "season_poss": 29,
+        "last5_net": 52.7,
         "last5_poss": 9
       }
     ],
@@ -7654,8 +7680,8 @@
         ],
         "season_net": -30.2,
         "season_poss": 60,
-        "last5_net": -94.1,
-        "last5_poss": 7
+        "last5_net": -34.0,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -7691,10 +7717,10 @@
           "Ashley Childers",
           "Katie Leonard"
         ],
-        "season_net": -3.4,
-        "season_poss": 59,
-        "last5_net": -3.4,
-        "last5_poss": 59
+        "season_net": -8.8,
+        "season_poss": 68,
+        "last5_net": -6.2,
+        "last5_poss": 64
       }
     ],
     "Creighton": [
@@ -8865,8 +8891,8 @@
         ],
         "season_net": 6.1,
         "season_poss": 81,
-        "last5_net": 26.9,
-        "last5_poss": 7
+        "last5_net": 22.5,
+        "last5_poss": 4
       },
       {
         "players": [
@@ -8878,8 +8904,8 @@
         ],
         "season_net": 21.0,
         "season_poss": 43,
-        "last5_net": -8.1,
-        "last5_poss": 12
+        "last5_net": -55.8,
+        "last5_poss": 5
       },
       {
         "players": [
@@ -8889,10 +8915,10 @@
           "Carmen Richardson",
           "Emmah McAmis"
         ],
-        "season_net": 31.7,
-        "season_poss": 129,
-        "last5_net": 23.1,
-        "last5_poss": 91
+        "season_net": 32.2,
+        "season_poss": 143,
+        "last5_net": 29.4,
+        "last5_poss": 75
       },
       {
         "players": [
@@ -8902,9 +8928,9 @@
           "Emmah McAmis",
           "Alanna Tatum"
         ],
-        "season_net": -11.5,
-        "season_poss": 35,
-        "last5_net": -27.6,
+        "season_net": -5.4,
+        "season_poss": 37,
+        "last5_net": 0.0,
         "last5_poss": 14
       },
       {
@@ -8918,7 +8944,7 @@
         "season_net": -8.4,
         "season_poss": 36,
         "last5_net": 0.0,
-        "last5_poss": 6
+        "last5_poss": 5
       },
       {
         "players": [
@@ -8928,10 +8954,36 @@
           "Lucia France",
           "Emmah McAmis"
         ],
-        "season_net": 18.6,
-        "season_poss": 32,
-        "last5_net": 14.7,
-        "last5_poss": 20
+        "season_net": 17.5,
+        "season_poss": 34,
+        "last5_net": 50.8,
+        "last5_poss": 18
+      },
+      {
+        "players": [
+          "Anala Nelson",
+          "Daniela Lopez",
+          "Jaidyn Harper",
+          "Lucia France",
+          "Emmah McAmis"
+        ],
+        "season_net": 95.9,
+        "season_poss": 26,
+        "last5_net": 121.3,
+        "last5_poss": 7
+      },
+      {
+        "players": [
+          "Anala Nelson",
+          "Carmen Richardson",
+          "Jaidyn Harper",
+          "Lucia France",
+          "Emmah McAmis"
+        ],
+        "season_net": 54.9,
+        "season_poss": 29,
+        "last5_net": 44.0,
+        "last5_poss": 25
       }
     ],
     "East Texas A&M": [
@@ -9475,10 +9527,10 @@
           "Maria Serrano",
           "Jayden Scott"
         ],
-        "season_net": 12.1,
-        "season_poss": 50,
-        "last5_net": 10.0,
-        "last5_poss": 20
+        "season_net": 5.7,
+        "season_poss": 53,
+        "last5_net": -24.1,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -9488,10 +9540,10 @@
           "Kelyn Johnson",
           "Jayden Scott"
         ],
-        "season_net": -37.8,
-        "season_poss": 53,
-        "last5_net": -47.3,
-        "last5_poss": 34
+        "season_net": -50.8,
+        "season_poss": 71,
+        "last5_net": -64.5,
+        "last5_poss": 39
       },
       {
         "players": [
@@ -9503,8 +9555,8 @@
         ],
         "season_net": 27.6,
         "season_poss": 25,
-        "last5_net": 29.9,
-        "last5_poss": 23
+        "last5_net": -40.2,
+        "last5_poss": 12
       }
     ],
     "FIU": [
@@ -9531,10 +9583,10 @@
           "Paige Kohler",
           "Lana McCarthy"
         ],
-        "season_net": 44.7,
-        "season_poss": 45,
-        "last5_net": 105.4,
-        "last5_poss": 10
+        "season_net": 40.7,
+        "season_poss": 47,
+        "last5_net": 80.8,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -9544,9 +9596,9 @@
           "Paige Kohler",
           "Cyanne Coe"
         ],
-        "season_net": 21.7,
-        "season_poss": 55,
-        "last5_net": 80.0,
+        "season_net": 21.1,
+        "season_poss": 57,
+        "last5_net": 0.0,
         "last5_poss": 2
       },
       {
@@ -9557,10 +9609,10 @@
           "Lana McCarthy",
           "Milou van Vliet"
         ],
-        "season_net": 24.4,
-        "season_poss": 66,
-        "last5_net": 16.5,
-        "last5_poss": 48
+        "season_net": 21.8,
+        "season_poss": 69,
+        "last5_net": 13.5,
+        "last5_poss": 52
       },
       {
         "players": [
@@ -9570,10 +9622,10 @@
           "Lana McCarthy",
           "Addison Rhodes"
         ],
-        "season_net": -30.7,
-        "season_poss": 29,
-        "last5_net": -62.4,
-        "last5_poss": 13
+        "season_net": -31.0,
+        "season_poss": 32,
+        "last5_net": -56.9,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -9583,10 +9635,10 @@
           "Cyanne Coe",
           "Milou van Vliet"
         ],
-        "season_net": 52.4,
-        "season_poss": 73,
-        "last5_net": 10.6,
-        "last5_poss": 19
+        "season_net": 50.7,
+        "season_poss": 75,
+        "last5_net": -57.5,
+        "last5_poss": 10
       },
       {
         "players": [
@@ -9611,8 +9663,21 @@
         ],
         "season_net": 29.6,
         "season_poss": 27,
-        "last5_net": 26.8,
-        "last5_poss": 15
+        "last5_net": 59.5,
+        "last5_poss": 13
+      },
+      {
+        "players": [
+          "Kaety L'Amoreaux",
+          "Meghan Andersen",
+          "Paige Kohler",
+          "Cyanne Coe",
+          "Addison Rhodes"
+        ],
+        "season_net": 24.2,
+        "season_poss": 33,
+        "last5_net": 103.9,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -9622,10 +9687,10 @@
           "Milou van Vliet",
           "Addison Rhodes"
         ],
-        "season_net": 0.0,
-        "season_poss": 31,
-        "last5_net": 5.2,
-        "last5_poss": 19
+        "season_net": -9.1,
+        "season_poss": 33,
+        "last5_net": -9.4,
+        "last5_poss": 21
       },
       {
         "players": [
@@ -9637,8 +9702,8 @@
         ],
         "season_net": 46.7,
         "season_poss": 30,
-        "last5_net": 20.0,
-        "last5_poss": 20
+        "last5_net": -26.7,
+        "last5_poss": 8
       }
     ],
     "Fairleigh Dickinson": [
@@ -10370,8 +10435,8 @@
         ],
         "season_net": 51.2,
         "season_poss": 25,
-        "last5_net": 13.4,
-        "last5_poss": 15
+        "last5_net": 15.5,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -10381,10 +10446,10 @@
           "Raina McGowens",
           "Emma Briggs"
         ],
-        "season_net": 75.8,
-        "season_poss": 33,
-        "last5_net": 77.5,
-        "last5_poss": 23
+        "season_net": 72.9,
+        "season_poss": 36,
+        "last5_net": 73.4,
+        "last5_poss": 26
       },
       {
         "players": [
@@ -10407,10 +10472,23 @@
           "Raina McGowens",
           "Sophia Pearl"
         ],
-        "season_net": 25.4,
+        "season_net": 24.7,
         "season_poss": 36,
-        "last5_net": 10.2,
-        "last5_poss": 10
+        "last5_net": 9.2,
+        "last5_poss": 11
+      },
+      {
+        "players": [
+          "Alyssa Ervin",
+          "Kyraha Parnell",
+          "Raina McGowens",
+          "Sophia Pearl",
+          "Emma Briggs"
+        ],
+        "season_net": -10.3,
+        "season_poss": 29,
+        "last5_net": -20.4,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -10422,8 +10500,8 @@
         ],
         "season_net": 2.4,
         "season_poss": 42,
-        "last5_net": -34.0,
-        "last5_poss": 29
+        "last5_net": -58.5,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -10433,10 +10511,10 @@
           "Sophia Pearl",
           "Emma Briggs"
         ],
-        "season_net": 29.8,
-        "season_poss": 252,
-        "last5_net": 30.1,
-        "last5_poss": 149
+        "season_net": 30.2,
+        "season_poss": 288,
+        "last5_net": 22.3,
+        "last5_poss": 152
       }
     ],
     "Gardner Webb": [
@@ -11944,9 +12022,9 @@
           "April Edwards",
           "Destiny Bynum-Johnson"
         ],
-        "season_net": 3.7,
+        "season_net": 7.4,
         "season_poss": 27,
-        "last5_net": 133.3,
+        "last5_net": 154.6,
         "last5_poss": 2
       },
       {
@@ -11957,10 +12035,10 @@
           "Ariella Henigan",
           "Destiny Bynum-Johnson"
         ],
-        "season_net": -6.8,
-        "season_poss": 58,
-        "last5_net": -2.4,
-        "last5_poss": 42
+        "season_net": 1.4,
+        "season_poss": 71,
+        "last5_net": 0.0,
+        "last5_poss": 35
       },
       {
         "players": [
@@ -11972,8 +12050,8 @@
         ],
         "season_net": -3.7,
         "season_poss": 108,
-        "last5_net": -19.2,
-        "last5_poss": 31
+        "last5_net": -24.7,
+        "last5_poss": 28
       },
       {
         "players": [
@@ -11985,8 +12063,8 @@
         ],
         "season_net": -18.6,
         "season_poss": 59,
-        "last5_net": 30.1,
-        "last5_poss": 20
+        "last5_net": 5.7,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -11998,8 +12076,8 @@
         ],
         "season_net": 32.1,
         "season_poss": 31,
-        "last5_net": 42.8,
-        "last5_poss": 19
+        "last5_net": 45.9,
+        "last5_poss": 15
       }
     ],
     "IU Indy": [
@@ -12199,10 +12277,23 @@
           "Gretchen Dolan",
           "Destiny Jackson"
         ],
-        "season_net": 62.3,
-        "season_poss": 42,
-        "last5_net": 62.3,
-        "last5_poss": 42
+        "season_net": 40.3,
+        "season_poss": 55,
+        "last5_net": 40.3,
+        "last5_poss": 55
+      },
+      {
+        "players": [
+          "Jasmine Brown-Hagger",
+          "Maddie Webber",
+          "Gretchen Dolan",
+          "Destiny Jackson",
+          "Manuella Alves"
+        ],
+        "season_net": 64.0,
+        "season_poss": 36,
+        "last5_net": 64.0,
+        "last5_poss": 36
       },
       {
         "players": [
@@ -12214,8 +12305,8 @@
         ],
         "season_net": 90.0,
         "season_poss": 71,
-        "last5_net": 68.1,
-        "last5_poss": 43
+        "last5_net": 52.9,
+        "last5_poss": 30
       },
       {
         "players": [
@@ -12292,10 +12383,10 @@
           "Magdalena Winter",
           "Tutu Clayton"
         ],
-        "season_net": 30.7,
-        "season_poss": 196,
-        "last5_net": 34.4,
-        "last5_poss": 81
+        "season_net": 32.9,
+        "season_poss": 207,
+        "last5_net": 42.8,
+        "last5_poss": 68
       },
       {
         "players": [
@@ -12320,8 +12411,8 @@
         ],
         "season_net": 19.9,
         "season_poss": 45,
-        "last5_net": -13.2,
-        "last5_poss": 30
+        "last5_net": -25.9,
+        "last5_poss": 19
       },
       {
         "players": [
@@ -12333,8 +12424,8 @@
         ],
         "season_net": 0.0,
         "season_poss": 31,
-        "last5_net": -109.3,
-        "last5_poss": 7
+        "last5_net": -88.8,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -12346,8 +12437,8 @@
         ],
         "season_net": 3.4,
         "season_poss": 59,
-        "last5_net": 10.0,
-        "last5_poss": 20
+        "last5_net": -20.3,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -12398,10 +12489,36 @@
           "Grace Nelson",
           "Madison Austin"
         ],
-        "season_net": 12.5,
-        "season_poss": 32,
-        "last5_net": 27.7,
-        "last5_poss": 11
+        "season_net": 14.8,
+        "season_poss": 34,
+        "last5_net": 53.2,
+        "last5_poss": 2
+      },
+      {
+        "players": [
+          "Nevaeh Thomas",
+          "Chloe Spreen",
+          "Trista Fayta",
+          "Grace Nelson",
+          "Hannah Chicken"
+        ],
+        "season_net": -14.1,
+        "season_poss": 28,
+        "last5_net": -13.7,
+        "last5_poss": 15
+      },
+      {
+        "players": [
+          "Nevaeh Thomas",
+          "Chloe Spreen",
+          "Trista Fayta",
+          "Hannah Chicken",
+          "Danyella Mporokoso"
+        ],
+        "season_net": 44.4,
+        "season_poss": 38,
+        "last5_net": 24.8,
+        "last5_poss": 24
       },
       {
         "players": [
@@ -12424,10 +12541,10 @@
           "Hannah Chicken",
           "Danyella Mporokoso"
         ],
-        "season_net": 12.5,
-        "season_poss": 72,
-        "last5_net": -35.0,
-        "last5_poss": 23
+        "season_net": 9.5,
+        "season_poss": 74,
+        "last5_net": -20.3,
+        "last5_poss": 20
       },
       {
         "players": [
@@ -12437,10 +12554,10 @@
           "Hannah Chicken",
           "Danyella Mporokoso"
         ],
-        "season_net": 36.5,
-        "season_poss": 296,
-        "last5_net": 39.9,
-        "last5_poss": 108
+        "season_net": 33.1,
+        "season_poss": 323,
+        "last5_net": 37.5,
+        "last5_poss": 120
       },
       {
         "players": [
@@ -12508,8 +12625,8 @@
         ],
         "season_net": 18.8,
         "season_poss": 43,
-        "last5_net": 69.3,
-        "last5_poss": 19
+        "last5_net": 64.3,
+        "last5_poss": 11
       },
       {
         "players": [
@@ -12521,8 +12638,8 @@
         ],
         "season_net": 22.0,
         "season_poss": 50,
-        "last5_net": -137.0,
-        "last5_poss": 4
+        "last5_net": -277.8,
+        "last5_poss": 1
       },
       {
         "players": [
@@ -12534,8 +12651,8 @@
         ],
         "season_net": -24.8,
         "season_poss": 28,
-        "last5_net": -24.3,
-        "last5_poss": 16
+        "last5_net": -22.3,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -12545,10 +12662,23 @@
           "Maya Makalusky",
           "Addy Nyemchek"
         ],
-        "season_net": 61.4,
-        "season_poss": 108,
-        "last5_net": 61.5,
-        "last5_poss": 50
+        "season_net": 58.5,
+        "season_poss": 115,
+        "last5_net": 53.8,
+        "last5_poss": 54
+      },
+      {
+        "players": [
+          "Alisa Williams",
+          "Malia Samuels",
+          "Maya Makalusky",
+          "GiGi Battle",
+          "Addy Nyemchek"
+        ],
+        "season_net": 26.2,
+        "season_poss": 42,
+        "last5_net": 27.4,
+        "last5_poss": 40
       },
       {
         "players": [
@@ -12573,8 +12703,8 @@
         ],
         "season_net": 16.0,
         "season_poss": 94,
-        "last5_net": -9.9,
-        "last5_poss": 40
+        "last5_net": -53.4,
+        "last5_poss": 21
       },
       {
         "players": [
@@ -12584,10 +12714,10 @@
           "Maya Makalusky",
           "GiGi Battle"
         ],
-        "season_net": -10.3,
-        "season_poss": 29,
-        "last5_net": -44.4,
-        "last5_poss": 11
+        "season_net": -9.7,
+        "season_poss": 31,
+        "last5_net": -37.7,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -12597,10 +12727,10 @@
           "Maya Makalusky",
           "Addy Nyemchek"
         ],
-        "season_net": 44.0,
-        "season_poss": 152,
-        "last5_net": 30.9,
-        "last5_poss": 52
+        "season_net": 40.5,
+        "season_poss": 168,
+        "last5_net": 25.4,
+        "last5_poss": 63
       },
       {
         "players": [
@@ -12610,10 +12740,10 @@
           "GiGi Battle",
           "Addy Nyemchek"
         ],
-        "season_net": 69.1,
-        "season_poss": 33,
-        "last5_net": 26.4,
-        "last5_poss": 19
+        "season_net": 36.6,
+        "season_poss": 41,
+        "last5_net": -19.5,
+        "last5_poss": 26
       }
     ],
     "Indiana St.": [
@@ -12627,8 +12757,8 @@
         ],
         "season_net": 9.9,
         "season_poss": 71,
-        "last5_net": -83.3,
-        "last5_poss": 6
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -12640,8 +12770,8 @@
         ],
         "season_net": 3.9,
         "season_poss": 25,
-        "last5_net": -27.3,
-        "last5_poss": 7
+        "last5_net": 0.0,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -12651,9 +12781,9 @@
           "Eanae Dagons",
           "Saroiya Ajomale"
         ],
-        "season_net": 2.8,
-        "season_poss": 35,
-        "last5_net": -22.7,
+        "season_net": -2.7,
+        "season_poss": 37,
+        "last5_net": -10.7,
         "last5_poss": 9
       },
       {
@@ -12673,14 +12803,27 @@
         "players": [
           "Kristen McMillan",
           "Jayci Allen",
+          "Ashley Singhateh",
+          "Eanae Dagons",
+          "Saroiya Ajomale"
+        ],
+        "season_net": 52.0,
+        "season_poss": 27,
+        "last5_net": -82.0,
+        "last5_poss": 7
+      },
+      {
+        "players": [
+          "Kristen McMillan",
+          "Jayci Allen",
           "Aaliyah Youngblood",
           "Eanae Dagons",
           "Saroiya Ajomale"
         ],
-        "season_net": 6.9,
-        "season_poss": 43,
-        "last5_net": -57.9,
-        "last5_poss": 9
+        "season_net": 9.6,
+        "season_poss": 52,
+        "last5_net": -6.4,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -12690,10 +12833,10 @@
           "Eanae Dagons",
           "Saroiya Ajomale"
         ],
-        "season_net": -19.0,
-        "season_poss": 32,
-        "last5_net": -19.0,
-        "last5_poss": 32
+        "season_net": -38.4,
+        "season_poss": 39,
+        "last5_net": -38.4,
+        "last5_poss": 39
       },
       {
         "players": [
@@ -12705,8 +12848,8 @@
         ],
         "season_net": 15.3,
         "season_poss": 33,
-        "last5_net": -14.4,
-        "last5_poss": 14
+        "last5_net": 0.0,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -12729,10 +12872,10 @@
           "Eanae Dagons",
           "Saroiya Ajomale"
         ],
-        "season_net": 32.8,
-        "season_poss": 58,
-        "last5_net": 2.5,
-        "last5_poss": 40
+        "season_net": 35.7,
+        "season_poss": 59,
+        "last5_net": 21.1,
+        "last5_poss": 28
       },
       {
         "players": [
@@ -12742,10 +12885,10 @@
           "Eanae Dagons",
           "Saroiya Ajomale"
         ],
-        "season_net": -42.5,
-        "season_poss": 47,
-        "last5_net": -90.8,
-        "last5_poss": 15
+        "season_net": -37.8,
+        "season_poss": 53,
+        "last5_net": -70.3,
+        "last5_poss": 18
       }
     ],
     "Iona": [
@@ -12770,10 +12913,10 @@
           "Wilma Tuomi",
           "Anyla Herbert"
         ],
-        "season_net": 23.7,
-        "season_poss": 148,
-        "last5_net": 40.9,
-        "last5_poss": 83
+        "season_net": 28.9,
+        "season_poss": 159,
+        "last5_net": 37.2,
+        "last5_poss": 75
       },
       {
         "players": [
@@ -12785,7 +12928,7 @@
         ],
         "season_net": 7.6,
         "season_poss": 53,
-        "last5_net": 0.0,
+        "last5_net": null,
         "last5_poss": 0
       },
       {
@@ -12850,10 +12993,10 @@
           "Ava Heiden",
           "Journey Houston"
         ],
-        "season_net": 23.2,
-        "season_poss": 30,
-        "last5_net": 10.6,
-        "last5_poss": 9
+        "season_net": 12.1,
+        "season_poss": 33,
+        "last5_net": -67.0,
+        "last5_poss": 10
       },
       {
         "players": [
@@ -12863,10 +13006,10 @@
           "Ava Heiden",
           "McKenna Woliczko"
         ],
-        "season_net": 42.1,
-        "season_poss": 233,
-        "last5_net": 63.5,
-        "last5_poss": 69
+        "season_net": 41.7,
+        "season_poss": 249,
+        "last5_net": 50.9,
+        "last5_poss": 71
       },
       {
         "players": [
@@ -12876,10 +13019,10 @@
           "Journey Houston",
           "McKenna Woliczko"
         ],
-        "season_net": -11.9,
-        "season_poss": 25,
-        "last5_net": -35.0,
-        "last5_poss": 20
+        "season_net": 11.7,
+        "season_poss": 34,
+        "last5_net": 28.6,
+        "last5_poss": 24
       },
       {
         "players": [
@@ -12889,10 +13032,10 @@
           "Ava Heiden",
           "McKenna Woliczko"
         ],
-        "season_net": 56.6,
-        "season_poss": 67,
-        "last5_net": 74.2,
-        "last5_poss": 20
+        "season_net": 63.4,
+        "season_poss": 69,
+        "last5_net": 97.9,
+        "last5_poss": 21
       },
       {
         "players": [
@@ -12902,10 +13045,10 @@
           "Ava Heiden",
           "McKenna Woliczko"
         ],
-        "season_net": 18.1,
-        "season_poss": 28,
-        "last5_net": 43.6,
-        "last5_poss": 14
+        "season_net": 9.6,
+        "season_poss": 31,
+        "last5_net": 23.2,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -12917,8 +13060,8 @@
         ],
         "season_net": 3.9,
         "season_poss": 26,
-        "last5_net": 22.1,
-        "last5_poss": 18
+        "last5_net": 17.1,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -12928,10 +13071,10 @@
           "Journey Houston",
           "Jocelyn Faison"
         ],
-        "season_net": 61.9,
-        "season_poss": 32,
-        "last5_net": 67.0,
-        "last5_poss": 12
+        "season_net": 44.7,
+        "season_poss": 43,
+        "last5_net": 25.4,
+        "last5_poss": 20
       },
       {
         "players": [
@@ -15417,6 +15560,19 @@
     "Manhattan": [
       {
         "players": [
+          "Celeste Harper",
+          "Olivia Grgicevich Lassey",
+          "Taylah Murtagh",
+          "Amanda Baumgarte",
+          "Laura Ring"
+        ],
+        "season_net": 4.4,
+        "season_poss": 46,
+        "last5_net": 21.1,
+        "last5_poss": 33
+      },
+      {
+        "players": [
           "Olivia Grgicevich Lassey",
           "Cortney Howell",
           "Taylah Murtagh",
@@ -15432,6 +15588,19 @@
         "players": [
           "Olivia Grgicevich Lassey",
           "Ruzgar Christina Boyle",
+          "Taylah Murtagh",
+          "Amanda Baumgarte",
+          "Laura Ring"
+        ],
+        "season_net": 50.0,
+        "season_poss": 28,
+        "last5_net": 50.0,
+        "last5_poss": 28
+      },
+      {
+        "players": [
+          "Olivia Grgicevich Lassey",
+          "Ruzgar Christina Boyle",
           "Ana Zesati",
           "Amanda Baumgarte",
           "Laura Ring"
@@ -15439,7 +15608,7 @@
         "season_net": -45.7,
         "season_poss": 33,
         "last5_net": -45.7,
-        "last5_poss": 33
+        "last5_poss": 18
       },
       {
         "players": [
@@ -15462,10 +15631,10 @@
           "Laura Ring",
           "Laia Izquierdo Altimira"
         ],
-        "season_net": -32.8,
-        "season_poss": 27,
-        "last5_net": 0.0,
-        "last5_poss": 0
+        "season_net": -19.6,
+        "season_poss": 31,
+        "last5_net": 82.0,
+        "last5_poss": 4
       }
     ],
     "Marist": [
@@ -15477,10 +15646,10 @@
           "Justine Henry",
           "Madison Ohm"
         ],
-        "season_net": -8.9,
-        "season_poss": 56,
-        "last5_net": -9.8,
-        "last5_poss": 51
+        "season_net": -9.4,
+        "season_poss": 64,
+        "last5_net": -25.5,
+        "last5_poss": 47
       },
       {
         "players": [
@@ -15492,8 +15661,8 @@
         ],
         "season_net": -19.9,
         "season_poss": 30,
-        "last5_net": -11.8,
-        "last5_poss": 17
+        "last5_net": -54.5,
+        "last5_poss": 6
       },
       {
         "players": [
@@ -15505,8 +15674,8 @@
         ],
         "season_net": 2.3,
         "season_poss": 43,
-        "last5_net": 10.3,
-        "last5_poss": 39
+        "last5_net": -7.2,
+        "last5_poss": 28
       },
       {
         "players": [
@@ -15516,10 +15685,10 @@
           "Justine Henry",
           "Madison Ohm"
         ],
-        "season_net": -43.8,
-        "season_poss": 30,
-        "last5_net": -86.2,
-        "last5_poss": 10
+        "season_net": -9.9,
+        "season_poss": 40,
+        "last5_net": 71.1,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -15825,8 +15994,8 @@
         ],
         "season_net": -50.5,
         "season_poss": 26,
-        "last5_net": -55.0,
-        "last5_poss": 13
+        "last5_net": -26.7,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -16184,8 +16353,8 @@
         ],
         "season_net": 33.0,
         "season_poss": 97,
-        "last5_net": 57.8,
-        "last5_poss": 33
+        "last5_net": 77.0,
+        "last5_poss": 22
       },
       {
         "players": [
@@ -16197,8 +16366,8 @@
         ],
         "season_net": 37.3,
         "season_poss": 32,
-        "last5_net": 48.6,
-        "last5_poss": 25
+        "last5_net": 65.9,
+        "last5_poss": 18
       },
       {
         "players": [
@@ -16208,9 +16377,9 @@
           "Jala Wilson",
           "Avani Tella"
         ],
-        "season_net": 46.8,
-        "season_poss": 64,
-        "last5_net": 35.5,
+        "season_net": 26.5,
+        "season_poss": 75,
+        "last5_net": -1.8,
         "last5_poss": 56
       }
     ],
@@ -16305,8 +16474,8 @@
         ],
         "season_net": -25.5,
         "season_poss": 98,
-        "last5_net": -37.5,
-        "last5_poss": 27
+        "last5_net": -5.2,
+        "last5_poss": 19
       },
       {
         "players": [
@@ -16342,10 +16511,10 @@
           "Joi Williams",
           "Olivia Vick"
         ],
-        "season_net": -9.2,
-        "season_poss": 54,
-        "last5_net": -4.4,
-        "last5_poss": 45
+        "season_net": -25.9,
+        "season_poss": 66,
+        "last5_net": -31.5,
+        "last5_poss": 54
       },
       {
         "players": [
@@ -16355,10 +16524,10 @@
           "Olivia Vick",
           "Jenna Mishou"
         ],
-        "season_net": -14.6,
-        "season_poss": 27,
-        "last5_net": -14.6,
-        "last5_poss": 27
+        "season_net": -13.4,
+        "season_poss": 30,
+        "last5_net": 0.0,
+        "last5_poss": 24
       }
     ],
     "Miami FL": [
@@ -16556,10 +16725,10 @@
           "Syla Swords",
           "Te'Yala Delfosse"
         ],
-        "season_net": 103.2,
-        "season_poss": 29,
-        "last5_net": 79.1,
-        "last5_poss": 11
+        "season_net": 110.5,
+        "season_poss": 33,
+        "last5_net": 77.6,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -16576,42 +16745,68 @@
       },
       {
         "players": [
+          "Courtney Ogden",
+          "Kendall Dudley",
+          "Olivia Olson",
+          "Syla Swords",
+          "Dallas Loughridge"
+        ],
+        "season_net": 91.9,
+        "season_poss": 32,
+        "last5_net": 71.8,
+        "last5_poss": 15
+      },
+      {
+        "players": [
+          "Courtney Ogden",
+          "Olivia Olson",
+          "Syla Swords",
+          "Te'Yala Delfosse",
+          "Dallas Loughridge"
+        ],
+        "season_net": 3.6,
+        "season_poss": 28,
+        "last5_net": -51.8,
+        "last5_poss": 8
+      },
+      {
+        "players": [
           "Ashley Sofilkanich",
           "Kendall Dudley",
           "Olivia Olson",
           "Syla Swords",
           "Te'Yala Delfosse"
         ],
-        "season_net": 74.6,
-        "season_poss": 67,
-        "last5_net": 91.8,
-        "last5_poss": 45
-      },
-      {
-        "players": [
-          "Ashley Sofilkanich",
-          "Kendall Dudley",
-          "Olivia Olson",
-          "Syla Swords",
-          "Dallas Loughridge"
-        ],
-        "season_net": 60.7,
-        "season_poss": 26,
-        "last5_net": 104.2,
-        "last5_poss": 7
-      },
-      {
-        "players": [
-          "Ashley Sofilkanich",
-          "Olivia Olson",
-          "Syla Swords",
-          "Te'Yala Delfosse",
-          "Dallas Loughridge"
-        ],
-        "season_net": 45.6,
+        "season_net": 73.5,
         "season_poss": 68,
-        "last5_net": 96.1,
-        "last5_poss": 24
+        "last5_net": 89.8,
+        "last5_poss": 46
+      },
+      {
+        "players": [
+          "Ashley Sofilkanich",
+          "Kendall Dudley",
+          "Olivia Olson",
+          "Syla Swords",
+          "Dallas Loughridge"
+        ],
+        "season_net": 33.0,
+        "season_poss": 30,
+        "last5_net": 9.4,
+        "last5_poss": 11
+      },
+      {
+        "players": [
+          "Ashley Sofilkanich",
+          "Olivia Olson",
+          "Syla Swords",
+          "Te'Yala Delfosse",
+          "Dallas Loughridge"
+        ],
+        "season_net": 46.8,
+        "season_poss": 70,
+        "last5_net": 97.3,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -16621,10 +16816,10 @@
           "Te'Yala Delfosse",
           "Dallas Loughridge"
         ],
-        "season_net": 68.4,
-        "season_poss": 174,
-        "last5_net": 51.3,
-        "last5_poss": 47
+        "season_net": 61.4,
+        "season_poss": 207,
+        "last5_net": 48.8,
+        "last5_poss": 66
       }
     ],
     "Michigan St.": [
@@ -16649,10 +16844,10 @@
           "Monique Bobongie",
           "Kathy-Emma Otto"
         ],
-        "season_net": 13.4,
-        "season_poss": 30,
-        "last5_net": 32.5,
-        "last5_poss": 15
+        "season_net": 0.0,
+        "season_poss": 32,
+        "last5_net": -60.7,
+        "last5_poss": 5
       },
       {
         "players": [
@@ -16677,8 +16872,34 @@
         ],
         "season_net": 46.2,
         "season_poss": 80,
-        "last5_net": 66.7,
-        "last5_poss": 3
+        "last5_net": null,
+        "last5_poss": 0
+      },
+      {
+        "players": [
+          "Theryn Hallock",
+          "Kennedy Blair",
+          "Amy Terrian",
+          "Monique Bobongie",
+          "Kathy-Emma Otto"
+        ],
+        "season_net": 21.2,
+        "season_poss": 28,
+        "last5_net": -12.3,
+        "last5_poss": 8
+      },
+      {
+        "players": [
+          "Kennedy Blair",
+          "Carter McCray",
+          "Sara Sambolic",
+          "Amy Terrian",
+          "Kathy-Emma Otto"
+        ],
+        "season_net": 65.2,
+        "season_poss": 26,
+        "last5_net": 64.8,
+        "last5_poss": 23
       },
       {
         "players": [
@@ -17665,10 +17886,10 @@
           "Nyodie Guerard",
           "Wesleigh Ferguson"
         ],
-        "season_net": -51.3,
-        "season_poss": 37,
-        "last5_net": -14.1,
-        "last5_poss": 14
+        "season_net": -45.7,
+        "season_poss": 44,
+        "last5_net": -14.4,
+        "last5_poss": 21
       },
       {
         "players": [
@@ -17680,8 +17901,8 @@
         ],
         "season_net": -23.8,
         "season_poss": 42,
-        "last5_net": 17.7,
-        "last5_poss": 17
+        "last5_net": 8.0,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -17691,10 +17912,10 @@
           "Nyodie Guerard",
           "Jayla Koser"
         ],
-        "season_net": -28.0,
-        "season_poss": 39,
-        "last5_net": -40.7,
-        "last5_poss": 30
+        "season_net": -21.5,
+        "season_poss": 51,
+        "last5_net": -18.5,
+        "last5_poss": 32
       },
       {
         "players": [
@@ -17706,8 +17927,8 @@
         ],
         "season_net": -12.4,
         "season_poss": 48,
-        "last5_net": -4.4,
-        "last5_poss": 23
+        "last5_net": 24.4,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -17727,13 +17948,26 @@
           "Valentina Saric",
           "Alana Powell",
           "Nyodie Guerard",
+          "Wesleigh Ferguson",
+          "Jayla Koser"
+        ],
+        "season_net": 11.9,
+        "season_poss": 42,
+        "last5_net": 15.9,
+        "last5_poss": 25
+      },
+      {
+        "players": [
+          "Valentina Saric",
+          "Alana Powell",
+          "Nyodie Guerard",
           "Lenora Nkangwen",
           "Jayla Koser"
         ],
         "season_net": -32.2,
         "season_poss": 71,
-        "last5_net": -19.0,
-        "last5_poss": 42
+        "last5_net": -25.3,
+        "last5_poss": 32
       },
       {
         "players": [
@@ -17744,9 +17978,22 @@
           "Rachael Chilicki"
         ],
         "season_net": 1.8,
-        "season_poss": 56,
-        "last5_net": 19.6,
-        "last5_poss": 41
+        "season_poss": 57,
+        "last5_net": 17.5,
+        "last5_poss": 34
+      },
+      {
+        "players": [
+          "Eva Andrews",
+          "Alana Powell",
+          "Nyodie Guerard",
+          "Lenora Nkangwen",
+          "Jayla Koser"
+        ],
+        "season_net": -42.7,
+        "season_poss": 26,
+        "last5_net": -54.5,
+        "last5_poss": 6
       },
       {
         "players": [
@@ -17758,8 +18005,8 @@
         ],
         "season_net": -56.3,
         "season_poss": 52,
-        "last5_net": -53.9,
-        "last5_poss": 37
+        "last5_net": -59.5,
+        "last5_poss": 34
       }
     ],
     "Murray St.": [
@@ -17771,10 +18018,10 @@
           "Haven Ford",
           "Claire Johnson"
         ],
-        "season_net": 40.8,
-        "season_poss": 152,
-        "last5_net": 52.6,
-        "last5_poss": 57
+        "season_net": 44.2,
+        "season_poss": 181,
+        "last5_net": 52.1,
+        "last5_poss": 82
       },
       {
         "players": [
@@ -17784,10 +18031,10 @@
           "Haven Ford",
           "Sydney Huber"
         ],
-        "season_net": 24.6,
-        "season_poss": 228,
-        "last5_net": 50.0,
-        "last5_poss": 74
+        "season_net": 24.5,
+        "season_poss": 229,
+        "last5_net": 35.4,
+        "last5_poss": 54
       },
       {
         "players": [
@@ -17797,10 +18044,10 @@
           "Claire Johnson",
           "Sydney Huber"
         ],
-        "season_net": 0.0,
-        "season_poss": 55,
-        "last5_net": -47.4,
-        "last5_poss": 15
+        "season_net": 5.8,
+        "season_poss": 69,
+        "last5_net": -15.3,
+        "last5_poss": 26
       },
       {
         "players": [
@@ -17810,10 +18057,10 @@
           "Claire Johnson",
           "Katie Reed"
         ],
-        "season_net": 31.4,
-        "season_poss": 29,
-        "last5_net": null,
-        "last5_poss": 0
+        "season_net": 40.1,
+        "season_poss": 30,
+        "last5_net": 245.9,
+        "last5_poss": 1
       },
       {
         "players": [
@@ -17838,7 +18085,20 @@
         ],
         "season_net": -3.8,
         "season_poss": 26,
-        "last5_net": 144.0,
+        "last5_net": 112.9,
+        "last5_poss": 6
+      },
+      {
+        "players": [
+          "Halli Poock",
+          "Keslyn Secrist",
+          "Haven Ford",
+          "Destiny Thomas",
+          "Claire Johnson"
+        ],
+        "season_net": 38.4,
+        "season_poss": 29,
+        "last5_net": 48.4,
         "last5_poss": 8
       },
       {
@@ -17851,8 +18111,8 @@
         ],
         "season_net": 32.9,
         "season_poss": 43,
-        "last5_net": 62.0,
-        "last5_poss": 18
+        "last5_net": 74.9,
+        "last5_poss": 16
       },
       {
         "players": [
@@ -17862,10 +18122,10 @@
           "Sydney Huber",
           "Katie Reed"
         ],
-        "season_net": 21.2,
-        "season_poss": 71,
-        "last5_net": 48.8,
-        "last5_poss": 23
+        "season_net": 14.8,
+        "season_poss": 74,
+        "last5_net": 34.9,
+        "last5_poss": 20
       }
     ],
     "N.C. State": [
@@ -18130,10 +18390,10 @@
           "Britt Prince",
           "Amiah Hargrove"
         ],
-        "season_net": 67.8,
-        "season_poss": 164,
-        "last5_net": 51.5,
-        "last5_poss": 74
+        "season_net": 63.3,
+        "season_poss": 174,
+        "last5_net": 38.6,
+        "last5_poss": 62
       }
     ],
     "Nebraska Omaha": [
@@ -19388,8 +19648,21 @@
         ],
         "season_net": -7.7,
         "season_poss": 26,
-        "last5_net": -7.8,
-        "last5_poss": 26
+        "last5_net": 12.5,
+        "last5_poss": 24
+      },
+      {
+        "players": [
+          "Alexa Washington",
+          "Elle Blatchford",
+          "Brianna Mead",
+          "Brooke Winchester",
+          "Belle Ratliff"
+        ],
+        "season_net": 8.3,
+        "season_poss": 36,
+        "last5_net": 9.2,
+        "last5_poss": 33
       },
       {
         "players": [
@@ -19401,8 +19674,8 @@
         ],
         "season_net": -12.6,
         "season_poss": 87,
-        "last5_net": -4.0,
-        "last5_poss": 25
+        "last5_net": -6.4,
+        "last5_poss": 16
       }
     ],
     "North Texas": [
@@ -20166,10 +20439,10 @@
           "Elsa Lemmila",
           "Jaloni Cambridge"
         ],
-        "season_net": 30.7,
-        "season_poss": 345,
-        "last5_net": 36.6,
-        "last5_poss": 158
+        "season_net": 29.4,
+        "season_poss": 367,
+        "last5_net": 33.2,
+        "last5_poss": 180
       },
       {
         "players": [
@@ -20181,8 +20454,8 @@
         ],
         "season_net": 32.2,
         "season_poss": 28,
-        "last5_net": 67.4,
-        "last5_poss": 21
+        "last5_net": -257.7,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -20192,10 +20465,10 @@
           "Jaloni Cambridge",
           "Sydney Mobley"
         ],
-        "season_net": 40.8,
-        "season_poss": 51,
-        "last5_net": 27.8,
-        "last5_poss": 36
+        "season_net": 52.3,
+        "season_poss": 71,
+        "last5_net": 47.1,
+        "last5_poss": 55
       },
       {
         "players": [
@@ -20205,10 +20478,10 @@
           "Jaloni Cambridge",
           "Adriana Diaz"
         ],
-        "season_net": 63.5,
-        "season_poss": 36,
-        "last5_net": 0.0,
-        "last5_poss": 2
+        "season_net": 79.8,
+        "season_poss": 49,
+        "last5_net": 113.0,
+        "last5_poss": 14
       }
     ],
     "Oklahoma": [
@@ -20620,8 +20893,8 @@
         ],
         "season_net": 27.0,
         "season_poss": 289,
-        "last5_net": 28.3,
-        "last5_poss": 81
+        "last5_net": 0.0,
+        "last5_poss": 63
       },
       {
         "players": [
@@ -20631,10 +20904,10 @@
           "Ehis Etute",
           "Brooklynn Haywood"
         ],
-        "season_net": -8.5,
-        "season_poss": 70,
-        "last5_net": -67.3,
-        "last5_poss": 6
+        "season_net": -1.3,
+        "season_poss": 79,
+        "last5_net": 6.9,
+        "last5_poss": 14
       },
       {
         "players": [
@@ -20657,10 +20930,10 @@
           "Katie Fiso",
           "Ehis Etute"
         ],
-        "season_net": 29.4,
-        "season_poss": 61,
-        "last5_net": 36.8,
-        "last5_poss": 57
+        "season_net": 6.7,
+        "season_poss": 75,
+        "last5_net": 11.3,
+        "last5_poss": 71
       }
     ],
     "Oregon St.": [
@@ -20687,8 +20960,8 @@
         ],
         "season_net": 57.6,
         "season_poss": 30,
-        "last5_net": 57.6,
-        "last5_poss": 30
+        "last5_net": 53.5,
+        "last5_poss": 19
       },
       {
         "players": [
@@ -20724,10 +20997,10 @@
           "Maggie Warpus",
           "Taylor Young"
         ],
-        "season_net": 14.3,
-        "season_poss": 49,
-        "last5_net": 4.1,
-        "last5_poss": 24
+        "season_net": 10.3,
+        "season_poss": 58,
+        "last5_net": 0.0,
+        "last5_poss": 33
       },
       {
         "players": [
@@ -20750,10 +21023,10 @@
           "Evelini Smith",
           "Taylor Young"
         ],
-        "season_net": -11.1,
-        "season_poss": 90,
-        "last5_net": -64.5,
-        "last5_poss": 29
+        "season_net": -22.7,
+        "season_poss": 97,
+        "last5_net": -110.7,
+        "last5_poss": 27
       },
       {
         "players": [
@@ -20776,10 +21049,10 @@
           "Evelini Smith",
           "Taylor Young"
         ],
-        "season_net": 3.0,
-        "season_poss": 33,
-        "last5_net": -25.4,
-        "last5_poss": 4
+        "season_net": 0.0,
+        "season_poss": 36,
+        "last5_net": -27.9,
+        "last5_poss": 7
       }
     ],
     "Pacific": [
@@ -20912,10 +21185,23 @@
           "Devyn Quigley",
           "Ava Black"
         ],
-        "season_net": -10.3,
-        "season_poss": 39,
-        "last5_net": -27.0,
-        "last5_poss": 15
+        "season_net": -14.7,
+        "season_poss": 48,
+        "last5_net": -42.5,
+        "last5_poss": 21
+      },
+      {
+        "players": [
+          "Savannah White",
+          "Enjulina Gonzalez",
+          "Cristen Carter",
+          "Devyn Quigley",
+          "Skylar Durley"
+        ],
+        "season_net": -39.5,
+        "season_poss": 30,
+        "last5_net": -17.8,
+        "last5_poss": 22
       },
       {
         "players": [
@@ -20925,10 +21211,10 @@
           "Petra Bo\u017ean",
           "Ava Black"
         ],
-        "season_net": -18.3,
-        "season_poss": 148,
-        "last5_net": -24.9,
-        "last5_poss": 40
+        "season_net": -19.0,
+        "season_poss": 153,
+        "last5_net": -17.4,
+        "last5_poss": 29
       },
       {
         "players": [
@@ -20938,10 +21224,10 @@
           "Petra Bo\u017ean",
           "Skylar Durley"
         ],
-        "season_net": -4.5,
-        "season_poss": 88,
-        "last5_net": -26.1,
-        "last5_poss": 46
+        "season_net": -6.1,
+        "season_poss": 99,
+        "last5_net": -24.6,
+        "last5_poss": 57
       },
       {
         "players": [
@@ -20962,12 +21248,25 @@
           "Cristen Carter",
           "Devyn Quigley",
           "Ava Black",
+          "Skylar Durley"
+        ],
+        "season_net": -24.8,
+        "season_poss": 32,
+        "last5_net": -54.2,
+        "last5_poss": 15
+      },
+      {
+        "players": [
+          "Savannah White",
+          "Cristen Carter",
+          "Devyn Quigley",
+          "Ava Black",
           "Kamrah Banks"
         ],
-        "season_net": -3.2,
+        "season_net": -6.4,
         "season_poss": 31,
-        "last5_net": 24.1,
-        "last5_poss": 12
+        "last5_net": 58.1,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -20990,10 +21289,10 @@
           "Petra Bo\u017ean",
           "Ava Black"
         ],
-        "season_net": -49.1,
-        "season_poss": 55,
-        "last5_net": -60.7,
-        "last5_poss": 16
+        "season_net": -42.5,
+        "season_poss": 56,
+        "last5_net": -39.1,
+        "last5_poss": 18
       },
       {
         "players": [
@@ -21003,10 +21302,10 @@
           "Petra Bo\u017ean",
           "Skylar Durley"
         ],
-        "season_net": -21.0,
-        "season_poss": 57,
-        "last5_net": 14.6,
-        "last5_poss": 14
+        "season_net": -23.3,
+        "season_poss": 64,
+        "last5_net": -4.8,
+        "last5_poss": 21
       },
       {
         "players": [
@@ -21029,10 +21328,10 @@
           "Ava Black",
           "Skylar Durley"
         ],
-        "season_net": -11.7,
-        "season_poss": 34,
+        "season_net": -11.0,
+        "season_poss": 36,
         "last5_net": 0.0,
-        "last5_poss": 21
+        "last5_poss": 23
       }
     ],
     "Pepperdine": [
@@ -21775,10 +22074,10 @@
           "Hannah Wickstrom",
           "Jelena Bulajic"
         ],
-        "season_net": 19.4,
-        "season_poss": 216,
-        "last5_net": 28.4,
-        "last5_poss": 78
+        "season_net": 17.1,
+        "season_poss": 234,
+        "last5_net": 19.0,
+        "last5_poss": 74
       },
       {
         "players": [
@@ -21803,8 +22102,8 @@
         ],
         "season_net": 30.5,
         "season_poss": 29,
-        "last5_net": -58.6,
-        "last5_poss": 12
+        "last5_net": 0.0,
+        "last5_poss": 4
       },
       {
         "players": [
@@ -21814,10 +22113,10 @@
           "Avery Gordon",
           "Jelena Bulajic"
         ],
-        "season_net": 27.6,
-        "season_poss": 149,
-        "last5_net": 16.2,
-        "last5_poss": 49
+        "season_net": 27.8,
+        "season_poss": 158,
+        "last5_net": 38.1,
+        "last5_poss": 47
       },
       {
         "players": [
@@ -21829,8 +22128,8 @@
         ],
         "season_net": 7.6,
         "season_poss": 26,
-        "last5_net": 39.1,
-        "last5_poss": 18
+        "last5_net": 40.3,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -21840,10 +22139,10 @@
           "Avery Gordon",
           "Jelena Bulajic"
         ],
-        "season_net": 18.8,
-        "season_poss": 43,
-        "last5_net": 0.0,
-        "last5_poss": 2
+        "season_net": 35.7,
+        "season_poss": 48,
+        "last5_net": 139.8,
+        "last5_poss": 6
       },
       {
         "players": [
@@ -21855,8 +22154,8 @@
         ],
         "season_net": 42.8,
         "season_poss": 26,
-        "last5_net": 65.8,
-        "last5_poss": 12
+        "last5_net": 0.0,
+        "last5_poss": 3
       },
       {
         "players": [
@@ -21868,8 +22167,8 @@
         ],
         "season_net": 10.6,
         "season_poss": 38,
-        "last5_net": 46.6,
-        "last5_poss": 6
+        "last5_net": 300.0,
+        "last5_poss": 1
       }
     ],
     "Purdue Fort Wayne": [
@@ -22002,10 +22301,10 @@
           "Lilly Thomas",
           "Mya Alston"
         ],
-        "season_net": -25.7,
-        "season_poss": 35,
-        "last5_net": -31.8,
-        "last5_poss": 35
+        "season_net": -20.0,
+        "season_poss": 40,
+        "last5_net": -37.2,
+        "last5_poss": 38
       },
       {
         "players": [
@@ -22018,7 +22317,7 @@
         "season_net": -46.0,
         "season_poss": 26,
         "last5_net": 0.0,
-        "last5_poss": 8
+        "last5_poss": 3
       },
       {
         "players": [
@@ -22415,10 +22714,10 @@
           "Julia Karpell",
           "Aina Perez Mesquida"
         ],
-        "season_net": 16.5,
-        "season_poss": 42,
-        "last5_net": 32.0,
-        "last5_poss": 9
+        "season_net": 16.1,
+        "season_poss": 50,
+        "last5_net": 24.2,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -22441,10 +22740,10 @@
           "Aina Perez Mesquida",
           "Colleen Besachio"
         ],
-        "season_net": 55.9,
-        "season_poss": 48,
-        "last5_net": 55.9,
-        "last5_poss": 48
+        "season_net": 48.1,
+        "season_poss": 77,
+        "last5_net": 48.1,
+        "last5_poss": 77
       },
       {
         "players": [
@@ -22456,8 +22755,8 @@
         ],
         "season_net": 2.0,
         "season_poss": 49,
-        "last5_net": 2.0,
-        "last5_poss": 49
+        "last5_net": -9.5,
+        "last5_poss": 42
       }
     ],
     "Robert Morris": [
@@ -22533,13 +22832,39 @@
           "Imani Lester",
           "Tara Daye",
           "Zachara Perkins",
+          "Mya Pauldo",
+          "Mia Pauldo"
+        ],
+        "season_net": -21.2,
+        "season_poss": 28,
+        "last5_net": -13.5,
+        "last5_poss": 22
+      },
+      {
+        "players": [
+          "Imani Lester",
+          "Tara Daye",
+          "Zachara Perkins",
           "Mia Pauldo",
           "Jaylah Lampley"
         ],
         "season_net": 0.0,
-        "season_poss": 56,
-        "last5_net": -6.6,
-        "last5_poss": 30
+        "season_poss": 58,
+        "last5_net": -6.1,
+        "last5_poss": 33
+      },
+      {
+        "players": [
+          "Imani Lester",
+          "Tara Daye",
+          "Mya Pauldo",
+          "Mia Pauldo",
+          "Jaylah Lampley"
+        ],
+        "season_net": 136.2,
+        "season_poss": 26,
+        "last5_net": 126.8,
+        "last5_poss": 14
       },
       {
         "players": [
@@ -22551,8 +22876,8 @@
         ],
         "season_net": -37.2,
         "season_poss": 32,
-        "last5_net": 7.3,
-        "last5_poss": 14
+        "last5_net": 8.5,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -22562,10 +22887,10 @@
           "Mia Pauldo",
           "Chikae Desdunes"
         ],
-        "season_net": 23.6,
-        "season_poss": 34,
-        "last5_net": 46.0,
-        "last5_poss": 22
+        "season_net": 22.9,
+        "season_poss": 39,
+        "last5_net": 40.5,
+        "last5_poss": 27
       },
       {
         "players": [
@@ -22575,10 +22900,10 @@
           "Mia Pauldo",
           "Jaylah Lampley"
         ],
-        "season_net": 21.1,
-        "season_poss": 190,
-        "last5_net": 19.2,
-        "last5_poss": 68
+        "season_net": 14.6,
+        "season_poss": 206,
+        "last5_net": -26.3,
+        "last5_poss": 53
       },
       {
         "players": [
@@ -22601,10 +22926,10 @@
           "Mia Pauldo",
           "Jaylah Lampley"
         ],
-        "season_net": 72.9,
-        "season_poss": 33,
-        "last5_net": null,
-        "last5_poss": 0
+        "season_net": 63.0,
+        "season_poss": 35,
+        "last5_net": -100.0,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -22614,10 +22939,10 @@
           "Mia Pauldo",
           "Jaylah Lampley"
         ],
-        "season_net": 34.0,
-        "season_poss": 35,
-        "last5_net": 212.8,
-        "last5_poss": 1
+        "season_net": 34.9,
+        "season_poss": 37,
+        "last5_net": 51.5,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -22629,8 +22954,8 @@
         ],
         "season_net": 33.5,
         "season_poss": 27,
-        "last5_net": 60.7,
-        "last5_poss": 5
+        "last5_net": 0.0,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -23184,6 +23509,32 @@
       {
         "players": [
           "Nikola Zdenkova",
+          "Jada Mills",
+          "Eszter Turi",
+          "Lamaria Estridge",
+          "Sierra Patricio"
+        ],
+        "season_net": 26.0,
+        "season_poss": 27,
+        "last5_net": 47.4,
+        "last5_poss": 21
+      },
+      {
+        "players": [
+          "Nikola Zdenkova",
+          "Jada Mills",
+          "Carys Roy",
+          "Lamaria Estridge",
+          "Sierra Patricio"
+        ],
+        "season_net": -11.5,
+        "season_poss": 26,
+        "last5_net": -30.9,
+        "last5_poss": 16
+      },
+      {
+        "players": [
+          "Nikola Zdenkova",
           "Carys Roy",
           "Ineivi Plata",
           "Lamaria Estridge",
@@ -23191,8 +23542,21 @@
         ],
         "season_net": -35.6,
         "season_poss": 31,
-        "last5_net": 4.9,
-        "last5_poss": 20
+        "last5_net": -26.2,
+        "last5_poss": 11
+      },
+      {
+        "players": [
+          "Nikola Zdenkova",
+          "Carys Roy",
+          "Lamaria Estridge",
+          "Ebere Egbirika",
+          "Sierra Patricio"
+        ],
+        "season_net": -12.8,
+        "season_poss": 39,
+        "last5_net": -6.4,
+        "last5_poss": 31
       },
       {
         "players": [
@@ -23205,7 +23569,7 @@
         "season_net": 5.7,
         "season_poss": 52,
         "last5_net": 0.0,
-        "last5_poss": 11
+        "last5_poss": 3
       },
       {
         "players": [
@@ -23230,8 +23594,8 @@
         ],
         "season_net": -81.6,
         "season_poss": 60,
-        "last5_net": -90.5,
-        "last5_poss": 13
+        "last5_net": -88.8,
+        "last5_poss": 3
       }
     ],
     "Sam Houston St.": [
@@ -23325,8 +23689,8 @@
         ],
         "season_net": -30.9,
         "season_poss": 39,
-        "last5_net": -45.9,
-        "last5_poss": 15
+        "last5_net": -10.7,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -23336,10 +23700,10 @@
           "Makayla Roberson",
           "Kayte-Madison Bjornstad"
         ],
-        "season_net": 1.9,
-        "season_poss": 156,
-        "last5_net": -2.8,
-        "last5_poss": 71
+        "season_net": -1.2,
+        "season_poss": 170,
+        "last5_net": -13.8,
+        "last5_poss": 80
       },
       {
         "players": [
@@ -23349,9 +23713,9 @@
           "Natalie Barnes",
           "Kayte-Madison Bjornstad"
         ],
-        "season_net": 11.2,
-        "season_poss": 36,
-        "last5_net": 20.2,
+        "season_net": 5.0,
+        "season_poss": 40,
+        "last5_net": 20.3,
         "last5_poss": 15
       },
       {
@@ -23364,8 +23728,8 @@
         ],
         "season_net": 23.2,
         "season_poss": 26,
-        "last5_net": 25.8,
-        "last5_poss": 16
+        "last5_net": 66.7,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -23375,10 +23739,10 @@
           "Natalie Barnes",
           "Kayte-Madison Bjornstad"
         ],
-        "season_net": -29.2,
-        "season_poss": 58,
-        "last5_net": 33.3,
-        "last5_poss": 27
+        "season_net": -36.3,
+        "season_poss": 61,
+        "last5_net": -69.6,
+        "last5_poss": 13
       }
     ],
     "San Diego": [
@@ -24031,7 +24395,7 @@
         "season_net": -8.8,
         "season_poss": 34,
         "last5_net": -100.0,
-        "last5_poss": 5
+        "last5_poss": 1
       },
       {
         "players": [
@@ -24056,8 +24420,8 @@
         ],
         "season_net": 5.1,
         "season_poss": 158,
-        "last5_net": 7.7,
-        "last5_poss": 26
+        "last5_net": -11.8,
+        "last5_poss": 8
       },
       {
         "players": [
@@ -24069,8 +24433,8 @@
         ],
         "season_net": 0.0,
         "season_poss": 53,
-        "last5_net": -20.0,
-        "last5_poss": 5
+        "last5_net": -28.6,
+        "last5_poss": 4
       },
       {
         "players": [
@@ -24093,10 +24457,10 @@
           "Ashari Emuze",
           "Myanna Hatchette"
         ],
-        "season_net": -9.8,
-        "season_poss": 31,
-        "last5_net": -9.8,
-        "last5_poss": 31
+        "season_net": -20.9,
+        "season_poss": 33,
+        "last5_net": -20.9,
+        "last5_poss": 33
       }
     ],
     "South Alabama": [
@@ -24815,10 +25179,10 @@
           "Braxcynn Baker",
           "Mia Gaines"
         ],
-        "season_net": 40.4,
-        "season_poss": 44,
-        "last5_net": 96.2,
-        "last5_poss": 8
+        "season_net": 38.0,
+        "season_poss": 47,
+        "last5_net": 86.4,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -24828,10 +25192,10 @@
           "Braxcynn Baker",
           "Carmen Morales"
         ],
-        "season_net": 33.1,
-        "season_poss": 36,
-        "last5_net": 23.3,
-        "last5_poss": 9
+        "season_net": 24.8,
+        "season_poss": 40,
+        "last5_net": 0.0,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -24850,14 +25214,27 @@
         "players": [
           "Kayla Cooper",
           "Shakara McCline",
+          "Tkiyah Nelson",
+          "Kynnedi Davis",
+          "Carmen Morales"
+        ],
+        "season_net": 30.4,
+        "season_poss": 26,
+        "last5_net": 0.0,
+        "last5_poss": 4
+      },
+      {
+        "players": [
+          "Kayla Cooper",
+          "Shakara McCline",
           "Braxcynn Baker",
           "Kynnedi Davis",
           "Carmen Morales"
         ],
-        "season_net": 15.9,
-        "season_poss": 25,
-        "last5_net": 0.0,
-        "last5_poss": 10
+        "season_net": 17.0,
+        "season_poss": 29,
+        "last5_net": -34.4,
+        "last5_poss": 9
       },
       {
         "players": [
@@ -24867,10 +25244,10 @@
           "Mia Gaines",
           "Kynnedi Davis"
         ],
-        "season_net": 13.5,
-        "season_poss": 44,
-        "last5_net": 35.0,
-        "last5_poss": 17
+        "season_net": 2.1,
+        "season_poss": 47,
+        "last5_net": -28.6,
+        "last5_poss": 14
       },
       {
         "players": [
@@ -24880,10 +25257,10 @@
           "Kynnedi Davis",
           "Carmen Morales"
         ],
-        "season_net": 24.8,
-        "season_poss": 170,
-        "last5_net": 20.6,
-        "last5_poss": 83
+        "season_net": 18.1,
+        "season_poss": 182,
+        "last5_net": 13.2,
+        "last5_poss": 91
       },
       {
         "players": [
@@ -25315,7 +25692,7 @@
     "St. Thomas": [
       {
         "players": [
-          "Savannah McGowan",
+          "Savannah Hokanson",
           "Mikayla Werner",
           "Laura Hauge",
           "Autumn McCall",
@@ -25585,12 +25962,25 @@
           "Candela Garcia-Escribano Pozo",
           "Favour Nmecha Anyaele",
           "Sophie Locatelli",
+          "Cici Driessen"
+        ],
+        "season_net": -3.2,
+        "season_poss": 31,
+        "last5_net": -18.2,
+        "last5_poss": 22
+      },
+      {
+        "players": [
+          "Jorah Eppley",
+          "Candela Garcia-Escribano Pozo",
+          "Favour Nmecha Anyaele",
+          "Sophie Locatelli",
           "Desireck Nieves"
         ],
-        "season_net": -50.0,
-        "season_poss": 70,
-        "last5_net": -69.9,
-        "last5_poss": 30
+        "season_net": -43.9,
+        "season_poss": 77,
+        "last5_net": -50.1,
+        "last5_poss": 36
       },
       {
         "players": [
@@ -25600,10 +25990,10 @@
           "Desireck Nieves",
           "Addison Godby"
         ],
-        "season_net": 9.0,
-        "season_poss": 44,
-        "last5_net": 12.6,
-        "last5_poss": 8
+        "season_net": 3.7,
+        "season_poss": 54,
+        "last5_net": -5.8,
+        "last5_poss": 17
       },
       {
         "players": [
@@ -25613,10 +26003,10 @@
           "Desireck Nieves",
           "Addison Godby"
         ],
-        "season_net": -18.8,
-        "season_poss": 122,
-        "last5_net": -27.8,
-        "last5_poss": 75
+        "season_net": -13.3,
+        "season_poss": 135,
+        "last5_net": -19.4,
+        "last5_poss": 72
       }
     ],
     "Stonehill": [
@@ -25961,10 +26351,10 @@
           "Jovana Spasovski",
           "Stephany Gon\u00e7alves"
         ],
-        "season_net": 15.4,
-        "season_poss": 104,
-        "last5_net": 18.7,
-        "last5_poss": 91
+        "season_net": 11.5,
+        "season_poss": 113,
+        "last5_net": 13.6,
+        "last5_poss": 81
       },
       {
         "players": [
@@ -25974,10 +26364,10 @@
           "Kristian Hieskill",
           "Stephany Gon\u00e7alves"
         ],
-        "season_net": -25.5,
-        "season_poss": 59,
-        "last5_net": -68.5,
-        "last5_poss": 4
+        "season_net": -2.0,
+        "season_poss": 102,
+        "last5_net": 21.2,
+        "last5_poss": 47
       }
     ],
     "Temple": [
@@ -26283,10 +26673,10 @@
           "Amelia Pfeiffer",
           "Lyriq Mastin"
         ],
-        "season_net": 9.9,
-        "season_poss": 51,
-        "last5_net": 15.7,
-        "last5_poss": 26
+        "season_net": 3.8,
+        "season_poss": 53,
+        "last5_net": 3.6,
+        "last5_poss": 28
       },
       {
         "players": [
@@ -26296,10 +26686,10 @@
           "Amelia Pfeiffer",
           "Amaya Redd"
         ],
-        "season_net": 28.2,
-        "season_poss": 36,
-        "last5_net": 28.2,
-        "last5_poss": 36
+        "season_net": 18.7,
+        "season_poss": 43,
+        "last5_net": 18.7,
+        "last5_poss": 43
       },
       {
         "players": [
@@ -26311,8 +26701,8 @@
         ],
         "season_net": -25.9,
         "season_poss": 42,
-        "last5_net": 14.0,
-        "last5_poss": 7
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -26322,10 +26712,10 @@
           "LaReesha Cawthorn",
           "Lyriq Mastin"
         ],
-        "season_net": 15.4,
-        "season_poss": 104,
-        "last5_net": 9.5,
-        "last5_poss": 53
+        "season_net": 2.6,
+        "season_poss": 115,
+        "last5_net": -12.4,
+        "last5_poss": 64
       },
       {
         "players": [
@@ -26335,10 +26725,10 @@
           "LaReesha Cawthorn",
           "Amaya Redd"
         ],
-        "season_net": 23.0,
-        "season_poss": 78,
-        "last5_net": 31.0,
-        "last5_poss": 65
+        "season_net": 26.6,
+        "season_poss": 90,
+        "last5_net": 34.0,
+        "last5_poss": 76
       },
       {
         "players": [
@@ -26350,8 +26740,8 @@
         ],
         "season_net": -16.4,
         "season_poss": 98,
-        "last5_net": -14.4,
-        "last5_poss": 7
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -26361,10 +26751,10 @@
           "Lyriq Mastin",
           "Amaya Redd"
         ],
-        "season_net": 16.3,
+        "season_net": 13.0,
         "season_poss": 31,
-        "last5_net": -32.4,
-        "last5_poss": 15
+        "last5_net": -15.4,
+        "last5_poss": 13
       },
       {
         "players": [
@@ -26376,8 +26766,8 @@
         ],
         "season_net": -10.8,
         "season_poss": 28,
-        "last5_net": 67.6,
-        "last5_poss": 4
+        "last5_net": null,
+        "last5_poss": 0
       },
       {
         "players": [
@@ -26389,8 +26779,8 @@
         ],
         "season_net": -14.6,
         "season_poss": 55,
-        "last5_net": -37.5,
-        "last5_poss": 32
+        "last5_net": -36.6,
+        "last5_poss": 25
       },
       {
         "players": [
@@ -26402,8 +26792,8 @@
         ],
         "season_net": -41.7,
         "season_poss": 29,
-        "last5_net": 0.0,
-        "last5_poss": 1
+        "last5_net": null,
+        "last5_poss": 0
       }
     ],
     "Texas": [
@@ -26912,8 +27302,8 @@
         ],
         "season_net": 30.4,
         "season_poss": 36,
-        "last5_net": 32.4,
-        "last5_poss": 25
+        "last5_net": 66.2,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -26925,8 +27315,8 @@
         ],
         "season_net": -28.0,
         "season_poss": 32,
-        "last5_net": -54.5,
-        "last5_poss": 11
+        "last5_net": -88.9,
+        "last5_poss": 9
       }
     ],
     "Troy": [
@@ -28008,10 +28398,10 @@
           "Gloria Tony",
           "Amy Jakpa"
         ],
-        "season_net": -23.4,
-        "season_poss": 60,
-        "last5_net": -21.5,
-        "last5_poss": 56
+        "season_net": -17.0,
+        "season_poss": 71,
+        "last5_net": -30.4,
+        "last5_poss": 46
       }
     ],
     "UNC Wilmington": [
@@ -28142,12 +28532,51 @@
           "Laura Williams",
           "Kennedy Smith",
           "Jazzy Davidson",
+          "Sitaya Fagan"
+        ],
+        "season_net": 15.5,
+        "season_poss": 26,
+        "last5_net": 14.2,
+        "last5_poss": 14
+      },
+      {
+        "players": [
+          "JuJu Watkins",
+          "Laura Williams",
+          "Kennedy Smith",
+          "Jazzy Davidson",
           "Saniyah Hall"
         ],
-        "season_net": 18.0,
-        "season_poss": 83,
-        "last5_net": -29.9,
-        "last5_poss": 34
+        "season_net": 18.1,
+        "season_poss": 94,
+        "last5_net": -18.2,
+        "last5_poss": 44
+      },
+      {
+        "players": [
+          "JuJu Watkins",
+          "Laura Williams",
+          "Ryann Bennett",
+          "Jazzy Davidson",
+          "Sitaya Fagan"
+        ],
+        "season_net": 11.9,
+        "season_poss": 25,
+        "last5_net": 0.0,
+        "last5_poss": 16
+      },
+      {
+        "players": [
+          "JuJu Watkins",
+          "Kennedy Smith",
+          "Ryann Bennett",
+          "Saniyah Hall",
+          "Sara Okeke"
+        ],
+        "season_net": 11.6,
+        "season_poss": 26,
+        "last5_net": 9.6,
+        "last5_poss": 10
       },
       {
         "players": [
@@ -28157,10 +28586,10 @@
           "Saniyah Hall",
           "Sara Okeke"
         ],
-        "season_net": 57.7,
-        "season_poss": 326,
-        "last5_net": 47.5,
-        "last5_poss": 141
+        "season_net": 57.8,
+        "season_poss": 342,
+        "last5_net": 43.6,
+        "last5_poss": 126
       }
     ],
     "USC Upstate": [
@@ -28803,10 +29232,10 @@
           "Jana Nogu\u00e9s",
           "Dani Guedet"
         ],
-        "season_net": -35.8,
+        "season_net": -35.2,
         "season_poss": 28,
-        "last5_net": -21.6,
-        "last5_poss": 19
+        "last5_net": 0.0,
+        "last5_poss": 10
       },
       {
         "players": [
@@ -28818,8 +29247,8 @@
         ],
         "season_net": -19.8,
         "season_poss": 45,
-        "last5_net": -20.2,
-        "last5_poss": 20
+        "last5_net": 0.0,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -28829,10 +29258,10 @@
           "Jana Nogu\u00e9s",
           "Dani Guedet"
         ],
-        "season_net": 31.8,
-        "season_poss": 31,
-        "last5_net": 61.5,
-        "last5_poss": 6
+        "season_net": 39.4,
+        "season_poss": 33,
+        "last5_net": 40.0,
+        "last5_poss": 2
       },
       {
         "players": [
@@ -28855,9 +29284,9 @@
           "Denza Allen",
           "Dani Guedet"
         ],
-        "season_net": -4.6,
-        "season_poss": 108,
-        "last5_net": -3.8,
+        "season_net": 5.1,
+        "season_poss": 119,
+        "last5_net": 7.6,
         "last5_poss": 79
       }
     ],
@@ -29484,8 +29913,8 @@
         ],
         "season_net": 44.8,
         "season_poss": 268,
-        "last5_net": 30.0,
-        "last5_poss": 116
+        "last5_net": 80.3,
+        "last5_poss": 67
       },
       {
         "players": [
@@ -29497,8 +29926,8 @@
         ],
         "season_net": 96.2,
         "season_poss": 68,
-        "last5_net": 44.3,
-        "last5_poss": 29
+        "last5_net": 74.4,
+        "last5_poss": 12
       },
       {
         "players": [
@@ -29523,8 +29952,8 @@
         ],
         "season_net": 17.0,
         "season_poss": 47,
-        "last5_net": -63.3,
-        "last5_poss": 6
+        "last5_net": 0.0,
+        "last5_poss": 1
       },
       {
         "players": [
@@ -30003,8 +30432,34 @@
         ],
         "season_net": 35.2,
         "season_poss": 34,
-        "last5_net": 69.8,
-        "last5_poss": 17
+        "last5_net": 109.2,
+        "last5_poss": 9
+      },
+      {
+        "players": [
+          "Kate Hollifield",
+          "Ally Hollifield",
+          "Kayla Mount",
+          "Justice Zimmerman",
+          "Hannah Moss"
+        ],
+        "season_net": 47.2,
+        "season_poss": 28,
+        "last5_net": 28.1,
+        "last5_poss": 21
+      },
+      {
+        "players": [
+          "Kate Hollifield",
+          "Ally Hollifield",
+          "Kayla Mount",
+          "Hannah Moss",
+          "My'Asia Young"
+        ],
+        "season_net": 6.5,
+        "season_poss": 31,
+        "last5_net": 28.9,
+        "last5_poss": 14
       },
       {
         "players": [
@@ -30016,8 +30471,8 @@
         ],
         "season_net": 8.5,
         "season_poss": 35,
-        "last5_net": 20.2,
-        "last5_poss": 25
+        "last5_net": 33.6,
+        "last5_poss": 15
       },
       {
         "players": [
@@ -30029,8 +30484,8 @@
         ],
         "season_net": 39.3,
         "season_poss": 82,
-        "last5_net": 46.4,
-        "last5_poss": 39
+        "last5_net": 63.2,
+        "last5_poss": 25
       },
       {
         "players": [
@@ -30042,7 +30497,7 @@
         ],
         "season_net": -23.8,
         "season_poss": 25,
-        "last5_net": 454.5,
+        "last5_net": null,
         "last5_poss": 0
       },
       {
@@ -30053,10 +30508,10 @@
           "My'Asia Young",
           "Camri Hobbs"
         ],
-        "season_net": 39.5,
-        "season_poss": 48,
-        "last5_net": 58.5,
-        "last5_poss": 17
+        "season_net": 54.2,
+        "season_poss": 54,
+        "last5_net": 89.0,
+        "last5_poss": 22
       }
     ],
     "Western Illinois": [
@@ -30483,10 +30938,10 @@
           "Kyrah Daniels",
           "Giselle Janowski"
         ],
-        "season_net": 98.8,
-        "season_poss": 27,
-        "last5_net": 98.8,
-        "last5_poss": 27
+        "season_net": 79.8,
+        "season_poss": 31,
+        "last5_net": 79.8,
+        "last5_poss": 31
       },
       {
         "players": [
@@ -30496,10 +30951,10 @@
           "Adaline Sheplee",
           "Alicia Courthiau"
         ],
-        "season_net": 26.1,
-        "season_poss": 103,
-        "last5_net": 88.4,
-        "last5_poss": 29
+        "season_net": 20.9,
+        "season_poss": 110,
+        "last5_net": 61.2,
+        "last5_poss": 36
       },
       {
         "players": [
