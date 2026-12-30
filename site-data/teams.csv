@@ -4,361 +4,361 @@ rank,team,conf,as_played,full_strength,full_strength_rank,gap,games,possessions,
 3,Houston,B12,36.0,34.1,3,-1.8,13,848,65.2,2,https://barttorvik.com/team.php?team=Houston&year=2027
 4,Arizona,B12,35.8,30.9,11,-4.9,14,992,70.9,5,https://barttorvik.com/team.php?team=Arizona&year=2027
 5,Kansas,B12,35.4,33.0,5,-2.3,13,911,70.1,3,https://barttorvik.com/team.php?team=Kansas&year=2027
-6,Connecticut,BE,35.2,29.7,15,-5.5,13,866,66.6,11,https://barttorvik.com/team.php?team=Connecticut&year=2027
-7,UCLA,B10,35.2,32.5,8,-2.6,13,904,69.5,14,https://barttorvik.com/team.php?team=UCLA&year=2027
-8,Mississippi,SEC,35.1,33.1,4,-2.0,14,961,68.6,19,https://barttorvik.com/team.php?team=Mississippi&year=2027
+6,Connecticut,BE,35.2,29.7,15,-5.5,13,866,66.6,13,https://barttorvik.com/team.php?team=Connecticut&year=2027
+7,UCLA,B10,35.2,32.5,8,-2.6,13,904,69.5,17,https://barttorvik.com/team.php?team=UCLA&year=2027
+8,Mississippi,SEC,35.1,33.1,4,-2.0,14,961,68.6,18,https://barttorvik.com/team.php?team=Mississippi&year=2027
 9,Miami FL,ACC,34.3,32.9,6,-1.5,14,1000,71.4,8,https://barttorvik.com/team.php?team=Miami+FL&year=2027
-10,Utah St.,P12,34.2,32.8,7,-1.4,13,932,71.7,24,https://barttorvik.com/team.php?team=Utah+St.&year=2027
+10,Utah St.,P12,34.2,32.8,7,-1.4,13,932,71.7,22,https://barttorvik.com/team.php?team=Utah+St.&year=2027
 11,Virginia,ACC,33.8,31.8,10,-2.0,13,875,67.3,6,https://barttorvik.com/team.php?team=Virginia&year=2027
-12,Marquette,BE,33.1,30.3,13,-2.8,14,918,65.6,13,https://barttorvik.com/team.php?team=Marquette&year=2027
-13,St. John's,BE,32.8,28.5,21,-4.4,14,990,70.7,10,https://barttorvik.com/team.php?team=St.+John%27s&year=2027
+12,Marquette,BE,33.1,30.3,13,-2.8,14,918,65.6,14,https://barttorvik.com/team.php?team=Marquette&year=2027
+13,St. John's,BE,32.8,28.5,21,-4.4,14,990,70.7,11,https://barttorvik.com/team.php?team=St.+John%27s&year=2027
 14,Duke,ACC,32.7,32.5,9,-0.2,13,887,68.2,4,https://barttorvik.com/team.php?team=Duke&year=2027
-15,Texas,SEC,32.5,30.2,14,-2.2,13,896,68.9,15,https://barttorvik.com/team.php?team=Texas&year=2027
-16,Nebraska,B10,31.8,30.6,12,-1.3,13,900,69.2,18,https://barttorvik.com/team.php?team=Nebraska&year=2027
+15,Texas,SEC,32.5,30.2,14,-2.2,13,896,68.9,19,https://barttorvik.com/team.php?team=Texas&year=2027
+16,Nebraska,B10,31.8,30.6,12,-1.3,13,900,69.2,20,https://barttorvik.com/team.php?team=Nebraska&year=2027
 17,Indiana,B10,31.3,28.7,20,-2.6,14,925,66.1,9,https://barttorvik.com/team.php?team=Indiana&year=2027
 18,West Virginia,B12,31.0,29.3,18,-1.7,14,883,63.1,21,https://barttorvik.com/team.php?team=West+Virginia&year=2027
-19,Texas Tech,B12,30.7,29.5,16,-1.2,13,836,64.3,22,https://barttorvik.com/team.php?team=Texas+Tech&year=2027
+19,Texas Tech,B12,30.7,29.5,16,-1.2,13,836,64.3,23,https://barttorvik.com/team.php?team=Texas+Tech&year=2027
 20,USC,B10,30.5,29.3,17,-1.2,14,981,70.1,26,https://barttorvik.com/team.php?team=USC&year=2027
 21,LSU,SEC,30.0,29.2,19,-0.7,14,989,70.6,25,https://barttorvik.com/team.php?team=LSU&year=2027
 22,Florida,SEC,28.8,23.8,29,-5.1,13,841,64.7,12,https://barttorvik.com/team.php?team=Florida&year=2027
-23,BYU,B12,28.2,27.1,22,-1.1,14,991,70.8,23,https://barttorvik.com/team.php?team=BYU&year=2027
-24,Iowa St.,B12,28.0,26.1,23,-1.9,13,872,67.1,16,https://barttorvik.com/team.php?team=Iowa+St.&year=2027
-25,San Diego St.,P12,27.6,26.0,24,-1.7,12,825,68.8,37,https://barttorvik.com/team.php?team=San+Diego+St.&year=2027
-26,Oklahoma St.,B12,27.2,25.1,26,-2.1,13,920,70.8,29,https://barttorvik.com/team.php?team=Oklahoma+St.&year=2027
-27,Syracuse,ACC,26.9,23.7,30,-3.3,13,873,67.2,45,https://barttorvik.com/team.php?team=Syracuse&year=2027
-28,Gonzaga,P12,26.6,23.6,31,-2.9,11,782,71.1,17,https://barttorvik.com/team.php?team=Gonzaga&year=2027
+23,BYU,B12,28.2,27.1,22,-1.1,14,991,70.8,24,https://barttorvik.com/team.php?team=BYU&year=2027
+24,Iowa St.,B12,28.0,26.1,23,-1.9,13,872,67.1,15,https://barttorvik.com/team.php?team=Iowa+St.&year=2027
+25,San Diego St.,P12,27.6,26.0,24,-1.7,12,825,68.8,35,https://barttorvik.com/team.php?team=San+Diego+St.&year=2027
+26,Oklahoma St.,B12,27.2,25.1,26,-2.1,13,920,70.8,28,https://barttorvik.com/team.php?team=Oklahoma+St.&year=2027
+27,Syracuse,ACC,26.9,23.7,30,-3.3,13,873,67.2,47,https://barttorvik.com/team.php?team=Syracuse&year=2027
+28,Gonzaga,P12,26.6,23.6,31,-2.9,11,782,71.1,16,https://barttorvik.com/team.php?team=Gonzaga&year=2027
 29,Baylor,B12,26.5,25.1,28,-1.4,11,764,69.5,33,https://barttorvik.com/team.php?team=Baylor&year=2027
 30,Auburn,SEC,25.8,25.1,27,-0.7,13,869,66.8,30,https://barttorvik.com/team.php?team=Auburn&year=2027
-31,Michigan St.,B10,24.7,25.1,25,0.5,13,850,65.4,20,https://barttorvik.com/team.php?team=Michigan+St.&year=2027
-32,George Washington,A10,24.6,22.2,35,-2.4,13,868,66.8,60,https://barttorvik.com/team.php?team=George+Washington&year=2027
+31,Michigan St.,B10,24.7,25.1,25,0.5,13,850,65.4,10,https://barttorvik.com/team.php?team=Michigan+St.&year=2027
+32,George Washington,A10,24.6,22.2,35,-2.4,13,868,66.8,61,https://barttorvik.com/team.php?team=George+Washington&year=2027
 33,Louisville,ACC,24.4,20.0,47,-4.4,13,883,67.9,27,https://barttorvik.com/team.php?team=Louisville&year=2027
-34,Iowa,B10,24.4,22.5,34,-1.9,13,723,55.6,39,https://barttorvik.com/team.php?team=Iowa&year=2027
-35,Arkansas,SEC,23.7,23.2,32,-0.5,13,885,68.1,34,https://barttorvik.com/team.php?team=Arkansas&year=2027
-36,Memphis,Amer,23.4,21.4,37,-2.0,13,874,67.2,72,https://barttorvik.com/team.php?team=Memphis&year=2027
+34,Iowa,B10,24.4,22.5,34,-1.9,13,723,55.6,37,https://barttorvik.com/team.php?team=Iowa&year=2027
+35,Arkansas,SEC,23.7,23.2,32,-0.5,13,885,68.1,38,https://barttorvik.com/team.php?team=Arkansas&year=2027
+36,Memphis,Amer,23.4,21.4,37,-2.0,13,874,67.2,73,https://barttorvik.com/team.php?team=Memphis&year=2027
 37,Kentucky,SEC,23.3,22.6,33,-0.7,14,925,66.1,46,https://barttorvik.com/team.php?team=Kentucky&year=2027
-38,Wake Forest,ACC,23.2,21.0,40,-2.2,14,960,68.6,67,https://barttorvik.com/team.php?team=Wake+Forest&year=2027
-39,Tennessee,SEC,23.0,21.0,39,-2.0,13,834,64.2,28,https://barttorvik.com/team.php?team=Tennessee&year=2027
-40,Pittsburgh,ACC,22.8,21.3,38,-1.5,14,955,68.2,64,https://barttorvik.com/team.php?team=Pittsburgh&year=2027
-41,Minnesota,B10,22.6,20.5,43,-2.1,13,855,65.8,58,https://barttorvik.com/team.php?team=Minnesota&year=2027
-42,Texas A&M,SEC,22.6,22.1,36,-0.5,13,981,75.5,35,https://barttorvik.com/team.php?team=Texas+A%26M&year=2027
-43,Creighton,BE,21.9,20.2,45,-1.7,14,993,70.9,40,https://barttorvik.com/team.php?team=Creighton&year=2027
-44,Grand Canyon,MWC,21.8,19.3,54,-2.5,13,941,72.4,48,https://barttorvik.com/team.php?team=Grand+Canyon&year=2027
-45,TCU,B12,21.6,21.0,41,-0.6,13,912,70.2,43,https://barttorvik.com/team.php?team=TCU&year=2027
-46,Notre Dame,ACC,21.6,18.7,57,-2.9,14,920,65.7,59,https://barttorvik.com/team.php?team=Notre+Dame&year=2027
-47,Colorado,B12,21.4,19.9,48,-1.4,13,870,66.9,85,https://barttorvik.com/team.php?team=Colorado&year=2027
+38,Wake Forest,ACC,23.2,21.0,40,-2.2,14,960,68.6,70,https://barttorvik.com/team.php?team=Wake+Forest&year=2027
+39,Tennessee,SEC,23.0,21.0,39,-2.0,13,834,64.2,31,https://barttorvik.com/team.php?team=Tennessee&year=2027
+40,Pittsburgh,ACC,22.8,21.3,38,-1.5,14,955,68.2,65,https://barttorvik.com/team.php?team=Pittsburgh&year=2027
+41,Minnesota,B10,22.6,20.5,43,-2.1,13,855,65.8,55,https://barttorvik.com/team.php?team=Minnesota&year=2027
+42,Texas A&M,SEC,22.6,22.1,36,-0.5,13,981,75.5,34,https://barttorvik.com/team.php?team=Texas+A%26M&year=2027
+43,Creighton,BE,21.9,20.2,45,-1.7,14,993,70.9,41,https://barttorvik.com/team.php?team=Creighton&year=2027
+44,Grand Canyon,MWC,21.8,19.3,54,-2.5,13,941,72.4,50,https://barttorvik.com/team.php?team=Grand+Canyon&year=2027
+45,TCU,B12,21.6,21.0,41,-0.6,13,912,70.2,44,https://barttorvik.com/team.php?team=TCU&year=2027
+46,Notre Dame,ACC,21.6,18.7,57,-2.9,14,920,65.7,60,https://barttorvik.com/team.php?team=Notre+Dame&year=2027
+47,Colorado,B12,21.4,19.9,48,-1.4,13,870,66.9,89,https://barttorvik.com/team.php?team=Colorado&year=2027
 48,Alabama,SEC,21.3,19.1,55,-2.3,13,950,73.1,36,https://barttorvik.com/team.php?team=Alabama&year=2027
-49,Ohio St.,B10,20.9,20.3,44,-0.6,14,954,68.1,38,https://barttorvik.com/team.php?team=Ohio+St.&year=2027
+49,Ohio St.,B10,20.9,20.3,44,-0.6,14,954,68.1,39,https://barttorvik.com/team.php?team=Ohio+St.&year=2027
 50,N.C. State,ACC,20.8,19.5,52,-1.3,14,897,64.1,42,https://barttorvik.com/team.php?team=N.C.+State&year=2027
-51,Mississippi St.,SEC,20.8,19.7,49,-1.1,14,935,66.8,55,https://barttorvik.com/team.php?team=Mississippi+St.&year=2027
-52,Cincinnati,B12,20.8,18.7,58,-2.1,13,867,66.7,32,https://barttorvik.com/team.php?team=Cincinnati&year=2027
-53,Wichita St.,Amer,20.8,19.4,53,-1.3,12,829,69.1,63,https://barttorvik.com/team.php?team=Wichita+St.&year=2027
-54,DePaul,BE,20.6,20.0,46,-0.6,13,868,66.8,57,https://barttorvik.com/team.php?team=DePaul&year=2027
-55,Texas St.,P12,20.5,19.7,50,-0.8,15,963,64.2,80,https://barttorvik.com/team.php?team=Texas+St.&year=2027
-56,Seton Hall,BE,20.5,18.2,62,-2.3,14,928,66.3,56,https://barttorvik.com/team.php?team=Seton+Hall&year=2027
-57,Virginia Tech,ACC,20.4,19.7,51,-0.8,14,850,60.7,41,https://barttorvik.com/team.php?team=Virginia+Tech&year=2027
-58,VCU,A10,20.3,18.6,59,-1.7,13,872,67.1,65,https://barttorvik.com/team.php?team=VCU&year=2027
-59,Murray St.,MVC,20.2,18.8,56,-1.5,14,1003,71.6,50,https://barttorvik.com/team.php?team=Murray+St.&year=2027
-60,Purdue,B10,19.9,18.4,61,-1.5,14,883,63.1,44,https://barttorvik.com/team.php?team=Purdue&year=2027
-61,Saint Mary's,WCC,19.7,18.1,63,-1.6,14,973,69.5,62,https://barttorvik.com/team.php?team=Saint+Mary%27s&year=2027
-62,SMU,ACC,19.7,20.8,42,1.0,14,984,70.3,47,https://barttorvik.com/team.php?team=SMU&year=2027
-63,Wisconsin,B10,19.7,17.1,68,-2.6,13,862,66.3,61,https://barttorvik.com/team.php?team=Wisconsin&year=2027
-64,Providence,BE,19.5,17.2,67,-2.3,14,966,69.0,66,https://barttorvik.com/team.php?team=Providence&year=2027
+51,Mississippi St.,SEC,20.8,19.7,49,-1.1,14,935,66.8,56,https://barttorvik.com/team.php?team=Mississippi+St.&year=2027
+52,Cincinnati,B12,20.8,18.7,58,-2.1,13,867,66.7,29,https://barttorvik.com/team.php?team=Cincinnati&year=2027
+53,Wichita St.,Amer,20.8,19.4,53,-1.3,12,829,69.1,64,https://barttorvik.com/team.php?team=Wichita+St.&year=2027
+54,DePaul,BE,20.6,20.0,46,-0.6,13,868,66.8,58,https://barttorvik.com/team.php?team=DePaul&year=2027
+55,Texas St.,P12,20.5,19.7,50,-0.8,15,963,64.2,81,https://barttorvik.com/team.php?team=Texas+St.&year=2027
+56,Seton Hall,BE,20.5,18.2,62,-2.3,14,928,66.3,57,https://barttorvik.com/team.php?team=Seton+Hall&year=2027
+57,Virginia Tech,ACC,20.4,19.7,51,-0.8,14,850,60.7,40,https://barttorvik.com/team.php?team=Virginia+Tech&year=2027
+58,VCU,A10,20.3,18.6,59,-1.7,13,872,67.1,66,https://barttorvik.com/team.php?team=VCU&year=2027
+59,Murray St.,MVC,20.2,18.8,56,-1.5,14,1003,71.6,45,https://barttorvik.com/team.php?team=Murray+St.&year=2027
+60,Purdue,B10,19.9,18.4,61,-1.5,14,883,63.1,43,https://barttorvik.com/team.php?team=Purdue&year=2027
+61,Saint Mary's,WCC,19.7,18.1,63,-1.6,14,973,69.5,67,https://barttorvik.com/team.php?team=Saint+Mary%27s&year=2027
+62,SMU,ACC,19.7,20.8,42,1.0,14,984,70.3,49,https://barttorvik.com/team.php?team=SMU&year=2027
+63,Wisconsin,B10,19.7,17.1,68,-2.6,13,862,66.3,62,https://barttorvik.com/team.php?team=Wisconsin&year=2027
+64,Providence,BE,19.5,17.2,67,-2.3,14,966,69.0,68,https://barttorvik.com/team.php?team=Providence&year=2027
 65,New Mexico,MWC,19.2,18.5,60,-0.6,13,900,69.2,79,https://barttorvik.com/team.php?team=New+Mexico&year=2027
-66,Georgia,SEC,19.0,17.8,64,-1.2,13,881,67.8,51,https://barttorvik.com/team.php?team=Georgia&year=2027
-67,Rutgers,B10,18.9,17.4,66,-1.6,12,810,67.5,69,https://barttorvik.com/team.php?team=Rutgers&year=2027
-68,Xavier,BE,18.6,16.2,71,-2.4,14,1009,72.1,53,https://barttorvik.com/team.php?team=Xavier&year=2027
-69,California,ACC,17.9,16.9,69,-1.0,13,862,66.3,81,https://barttorvik.com/team.php?team=California&year=2027
-70,Villanova,BE,17.8,15.9,73,-2.0,13,875,67.3,49,https://barttorvik.com/team.php?team=Villanova&year=2027
-71,Saint Louis,A10,17.8,16.4,70,-1.4,13,916,70.5,75,https://barttorvik.com/team.php?team=Saint+Louis&year=2027
-72,Michigan,B10,17.3,17.5,65,0.2,13,965,74.2,31,https://barttorvik.com/team.php?team=Michigan&year=2027
-73,South Carolina,SEC,17.2,15.0,77,-2.2,13,840,64.6,77,https://barttorvik.com/team.php?team=South+Carolina&year=2027
+66,Georgia,SEC,19.0,17.8,64,-1.2,13,881,67.8,48,https://barttorvik.com/team.php?team=Georgia&year=2027
+67,Rutgers,B10,18.9,17.4,66,-1.6,12,810,67.5,59,https://barttorvik.com/team.php?team=Rutgers&year=2027
+68,Xavier,BE,18.6,16.2,71,-2.4,14,1009,72.1,52,https://barttorvik.com/team.php?team=Xavier&year=2027
+69,California,ACC,17.9,16.9,69,-1.0,13,862,66.3,82,https://barttorvik.com/team.php?team=California&year=2027
+70,Villanova,BE,17.8,15.9,73,-2.0,13,875,67.3,51,https://barttorvik.com/team.php?team=Villanova&year=2027
+71,Saint Louis,A10,17.8,16.4,70,-1.4,13,916,70.5,77,https://barttorvik.com/team.php?team=Saint+Louis&year=2027
+72,Michigan,B10,17.3,17.5,65,0.2,13,965,74.2,32,https://barttorvik.com/team.php?team=Michigan&year=2027
+73,South Carolina,SEC,17.2,15.0,77,-2.2,13,840,64.6,76,https://barttorvik.com/team.php?team=South+Carolina&year=2027
 74,UCF,B12,17.1,15.7,75,-1.4,14,945,67.5,74,https://barttorvik.com/team.php?team=UCF&year=2027
 75,Boston College,ACC,17.1,16.2,72,-0.9,14,855,61.1,97,https://barttorvik.com/team.php?team=Boston+College&year=2027
 76,Missouri,SEC,17.0,15.5,76,-1.5,14,952,68.0,54,https://barttorvik.com/team.php?team=Missouri&year=2027
-77,Arizona St.,B12,16.9,14.0,81,-2.9,13,842,64.8,68,https://barttorvik.com/team.php?team=Arizona+St.&year=2027
-78,Tennessee Tech,SC,16.8,15.8,74,-1.0,12,928,77.3,108,https://barttorvik.com/team.php?team=Tennessee+Tech&year=2027
-79,Butler,BE,16.1,14.2,78,-1.9,14,985,70.4,82,https://barttorvik.com/team.php?team=Butler&year=2027
-80,Santa Clara,WCC,15.5,13.2,91,-2.3,15,1078,71.9,88,https://barttorvik.com/team.php?team=Santa+Clara&year=2027
-81,Oregon,B10,15.5,10.6,105,-4.9,12,749,62.4,71,https://barttorvik.com/team.php?team=Oregon&year=2027
-82,North Carolina,ACC,15.5,13.3,89,-2.2,13,925,71.2,52,https://barttorvik.com/team.php?team=North+Carolina&year=2027
-83,Stanford,ACC,15.4,13.8,84,-1.6,14,929,66.4,91,https://barttorvik.com/team.php?team=Stanford&year=2027
+77,Arizona St.,B12,16.9,14.0,81,-2.9,13,842,64.8,63,https://barttorvik.com/team.php?team=Arizona+St.&year=2027
+78,Tennessee Tech,SC,16.8,15.8,74,-1.0,12,928,77.3,110,https://barttorvik.com/team.php?team=Tennessee+Tech&year=2027
+79,Butler,BE,16.1,14.2,78,-1.9,14,985,70.4,83,https://barttorvik.com/team.php?team=Butler&year=2027
+80,Santa Clara,WCC,15.5,13.2,91,-2.3,15,1078,71.9,86,https://barttorvik.com/team.php?team=Santa+Clara&year=2027
+81,Oregon,B10,15.5,10.6,105,-4.9,12,749,62.4,72,https://barttorvik.com/team.php?team=Oregon&year=2027
+82,North Carolina,ACC,15.5,13.3,89,-2.2,13,925,71.2,53,https://barttorvik.com/team.php?team=North+Carolina&year=2027
+83,Stanford,ACC,15.4,13.8,84,-1.6,14,929,66.4,92,https://barttorvik.com/team.php?team=Stanford&year=2027
 84,Tulsa,Amer,15.2,13.7,85,-1.5,12,792,66.0,93,https://barttorvik.com/team.php?team=Tulsa&year=2027
 85,Western Kentucky,CUSA,15.1,13.4,87,-1.7,11,793,72.1,99,https://barttorvik.com/team.php?team=Western+Kentucky&year=2027
-86,Oregon St.,P12,15.0,14.1,79,-0.9,15,1063,70.9,89,https://barttorvik.com/team.php?team=Oregon+St.&year=2027
-87,Sam Houston St.,CUSA,14.4,14.0,80,-0.5,11,783,71.2,123,https://barttorvik.com/team.php?team=Sam+Houston+St.&year=2027
-88,Florida St.,ACC,14.4,13.8,82,-0.5,14,976,69.7,73,https://barttorvik.com/team.php?team=Florida+St.&year=2027
+86,Oregon St.,P12,15.0,14.1,79,-0.9,15,1063,70.9,91,https://barttorvik.com/team.php?team=Oregon+St.&year=2027
+87,Sam Houston St.,CUSA,14.4,14.0,80,-0.5,11,783,71.2,124,https://barttorvik.com/team.php?team=Sam+Houston+St.&year=2027
+88,Florida St.,ACC,14.4,13.8,82,-0.5,14,976,69.7,69,https://barttorvik.com/team.php?team=Florida+St.&year=2027
 89,Wright St.,Horz,14.4,12.5,92,-1.8,12,802,66.8,115,https://barttorvik.com/team.php?team=Wright+St.&year=2027
-90,Boise St.,P12,14.3,11.5,99,-2.7,13,946,72.8,86,https://barttorvik.com/team.php?team=Boise+St.&year=2027
-91,South Florida,Amer,14.2,13.5,86,-0.7,14,988,70.6,102,https://barttorvik.com/team.php?team=South+Florida&year=2027
-92,Davidson,A10,14.2,13.2,90,-0.9,14,894,63.9,95,https://barttorvik.com/team.php?team=Davidson&year=2027
-93,High Point,BSth,14.0,13.4,88,-0.6,14,962,68.7,70,https://barttorvik.com/team.php?team=High+Point&year=2027
+90,Boise St.,P12,14.3,11.5,99,-2.7,13,946,72.8,88,https://barttorvik.com/team.php?team=Boise+St.&year=2027
+91,South Florida,Amer,14.2,13.5,86,-0.7,14,988,70.6,103,https://barttorvik.com/team.php?team=South+Florida&year=2027
+92,Davidson,A10,14.2,13.2,90,-0.9,14,894,63.9,96,https://barttorvik.com/team.php?team=Davidson&year=2027
+93,High Point,BSth,14.0,13.4,88,-0.6,14,962,68.7,71,https://barttorvik.com/team.php?team=High+Point&year=2027
 94,Wyoming,MWC,13.7,12.5,93,-1.2,13,848,65.2,98,https://barttorvik.com/team.php?team=Wyoming&year=2027
-95,George Mason,A10,13.7,13.8,83,0.1,13,841,64.7,84,https://barttorvik.com/team.php?team=George+Mason&year=2027
+95,George Mason,A10,13.7,13.8,83,0.1,13,841,64.7,85,https://barttorvik.com/team.php?team=George+Mason&year=2027
 96,Maryland,B10,13.6,12.3,96,-1.3,13,861,66.2,78,https://barttorvik.com/team.php?team=Maryland&year=2027
 97,UC Santa Barbara,BW,13.6,12.3,95,-1.2,10,634,63.4,87,https://barttorvik.com/team.php?team=UC+Santa+Barbara&year=2027
-98,Nevada,MWC,13.4,12.4,94,-1.0,12,827,68.9,76,https://barttorvik.com/team.php?team=Nevada&year=2027
-99,Seattle,WCC,13.2,9.3,112,-3.9,13,883,67.9,92,https://barttorvik.com/team.php?team=Seattle&year=2027
-100,Akron,MAC,13.0,11.2,101,-1.8,9,572,63.6,100,https://barttorvik.com/team.php?team=Akron&year=2027
-101,Charlotte,Amer,12.8,10.1,106,-2.7,13,829,63.8,101,https://barttorvik.com/team.php?team=Charlotte&year=2027
-102,Oklahoma,SEC,12.7,9.4,111,-3.3,14,887,63.4,83,https://barttorvik.com/team.php?team=Oklahoma&year=2027
+98,Nevada,MWC,13.4,12.4,94,-1.0,12,827,68.9,75,https://barttorvik.com/team.php?team=Nevada&year=2027
+99,Seattle,WCC,13.2,9.3,112,-3.9,13,883,67.9,90,https://barttorvik.com/team.php?team=Seattle&year=2027
+100,Akron,MAC,13.0,11.2,101,-1.8,9,572,63.6,101,https://barttorvik.com/team.php?team=Akron&year=2027
+101,Charlotte,Amer,12.8,10.1,106,-2.7,13,829,63.8,102,https://barttorvik.com/team.php?team=Charlotte&year=2027
+102,Oklahoma,SEC,12.7,9.4,111,-3.3,14,887,63.4,84,https://barttorvik.com/team.php?team=Oklahoma&year=2027
 103,Richmond,A10,12.3,11.5,100,-0.8,13,907,69.8,125,https://barttorvik.com/team.php?team=Richmond&year=2027
-104,Georgetown,BE,12.1,10.7,104,-1.3,14,952,68.0,90,https://barttorvik.com/team.php?team=Georgetown&year=2027
+104,Georgetown,BE,12.1,10.7,104,-1.3,14,952,68.0,94,https://barttorvik.com/team.php?team=Georgetown&year=2027
 105,McNeese St.,Slnd,11.9,10.9,102,-1.0,11,703,63.9,109,https://barttorvik.com/team.php?team=McNeese+St.&year=2027
-106,UNC Wilmington,CAA,11.8,10.8,103,-1.1,11,768,69.8,105,https://barttorvik.com/team.php?team=UNC+Wilmington&year=2027
-107,Rhode Island,A10,11.8,11.7,98,-0.0,12,774,64.5,128,https://barttorvik.com/team.php?team=Rhode+Island&year=2027
-108,Loyola Chicago,A10,11.2,12.0,97,0.9,12,809,67.4,124,https://barttorvik.com/team.php?team=Loyola+Chicago&year=2027
-109,Miami OH,MAC,11.2,9.8,107,-1.4,11,744,67.6,103,https://barttorvik.com/team.php?team=Miami+OH&year=2027
-110,Washington,B10,11.0,9.2,114,-1.7,13,870,66.9,94,https://barttorvik.com/team.php?team=Washington&year=2027
-111,Illinois St.,MVC,10.8,8.4,119,-2.4,12,767,63.9,110,https://barttorvik.com/team.php?team=Illinois+St.&year=2027
-112,Saint Joseph's,A10,10.5,8.4,120,-2.1,12,836,69.7,117,https://barttorvik.com/team.php?team=Saint+Joseph%27s&year=2027
+106,UNC Wilmington,CAA,11.8,10.8,103,-1.1,11,768,69.8,106,https://barttorvik.com/team.php?team=UNC+Wilmington&year=2027
+107,Rhode Island,A10,11.8,11.7,98,-0.0,12,774,64.5,126,https://barttorvik.com/team.php?team=Rhode+Island&year=2027
+108,Loyola Chicago,A10,11.2,12.0,97,0.9,12,809,67.4,123,https://barttorvik.com/team.php?team=Loyola+Chicago&year=2027
+109,Miami OH,MAC,11.2,9.8,107,-1.4,11,744,67.6,105,https://barttorvik.com/team.php?team=Miami+OH&year=2027
+110,Washington,B10,11.0,9.2,114,-1.7,13,870,66.9,95,https://barttorvik.com/team.php?team=Washington&year=2027
+111,Illinois St.,MVC,10.8,8.4,119,-2.4,12,767,63.9,107,https://barttorvik.com/team.php?team=Illinois+St.&year=2027
+112,Saint Joseph's,A10,10.5,8.4,120,-2.1,12,836,69.7,118,https://barttorvik.com/team.php?team=Saint+Joseph%27s&year=2027
 113,James Madison,SB,10.3,9.5,109,-0.9,13,854,65.7,116,https://barttorvik.com/team.php?team=James+Madison&year=2027
-114,Tennessee Martin,OVC,10.0,7.8,121,-2.2,12,816,68.0,204,https://barttorvik.com/team.php?team=Tennessee+Martin&year=2027
-115,Colorado St.,P12,10.0,9.5,110,-0.5,14,960,68.6,106,https://barttorvik.com/team.php?team=Colorado+St.&year=2027
-116,Western Michigan,MAC,9.9,9.3,113,-0.6,10,665,66.5,144,https://barttorvik.com/team.php?team=Western+Michigan&year=2027
-117,Clemson,ACC,9.8,7.5,126,-2.3,14,898,64.1,104,https://barttorvik.com/team.php?team=Clemson&year=2027
-118,Old Dominion,SB,9.5,7.8,122,-1.7,13,809,62.2,138,https://barttorvik.com/team.php?team=Old+Dominion&year=2027
+114,Tennessee Martin,OVC,10.0,7.8,121,-2.2,12,816,68.0,201,https://barttorvik.com/team.php?team=Tennessee+Martin&year=2027
+115,Colorado St.,P12,10.0,9.5,110,-0.5,14,960,68.6,104,https://barttorvik.com/team.php?team=Colorado+St.&year=2027
+116,Western Michigan,MAC,9.9,9.3,113,-0.6,10,665,66.5,143,https://barttorvik.com/team.php?team=Western+Michigan&year=2027
+117,Clemson,ACC,9.8,7.5,126,-2.3,14,898,64.1,100,https://barttorvik.com/team.php?team=Clemson&year=2027
+118,Old Dominion,SB,9.5,7.8,122,-1.7,13,809,62.2,140,https://barttorvik.com/team.php?team=Old+Dominion&year=2027
 119,Cal St. Fullerton,BW,9.4,6.3,132,-3.1,10,746,74.6,152,https://barttorvik.com/team.php?team=Cal+St.+Fullerton&year=2027
-120,San Diego,WCC,9.3,9.0,115,-0.4,13,852,65.5,114,https://barttorvik.com/team.php?team=San+Diego&year=2027
+120,San Diego,WCC,9.3,9.0,115,-0.4,13,852,65.5,113,https://barttorvik.com/team.php?team=San+Diego&year=2027
 121,Fordham,A10,9.2,8.4,118,-0.8,12,795,66.2,122,https://barttorvik.com/team.php?team=Fordham&year=2027
-122,St. Bonaventure,A10,9.2,8.7,117,-0.5,13,851,65.5,113,https://barttorvik.com/team.php?team=St.+Bonaventure&year=2027
+122,St. Bonaventure,A10,9.2,8.7,117,-0.5,13,851,65.5,114,https://barttorvik.com/team.php?team=St.+Bonaventure&year=2027
 123,Montana St.,BSky,9.0,7.7,124,-1.3,10,647,64.7,119,https://barttorvik.com/team.php?team=Montana+St.&year=2027
-124,UC Irvine,BW,8.7,7.6,125,-1.2,10,694,69.4,96,https://barttorvik.com/team.php?team=UC+Irvine&year=2027
+124,UC Irvine,BW,8.7,7.6,125,-1.2,10,694,69.4,80,https://barttorvik.com/team.php?team=UC+Irvine&year=2027
 125,Dayton,A10,8.5,6.9,129,-1.7,14,936,66.9,112,https://barttorvik.com/team.php?team=Dayton&year=2027
 126,Liberty,CUSA,8.2,5.2,145,-3.0,11,694,63.1,121,https://barttorvik.com/team.php?team=Liberty&year=2027
-127,Rice,Amer,8.1,7.7,123,-0.3,12,866,72.2,173,https://barttorvik.com/team.php?team=Rice&year=2027
-128,Marshall,SB,7.9,7.2,127,-0.7,12,843,70.2,166,https://barttorvik.com/team.php?team=Marshall&year=2027
-129,Southern Illinois,MVC,7.7,3.9,158,-3.8,12,817,68.1,165,https://barttorvik.com/team.php?team=Southern+Illinois&year=2027
-130,Appalachian St.,SB,7.6,7.1,128,-0.5,12,757,63.1,137,https://barttorvik.com/team.php?team=Appalachian+St.&year=2027
-131,UNLV,MWC,7.5,6.5,130,-1.0,13,911,70.1,118,https://barttorvik.com/team.php?team=UNLV&year=2027
-132,Northern Illinois,Horz,7.4,5.5,142,-1.9,13,812,62.5,185,https://barttorvik.com/team.php?team=Northern+Illinois&year=2027
-133,Kansas St.,B12,7.3,6.5,131,-0.8,13,926,71.2,107,https://barttorvik.com/team.php?team=Kansas+St.&year=2027
-134,Furman,SC,7.2,8.9,116,1.7,12,813,67.8,129,https://barttorvik.com/team.php?team=Furman&year=2027
-135,Pacific,WCC,7.2,3.8,159,-3.4,13,833,64.1,130,https://barttorvik.com/team.php?team=Pacific&year=2027
-136,Delaware,CUSA,6.9,5.9,136,-0.9,11,743,67.5,162,https://barttorvik.com/team.php?team=Delaware&year=2027
-137,Pepperdine,WCC,6.8,6.2,133,-0.6,12,775,64.6,133,https://barttorvik.com/team.php?team=Pepperdine&year=2027
-138,South Dakota St.,Sum,6.8,5.5,140,-1.3,12,654,54.5,202,https://barttorvik.com/team.php?team=South+Dakota+St.&year=2027
-139,Boston University,Pat,6.7,5.6,139,-1.1,12,779,64.9,201,https://barttorvik.com/team.php?team=Boston+University&year=2027
-140,Arkansas St.,SB,6.6,4.0,157,-2.6,13,990,76.2,136,https://barttorvik.com/team.php?team=Arkansas+St.&year=2027
-141,St. Thomas,Sum,6.6,6.1,135,-0.5,15,986,65.7,148,https://barttorvik.com/team.php?team=St.+Thomas&year=2027
-142,Kennesaw St.,CUSA,6.6,5.2,143,-1.4,10,724,72.4,131,https://barttorvik.com/team.php?team=Kennesaw+St.&year=2027
-143,Temple,Amer,6.5,4.8,148,-1.7,13,856,65.8,132,https://barttorvik.com/team.php?team=Temple&year=2027
-144,Penn,Ivy,6.4,5.6,138,-0.8,12,835,69.6,127,https://barttorvik.com/team.php?team=Penn&year=2027
+127,Rice,Amer,8.1,7.7,123,-0.3,12,866,72.2,176,https://barttorvik.com/team.php?team=Rice&year=2027
+128,Marshall,SB,7.9,7.2,127,-0.7,12,843,70.2,165,https://barttorvik.com/team.php?team=Marshall&year=2027
+129,Southern Illinois,MVC,7.7,3.9,158,-3.8,12,817,68.1,172,https://barttorvik.com/team.php?team=Southern+Illinois&year=2027
+130,Appalachian St.,SB,7.6,7.1,128,-0.5,12,757,63.1,136,https://barttorvik.com/team.php?team=Appalachian+St.&year=2027
+131,UNLV,MWC,7.5,6.5,130,-1.0,13,911,70.1,117,https://barttorvik.com/team.php?team=UNLV&year=2027
+132,Northern Illinois,Horz,7.4,5.5,142,-1.9,13,812,62.5,183,https://barttorvik.com/team.php?team=Northern+Illinois&year=2027
+133,Kansas St.,B12,7.3,6.5,131,-0.8,13,926,71.2,108,https://barttorvik.com/team.php?team=Kansas+St.&year=2027
+134,Furman,SC,7.2,8.9,116,1.7,12,813,67.8,127,https://barttorvik.com/team.php?team=Furman&year=2027
+135,Pacific,WCC,7.2,3.8,159,-3.4,13,833,64.1,133,https://barttorvik.com/team.php?team=Pacific&year=2027
+136,Delaware,CUSA,6.9,5.9,136,-0.9,11,743,67.5,163,https://barttorvik.com/team.php?team=Delaware&year=2027
+137,Pepperdine,WCC,6.8,6.2,133,-0.6,12,775,64.6,134,https://barttorvik.com/team.php?team=Pepperdine&year=2027
+138,South Dakota St.,Sum,6.8,5.5,140,-1.3,12,654,54.5,205,https://barttorvik.com/team.php?team=South+Dakota+St.&year=2027
+139,Boston University,Pat,6.7,5.6,139,-1.1,12,779,64.9,199,https://barttorvik.com/team.php?team=Boston+University&year=2027
+140,Arkansas St.,SB,6.6,4.0,157,-2.6,13,990,76.2,135,https://barttorvik.com/team.php?team=Arkansas+St.&year=2027
+141,St. Thomas,Sum,6.6,6.1,135,-0.5,15,986,65.7,147,https://barttorvik.com/team.php?team=St.+Thomas&year=2027
+142,Kennesaw St.,CUSA,6.6,5.2,143,-1.4,10,724,72.4,129,https://barttorvik.com/team.php?team=Kennesaw+St.&year=2027
+143,Temple,Amer,6.5,4.8,148,-1.7,13,856,65.8,131,https://barttorvik.com/team.php?team=Temple&year=2027
+144,Penn,Ivy,6.4,5.6,138,-0.8,12,835,69.6,130,https://barttorvik.com/team.php?team=Penn&year=2027
 145,Penn St.,B10,6.3,4.5,150,-1.8,14,931,66.5,111,https://barttorvik.com/team.php?team=Penn+St.&year=2027
-146,FIU,CUSA,6.1,9.5,108,3.5,11,813,73.9,169,https://barttorvik.com/team.php?team=FIU&year=2027
-147,San Jose St.,MWC,6.0,2.2,181,-3.8,13,875,67.3,139,https://barttorvik.com/team.php?team=San+Jose+St.&year=2027
-148,Washington St.,P12,6.0,6.1,134,0.1,15,1004,66.9,157,https://barttorvik.com/team.php?team=Washington+St.&year=2027
-149,William & Mary,CAA,5.8,4.8,146,-1.0,11,800,72.7,159,https://barttorvik.com/team.php?team=William+%26+Mary&year=2027
-150,Siena,Metro,5.5,4.3,153,-1.3,14,1054,75.3,160,https://barttorvik.com/team.php?team=Siena&year=2027
+146,FIU,CUSA,6.1,9.5,108,3.5,11,813,73.9,164,https://barttorvik.com/team.php?team=FIU&year=2027
+147,San Jose St.,MWC,6.0,2.2,181,-3.8,13,875,67.3,138,https://barttorvik.com/team.php?team=San+Jose+St.&year=2027
+148,Washington St.,P12,6.0,6.1,134,0.1,15,1004,66.9,154,https://barttorvik.com/team.php?team=Washington+St.&year=2027
+149,William & Mary,CAA,5.8,4.8,146,-1.0,11,800,72.7,156,https://barttorvik.com/team.php?team=William+%26+Mary&year=2027
+150,Siena,Metro,5.5,4.3,153,-1.3,14,1054,75.3,158,https://barttorvik.com/team.php?team=Siena&year=2027
 151,Central Arkansas,UAC,5.5,5.5,141,-0.0,11,744,67.6,146,https://barttorvik.com/team.php?team=Central+Arkansas&year=2027
-152,Columbia,Ivy,5.5,4.5,151,-1.0,12,798,66.5,189,https://barttorvik.com/team.php?team=Columbia&year=2027
-153,Tennessee St.,OVC,5.4,4.1,156,-1.4,8,586,73.2,140,https://barttorvik.com/team.php?team=Tennessee+St.&year=2027
-154,Towson,CAA,5.2,5.7,137,0.5,12,784,65.3,153,https://barttorvik.com/team.php?team=Towson&year=2027
+152,Columbia,Ivy,5.5,4.5,151,-1.0,12,798,66.5,192,https://barttorvik.com/team.php?team=Columbia&year=2027
+153,Tennessee St.,OVC,5.4,4.1,156,-1.4,8,586,73.2,141,https://barttorvik.com/team.php?team=Tennessee+St.&year=2027
+154,Towson,CAA,5.2,5.7,137,0.5,12,784,65.3,155,https://barttorvik.com/team.php?team=Towson&year=2027
 155,Kent St.,MAC,5.1,3.8,163,-1.4,11,723,65.7,145,https://barttorvik.com/team.php?team=Kent+St.&year=2027
-156,Illinois Chicago,MVC,5.0,5.2,144,0.2,12,765,63.8,126,https://barttorvik.com/team.php?team=Illinois+Chicago&year=2027
-157,Princeton,Ivy,4.9,4.4,152,-0.5,12,794,66.2,176,https://barttorvik.com/team.php?team=Princeton&year=2027
-158,Massachusetts,MAC,4.8,4.1,155,-0.7,11,762,69.3,183,https://barttorvik.com/team.php?team=Massachusetts&year=2027
-159,Georgia St.,SB,4.8,2.6,177,-2.1,13,874,67.2,190,https://barttorvik.com/team.php?team=Georgia+St.&year=2027
-160,Campbell,CAA,4.7,3.8,160,-0.9,14,918,65.6,179,https://barttorvik.com/team.php?team=Campbell&year=2027
-161,Eastern Michigan,MAC,4.6,4.1,154,-0.5,11,714,64.9,170,https://barttorvik.com/team.php?team=Eastern+Michigan&year=2027
-162,Stony Brook,CAA,4.6,3.0,172,-1.5,11,693,63.0,175,https://barttorvik.com/team.php?team=Stony+Brook&year=2027
-163,North Texas,Amer,4.6,4.8,147,0.3,12,793,66.1,134,https://barttorvik.com/team.php?team=North+Texas&year=2027
-164,Colgate,Pat,4.5,3.4,167,-1.1,12,777,64.8,180,https://barttorvik.com/team.php?team=Colgate&year=2027
+156,Illinois Chicago,MVC,5.0,5.2,144,0.2,12,765,63.8,128,https://barttorvik.com/team.php?team=Illinois+Chicago&year=2027
+157,Princeton,Ivy,4.9,4.4,152,-0.5,12,794,66.2,173,https://barttorvik.com/team.php?team=Princeton&year=2027
+158,Massachusetts,MAC,4.8,4.1,155,-0.7,11,762,69.3,185,https://barttorvik.com/team.php?team=Massachusetts&year=2027
+159,Georgia St.,SB,4.8,2.6,177,-2.1,13,874,67.2,191,https://barttorvik.com/team.php?team=Georgia+St.&year=2027
+160,Campbell,CAA,4.7,3.8,160,-0.9,14,918,65.6,178,https://barttorvik.com/team.php?team=Campbell&year=2027
+161,Eastern Michigan,MAC,4.6,4.1,154,-0.5,11,714,64.9,168,https://barttorvik.com/team.php?team=Eastern+Michigan&year=2027
+162,Stony Brook,CAA,4.6,3.0,172,-1.5,11,693,63.0,177,https://barttorvik.com/team.php?team=Stony+Brook&year=2027
+163,North Texas,Amer,4.6,4.8,147,0.3,12,793,66.1,132,https://barttorvik.com/team.php?team=North+Texas&year=2027
+164,Colgate,Pat,4.5,3.4,167,-1.1,12,777,64.8,181,https://barttorvik.com/team.php?team=Colgate&year=2027
 165,Bowling Green,MAC,4.4,3.8,161,-0.5,11,728,66.2,171,https://barttorvik.com/team.php?team=Bowling+Green&year=2027
-166,Ohio,MAC,4.4,3.6,166,-0.7,11,688,62.5,164,https://barttorvik.com/team.php?team=Ohio&year=2027
-167,Houston Christian,Slnd,4.3,3.7,164,-0.6,11,732,66.5,200,https://barttorvik.com/team.php?team=Houston+Christian&year=2027
-168,East Tennessee St.,SC,4.2,3.8,162,-0.4,13,832,64.0,192,https://barttorvik.com/team.php?team=East+Tennessee+St.&year=2027
+166,Ohio,MAC,4.4,3.6,166,-0.7,11,688,62.5,162,https://barttorvik.com/team.php?team=Ohio&year=2027
+167,Houston Christian,Slnd,4.3,3.7,164,-0.6,11,732,66.5,209,https://barttorvik.com/team.php?team=Houston+Christian&year=2027
+168,East Tennessee St.,SC,4.2,3.8,162,-0.4,13,832,64.0,190,https://barttorvik.com/team.php?team=East+Tennessee+St.&year=2027
 169,Northwestern,B10,3.9,3.2,169,-0.7,13,852,65.5,120,https://barttorvik.com/team.php?team=Northwestern&year=2027
-170,Portland St.,BSky,3.9,3.6,165,-0.2,10,694,69.4,151,https://barttorvik.com/team.php?team=Portland+St.&year=2027
+170,Portland St.,BSky,3.9,3.6,165,-0.2,10,694,69.4,149,https://barttorvik.com/team.php?team=Portland+St.&year=2027
 171,Cal St. Bakersfield,BW,3.8,4.5,149,0.7,10,703,70.3,226,https://barttorvik.com/team.php?team=Cal+St.+Bakersfield&year=2027
-172,San Francisco,WCC,3.7,1.2,192,-2.5,14,903,64.5,147,https://barttorvik.com/team.php?team=San+Francisco&year=2027
-173,Lamar,Slnd,3.5,1.4,188,-2.1,11,799,72.6,191,https://barttorvik.com/team.php?team=Lamar&year=2027
-174,UTEP,MWC,3.5,2.1,184,-1.4,11,722,65.6,141,https://barttorvik.com/team.php?team=UTEP&year=2027
-175,Northern Arizona,BSky,3.4,2.2,182,-1.2,10,638,63.8,231,https://barttorvik.com/team.php?team=Northern+Arizona&year=2027
-176,Valparaiso,MVC,3.3,3.2,171,-0.1,11,770,70.0,156,https://barttorvik.com/team.php?team=Valparaiso&year=2027
-177,Georgia Tech,ACC,3.1,3.0,173,-0.1,14,1004,71.7,150,https://barttorvik.com/team.php?team=Georgia+Tech&year=2027
+172,San Francisco,WCC,3.7,1.2,192,-2.5,14,903,64.5,137,https://barttorvik.com/team.php?team=San+Francisco&year=2027
+173,Lamar,Slnd,3.5,1.4,188,-2.1,11,799,72.6,186,https://barttorvik.com/team.php?team=Lamar&year=2027
+174,UTEP,MWC,3.5,2.1,184,-1.4,11,722,65.6,144,https://barttorvik.com/team.php?team=UTEP&year=2027
+175,Northern Arizona,BSky,3.4,2.2,182,-1.2,10,638,63.8,230,https://barttorvik.com/team.php?team=Northern+Arizona&year=2027
+176,Valparaiso,MVC,3.3,3.2,171,-0.1,11,770,70.0,160,https://barttorvik.com/team.php?team=Valparaiso&year=2027
+177,Georgia Tech,ACC,3.1,3.0,173,-0.1,14,1004,71.7,148,https://barttorvik.com/team.php?team=Georgia+Tech&year=2027
 178,Texas A&M Corpus Chris,Slnd,2.8,3.2,170,0.3,11,765,69.5,194,https://barttorvik.com/team.php?team=Texas+A%26M+Corpus+Chris&year=2027
-179,Hawaii,MWC,2.5,1.8,185,-0.7,10,668,66.8,143,https://barttorvik.com/team.php?team=Hawaii&year=2027
-180,Oral Roberts,Sum,2.4,1.8,186,-0.7,10,671,67.1,198,https://barttorvik.com/team.php?team=Oral+Roberts&year=2027
-181,Stephen F. Austin,Slnd,2.4,2.6,178,0.2,11,730,66.4,142,https://barttorvik.com/team.php?team=Stephen+F.+Austin&year=2027
-182,Belmont,MVC,2.4,2.9,174,0.5,12,776,64.7,135,https://barttorvik.com/team.php?team=Belmont&year=2027
-183,Bethune Cookman,SWAC,2.3,2.3,180,-0.1,12,823,68.6,161,https://barttorvik.com/team.php?team=Bethune+Cookman&year=2027
-184,Florida Atlantic,Amer,2.3,2.8,175,0.6,11,754,68.5,163,https://barttorvik.com/team.php?team=Florida+Atlantic&year=2027
-185,Drake,MVC,2.1,2.1,183,-0.0,13,844,64.9,158,https://barttorvik.com/team.php?team=Drake&year=2027
-186,Merrimack,Metro,1.9,2.3,179,0.4,13,789,60.7,213,https://barttorvik.com/team.php?team=Merrimack&year=2027
-187,Chattanooga,SC,1.8,-0.0,207,-1.8,11,737,67.0,219,https://barttorvik.com/team.php?team=Chattanooga&year=2027
-188,Northeastern,CAA,1.8,1.0,195,-0.8,14,952,68.0,205,https://barttorvik.com/team.php?team=Northeastern&year=2027
+179,Hawaii,MWC,2.5,1.8,185,-0.7,10,668,66.8,139,https://barttorvik.com/team.php?team=Hawaii&year=2027
+180,Oral Roberts,Sum,2.4,1.8,186,-0.7,10,671,67.1,189,https://barttorvik.com/team.php?team=Oral+Roberts&year=2027
+181,Stephen F. Austin,Slnd,2.4,2.6,178,0.2,11,730,66.4,151,https://barttorvik.com/team.php?team=Stephen+F.+Austin&year=2027
+182,Belmont,MVC,2.4,2.9,174,0.5,12,776,64.7,142,https://barttorvik.com/team.php?team=Belmont&year=2027
+183,Bethune Cookman,SWAC,2.3,2.3,180,-0.1,12,823,68.6,174,https://barttorvik.com/team.php?team=Bethune+Cookman&year=2027
+184,Florida Atlantic,Amer,2.3,2.8,175,0.6,11,754,68.5,161,https://barttorvik.com/team.php?team=Florida+Atlantic&year=2027
+185,Drake,MVC,2.1,2.1,183,-0.0,13,844,64.9,169,https://barttorvik.com/team.php?team=Drake&year=2027
+186,Merrimack,Metro,1.9,2.3,179,0.4,13,789,60.7,210,https://barttorvik.com/team.php?team=Merrimack&year=2027
+187,Chattanooga,SC,1.8,-0.0,207,-1.8,11,737,67.0,224,https://barttorvik.com/team.php?team=Chattanooga&year=2027
+188,Northeastern,CAA,1.8,1.0,195,-0.8,14,952,68.0,203,https://barttorvik.com/team.php?team=Northeastern&year=2027
 189,Louisiana Tech,SB,1.7,-1.7,225,-3.5,13,849,65.3,184,https://barttorvik.com/team.php?team=Louisiana+Tech&year=2027
-190,Duquesne,A10,1.6,1.2,191,-0.3,12,756,63.0,155,https://barttorvik.com/team.php?team=Duquesne&year=2027
-191,Mercer,SC,1.5,1.3,190,-0.2,13,941,72.4,221,https://barttorvik.com/team.php?team=Mercer&year=2027
-192,Evansville,MVC,1.4,-1.9,228,-3.3,11,739,67.2,228,https://barttorvik.com/team.php?team=Evansville&year=2027
-193,Elon,CAA,1.4,0.5,199,-0.8,12,791,65.9,212,https://barttorvik.com/team.php?team=Elon&year=2027
-194,Florida Gulf Coast,ASun,1.3,1.1,194,-0.2,12,823,68.6,220,https://barttorvik.com/team.php?team=Florida+Gulf+Coast&year=2027
-195,Presbyterian,BSth,1.3,1.0,196,-0.2,12,803,66.9,232,https://barttorvik.com/team.php?team=Presbyterian&year=2027
-196,Cornell,Ivy,1.3,1.7,187,0.4,11,781,71.0,211,https://barttorvik.com/team.php?team=Cornell&year=2027
+190,Duquesne,A10,1.6,1.2,191,-0.3,12,756,63.0,153,https://barttorvik.com/team.php?team=Duquesne&year=2027
+191,Mercer,SC,1.5,1.3,190,-0.2,13,941,72.4,223,https://barttorvik.com/team.php?team=Mercer&year=2027
+192,Evansville,MVC,1.4,-1.9,228,-3.3,11,739,67.2,237,https://barttorvik.com/team.php?team=Evansville&year=2027
+193,Elon,CAA,1.4,0.5,199,-0.8,12,791,65.9,214,https://barttorvik.com/team.php?team=Elon&year=2027
+194,Florida Gulf Coast,ASun,1.3,1.1,194,-0.2,12,823,68.6,222,https://barttorvik.com/team.php?team=Florida+Gulf+Coast&year=2027
+195,Presbyterian,BSth,1.3,1.0,196,-0.2,12,803,66.9,231,https://barttorvik.com/team.php?team=Presbyterian&year=2027
+196,Cornell,Ivy,1.3,1.7,187,0.4,11,781,71.0,213,https://barttorvik.com/team.php?team=Cornell&year=2027
 197,UMKC,Sum,1.2,0.1,205,-1.2,14,926,66.1,239,https://barttorvik.com/team.php?team=UMKC&year=2027
 198,UC Davis,MWC,1.2,3.2,168,2.1,12,822,68.5,196,https://barttorvik.com/team.php?team=UC+Davis&year=2027
 199,Green Bay,Horz,1.0,0.2,203,-0.9,12,801,66.8,216,https://barttorvik.com/team.php?team=Green+Bay&year=2027
-200,Charleston,CAA,1.0,2.8,176,1.8,11,788,71.6,149,https://barttorvik.com/team.php?team=Charleston&year=2027
-201,Idaho,BSky,1.0,1.1,193,0.2,10,669,66.9,199,https://barttorvik.com/team.php?team=Idaho&year=2027
-202,American,Pat,0.8,-0.6,212,-1.5,13,829,63.8,188,https://barttorvik.com/team.php?team=American&year=2027
+200,Charleston,CAA,1.0,2.8,176,1.8,11,788,71.6,150,https://barttorvik.com/team.php?team=Charleston&year=2027
+201,Idaho,BSky,1.0,1.1,193,0.2,10,669,66.9,197,https://barttorvik.com/team.php?team=Idaho&year=2027
+202,American,Pat,0.8,-0.6,212,-1.5,13,829,63.8,187,https://barttorvik.com/team.php?team=American&year=2027
 203,Buffalo,MAC,0.8,1.3,189,0.5,11,722,65.6,195,https://barttorvik.com/team.php?team=Buffalo&year=2027
 204,Tulane,Amer,0.8,0.4,201,-0.4,13,884,68.0,193,https://barttorvik.com/team.php?team=Tulane&year=2027
-205,Dartmouth,Ivy,0.6,0.8,198,0.2,10,689,68.9,269,https://barttorvik.com/team.php?team=Dartmouth&year=2027
+205,Dartmouth,Ivy,0.6,0.8,198,0.2,10,689,68.9,283,https://barttorvik.com/team.php?team=Dartmouth&year=2027
 206,Cal Poly,BW,0.5,-0.3,210,-0.8,10,706,70.6,208,https://barttorvik.com/team.php?team=Cal+Poly&year=2027
-207,Samford,SC,0.4,-0.7,217,-1.1,10,683,68.3,214,https://barttorvik.com/team.php?team=Samford&year=2027
-208,Utah,B12,0.3,-0.1,209,-0.4,13,857,65.9,154,https://barttorvik.com/team.php?team=Utah&year=2027
-209,Yale,Ivy,0.2,0.4,200,0.2,11,699,63.5,203,https://barttorvik.com/team.php?team=Yale&year=2027
-210,UT Rio Grande Valley,Slnd,0.1,-0.7,215,-0.7,11,710,64.5,223,https://barttorvik.com/team.php?team=UT+Rio+Grande+Valley&year=2027
-211,Loyola Marymount,WCC,0.0,1.0,197,1.0,14,930,66.4,177,https://barttorvik.com/team.php?team=Loyola+Marymount&year=2027
-212,Cal St. Northridge,BW,0.0,-0.1,208,-0.1,10,760,76.0,187,https://barttorvik.com/team.php?team=Cal+St.+Northridge&year=2027
-213,Middle Tennessee,CUSA,-0.1,-0.6,211,-0.5,11,732,66.5,172,https://barttorvik.com/team.php?team=Middle+Tennessee&year=2027
-214,UMass Lowell,AE,-0.5,-0.9,219,-0.4,13,832,64.0,261,https://barttorvik.com/team.php?team=UMass+Lowell&year=2027
-215,Queens,ASun,-0.6,-2.3,235,-1.7,16,1124,70.2,186,https://barttorvik.com/team.php?team=Queens&year=2027
-216,Abilene Christian,UAC,-0.6,-0.7,216,-0.1,10,668,66.8,244,https://barttorvik.com/team.php?team=Abilene+Christian&year=2027
-217,Denver,WCC,-0.8,-1.0,220,-0.1,13,832,64.0,222,https://barttorvik.com/team.php?team=Denver&year=2027
-218,Austin Peay,UAC,-0.9,-1.1,221,-0.2,10,720,72.0,230,https://barttorvik.com/team.php?team=Austin+Peay&year=2027
+207,Samford,SC,0.4,-0.7,217,-1.1,10,683,68.3,218,https://barttorvik.com/team.php?team=Samford&year=2027
+208,Utah,B12,0.3,-0.1,209,-0.4,13,857,65.9,159,https://barttorvik.com/team.php?team=Utah&year=2027
+209,Yale,Ivy,0.2,0.4,200,0.2,11,699,63.5,212,https://barttorvik.com/team.php?team=Yale&year=2027
+210,UT Rio Grande Valley,Slnd,0.1,-0.7,215,-0.7,11,710,64.5,221,https://barttorvik.com/team.php?team=UT+Rio+Grande+Valley&year=2027
+211,Loyola Marymount,WCC,0.0,1.0,197,1.0,14,930,66.4,170,https://barttorvik.com/team.php?team=Loyola+Marymount&year=2027
+212,Cal St. Northridge,BW,0.0,-0.1,208,-0.1,10,760,76.0,188,https://barttorvik.com/team.php?team=Cal+St.+Northridge&year=2027
+213,Middle Tennessee,CUSA,-0.1,-0.6,211,-0.5,11,732,66.5,175,https://barttorvik.com/team.php?team=Middle+Tennessee&year=2027
+214,UMass Lowell,AE,-0.5,-0.9,219,-0.4,13,832,64.0,264,https://barttorvik.com/team.php?team=UMass+Lowell&year=2027
+215,Queens,ASun,-0.6,-2.3,235,-1.7,16,1124,70.2,182,https://barttorvik.com/team.php?team=Queens&year=2027
+216,Abilene Christian,UAC,-0.6,-0.7,216,-0.1,10,668,66.8,246,https://barttorvik.com/team.php?team=Abilene+Christian&year=2027
+217,Denver,WCC,-0.8,-1.0,220,-0.1,13,832,64.0,217,https://barttorvik.com/team.php?team=Denver&year=2027
+218,Austin Peay,UAC,-0.9,-1.1,221,-0.2,10,720,72.0,229,https://barttorvik.com/team.php?team=Austin+Peay&year=2027
 219,Bellarmine,ASun,-0.9,-1.2,222,-0.3,13,806,62.0,257,https://barttorvik.com/team.php?team=Bellarmine&year=2027
-220,Vermont,AE,-1.0,0.1,204,1.1,14,851,60.8,217,https://barttorvik.com/team.php?team=Vermont&year=2027
-221,New Mexico St.,CUSA,-1.0,-0.6,214,0.4,10,587,58.7,182,https://barttorvik.com/team.php?team=New+Mexico+St.&year=2027
+220,Vermont,AE,-1.0,0.1,204,1.1,14,851,60.8,220,https://barttorvik.com/team.php?team=Vermont&year=2027
+221,New Mexico St.,CUSA,-1.0,-0.6,214,0.4,10,587,58.7,180,https://barttorvik.com/team.php?team=New+Mexico+St.&year=2027
 222,Coastal Carolina,SB,-1.2,-1.2,223,-0.1,13,895,68.8,227,https://barttorvik.com/team.php?team=Coastal+Carolina&year=2027
-223,Utah Valley,BW,-1.2,-0.8,218,0.4,10,715,71.5,167,https://barttorvik.com/team.php?team=Utah+Valley&year=2027
-224,Northwestern St.,Slnd,-1.2,0.0,206,1.3,11,753,68.5,218,https://barttorvik.com/team.php?team=Northwestern+St.&year=2027
-225,Toledo,MAC,-1.4,-0.6,213,0.8,12,838,69.8,178,https://barttorvik.com/team.php?team=Toledo&year=2027
+223,Utah Valley,BW,-1.2,-0.8,218,0.4,10,715,71.5,166,https://barttorvik.com/team.php?team=Utah+Valley&year=2027
+224,Northwestern St.,Slnd,-1.2,0.0,206,1.3,11,753,68.5,207,https://barttorvik.com/team.php?team=Northwestern+St.&year=2027
+225,Toledo,MAC,-1.4,-0.6,213,0.8,12,838,69.8,179,https://barttorvik.com/team.php?team=Toledo&year=2027
 226,Louisiana,SB,-1.4,-3.2,244,-1.8,11,706,64.2,241,https://barttorvik.com/team.php?team=Louisiana&year=2027
-227,Jacksonville St.,CUSA,-1.4,0.3,202,1.7,12,767,63.9,207,https://barttorvik.com/team.php?team=Jacksonville+St.&year=2027
-228,North Florida,ASun,-1.5,-2.0,230,-0.5,12,892,74.3,246,https://barttorvik.com/team.php?team=North+Florida&year=2027
-229,Longwood,BSth,-1.6,-2.3,234,-0.6,13,892,68.6,240,https://barttorvik.com/team.php?team=Longwood&year=2027
-230,IU Indy,Horz,-1.7,-2.7,238,-1.0,12,829,69.1,245,https://barttorvik.com/team.php?team=IU+Indy&year=2027
-231,Iona,Metro,-1.7,-1.8,227,-0.1,14,915,65.4,234,https://barttorvik.com/team.php?team=Iona&year=2027
-232,Long Beach St.,BW,-2.0,-5.1,267,-3.0,12,796,66.3,254,https://barttorvik.com/team.php?team=Long+Beach+St.&year=2027
-233,Howard,MEAC,-2.1,-3.7,248,-1.6,14,961,68.6,197,https://barttorvik.com/team.php?team=Howard&year=2027
+227,Jacksonville St.,CUSA,-1.4,0.3,202,1.7,12,767,63.9,206,https://barttorvik.com/team.php?team=Jacksonville+St.&year=2027
+228,North Florida,ASun,-1.5,-2.0,230,-0.5,12,892,74.3,261,https://barttorvik.com/team.php?team=North+Florida&year=2027
+229,Longwood,BSth,-1.6,-2.3,234,-0.6,13,892,68.6,242,https://barttorvik.com/team.php?team=Longwood&year=2027
+230,IU Indy,Horz,-1.7,-2.7,238,-1.0,12,829,69.1,244,https://barttorvik.com/team.php?team=IU+Indy&year=2027
+231,Iona,Metro,-1.7,-1.8,227,-0.1,14,915,65.4,235,https://barttorvik.com/team.php?team=Iona&year=2027
+232,Long Beach St.,BW,-2.0,-5.1,267,-3.0,12,796,66.3,253,https://barttorvik.com/team.php?team=Long+Beach+St.&year=2027
+233,Howard,MEAC,-2.1,-3.7,248,-1.6,14,961,68.6,198,https://barttorvik.com/team.php?team=Howard&year=2027
 234,VMI,SC,-2.1,-2.0,229,0.2,10,696,69.6,286,https://barttorvik.com/team.php?team=VMI&year=2027
-235,Grambling St.,SWAC,-2.1,-3.3,246,-1.1,11,785,71.4,280,https://barttorvik.com/team.php?team=Grambling+St.&year=2027
-236,UAB,Amer,-2.2,-5.9,274,-3.7,13,853,65.6,168,https://barttorvik.com/team.php?team=UAB&year=2027
-237,Youngstown St.,Horz,-2.2,-1.8,226,0.4,11,691,62.8,251,https://barttorvik.com/team.php?team=Youngstown+St.&year=2027
-238,South Dakota,Sum,-2.3,-2.2,232,0.1,13,860,66.2,262,https://barttorvik.com/team.php?team=South+Dakota&year=2027
-239,Radford,BSth,-2.3,-3.7,250,-1.4,12,797,66.4,247,https://barttorvik.com/team.php?team=Radford&year=2027
+235,Grambling St.,SWAC,-2.1,-3.3,246,-1.1,11,785,71.4,279,https://barttorvik.com/team.php?team=Grambling+St.&year=2027
+236,UAB,Amer,-2.2,-5.9,274,-3.7,13,853,65.6,167,https://barttorvik.com/team.php?team=UAB&year=2027
+237,Youngstown St.,Horz,-2.2,-1.8,226,0.4,11,691,62.8,248,https://barttorvik.com/team.php?team=Youngstown+St.&year=2027
+238,South Dakota,Sum,-2.3,-2.2,232,0.1,13,860,66.2,271,https://barttorvik.com/team.php?team=South+Dakota&year=2027
+239,Radford,BSth,-2.3,-3.7,250,-1.4,12,797,66.4,250,https://barttorvik.com/team.php?team=Radford&year=2027
 240,Drexel,CAA,-2.6,-2.7,239,-0.1,13,789,60.7,243,https://barttorvik.com/team.php?team=Drexel&year=2027
-241,UC Riverside,BW,-2.7,-3.1,242,-0.4,10,714,71.4,258,https://barttorvik.com/team.php?team=UC+Riverside&year=2027
-242,Western Carolina,SC,-2.9,-2.1,231,0.8,10,659,65.9,206,https://barttorvik.com/team.php?team=Western+Carolina&year=2027
-243,UT Arlington,UAC,-2.9,-2.9,241,0.0,10,717,71.7,248,https://barttorvik.com/team.php?team=UT+Arlington&year=2027
-244,Little Rock,UAC,-3.1,-3.3,247,-0.2,12,902,75.2,256,https://barttorvik.com/team.php?team=Little+Rock&year=2027
-245,Hofstra,CAA,-3.2,-2.8,240,0.4,12,743,61.9,229,https://barttorvik.com/team.php?team=Hofstra&year=2027
-246,Fresno St.,P12,-3.2,-2.5,237,0.7,13,766,58.9,174,https://barttorvik.com/team.php?team=Fresno+St.&year=2027
-247,Brown,Ivy,-3.3,-3.2,245,0.0,12,811,67.6,273,https://barttorvik.com/team.php?team=Brown&year=2027
-248,Sacramento St.,BW,-3.7,-1.7,224,2.0,9,645,71.7,210,https://barttorvik.com/team.php?team=Sacramento+St.&year=2027
-249,Milwaukee,Horz,-3.7,-5.4,271,-1.6,13,885,68.1,253,https://barttorvik.com/team.php?team=Milwaukee&year=2027
-250,SIU Edwardsville,OVC,-3.8,-3.9,252,-0.1,11,740,67.3,278,https://barttorvik.com/team.php?team=SIU+Edwardsville&year=2027
-251,Lafayette,Pat,-3.9,-4.4,260,-0.6,12,815,67.9,294,https://barttorvik.com/team.php?team=Lafayette&year=2027
-252,North Carolina A&T,CAA,-4.0,-4.0,254,0.0,10,650,65.0,266,https://barttorvik.com/team.php?team=North+Carolina+A%26T&year=2027
-253,North Alabama,UAC,-4.0,-4.8,265,-0.8,10,695,69.5,304,https://barttorvik.com/team.php?team=North+Alabama&year=2027
-254,Portland,WCC,-4.1,-2.5,236,1.6,13,926,71.2,215,https://barttorvik.com/team.php?team=Portland&year=2027
-255,Fairfield,Metro,-4.2,-5.0,266,-0.9,12,784,65.3,252,https://barttorvik.com/team.php?team=Fairfield&year=2027
-256,Monmouth,CAA,-4.3,-5.3,270,-1.0,14,968,69.1,264,https://barttorvik.com/team.php?team=Monmouth&year=2027
-257,Charleston Southern,BSth,-4.4,-5.2,269,-0.9,13,911,70.1,288,https://barttorvik.com/team.php?team=Charleston+Southern&year=2027
-258,Bryant,AE,-4.5,-3.9,253,0.6,13,870,66.9,306,https://barttorvik.com/team.php?team=Bryant&year=2027
-259,Northern Iowa,MVC,-4.6,-4.5,262,0.2,12,802,66.8,181,https://barttorvik.com/team.php?team=Northern+Iowa&year=2027
-260,Montana,BSky,-4.7,-4.8,264,-0.1,10,635,63.5,250,https://barttorvik.com/team.php?team=Montana&year=2027
-261,East Carolina,Amer,-4.7,-4.3,258,0.4,12,825,68.8,237,https://barttorvik.com/team.php?team=East+Carolina&year=2027
-262,La Salle,A10,-4.8,-4.3,259,0.5,12,804,67.0,209,https://barttorvik.com/team.php?team=La+Salle&year=2027
+241,UC Riverside,BW,-2.7,-3.1,242,-0.4,10,714,71.4,260,https://barttorvik.com/team.php?team=UC+Riverside&year=2027
+242,Western Carolina,SC,-2.9,-2.1,231,0.8,10,659,65.9,204,https://barttorvik.com/team.php?team=Western+Carolina&year=2027
+243,UT Arlington,UAC,-2.9,-2.9,241,0.0,10,717,71.7,245,https://barttorvik.com/team.php?team=UT+Arlington&year=2027
+244,Little Rock,UAC,-3.1,-3.3,247,-0.2,12,902,75.2,258,https://barttorvik.com/team.php?team=Little+Rock&year=2027
+245,Hofstra,CAA,-3.2,-2.8,240,0.4,12,743,61.9,228,https://barttorvik.com/team.php?team=Hofstra&year=2027
+246,Fresno St.,P12,-3.2,-2.5,237,0.7,13,766,58.9,200,https://barttorvik.com/team.php?team=Fresno+St.&year=2027
+247,Brown,Ivy,-3.3,-3.2,245,0.0,12,811,67.6,263,https://barttorvik.com/team.php?team=Brown&year=2027
+248,Sacramento St.,BW,-3.7,-1.7,224,2.0,9,645,71.7,215,https://barttorvik.com/team.php?team=Sacramento+St.&year=2027
+249,Milwaukee,Horz,-3.7,-5.4,271,-1.6,13,885,68.1,251,https://barttorvik.com/team.php?team=Milwaukee&year=2027
+250,SIU Edwardsville,OVC,-3.8,-3.9,252,-0.1,11,740,67.3,277,https://barttorvik.com/team.php?team=SIU+Edwardsville&year=2027
+251,Lafayette,Pat,-3.9,-4.4,260,-0.6,12,815,67.9,293,https://barttorvik.com/team.php?team=Lafayette&year=2027
+252,North Carolina A&T,CAA,-4.0,-4.0,254,0.0,10,650,65.0,269,https://barttorvik.com/team.php?team=North+Carolina+A%26T&year=2027
+253,North Alabama,UAC,-4.0,-4.8,265,-0.8,10,695,69.5,303,https://barttorvik.com/team.php?team=North+Alabama&year=2027
+254,Portland,WCC,-4.1,-2.5,236,1.6,13,926,71.2,219,https://barttorvik.com/team.php?team=Portland&year=2027
+255,Fairfield,Metro,-4.2,-5.0,266,-0.9,12,784,65.3,254,https://barttorvik.com/team.php?team=Fairfield&year=2027
+256,Monmouth,CAA,-4.3,-5.3,270,-1.0,14,968,69.1,265,https://barttorvik.com/team.php?team=Monmouth&year=2027
+257,Charleston Southern,BSth,-4.4,-5.2,269,-0.9,13,911,70.1,289,https://barttorvik.com/team.php?team=Charleston+Southern&year=2027
+258,Bryant,AE,-4.5,-3.9,253,0.6,13,870,66.9,323,https://barttorvik.com/team.php?team=Bryant&year=2027
+259,Northern Iowa,MVC,-4.6,-4.5,262,0.2,12,802,66.8,157,https://barttorvik.com/team.php?team=Northern+Iowa&year=2027
+260,Montana,BSky,-4.7,-4.8,264,-0.1,10,635,63.5,247,https://barttorvik.com/team.php?team=Montana&year=2027
+261,East Carolina,Amer,-4.7,-4.3,258,0.4,12,825,68.8,236,https://barttorvik.com/team.php?team=East+Carolina&year=2027
+262,La Salle,A10,-4.8,-4.3,259,0.5,12,804,67.0,211,https://barttorvik.com/team.php?team=La+Salle&year=2027
 263,Utah Tech,BSky,-4.8,-4.5,263,0.3,11,776,70.5,259,https://barttorvik.com/team.php?team=Utah+Tech&year=2027
-264,UNC Greensboro,SC,-4.9,-6.4,278,-1.6,11,728,66.2,295,https://barttorvik.com/team.php?team=UNC+Greensboro&year=2027
-265,Air Force,MWC,-4.9,-4.0,255,0.8,12,875,72.9,263,https://barttorvik.com/team.php?team=Air+Force&year=2027
-266,Harvard,Ivy,-5.0,-3.1,243,1.9,11,710,64.5,224,https://barttorvik.com/team.php?team=Harvard&year=2027
-267,Nebraska Omaha,Sum,-5.1,-5.1,268,-0.0,12,813,67.8,281,https://barttorvik.com/team.php?team=Nebraska+Omaha&year=2027
+264,UNC Greensboro,SC,-4.9,-6.4,278,-1.6,11,728,66.2,294,https://barttorvik.com/team.php?team=UNC+Greensboro&year=2027
+265,Air Force,MWC,-4.9,-4.0,255,0.8,12,875,72.9,256,https://barttorvik.com/team.php?team=Air+Force&year=2027
+266,Harvard,Ivy,-5.0,-3.1,243,1.9,11,710,64.5,202,https://barttorvik.com/team.php?team=Harvard&year=2027
+267,Nebraska Omaha,Sum,-5.1,-5.1,268,-0.0,12,813,67.8,280,https://barttorvik.com/team.php?team=Nebraska+Omaha&year=2027
 268,Eastern Washington,BSky,-5.2,-7.1,283,-1.8,11,763,69.4,238,https://barttorvik.com/team.php?team=Eastern+Washington&year=2027
-269,Southeastern Louisiana,Slnd,-5.3,-4.2,257,1.1,15,1006,67.1,277,https://barttorvik.com/team.php?team=Southeastern+Louisiana&year=2027
-270,Indiana St.,MVC,-5.3,-6.0,275,-0.6,12,810,67.5,265,https://barttorvik.com/team.php?team=Indiana+St.&year=2027
-271,Lehigh,Pat,-5.4,-6.1,276,-0.8,11,763,69.4,272,https://barttorvik.com/team.php?team=Lehigh&year=2027
-272,Eastern Kentucky,UAC,-5.5,-5.5,272,0.0,10,717,71.7,293,https://barttorvik.com/team.php?team=Eastern+Kentucky&year=2027
+269,Southeastern Louisiana,Slnd,-5.3,-4.2,257,1.1,15,1006,67.1,275,https://barttorvik.com/team.php?team=Southeastern+Louisiana&year=2027
+270,Indiana St.,MVC,-5.3,-6.0,275,-0.6,12,810,67.5,255,https://barttorvik.com/team.php?team=Indiana+St.&year=2027
+271,Lehigh,Pat,-5.4,-6.1,276,-0.8,11,763,69.4,273,https://barttorvik.com/team.php?team=Lehigh&year=2027
+272,Eastern Kentucky,UAC,-5.5,-5.5,272,0.0,10,717,71.7,292,https://barttorvik.com/team.php?team=Eastern+Kentucky&year=2027
 273,Tarleton St.,UAC,-5.7,-2.2,233,3.5,11,765,69.5,225,https://barttorvik.com/team.php?team=Tarleton+St.&year=2027
 274,Southern Indiana,OVC,-6.0,-3.8,251,2.3,11,751,68.3,327,https://barttorvik.com/team.php?team=Southern+Indiana&year=2027
-275,LIU,NEC,-6.2,-6.6,281,-0.3,14,988,70.6,285,https://barttorvik.com/team.php?team=LIU&year=2027
-276,Central Michigan,MAC,-6.5,-4.2,256,2.3,11,762,69.3,267,https://barttorvik.com/team.php?team=Central+Michigan&year=2027
-277,Ball St.,MAC,-6.5,-6.8,282,-0.3,10,675,67.5,313,https://barttorvik.com/team.php?team=Ball+St.&year=2027
-278,Bradley,MVC,-6.6,-8.2,296,-1.6,11,682,62.0,275,https://barttorvik.com/team.php?team=Bradley&year=2027
-279,Stonehill,NEC,-6.7,-6.4,277,0.3,11,736,66.9,322,https://barttorvik.com/team.php?team=Stonehill&year=2027
-280,Louisiana Monroe,SB,-7.2,-7.2,286,-0.0,13,902,69.4,314,https://barttorvik.com/team.php?team=Louisiana+Monroe&year=2027
+275,LIU,NEC,-6.2,-6.6,281,-0.3,14,988,70.6,284,https://barttorvik.com/team.php?team=LIU&year=2027
+276,Central Michigan,MAC,-6.5,-4.2,256,2.3,11,762,69.3,266,https://barttorvik.com/team.php?team=Central+Michigan&year=2027
+277,Ball St.,MAC,-6.5,-6.8,282,-0.3,10,675,67.5,314,https://barttorvik.com/team.php?team=Ball+St.&year=2027
+278,Bradley,MVC,-6.6,-8.2,296,-1.6,11,682,62.0,267,https://barttorvik.com/team.php?team=Bradley&year=2027
+279,Stonehill,NEC,-6.7,-6.4,277,0.3,11,736,66.9,309,https://barttorvik.com/team.php?team=Stonehill&year=2027
+280,Louisiana Monroe,SB,-7.2,-7.2,286,-0.0,13,902,69.4,316,https://barttorvik.com/team.php?team=Louisiana+Monroe&year=2027
 281,Morehead St.,OVC,-7.3,-8.2,295,-0.9,12,767,63.9,276,https://barttorvik.com/team.php?team=Morehead+St.&year=2027
-282,Missouri St.,CUSA,-7.3,-3.7,249,3.6,9,515,57.2,308,https://barttorvik.com/team.php?team=Missouri+St.&year=2027
-283,East Texas A&M,Slnd,-7.4,-6.5,280,0.8,12,837,69.8,316,https://barttorvik.com/team.php?team=East+Texas+A%26M&year=2027
-284,Georgia Southern,SB,-7.6,-8.4,299,-0.9,14,1014,72.4,309,https://barttorvik.com/team.php?team=Georgia+Southern&year=2027
+282,Missouri St.,CUSA,-7.3,-3.7,249,3.6,9,515,57.2,305,https://barttorvik.com/team.php?team=Missouri+St.&year=2027
+283,East Texas A&M,Slnd,-7.4,-6.5,280,0.8,12,837,69.8,310,https://barttorvik.com/team.php?team=East+Texas+A%26M&year=2027
+284,Georgia Southern,SB,-7.6,-8.4,299,-0.9,14,1014,72.4,307,https://barttorvik.com/team.php?team=Georgia+Southern&year=2027
 285,Le Moyne,NEC,-7.6,-5.5,273,2.1,13,886,68.2,331,https://barttorvik.com/team.php?team=Le+Moyne&year=2027
-286,Troy,SB,-7.6,-7.2,287,0.4,12,789,65.8,233,https://barttorvik.com/team.php?team=Troy&year=2027
-287,UNC Asheville,BSth,-7.9,-9.5,309,-1.6,13,888,68.3,303,https://barttorvik.com/team.php?team=UNC+Asheville&year=2027
-288,Binghamton,AE,-8.0,-7.8,291,0.2,12,764,63.7,325,https://barttorvik.com/team.php?team=Binghamton&year=2027
-289,North Dakota,Sum,-8.3,-7.2,284,1.1,14,972,69.4,292,https://barttorvik.com/team.php?team=North+Dakota&year=2027
-290,Jacksonville,ASun,-8.3,-8.7,302,-0.4,11,740,67.3,242,https://barttorvik.com/team.php?team=Jacksonville&year=2027
-291,North Dakota St.,Sum,-8.3,-7.5,288,0.9,15,1008,67.2,235,https://barttorvik.com/team.php?team=North+Dakota+St.&year=2027
-292,Stetson,ASun,-8.4,-8.4,297,0.0,12,808,67.3,284,https://barttorvik.com/team.php?team=Stetson&year=2027
-293,Marist,Metro,-8.5,-8.9,304,-0.4,11,699,63.5,289,https://barttorvik.com/team.php?team=Marist&year=2027
-294,Delaware St.,MEAC,-8.7,-7.6,290,1.0,11,763,69.4,334,https://barttorvik.com/team.php?team=Delaware+St.&year=2027
+286,Troy,SB,-7.6,-7.2,287,0.4,12,789,65.8,232,https://barttorvik.com/team.php?team=Troy&year=2027
+287,UNC Asheville,BSth,-7.9,-9.5,309,-1.6,13,888,68.3,301,https://barttorvik.com/team.php?team=UNC+Asheville&year=2027
+288,Binghamton,AE,-8.0,-7.8,291,0.2,12,764,63.7,326,https://barttorvik.com/team.php?team=Binghamton&year=2027
+289,North Dakota,Sum,-8.3,-7.2,284,1.1,14,972,69.4,290,https://barttorvik.com/team.php?team=North+Dakota&year=2027
+290,Jacksonville,ASun,-8.3,-8.7,302,-0.4,11,740,67.3,240,https://barttorvik.com/team.php?team=Jacksonville&year=2027
+291,North Dakota St.,Sum,-8.3,-7.5,288,0.9,15,1008,67.2,233,https://barttorvik.com/team.php?team=North+Dakota+St.&year=2027
+292,Stetson,ASun,-8.4,-8.4,297,0.0,12,808,67.3,282,https://barttorvik.com/team.php?team=Stetson&year=2027
+293,Marist,Metro,-8.5,-8.9,304,-0.4,11,699,63.5,296,https://barttorvik.com/team.php?team=Marist&year=2027
+294,Delaware St.,MEAC,-8.7,-7.6,290,1.0,11,763,69.4,339,https://barttorvik.com/team.php?team=Delaware+St.&year=2027
 295,Southern Miss,SB,-8.9,-7.8,292,1.1,13,932,71.7,274,https://barttorvik.com/team.php?team=Southern+Miss&year=2027
-296,Winthrop,BSth,-9.0,-10.2,313,-1.3,12,885,73.8,279,https://barttorvik.com/team.php?team=Winthrop&year=2027
-297,South Alabama,SB,-9.0,-4.4,261,4.6,13,705,54.2,249,https://barttorvik.com/team.php?team=South+Alabama&year=2027
-298,Bucknell,Pat,-9.0,-8.5,301,0.5,13,871,67.0,317,https://barttorvik.com/team.php?team=Bucknell&year=2027
-299,Southern Utah,BSky,-9.1,-9.6,310,-0.5,11,748,68.0,296,https://barttorvik.com/team.php?team=Southern+Utah&year=2027
-300,Idaho St.,BSky,-9.1,-8.7,303,0.4,11,744,67.6,311,https://barttorvik.com/team.php?team=Idaho+St.&year=2027
-301,Lipscomb,ASun,-9.2,-8.4,298,0.7,14,994,71.0,270,https://barttorvik.com/team.php?team=Lipscomb&year=2027
+296,Winthrop,BSth,-9.0,-10.2,313,-1.3,12,885,73.8,278,https://barttorvik.com/team.php?team=Winthrop&year=2027
+297,South Alabama,SB,-9.0,-4.4,261,4.6,13,705,54.2,252,https://barttorvik.com/team.php?team=South+Alabama&year=2027
+298,Bucknell,Pat,-9.0,-8.5,301,0.5,13,871,67.0,319,https://barttorvik.com/team.php?team=Bucknell&year=2027
+299,Southern Utah,BSky,-9.1,-9.6,310,-0.5,11,748,68.0,295,https://barttorvik.com/team.php?team=Southern+Utah&year=2027
+300,Idaho St.,BSky,-9.1,-8.7,303,0.4,11,744,67.6,308,https://barttorvik.com/team.php?team=Idaho+St.&year=2027
+301,Lipscomb,ASun,-9.2,-8.4,298,0.7,14,994,71.0,272,https://barttorvik.com/team.php?team=Lipscomb&year=2027
 302,Wofford,SC,-9.3,-7.2,285,2.1,12,826,68.8,268,https://barttorvik.com/team.php?team=Wofford&year=2027
 303,Lindenwood,OVC,-9.4,-7.9,293,1.5,11,687,62.5,287,https://barttorvik.com/team.php?team=Lindenwood&year=2027
-304,New Hampshire,AE,-9.4,-9.7,312,-0.3,14,917,65.5,307,https://barttorvik.com/team.php?team=New+Hampshire&year=2027
-305,Manhattan,Metro,-9.5,-9.2,306,0.3,13,868,66.8,323,https://barttorvik.com/team.php?team=Manhattan&year=2027
-306,South Carolina St.,MEAC,-9.6,-9.2,307,0.4,13,910,70.0,329,https://barttorvik.com/team.php?team=South+Carolina+St.&year=2027
+304,New Hampshire,AE,-9.4,-9.7,312,-0.3,14,917,65.5,312,https://barttorvik.com/team.php?team=New+Hampshire&year=2027
+305,Manhattan,Metro,-9.5,-9.2,306,0.3,13,868,66.8,322,https://barttorvik.com/team.php?team=Manhattan&year=2027
+306,South Carolina St.,MEAC,-9.6,-9.2,307,0.4,13,910,70.0,332,https://barttorvik.com/team.php?team=South+Carolina+St.&year=2027
 307,Sacred Heart,Metro,-9.8,-12.4,328,-2.6,13,890,68.5,321,https://barttorvik.com/team.php?team=Sacred+Heart&year=2027
-308,Fairleigh Dickinson,NEC,-9.9,-10.9,318,-1.0,12,794,66.2,290,https://barttorvik.com/team.php?team=Fairleigh+Dickinson&year=2027
-309,Army,Pat,-10.1,-9.3,308,0.7,12,812,67.7,345,https://barttorvik.com/team.php?team=Army&year=2027
-310,UC San Diego,BW,-10.2,-8.0,294,2.2,10,676,67.6,236,https://barttorvik.com/team.php?team=UC+San+Diego&year=2027
-311,UTSA,Amer,-10.3,-9.6,311,0.6,11,753,68.5,282,https://barttorvik.com/team.php?team=UTSA&year=2027
-312,Mercyhurst,NEC,-10.3,-6.5,279,3.8,13,873,67.2,312,https://barttorvik.com/team.php?team=Mercyhurst&year=2027
+308,Fairleigh Dickinson,NEC,-9.9,-10.9,318,-1.0,12,794,66.2,288,https://barttorvik.com/team.php?team=Fairleigh+Dickinson&year=2027
+309,Army,Pat,-10.1,-9.3,308,0.7,12,812,67.7,344,https://barttorvik.com/team.php?team=Army&year=2027
+310,UC San Diego,BW,-10.2,-8.0,294,2.2,10,676,67.6,234,https://barttorvik.com/team.php?team=UC+San+Diego&year=2027
+311,UTSA,Amer,-10.3,-9.6,311,0.6,11,753,68.5,285,https://barttorvik.com/team.php?team=UTSA&year=2027
+312,Mercyhurst,NEC,-10.3,-6.5,279,3.8,13,873,67.2,313,https://barttorvik.com/team.php?team=Mercyhurst&year=2027
 313,Southeast Missouri St.,OVC,-10.4,-10.3,314,0.0,11,744,67.6,291,https://barttorvik.com/team.php?team=Southeast+Missouri+St.&year=2027
-314,Northern Kentucky,Horz,-10.6,-10.7,316,-0.1,12,846,70.5,271,https://barttorvik.com/team.php?team=Northern+Kentucky&year=2027
-315,Northern Colorado,BSky,-10.8,-8.5,300,2.3,10,680,68.0,260,https://barttorvik.com/team.php?team=Northern+Colorado&year=2027
-316,West Georgia,UAC,-10.8,-9.2,305,1.7,11,793,72.1,310,https://barttorvik.com/team.php?team=West+Georgia&year=2027
-317,Prairie View A&M,SWAC,-11.1,-11.3,321,-0.3,9,600,66.7,300,https://barttorvik.com/team.php?team=Prairie+View+A%26M&year=2027
-318,Wagner,NEC,-11.3,-13.0,335,-1.7,11,717,65.2,347,https://barttorvik.com/team.php?team=Wagner&year=2027
-319,Coppin St.,MEAC,-11.3,-10.4,315,0.9,14,937,66.9,351,https://barttorvik.com/team.php?team=Coppin+St.&year=2027
-320,Nicholls St.,Slnd,-11.3,-11.1,319,0.3,12,819,68.2,339,https://barttorvik.com/team.php?team=Nicholls+St.&year=2027
-321,Saint Peter's,Metro,-11.5,-10.8,317,0.7,11,681,61.9,338,https://barttorvik.com/team.php?team=Saint+Peter%27s&year=2027
-322,Niagara,Metro,-11.6,-11.7,324,-0.1,12,847,70.6,332,https://barttorvik.com/team.php?team=Niagara&year=2027
-323,Oakland,Horz,-11.8,-12.9,334,-1.1,14,938,67.0,255,https://barttorvik.com/team.php?team=Oakland&year=2027
-324,Gardner Webb,BSth,-11.9,-11.2,320,0.7,12,778,64.8,337,https://barttorvik.com/team.php?team=Gardner+Webb&year=2027
+314,Northern Kentucky,Horz,-10.6,-10.7,316,-0.1,12,846,70.5,270,https://barttorvik.com/team.php?team=Northern+Kentucky&year=2027
+315,Northern Colorado,BSky,-10.8,-8.5,300,2.3,10,680,68.0,262,https://barttorvik.com/team.php?team=Northern+Colorado&year=2027
+316,West Georgia,UAC,-10.8,-9.2,305,1.7,11,793,72.1,306,https://barttorvik.com/team.php?team=West+Georgia&year=2027
+317,Prairie View A&M,SWAC,-11.1,-11.3,321,-0.3,9,600,66.7,311,https://barttorvik.com/team.php?team=Prairie+View+A%26M&year=2027
+318,Wagner,NEC,-11.3,-13.0,335,-1.7,11,717,65.2,346,https://barttorvik.com/team.php?team=Wagner&year=2027
+319,Coppin St.,MEAC,-11.3,-10.4,315,0.9,14,937,66.9,343,https://barttorvik.com/team.php?team=Coppin+St.&year=2027
+320,Nicholls St.,Slnd,-11.3,-11.1,319,0.3,12,819,68.2,340,https://barttorvik.com/team.php?team=Nicholls+St.&year=2027
+321,Saint Peter's,Metro,-11.5,-10.8,317,0.7,11,681,61.9,336,https://barttorvik.com/team.php?team=Saint+Peter%27s&year=2027
+322,Niagara,Metro,-11.6,-11.7,324,-0.1,12,847,70.6,330,https://barttorvik.com/team.php?team=Niagara&year=2027
+323,Oakland,Horz,-11.8,-12.9,334,-1.1,14,938,67.0,249,https://barttorvik.com/team.php?team=Oakland&year=2027
+324,Gardner Webb,BSth,-11.9,-11.2,320,0.7,12,778,64.8,335,https://barttorvik.com/team.php?team=Gardner+Webb&year=2027
 325,Hampton,CAA,-12.0,-11.9,325,0.1,11,710,64.5,315,https://barttorvik.com/team.php?team=Hampton&year=2027
-326,The Citadel,SC,-12.0,-12.8,332,-0.8,11,738,67.1,335,https://barttorvik.com/team.php?team=The+Citadel&year=2027
+326,The Citadel,SC,-12.0,-12.8,332,-0.8,11,738,67.1,333,https://barttorvik.com/team.php?team=The+Citadel&year=2027
 327,Incarnate Word,Slnd,-12.1,-11.6,322,0.5,14,953,68.1,328,https://barttorvik.com/team.php?team=Incarnate+Word&year=2027
 328,Quinnipiac,Metro,-12.1,-12.0,326,0.1,12,813,67.8,297,https://barttorvik.com/team.php?team=Quinnipiac&year=2027
-329,Maine,AE,-12.1,-12.4,330,-0.3,14,927,66.2,341,https://barttorvik.com/team.php?team=Maine&year=2027
-330,Central Connecticut,NEC,-12.4,-12.0,327,0.4,11,691,62.8,346,https://barttorvik.com/team.php?team=Central+Connecticut&year=2027
-331,Texas Southern,SWAC,-12.5,-7.5,289,5.0,12,875,72.9,336,https://barttorvik.com/team.php?team=Texas+Southern&year=2027
-332,USC Upstate,BSth,-12.5,-12.4,329,0.1,13,893,68.7,353,https://barttorvik.com/team.php?team=USC+Upstate&year=2027
-333,Mississippi Valley St.,SWAC,-12.7,-11.7,323,1.0,13,870,66.9,340,https://barttorvik.com/team.php?team=Mississippi+Valley+St.&year=2027
+329,Maine,AE,-12.1,-12.4,330,-0.3,14,927,66.2,350,https://barttorvik.com/team.php?team=Maine&year=2027
+330,Central Connecticut,NEC,-12.4,-12.0,327,0.4,11,691,62.8,345,https://barttorvik.com/team.php?team=Central+Connecticut&year=2027
+331,Texas Southern,SWAC,-12.5,-7.5,289,5.0,12,875,72.9,334,https://barttorvik.com/team.php?team=Texas+Southern&year=2027
+332,USC Upstate,BSth,-12.5,-12.4,329,0.1,13,893,68.7,354,https://barttorvik.com/team.php?team=USC+Upstate&year=2027
+333,Mississippi Valley St.,SWAC,-12.7,-11.7,323,1.0,13,870,66.9,347,https://barttorvik.com/team.php?team=Mississippi+Valley+St.&year=2027
 334,Weber St.,BSky,-12.9,-13.2,337,-0.4,12,885,73.8,302,https://barttorvik.com/team.php?team=Weber+St.&year=2027
-335,Western Illinois,OVC,-13.4,-14.0,341,-0.6,12,786,65.5,343,https://barttorvik.com/team.php?team=Western+Illinois&year=2027
-336,Chicago St.,NEC,-13.7,-13.4,338,0.3,15,957,63.8,330,https://barttorvik.com/team.php?team=Chicago+St.&year=2027
-337,Robert Morris,Horz,-13.7,-13.6,339,0.1,13,786,60.5,299,https://barttorvik.com/team.php?team=Robert+Morris&year=2027
+335,Western Illinois,OVC,-13.4,-14.0,341,-0.6,12,786,65.5,342,https://barttorvik.com/team.php?team=Western+Illinois&year=2027
+336,Chicago St.,NEC,-13.7,-13.4,338,0.3,15,957,63.8,329,https://barttorvik.com/team.php?team=Chicago+St.&year=2027
+337,Robert Morris,Horz,-13.7,-13.6,339,0.1,13,786,60.5,298,https://barttorvik.com/team.php?team=Robert+Morris&year=2027
 338,West Florida,ASun,-14.3,-12.9,333,1.4,13,847,65.2,349,https://barttorvik.com/team.php?team=West+Florida&year=2027
-339,New Orleans,Slnd,-14.6,-15.1,346,-0.5,11,768,69.8,301,https://barttorvik.com/team.php?team=New+Orleans&year=2027
-340,Alabama A&M,SWAC,-14.8,-13.1,336,1.7,10,670,67.0,298,https://barttorvik.com/team.php?team=Alabama+A%26M&year=2027
+339,New Orleans,Slnd,-14.6,-15.1,346,-0.5,11,768,69.8,300,https://barttorvik.com/team.php?team=New+Orleans&year=2027
+340,Alabama A&M,SWAC,-14.8,-13.1,336,1.7,10,670,67.0,299,https://barttorvik.com/team.php?team=Alabama+A%26M&year=2027
 341,Jackson St.,SWAC,-14.9,-13.9,340,0.9,14,994,71.0,324,https://barttorvik.com/team.php?team=Jackson+St.&year=2027
-342,UMBC,AE,-14.9,-14.4,342,0.5,13,901,69.3,333,https://barttorvik.com/team.php?team=UMBC&year=2027
-343,Albany,AE,-15.3,-15.0,345,0.2,14,997,71.2,342,https://barttorvik.com/team.php?team=Albany&year=2027
-344,Purdue Fort Wayne,Horz,-15.4,-14.6,343,0.7,11,712,64.7,319,https://barttorvik.com/team.php?team=Purdue+Fort+Wayne&year=2027
+342,UMBC,AE,-14.9,-14.4,342,0.5,13,901,69.3,338,https://barttorvik.com/team.php?team=UMBC&year=2027
+343,Albany,AE,-15.3,-15.0,345,0.2,14,997,71.2,341,https://barttorvik.com/team.php?team=Albany&year=2027
+344,Purdue Fort Wayne,Horz,-15.4,-14.6,343,0.7,11,712,64.7,317,https://barttorvik.com/team.php?team=Purdue+Fort+Wayne&year=2027
 345,NJIT,AE,-15.4,-15.3,347,0.1,15,1015,67.7,348,https://barttorvik.com/team.php?team=NJIT&year=2027
-346,Cal Baptist,BW,-15.5,-12.5,331,3.0,12,793,66.1,283,https://barttorvik.com/team.php?team=Cal+Baptist&year=2027
-347,Southern,SWAC,-15.5,-16.0,353,-0.5,11,707,64.3,305,https://barttorvik.com/team.php?team=Southern&year=2027
-348,Norfolk St.,MEAC,-15.6,-14.9,344,0.7,13,865,66.5,344,https://barttorvik.com/team.php?team=Norfolk+St.&year=2027
+346,Cal Baptist,BW,-15.5,-12.5,331,3.0,12,793,66.1,281,https://barttorvik.com/team.php?team=Cal+Baptist&year=2027
+347,Southern,SWAC,-15.5,-16.0,353,-0.5,11,707,64.3,304,https://barttorvik.com/team.php?team=Southern&year=2027
+348,Norfolk St.,MEAC,-15.6,-14.9,344,0.7,13,865,66.5,337,https://barttorvik.com/team.php?team=Norfolk+St.&year=2027
 349,New Haven,NEC,-16.0,-15.4,350,0.7,11,704,64.0,355,https://barttorvik.com/team.php?team=New+Haven&year=2027
-350,Navy,Pat,-16.3,-15.3,349,1.0,12,759,63.2,350,https://barttorvik.com/team.php?team=Navy&year=2027
+350,Navy,Pat,-16.3,-15.3,349,1.0,12,759,63.2,352,https://barttorvik.com/team.php?team=Navy&year=2027
 351,North Carolina Central,MEAC,-16.4,-16.4,354,0.0,12,798,66.5,358,https://barttorvik.com/team.php?team=North+Carolina+Central&year=2027
 352,Loyola MD,Pat,-16.9,-15.4,351,1.5,11,734,66.7,356,https://barttorvik.com/team.php?team=Loyola+MD&year=2027
 353,Holy Cross,Pat,-16.9,-15.3,348,1.6,12,842,70.2,357,https://barttorvik.com/team.php?team=Holy+Cross&year=2027
-354,Eastern Illinois,OVC,-16.9,-17.1,356,-0.2,12,756,63.0,354,https://barttorvik.com/team.php?team=Eastern+Illinois&year=2027
+354,Eastern Illinois,OVC,-16.9,-17.1,356,-0.2,12,756,63.0,353,https://barttorvik.com/team.php?team=Eastern+Illinois&year=2027
 355,Alabama St.,SWAC,-17.3,-17.4,357,-0.1,11,740,67.3,318,https://barttorvik.com/team.php?team=Alabama+St.&year=2027
 356,Cleveland St.,Horz,-17.3,-15.8,352,1.5,10,679,67.9,320,https://barttorvik.com/team.php?team=Cleveland+St.&year=2027
-357,Mount St. Mary's,Metro,-19.4,-18.9,358,0.5,12,750,62.5,352,https://barttorvik.com/team.php?team=Mount+St.+Mary%27s&year=2027
+357,Mount St. Mary's,Metro,-19.4,-18.9,358,0.5,12,750,62.5,351,https://barttorvik.com/team.php?team=Mount+St.+Mary%27s&year=2027
 358,Morgan St.,MEAC,-19.9,-16.6,355,3.3,12,839,69.9,361,https://barttorvik.com/team.php?team=Morgan+St.&year=2027
 359,Rider,Metro,-21.4,-21.0,359,0.4,12,796,66.3,360,https://barttorvik.com/team.php?team=Rider&year=2027
-360,Detroit Mercy,Horz,-25.1,-23.4,360,1.8,10,695,69.5,326,https://barttorvik.com/team.php?team=Detroit+Mercy&year=2027
+360,Detroit Mercy,Horz,-25.1,-23.4,360,1.8,10,695,69.5,325,https://barttorvik.com/team.php?team=Detroit+Mercy&year=2027
 361,Maryland Eastern Shore,MEAC,-25.3,-24.5,362,0.7,15,938,62.5,365,https://barttorvik.com/team.php?team=Maryland+Eastern+Shore&year=2027
 362,Canisius,Metro,-25.5,-23.9,361,1.6,13,864,66.5,359,https://barttorvik.com/team.php?team=Canisius&year=2027
 363,Alcorn St.,SWAC,-28.8,-28.7,363,0.1,13,943,72.5,362,https://barttorvik.com/team.php?team=Alcorn+St.&year=2027
