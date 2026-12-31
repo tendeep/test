@@ -90,24 +90,24 @@
     {
       "team": "Akron",
       "crit": {
-        "poss": 32,
-        "off_poss": 31,
-        "def_poss": 33,
-        "off": 77.4,
-        "def": 90.9,
-        "net": -18.8,
-        "ahead": 5,
+        "poss": 37,
+        "off_poss": 37,
+        "def_poss": 37,
+        "off": 94.6,
+        "def": 91.9,
+        "net": 2.7,
+        "ahead": 10,
         "tied": 3,
         "behind": 24
       },
       "noncrit": {
-        "poss": 553,
-        "net": 13.2
+        "poss": 618,
+        "net": 12.5
       },
       "states": {
         "ahead": {
-          "poss": 5,
-          "net": -80.0
+          "poss": 10,
+          "net": 30.0
         },
         "tied": {
           "poss": 3,
@@ -355,8 +355,8 @@
         "behind": 23
       },
       "noncrit": {
-        "poss": 810,
-        "net": -5.6
+        "poss": 875,
+        "net": -4.0
       },
       "states": {
         "ahead": {
@@ -744,8 +744,8 @@
         "behind": 36
       },
       "noncrit": {
-        "poss": 742,
-        "net": -10.9
+        "poss": 806,
+        "net": -7.7
       },
       "states": {
         "ahead": {
@@ -1241,24 +1241,24 @@
     {
       "team": "Boston University",
       "crit": {
-        "poss": 47,
-        "off_poss": 48,
-        "def_poss": 46,
-        "off": 118.8,
-        "def": 82.6,
-        "net": 40.4,
-        "ahead": 27,
+        "poss": 55,
+        "off_poss": 56,
+        "def_poss": 54,
+        "off": 126.8,
+        "def": 90.7,
+        "net": 40.0,
+        "ahead": 35,
         "tied": 2,
         "behind": 18
       },
       "noncrit": {
-        "poss": 756,
-        "net": 3.7
+        "poss": 816,
+        "net": 3.9
       },
       "states": {
         "ahead": {
-          "poss": 27,
-          "net": 40.7
+          "poss": 35,
+          "net": 40.0
         },
         "tied": {
           "poss": 2,
@@ -1278,13 +1278,13 @@
             "Azmar Abdullah",
             "Sam Hughes"
           ],
-          "poss": 16,
-          "off_poss": 16,
-          "def_poss": 17,
-          "off": 125.0,
+          "poss": 20,
+          "off_poss": 21,
+          "def_poss": 19,
+          "off": 138.1,
           "def": 100.0,
-          "net": 18.2,
-          "ahead": 5,
+          "net": 50.0,
+          "ahead": 8,
           "tied": 1,
           "behind": 10
         }
@@ -1474,8 +1474,8 @@
         "behind": 16
       },
       "noncrit": {
-        "poss": 830,
-        "net": -17.1
+        "poss": 892,
+        "net": -18.5
       },
       "states": {
         "ahead": {
@@ -1794,8 +1794,8 @@
         "behind": 0
       },
       "noncrit": {
-        "poss": 864,
-        "net": 16.4
+        "poss": 940,
+        "net": 13.3
       },
       "states": {
         "ahead": {
@@ -2174,19 +2174,19 @@
     {
       "team": "Chattanooga",
       "crit": {
-        "poss": 24,
-        "off_poss": 20,
-        "def_poss": 28,
-        "off": 90.0,
-        "def": 125.0,
-        "net": -70.8,
+        "poss": 33,
+        "off_poss": 29,
+        "def_poss": 37,
+        "off": 89.7,
+        "def": 113.5,
+        "net": -48.5,
         "ahead": 0,
         "tied": 2,
-        "behind": 22
+        "behind": 31
       },
       "noncrit": {
-        "poss": 726,
-        "net": 4.1
+        "poss": 785,
+        "net": 3.6
       },
       "states": {
         "ahead": {
@@ -2198,8 +2198,8 @@
           "net": null
         },
         "behind": {
-          "poss": 22,
-          "net": -50.0
+          "poss": 31,
+          "net": -32.3
         }
       },
       "lineups": []
@@ -2317,8 +2317,8 @@
         "behind": 12
       },
       "noncrit": {
-        "poss": 644,
-        "net": -25.0
+        "poss": 713,
+        "net": -27.3
       },
       "states": {
         "ahead": {
@@ -2421,8 +2421,8 @@
         "behind": 10
       },
       "noncrit": {
-        "poss": 754,
-        "net": -5.4
+        "poss": 816,
+        "net": -2.2
       },
       "states": {
         "ahead": {
@@ -2495,19 +2495,19 @@
     {
       "team": "Colorado St.",
       "crit": {
-        "poss": 43,
-        "off_poss": 45,
-        "def_poss": 41,
-        "off": 135.6,
-        "def": 97.6,
-        "net": 48.8,
+        "poss": 48,
+        "off_poss": 49,
+        "def_poss": 47,
+        "off": 136.7,
+        "def": 106.4,
+        "net": 35.4,
         "ahead": 25,
         "tied": 6,
-        "behind": 12
+        "behind": 16
       },
       "noncrit": {
-        "poss": 934,
-        "net": 1.7
+        "poss": 990,
+        "net": 1.2
       },
       "states": {
         "ahead": {
@@ -2519,8 +2519,8 @@
           "net": 184.6
         },
         "behind": {
-          "poss": 12,
-          "net": 139.1
+          "poss": 16,
+          "net": 72.7
         }
       },
       "lineups": [
@@ -2840,8 +2840,8 @@
         "behind": 6
       },
       "noncrit": {
-        "poss": 903,
-        "net": 19.7
+        "poss": 969,
+        "net": 21.3
       },
       "states": {
         "ahead": {
@@ -2873,8 +2873,8 @@
         "behind": 22
       },
       "noncrit": {
-        "poss": 912,
-        "net": 9.0
+        "poss": 973,
+        "net": 10.0
       },
       "states": {
         "ahead": {
@@ -2915,23 +2915,23 @@
       "team": "DePaul",
       "crit": {
         "poss": 32,
-        "off_poss": 29,
+        "off_poss": 30,
         "def_poss": 34,
-        "off": 96.6,
+        "off": 100.0,
         "def": 114.7,
-        "net": -34.9,
+        "net": -28.1,
         "ahead": 8,
         "tied": 4,
         "behind": 20
       },
       "noncrit": {
-        "poss": 830,
-        "net": 24.3
+        "poss": 890,
+        "net": 23.5
       },
       "states": {
         "ahead": {
           "poss": 8,
-          "net": 25.0
+          "net": 47.1
         },
         "tied": {
           "poss": 4,
@@ -3139,19 +3139,19 @@
     {
       "team": "Detroit Mercy",
       "crit": {
-        "poss": 16,
-        "off_poss": 16,
-        "def_poss": 16,
-        "off": 81.2,
-        "def": 131.2,
-        "net": -50.0,
+        "poss": 20,
+        "off_poss": 18,
+        "def_poss": 22,
+        "off": 72.2,
+        "def": 131.8,
+        "net": -80.0,
         "ahead": 12,
         "tied": 0,
-        "behind": 4
+        "behind": 8
       },
       "noncrit": {
-        "poss": 687,
-        "net": -32.0
+        "poss": 750,
+        "net": -29.1
       },
       "states": {
         "ahead": {
@@ -3163,8 +3163,8 @@
           "net": null
         },
         "behind": {
-          "poss": 4,
-          "net": -85.7
+          "poss": 8,
+          "net": -146.7
         }
       },
       "lineups": []
@@ -3287,8 +3287,8 @@
         "behind": 1
       },
       "noncrit": {
-        "poss": 888,
-        "net": 27.7
+        "poss": 949,
+        "net": 28.0
       },
       "states": {
         "ahead": {
@@ -3320,8 +3320,8 @@
         "behind": 24
       },
       "noncrit": {
-        "poss": 729,
-        "net": 9.3
+        "poss": 795,
+        "net": 5.0
       },
       "states": {
         "ahead": {
@@ -3372,8 +3372,8 @@
         "behind": 20
       },
       "noncrit": {
-        "poss": 782,
-        "net": -3.5
+        "poss": 857,
+        "net": -5.0
       },
       "states": {
         "ahead": {
@@ -3394,32 +3394,32 @@
     {
       "team": "East Tennessee St.",
       "crit": {
-        "poss": 58,
-        "off_poss": 60,
-        "def_poss": 56,
-        "off": 126.7,
-        "def": 114.3,
-        "net": 20.7,
-        "ahead": 36,
-        "tied": 6,
-        "behind": 17
+        "poss": 66,
+        "off_poss": 68,
+        "def_poss": 64,
+        "off": 130.9,
+        "def": 118.8,
+        "net": 19.7,
+        "ahead": 39,
+        "tied": 8,
+        "behind": 19
       },
       "noncrit": {
-        "poss": 790,
-        "net": -0.1
+        "poss": 851,
+        "net": 0.0
       },
       "states": {
         "ahead": {
-          "poss": 36,
-          "net": -45.1
+          "poss": 39,
+          "net": -66.7
         },
         "tied": {
-          "poss": 6,
-          "net": 181.8
+          "poss": 8,
+          "net": 225.0
         },
         "behind": {
-          "poss": 17,
-          "net": 105.9
+          "poss": 19,
+          "net": 110.5
         }
       },
       "lineups": [
@@ -3431,15 +3431,15 @@
             "BJ Ward",
             "Tyran Mason"
           ],
-          "poss": 10,
-          "off_poss": 10,
-          "def_poss": 10,
-          "off": 150.0,
-          "def": 90.0,
-          "net": 60.0,
-          "ahead": 6,
-          "tied": 2,
-          "behind": 2
+          "poss": 18,
+          "off_poss": 18,
+          "def_poss": 18,
+          "off": 155.6,
+          "def": 116.7,
+          "net": 38.9,
+          "ahead": 10,
+          "tied": 4,
+          "behind": 4
         },
         {
           "players": [
@@ -4036,8 +4036,8 @@
         "behind": 2
       },
       "noncrit": {
-        "poss": 787,
-        "net": 8.9
+        "poss": 862,
+        "net": 9.2
       },
       "states": {
         "ahead": {
@@ -4110,24 +4110,24 @@
     {
       "team": "Furman",
       "crit": {
-        "poss": 44,
-        "off_poss": 47,
-        "def_poss": 41,
-        "off": 127.7,
-        "def": 104.9,
-        "net": 38.6,
-        "ahead": 28,
+        "poss": 46,
+        "off_poss": 49,
+        "def_poss": 42,
+        "off": 130.6,
+        "def": 102.4,
+        "net": 46.2,
+        "ahead": 30,
         "tied": 4,
         "behind": 11
       },
       "noncrit": {
-        "poss": 782,
-        "net": 9.3
+        "poss": 848,
+        "net": 8.7
       },
       "states": {
         "ahead": {
-          "poss": 28,
-          "net": 7.0
+          "poss": 30,
+          "net": 20.0
         },
         "tied": {
           "poss": 4,
@@ -4224,8 +4224,8 @@
         "behind": 1
       },
       "noncrit": {
-        "poss": 839,
-        "net": 22.9
+        "poss": 906,
+        "net": 22.6
       },
       "states": {
         "ahead": {
@@ -4246,32 +4246,32 @@
     {
       "team": "George Washington",
       "crit": {
-        "poss": 38,
-        "off_poss": 36,
-        "def_poss": 39,
-        "off": 133.3,
-        "def": 112.8,
-        "net": 10.7,
-        "ahead": 12,
-        "tied": 4,
-        "behind": 22
+        "poss": 60,
+        "off_poss": 58,
+        "def_poss": 63,
+        "off": 136.2,
+        "def": 109.5,
+        "net": 16.5,
+        "ahead": 24,
+        "tied": 6,
+        "behind": 30
       },
       "noncrit": {
-        "poss": 850,
-        "net": 26.4
+        "poss": 906,
+        "net": 24.6
       },
       "states": {
         "ahead": {
-          "poss": 12,
-          "net": -33.3
+          "poss": 24,
+          "net": -24.5
         },
         "tied": {
-          "poss": 4,
-          "net": 25.0
+          "poss": 6,
+          "net": 76.9
         },
         "behind": {
-          "poss": 22,
-          "net": 32.6
+          "poss": 30,
+          "net": 37.3
         }
       },
       "lineups": [
@@ -4292,30 +4292,48 @@
           "ahead": 8,
           "tied": 2,
           "behind": 6
+        },
+        {
+          "players": [
+            "Lovro Urbiha",
+            "Andrew Phillips",
+            "Felix Kossaras",
+            "Omari Witherspoon",
+            "Promis N'Landu"
+          ],
+          "poss": 16,
+          "off_poss": 14,
+          "def_poss": 17,
+          "off": 150.0,
+          "def": 105.9,
+          "net": 19.4,
+          "ahead": 12,
+          "tied": 0,
+          "behind": 0
         }
       ]
     },
     {
       "team": "Georgetown",
       "crit": {
-        "poss": 20,
-        "off_poss": 20,
-        "def_poss": 19,
-        "off": 175.0,
-        "def": 100.0,
-        "net": 82.1,
-        "ahead": 10,
+        "poss": 27,
+        "off_poss": 28,
+        "def_poss": 26,
+        "off": 157.1,
+        "def": 107.7,
+        "net": 59.3,
+        "ahead": 16,
         "tied": 0,
         "behind": 10
       },
       "noncrit": {
-        "poss": 936,
-        "net": 9.6
+        "poss": 998,
+        "net": 9.2
       },
       "states": {
         "ahead": {
-          "poss": 10,
-          "net": 240.0
+          "poss": 16,
+          "net": 115.2
         },
         "tied": {
           "poss": 0,
@@ -4323,7 +4341,7 @@
         },
         "behind": {
           "poss": 10,
-          "net": -84.2
+          "net": -50.0
         }
       },
       "lineups": []
@@ -4516,8 +4534,8 @@
         "behind": 9
       },
       "noncrit": {
-        "poss": 998,
-        "net": 2.7
+        "poss": 1060,
+        "net": 0.7
       },
       "states": {
         "ahead": {
@@ -4723,8 +4741,8 @@
         "behind": 18
       },
       "noncrit": {
-        "poss": 754,
-        "net": -8.2
+        "poss": 820,
+        "net": -9.4
       },
       "states": {
         "ahead": {
@@ -5015,8 +5033,8 @@
         "behind": 20
       },
       "noncrit": {
-        "poss": 817,
-        "net": -23.1
+        "poss": 882,
+        "net": -23.6
       },
       "states": {
         "ahead": {
@@ -5192,32 +5210,32 @@
     {
       "team": "IU Indy",
       "crit": {
-        "poss": 69,
-        "off_poss": 66,
-        "def_poss": 72,
-        "off": 107.6,
-        "def": 115.3,
-        "net": -17.4,
+        "poss": 77,
+        "off_poss": 73,
+        "def_poss": 81,
+        "off": 106.8,
+        "def": 106.2,
+        "net": -10.4,
         "ahead": 22,
         "tied": 4,
-        "behind": 44
+        "behind": 52
       },
       "noncrit": {
-        "poss": 778,
-        "net": -0.3
+        "poss": 842,
+        "net": -0.6
       },
       "states": {
         "ahead": {
           "poss": 22,
-          "net": -41.9
+          "net": -40.9
         },
         "tied": {
           "poss": 4,
           "net": -285.7
         },
         "behind": {
-          "poss": 44,
-          "net": 15.9
+          "poss": 52,
+          "net": 21.4
         }
       },
       "lineups": [
@@ -6299,8 +6317,8 @@
         "behind": 10
       },
       "noncrit": {
-        "poss": 784,
-        "net": -11.4
+        "poss": 844,
+        "net": -12.3
       },
       "states": {
         "ahead": {
@@ -6340,19 +6358,19 @@
     {
       "team": "Lafayette",
       "crit": {
-        "poss": 29,
-        "off_poss": 24,
-        "def_poss": 34,
-        "off": 91.7,
-        "def": 132.4,
-        "net": -79.3,
+        "poss": 38,
+        "off_poss": 33,
+        "def_poss": 44,
+        "off": 90.9,
+        "def": 131.8,
+        "net": -72.7,
         "ahead": 3,
-        "tied": 3,
-        "behind": 23
+        "tied": 6,
+        "behind": 30
       },
       "noncrit": {
-        "poss": 800,
-        "net": -7.7
+        "poss": 856,
+        "net": -6.9
       },
       "states": {
         "ahead": {
@@ -6360,12 +6378,12 @@
           "net": -133.3
         },
         "tied": {
-          "poss": 3,
-          "net": -33.3
+          "poss": 6,
+          "net": -83.3
         },
         "behind": {
-          "poss": 23,
-          "net": -78.3
+          "poss": 30,
+          "net": -64.4
         }
       },
       "lineups": [
@@ -6488,8 +6506,8 @@
         "behind": 4
       },
       "noncrit": {
-        "poss": 735,
-        "net": -12.0
+        "poss": 800,
+        "net": -12.2
       },
       "states": {
         "ahead": {
@@ -6592,8 +6610,8 @@
         "behind": 24
       },
       "noncrit": {
-        "poss": 672,
-        "net": -17.6
+        "poss": 746,
+        "net": -17.4
       },
       "states": {
         "ahead": {
@@ -6703,32 +6721,32 @@
     {
       "team": "Little Rock",
       "crit": {
-        "poss": 32,
-        "off_poss": 33,
-        "def_poss": 30,
-        "off": 130.3,
-        "def": 123.3,
-        "net": 19.0,
-        "ahead": 20,
-        "tied": 2,
-        "behind": 10
+        "poss": 45,
+        "off_poss": 49,
+        "def_poss": 41,
+        "off": 130.6,
+        "def": 124.4,
+        "net": 28.9,
+        "ahead": 29,
+        "tied": 4,
+        "behind": 12
       },
       "noncrit": {
-        "poss": 812,
-        "net": -13.9
+        "poss": 871,
+        "net": -13.5
       },
       "states": {
         "ahead": {
-          "poss": 20,
-          "net": 30.8
+          "poss": 29,
+          "net": 17.2
         },
         "tied": {
-          "poss": 2,
-          "net": 0.0
+          "poss": 4,
+          "net": 75.0
         },
         "behind": {
-          "poss": 10,
-          "net": 0.0
+          "poss": 12,
+          "net": 41.7
         }
       },
       "lineups": []
@@ -7012,28 +7030,28 @@
     {
       "team": "Louisville",
       "crit": {
-        "poss": 22,
-        "off_poss": 26,
-        "def_poss": 17,
-        "off": 123.1,
-        "def": 100.0,
-        "net": 69.8,
-        "ahead": 13,
+        "poss": 32,
+        "off_poss": 36,
+        "def_poss": 28,
+        "off": 125.0,
+        "def": 96.4,
+        "net": 56.2,
+        "ahead": 22,
         "tied": 4,
         "behind": 5
       },
       "noncrit": {
-        "poss": 872,
-        "net": 10.4
+        "poss": 934,
+        "net": 9.8
       },
       "states": {
         "ahead": {
-          "poss": 13,
-          "net": 92.3
+          "poss": 22,
+          "net": 44.4
         },
         "tied": {
           "poss": 4,
-          "net": -28.6
+          "net": 88.9
         },
         "behind": {
           "poss": 5,
@@ -7045,52 +7063,71 @@
     {
       "team": "Loyola Chicago",
       "crit": {
-        "poss": 34,
-        "off_poss": 32,
-        "def_poss": 35,
-        "off": 84.4,
-        "def": 97.1,
-        "net": -20.9,
-        "ahead": 10,
-        "tied": 2,
-        "behind": 20
+        "poss": 56,
+        "off_poss": 56,
+        "def_poss": 57,
+        "off": 92.9,
+        "def": 114.0,
+        "net": -23.0,
+        "ahead": 18,
+        "tied": 5,
+        "behind": 33
       },
       "noncrit": {
-        "poss": 800,
-        "net": 9.5
+        "poss": 856,
+        "net": 9.0
       },
       "states": {
         "ahead": {
-          "poss": 10,
-          "net": -47.6
+          "poss": 18,
+          "net": -48.6
         },
         "tied": {
-          "poss": 2,
-          "net": 0.0
+          "poss": 5,
+          "net": -80.0
         },
         "behind": {
-          "poss": 20,
-          "net": -9.8
+          "poss": 33,
+          "net": 0.0
         }
       },
-      "lineups": []
+      "lineups": [
+        {
+          "players": [
+            "Ryan Agarwal",
+            "Jason Schofield",
+            "Dayan Nessah",
+            "Jayden Dawson",
+            "Guillaume Grotzinger"
+          ],
+          "poss": 14,
+          "off_poss": 15,
+          "def_poss": 12,
+          "off": 80.0,
+          "def": 133.3,
+          "net": -29.6,
+          "ahead": 6,
+          "tied": 1,
+          "behind": 6
+        }
+      ]
     },
     {
       "team": "Loyola MD",
       "crit": {
-        "poss": 14,
-        "off_poss": 14,
-        "def_poss": 15,
-        "off": 64.3,
-        "def": 86.7,
-        "net": -27.6,
+        "poss": 22,
+        "off_poss": 22,
+        "def_poss": 23,
+        "off": 90.9,
+        "def": 117.4,
+        "net": -31.1,
         "ahead": 8,
         "tied": 6,
-        "behind": 0
+        "behind": 8
       },
       "noncrit": {
-        "poss": 721,
-        "net": -21.5
+        "poss": 782,
+        "net": -20.3
       },
       "states": {
         "ahead": {
@@ -7102,8 +7139,8 @@
           "net": 33.3
         },
         "behind": {
-          "poss": 0,
-          "net": null
+          "poss": 8,
+          "net": -11.8
         }
       },
       "lineups": [
@@ -7450,19 +7487,19 @@
     {
       "team": "Massachusetts",
       "crit": {
-        "poss": 52,
-        "off_poss": 53,
-        "def_poss": 50,
-        "off": 132.1,
-        "def": 114.0,
-        "net": 25.2,
+        "poss": 56,
+        "off_poss": 57,
+        "def_poss": 56,
+        "off": 129.8,
+        "def": 121.4,
+        "net": 10.6,
         "ahead": 28,
         "tied": 6,
-        "behind": 18
+        "behind": 24
       },
       "noncrit": {
-        "poss": 720,
-        "net": 0.3
+        "poss": 784,
+        "net": -0.3
       },
       "states": {
         "ahead": {
@@ -7474,11 +7511,29 @@
           "net": 0.0
         },
         "behind": {
-          "poss": 18,
-          "net": 91.9
+          "poss": 24,
+          "net": 42.6
         }
       },
       "lineups": [
+        {
+          "players": [
+            "Jordan Clayton",
+            "Dwayne Wimbley Jr.",
+            "Junjie Wang",
+            "Dimitri Clerc",
+            "Danny Carbuccia"
+          ],
+          "poss": 10,
+          "off_poss": 12,
+          "def_poss": 8,
+          "off": 166.7,
+          "def": 37.5,
+          "net": 170.0,
+          "ahead": 6,
+          "tied": 2,
+          "behind": 2
+        },
         {
           "players": [
             "Jordan Clayton",
@@ -7487,15 +7542,15 @@
             "Junjie Wang",
             "Danny Carbuccia"
           ],
-          "poss": 10,
-          "off_poss": 10,
-          "def_poss": 11,
-          "off": 120.0,
-          "def": 118.2,
-          "net": -9.5,
+          "poss": 12,
+          "off_poss": 11,
+          "def_poss": 13,
+          "off": 109.1,
+          "def": 115.4,
+          "net": -25.0,
           "ahead": 9,
           "tied": 1,
-          "behind": 0
+          "behind": 2
         }
       ]
     },
@@ -7546,8 +7601,8 @@
         "behind": 28
       },
       "noncrit": {
-        "poss": 836,
-        "net": 10.3
+        "poss": 911,
+        "net": 11.2
       },
       "states": {
         "ahead": {
@@ -7568,32 +7623,32 @@
     {
       "team": "Mercer",
       "crit": {
-        "poss": 48,
-        "off_poss": 48,
-        "def_poss": 48,
-        "off": 125.0,
-        "def": 114.6,
-        "net": 10.4,
-        "ahead": 20,
-        "tied": 6,
-        "behind": 22
+        "poss": 56,
+        "off_poss": 56,
+        "def_poss": 56,
+        "off": 128.6,
+        "def": 121.4,
+        "net": 7.1,
+        "ahead": 22,
+        "tied": 8,
+        "behind": 26
       },
       "noncrit": {
-        "poss": 908,
-        "net": -11.2
+        "poss": 968,
+        "net": -10.6
       },
       "states": {
         "ahead": {
-          "poss": 20,
-          "net": 20.5
+          "poss": 22,
+          "net": 4.7
         },
         "tied": {
-          "poss": 6,
-          "net": 50.0
+          "poss": 8,
+          "net": -58.8
         },
         "behind": {
-          "poss": 22,
-          "net": -8.9
+          "poss": 26,
+          "net": 30.8
         }
       },
       "lineups": [
@@ -7836,8 +7891,8 @@
         "behind": 2
       },
       "noncrit": {
-        "poss": 959,
-        "net": 12.3
+        "poss": 1028,
+        "net": 13.9
       },
       "states": {
         "ahead": {
@@ -7943,24 +7998,24 @@
     {
       "team": "Milwaukee",
       "crit": {
-        "poss": 22,
-        "off_poss": 18,
-        "def_poss": 25,
-        "off": 88.9,
-        "def": 144.0,
-        "net": -93.0,
-        "ahead": 0,
+        "poss": 26,
+        "off_poss": 24,
+        "def_poss": 27,
+        "off": 100.0,
+        "def": 133.3,
+        "net": -47.1,
+        "ahead": 4,
         "tied": 6,
         "behind": 15
       },
       "noncrit": {
-        "poss": 870,
-        "net": -20.8
+        "poss": 932,
+        "net": -19.6
       },
       "states": {
         "ahead": {
-          "poss": 0,
-          "net": null
+          "poss": 4,
+          "net": 133.3
         },
         "tied": {
           "poss": 6,
@@ -8312,8 +8367,8 @@
         "behind": 14
       },
       "noncrit": {
-        "poss": 758,
-        "net": -14.5
+        "poss": 824,
+        "net": -15.4
       },
       "states": {
         "ahead": {
@@ -8556,28 +8611,28 @@
     {
       "team": "Navy",
       "crit": {
-        "poss": 42,
-        "off_poss": 44,
-        "def_poss": 41,
-        "off": 109.1,
-        "def": 73.2,
-        "net": 42.4,
-        "ahead": 30,
-        "tied": 0,
+        "poss": 52,
+        "off_poss": 54,
+        "def_poss": 50,
+        "off": 113.0,
+        "def": 76.0,
+        "net": 44.2,
+        "ahead": 36,
+        "tied": 3,
         "behind": 12
       },
       "noncrit": {
-        "poss": 729,
-        "net": -19.8
+        "poss": 784,
+        "net": -18.8
       },
       "states": {
         "ahead": {
-          "poss": 30,
-          "net": 50.0
+          "poss": 36,
+          "net": 43.8
         },
         "tied": {
-          "poss": 0,
-          "net": null
+          "poss": 3,
+          "net": 133.3
         },
         "behind": {
           "poss": 12,
@@ -8593,14 +8648,14 @@
             "Jordan Pennick",
             "David Burnett"
           ],
-          "poss": 10,
-          "off_poss": 11,
-          "def_poss": 9,
+          "poss": 12,
+          "off_poss": 13,
+          "def_poss": 11,
           "off": 100.0,
-          "def": 55.6,
-          "net": 60.0,
+          "def": 45.5,
+          "net": 66.7,
           "ahead": 10,
-          "tied": 0,
+          "tied": 2,
           "behind": 0
         },
         {
@@ -8637,8 +8692,8 @@
         "behind": 9
       },
       "noncrit": {
-        "poss": 881,
-        "net": 32.0
+        "poss": 945,
+        "net": 34.1
       },
       "states": {
         "ahead": {
@@ -8845,8 +8900,8 @@
         "behind": 16
       },
       "noncrit": {
-        "poss": 681,
-        "net": -24.4
+        "poss": 745,
+        "net": -27.7
       },
       "states": {
         "ahead": {
@@ -9222,8 +9277,8 @@
         "behind": 9
       },
       "noncrit": {
-        "poss": 896,
-        "net": 11.5
+        "poss": 972,
+        "net": 12.3
       },
       "states": {
         "ahead": {
@@ -9616,24 +9671,24 @@
     {
       "team": "Northern Illinois",
       "crit": {
-        "poss": 61,
-        "off_poss": 61,
-        "def_poss": 61,
-        "off": 136.1,
-        "def": 113.1,
-        "net": 23.0,
-        "ahead": 34,
+        "poss": 67,
+        "off_poss": 68,
+        "def_poss": 66,
+        "off": 142.6,
+        "def": 116.7,
+        "net": 29.9,
+        "ahead": 40,
         "tied": 4,
         "behind": 22
       },
       "noncrit": {
-        "poss": 776,
-        "net": -1.0
+        "poss": 830,
+        "net": -1.3
       },
       "states": {
         "ahead": {
-          "poss": 34,
-          "net": 5.8
+          "poss": 40,
+          "net": 19.8
         },
         "tied": {
           "poss": 4,
@@ -9719,32 +9774,32 @@
     {
       "team": "Northern Kentucky",
       "crit": {
-        "poss": 50,
-        "off_poss": 51,
-        "def_poss": 50,
-        "off": 105.9,
-        "def": 94.0,
-        "net": 13.9,
-        "ahead": 22,
+        "poss": 58,
+        "off_poss": 60,
+        "def_poss": 57,
+        "off": 95.0,
+        "def": 94.7,
+        "net": 5.1,
+        "ahead": 30,
         "tied": 11,
-        "behind": 17
+        "behind": 18
       },
       "noncrit": {
-        "poss": 818,
-        "net": -13.3
+        "poss": 882,
+        "net": -12.0
       },
       "states": {
         "ahead": {
-          "poss": 22,
-          "net": 13.3
+          "poss": 30,
+          "net": -3.3
         },
         "tied": {
           "poss": 11,
           "net": 54.5
         },
         "behind": {
-          "poss": 17,
-          "net": -11.8
+          "poss": 18,
+          "net": -11.4
         }
       },
       "lineups": [
@@ -9885,8 +9940,8 @@
         "behind": 16
       },
       "noncrit": {
-        "poss": 898,
-        "net": 16.9
+        "poss": 960,
+        "net": 17.0
       },
       "states": {
         "ahead": {
@@ -9937,8 +9992,8 @@
         "behind": 14
       },
       "noncrit": {
-        "poss": 916,
-        "net": -32.3
+        "poss": 981,
+        "net": -28.6
       },
       "states": {
         "ahead": {
@@ -10041,8 +10096,8 @@
         "behind": 11
       },
       "noncrit": {
-        "poss": 944,
-        "net": 15.4
+        "poss": 1010,
+        "net": 16.1
       },
       "states": {
         "ahead": {
@@ -10335,8 +10390,8 @@
         "behind": 10
       },
       "noncrit": {
-        "poss": 742,
-        "net": 12.8
+        "poss": 808,
+        "net": 9.5
       },
       "states": {
         "ahead": {
@@ -10787,8 +10842,8 @@
         "behind": 18
       },
       "noncrit": {
-        "poss": 943,
-        "net": 10.8
+        "poss": 1014,
+        "net": 12.1
       },
       "states": {
         "ahead": {
@@ -10809,24 +10864,24 @@
     {
       "team": "Purdue",
       "crit": {
-        "poss": 60,
-        "off_poss": 60,
-        "def_poss": 59,
-        "off": 115.0,
-        "def": 120.3,
-        "net": -3.4,
-        "ahead": 24,
+        "poss": 68,
+        "off_poss": 70,
+        "def_poss": 67,
+        "off": 122.9,
+        "def": 122.4,
+        "net": 5.8,
+        "ahead": 32,
         "tied": 7,
         "behind": 29
       },
       "noncrit": {
-        "poss": 822,
-        "net": 15.0
+        "poss": 880,
+        "net": 13.9
       },
       "states": {
         "ahead": {
-          "poss": 24,
-          "net": -42.6
+          "poss": 32,
+          "net": -12.3
         },
         "tied": {
           "poss": 7,
@@ -10861,19 +10916,19 @@
     {
       "team": "Purdue Fort Wayne",
       "crit": {
-        "poss": 50,
-        "off_poss": 52,
-        "def_poss": 47,
-        "off": 125.0,
-        "def": 110.6,
-        "net": 26.3,
+        "poss": 54,
+        "off_poss": 55,
+        "def_poss": 52,
+        "off": 121.8,
+        "def": 113.5,
+        "net": 15.0,
         "ahead": 24,
         "tied": 2,
-        "behind": 24
+        "behind": 28
       },
       "noncrit": {
-        "poss": 672,
-        "net": -18.2
+        "poss": 726,
+        "net": -16.9
       },
       "states": {
         "ahead": {
@@ -10885,8 +10940,8 @@
           "net": 50.0
         },
         "behind": {
-          "poss": 24,
-          "net": -12.5
+          "poss": 28,
+          "net": -28.6
         }
       },
       "lineups": []
@@ -11049,19 +11104,19 @@
     {
       "team": "Rhode Island",
       "crit": {
-        "poss": 41,
-        "off_poss": 44,
-        "def_poss": 38,
-        "off": 138.6,
-        "def": 84.2,
-        "net": 70.7,
+        "poss": 44,
+        "off_poss": 46,
+        "def_poss": 41,
+        "off": 132.6,
+        "def": 90.2,
+        "net": 55.2,
         "ahead": 18,
         "tied": 6,
-        "behind": 17
+        "behind": 20
       },
       "noncrit": {
-        "poss": 752,
-        "net": 13.6
+        "poss": 812,
+        "net": 11.6
       },
       "states": {
         "ahead": {
@@ -11073,8 +11128,8 @@
           "net": 100.0
         },
         "behind": {
-          "poss": 17,
-          "net": 64.7
+          "poss": 20,
+          "net": 30.8
         }
       },
       "lineups": []
@@ -11082,32 +11137,32 @@
     {
       "team": "Rice",
       "crit": {
-        "poss": 112,
-        "off_poss": 111,
-        "def_poss": 114,
-        "off": 109.0,
-        "def": 111.4,
-        "net": -5.3,
-        "ahead": 31,
+        "poss": 120,
+        "off_poss": 119,
+        "def_poss": 122,
+        "off": 108.4,
+        "def": 105.7,
+        "net": 0.0,
+        "ahead": 32,
         "tied": 19,
-        "behind": 62
+        "behind": 69
       },
       "noncrit": {
-        "poss": 762,
-        "net": 5.0
+        "poss": 813,
+        "net": 4.1
       },
       "states": {
         "ahead": {
-          "poss": 31,
-          "net": -74.2
+          "poss": 32,
+          "net": -70.8
         },
         "tied": {
           "poss": 19,
           "net": -15.8
         },
         "behind": {
-          "poss": 62,
-          "net": 32.0
+          "poss": 69,
+          "net": 37.7
         }
       },
       "lineups": [
@@ -11199,8 +11254,8 @@
         "behind": 24
       },
       "noncrit": {
-        "poss": 868,
-        "net": 5.2
+        "poss": 935,
+        "net": 3.4
       },
       "states": {
         "ahead": {
@@ -11310,24 +11365,24 @@
     {
       "team": "Robert Morris",
       "crit": {
-        "poss": 20,
-        "off_poss": 19,
-        "def_poss": 22,
-        "off": 136.8,
-        "def": 122.7,
-        "net": -4.9,
-        "ahead": 12,
+        "poss": 24,
+        "off_poss": 24,
+        "def_poss": 25,
+        "off": 137.5,
+        "def": 116.0,
+        "net": 16.3,
+        "ahead": 16,
         "tied": 2,
         "behind": 7
       },
       "noncrit": {
-        "poss": 776,
-        "net": -22.7
+        "poss": 830,
+        "net": -21.1
       },
       "states": {
         "ahead": {
-          "poss": 12,
-          "net": -60.9
+          "poss": 16,
+          "net": -12.9
         },
         "tied": {
           "poss": 2,
@@ -11406,8 +11461,8 @@
         "behind": 42
       },
       "noncrit": {
-        "poss": 688,
-        "net": -8.0
+        "poss": 761,
+        "net": -5.7
       },
       "states": {
         "ahead": {
@@ -11602,24 +11657,24 @@
     {
       "team": "Saint Joseph's",
       "crit": {
-        "poss": 38,
-        "off_poss": 40,
-        "def_poss": 36,
-        "off": 125.0,
-        "def": 102.8,
-        "net": 34.2,
-        "ahead": 26,
+        "poss": 40,
+        "off_poss": 43,
+        "def_poss": 38,
+        "off": 127.9,
+        "def": 97.4,
+        "net": 44.4,
+        "ahead": 29,
         "tied": 3,
         "behind": 8
       },
       "noncrit": {
-        "poss": 814,
-        "net": 12.5
+        "poss": 874,
+        "net": 12.6
       },
       "states": {
         "ahead": {
-          "poss": 26,
-          "net": 60.4
+          "poss": 29,
+          "net": 72.4
         },
         "tied": {
           "poss": 3,
@@ -11665,8 +11720,8 @@
         "behind": 16
       },
       "noncrit": {
-        "poss": 902,
-        "net": 21.5
+        "poss": 977,
+        "net": 18.9
       },
       "states": {
         "ahead": {
@@ -12221,19 +12276,19 @@
     {
       "team": "Seton Hall",
       "crit": {
-        "poss": 65,
+        "poss": 66,
         "off_poss": 70,
-        "def_poss": 60,
+        "def_poss": 61,
         "off": 147.1,
-        "def": 106.7,
-        "net": 60.0,
+        "def": 108.2,
+        "net": 56.5,
         "ahead": 49,
         "tied": 4,
         "behind": 12
       },
       "noncrit": {
-        "poss": 884,
-        "net": 13.4
+        "poss": 944,
+        "net": 11.8
       },
       "states": {
         "ahead": {
@@ -12246,7 +12301,7 @@
         },
         "behind": {
           "poss": 12,
-          "net": 60.9
+          "net": 41.7
         }
       },
       "lineups": [
@@ -12657,32 +12712,32 @@
     {
       "team": "South Florida",
       "crit": {
-        "poss": 63,
-        "off_poss": 63,
-        "def_poss": 63,
-        "off": 115.9,
-        "def": 101.6,
-        "net": 14.3,
-        "ahead": 24,
+        "poss": 69,
+        "off_poss": 69,
+        "def_poss": 69,
+        "off": 124.6,
+        "def": 102.9,
+        "net": 21.7,
+        "ahead": 25,
         "tied": 7,
-        "behind": 32
+        "behind": 37
       },
       "noncrit": {
-        "poss": 945,
-        "net": 10.8
+        "poss": 1012,
+        "net": 9.6
       },
       "states": {
         "ahead": {
-          "poss": 24,
-          "net": -8.2
+          "poss": 25,
+          "net": -20.0
         },
         "tied": {
           "poss": 7,
           "net": 71.4
         },
         "behind": {
-          "poss": 32,
-          "net": 19.0
+          "poss": 37,
+          "net": 40.5
         }
       },
       "lineups": [
@@ -12712,15 +12767,15 @@
             "Josh Omojafo",
             "Chris Davis Jr."
           ],
-          "poss": 10,
-          "off_poss": 11,
-          "def_poss": 10,
-          "off": 118.2,
-          "def": 100.0,
-          "net": 28.6,
-          "ahead": 5,
+          "poss": 16,
+          "off_poss": 16,
+          "def_poss": 16,
+          "off": 137.5,
+          "def": 106.2,
+          "net": 31.2,
+          "ahead": 6,
           "tied": 0,
-          "behind": 5
+          "behind": 10
         },
         {
           "players": [
@@ -12731,11 +12786,11 @@
             "Chris Davis Jr."
           ],
           "poss": 24,
-          "off_poss": 23,
+          "off_poss": 24,
           "def_poss": 24,
-          "off": 121.7,
+          "off": 133.3,
           "def": 104.2,
-          "net": 12.8,
+          "net": 29.2,
           "ahead": 8,
           "tied": 4,
           "behind": 12
@@ -13061,8 +13116,8 @@
         "behind": 27
       },
       "noncrit": {
-        "poss": 794,
-        "net": 14.5
+        "poss": 863,
+        "net": 14.9
       },
       "states": {
         "ahead": {
@@ -13113,8 +13168,8 @@
         "behind": 2
       },
       "noncrit": {
-        "poss": 994,
-        "net": 23.0
+        "poss": 1064,
+        "net": 19.5
       },
       "states": {
         "ahead": {
@@ -13198,8 +13253,8 @@
         "behind": 24
       },
       "noncrit": {
-        "poss": 878,
-        "net": 12.6
+        "poss": 941,
+        "net": 10.6
       },
       "states": {
         "ahead": {
@@ -13291,32 +13346,32 @@
     {
       "team": "Stetson",
       "crit": {
-        "poss": 26,
-        "off_poss": 23,
-        "def_poss": 28,
-        "off": 117.4,
-        "def": 89.3,
-        "net": 7.8,
-        "ahead": 6,
-        "tied": 2,
-        "behind": 18
+        "poss": 39,
+        "off_poss": 34,
+        "def_poss": 44,
+        "off": 120.6,
+        "def": 104.5,
+        "net": -12.8,
+        "ahead": 8,
+        "tied": 4,
+        "behind": 28
       },
       "noncrit": {
-        "poss": 788,
-        "net": -28.7
+        "poss": 846,
+        "net": -26.1
       },
       "states": {
         "ahead": {
-          "poss": 6,
-          "net": 16.7
+          "poss": 8,
+          "net": -50.0
         },
         "tied": {
-          "poss": 2,
-          "net": 133.3
+          "poss": 4,
+          "net": -28.6
         },
         "behind": {
-          "poss": 18,
-          "net": -5.6
+          "poss": 28,
+          "net": 0.0
         }
       },
       "lineups": [
@@ -13337,6 +13392,24 @@
           "ahead": 5,
           "tied": 2,
           "behind": 6
+        },
+        {
+          "players": [
+            "Daniel Macgregor",
+            "Makhi Myles",
+            "Magnus Entenmann",
+            "Alex Doyle",
+            "Collin Kuhl"
+          ],
+          "poss": 12,
+          "off_poss": 11,
+          "def_poss": 12,
+          "off": 127.3,
+          "def": 100.0,
+          "net": 17.4,
+          "ahead": 2,
+          "tied": 2,
+          "behind": 8
         }
       ]
     },
@@ -13583,35 +13656,54 @@
     {
       "team": "Temple",
       "crit": {
-        "poss": 48,
-        "off_poss": 44,
-        "def_poss": 51,
-        "off": 90.9,
-        "def": 129.4,
-        "net": -54.7,
-        "ahead": 26,
+        "poss": 56,
+        "off_poss": 52,
+        "def_poss": 59,
+        "off": 80.8,
+        "def": 125.4,
+        "net": -57.7,
+        "ahead": 32,
         "tied": 0,
-        "behind": 21
+        "behind": 22
       },
       "noncrit": {
-        "poss": 826,
-        "net": 4.6
+        "poss": 878,
+        "net": 4.9
       },
       "states": {
         "ahead": {
-          "poss": 26,
-          "net": 7.7
+          "poss": 32,
+          "net": -12.3
         },
         "tied": {
           "poss": 0,
           "net": null
         },
         "behind": {
-          "poss": 21,
-          "net": -138.1
+          "poss": 22,
+          "net": -128.9
         }
       },
-      "lineups": []
+      "lineups": [
+        {
+          "players": [
+            "Derrian Ford",
+            "Dallis Dillard",
+            "Cam Scott",
+            "Edwin Suarez Jr.",
+            "Gavin Griffiths"
+          ],
+          "poss": 18,
+          "off_poss": 17,
+          "def_poss": 18,
+          "off": 82.4,
+          "def": 77.8,
+          "net": 0.0,
+          "ahead": 14,
+          "tied": 0,
+          "behind": 3
+        }
+      ]
     },
     {
       "team": "Tennessee",
@@ -13660,8 +13752,8 @@
         "behind": 27
       },
       "noncrit": {
-        "poss": 773,
-        "net": -0.4
+        "poss": 839,
+        "net": 1.7
       },
       "states": {
         "ahead": {
@@ -13752,32 +13844,32 @@
     {
       "team": "Tennessee Tech",
       "crit": {
-        "poss": 32,
-        "off_poss": 34,
-        "def_poss": 31,
-        "off": 158.8,
-        "def": 116.1,
-        "net": 55.4,
-        "ahead": 20,
-        "tied": 4,
-        "behind": 8
+        "poss": 40,
+        "off_poss": 42,
+        "def_poss": 39,
+        "off": 159.5,
+        "def": 123.1,
+        "net": 46.9,
+        "ahead": 26,
+        "tied": 5,
+        "behind": 9
       },
       "noncrit": {
-        "poss": 908,
-        "net": 11.1
+        "poss": 966,
+        "net": 10.6
       },
       "states": {
         "ahead": {
-          "poss": 20,
-          "net": 9.8
+          "poss": 26,
+          "net": -18.9
         },
         "tied": {
-          "poss": 4,
-          "net": 325.0
+          "poss": 5,
+          "net": 340.0
         },
         "behind": {
-          "poss": 8,
-          "net": 37.5
+          "poss": 9,
+          "net": 77.8
         }
       },
       "lineups": [
@@ -14078,19 +14170,19 @@
     {
       "team": "The Citadel",
       "crit": {
-        "poss": 20,
+        "poss": 21,
         "off_poss": 17,
-        "def_poss": 24,
+        "def_poss": 25,
         "off": 117.6,
-        "def": 150.0,
-        "net": -78.0,
+        "def": 160.0,
+        "net": -95.2,
         "ahead": 12,
         "tied": 0,
-        "behind": 8
+        "behind": 9
       },
       "noncrit": {
-        "poss": 728,
-        "net": -18.6
+        "poss": 791,
+        "net": -17.6
       },
       "states": {
         "ahead": {
@@ -14102,8 +14194,8 @@
           "net": null
         },
         "behind": {
-          "poss": 8,
-          "net": -141.2
+          "poss": 9,
+          "net": -177.8
         }
       },
       "lineups": [
@@ -14141,8 +14233,8 @@
         "behind": 12
       },
       "noncrit": {
-        "poss": 806,
-        "net": -5.0
+        "poss": 876,
+        "net": -7.4
       },
       "states": {
         "ahead": {
@@ -14266,65 +14358,84 @@
     {
       "team": "Tulane",
       "crit": {
-        "poss": 64,
-        "off_poss": 63,
-        "def_poss": 65,
-        "off": 109.5,
-        "def": 126.2,
-        "net": -20.3,
-        "ahead": 19,
+        "poss": 72,
+        "off_poss": 70,
+        "def_poss": 73,
+        "off": 111.4,
+        "def": 121.9,
+        "net": -15.4,
+        "ahead": 22,
         "tied": 14,
-        "behind": 32
+        "behind": 35
       },
       "noncrit": {
-        "poss": 848,
-        "net": 2.8
+        "poss": 906,
+        "net": 2.5
       },
       "states": {
         "ahead": {
-          "poss": 19,
-          "net": -126.3
+          "poss": 22,
+          "net": -122.7
         },
         "tied": {
           "poss": 14,
-          "net": -37.0
+          "net": -20.7
         },
         "behind": {
-          "poss": 32,
-          "net": 50.8
+          "poss": 35,
+          "net": 54.3
         }
       },
-      "lineups": []
+      "lineups": [
+        {
+          "players": [
+            "Krystian Lewis",
+            "Tyler Ringgold",
+            "Josiah Moore",
+            "KJ Greene",
+            "Joah Chappelle"
+          ],
+          "poss": 13,
+          "off_poss": 10,
+          "def_poss": 16,
+          "off": 140.0,
+          "def": 106.2,
+          "net": -23.1,
+          "ahead": 2,
+          "tied": 4,
+          "behind": 6
+        }
+      ]
     },
     {
       "team": "Tulsa",
       "crit": {
-        "poss": 20,
-        "off_poss": 20,
-        "def_poss": 21,
-        "off": 95.0,
-        "def": 128.6,
-        "net": -39.0,
-        "ahead": 8,
+        "poss": 26,
+        "off_poss": 26,
+        "def_poss": 27,
+        "off": 100.0,
+        "def": 148.1,
+        "net": -52.8,
+        "ahead": 14,
         "tied": 6,
-        "behind": 6
+        "behind": 7
       },
       "noncrit": {
-        "poss": 784,
-        "net": 16.3
+        "poss": 850,
+        "net": 15.6
       },
       "states": {
         "ahead": {
-          "poss": 8,
-          "net": -94.1
+          "poss": 14,
+          "net": -121.4
         },
         "tied": {
           "poss": 6,
           "net": -18.2
         },
         "behind": {
-          "poss": 6,
-          "net": 15.4
+          "poss": 7,
+          "net": 57.1
         }
       },
       "lineups": []
@@ -14332,32 +14443,32 @@
     {
       "team": "UAB",
       "crit": {
-        "poss": 30,
-        "off_poss": 27,
-        "def_poss": 33,
-        "off": 85.2,
-        "def": 115.2,
-        "net": -50.0,
-        "ahead": 10,
-        "tied": 3,
-        "behind": 18
+        "poss": 38,
+        "off_poss": 35,
+        "def_poss": 40,
+        "off": 85.7,
+        "def": 117.5,
+        "net": -45.3,
+        "ahead": 13,
+        "tied": 4,
+        "behind": 20
       },
       "noncrit": {
-        "poss": 850,
-        "net": 0.6
+        "poss": 907,
+        "net": 0.7
       },
       "states": {
         "ahead": {
-          "poss": 10,
-          "net": -73.7
+          "poss": 13,
+          "net": -76.9
         },
         "tied": {
-          "poss": 3,
+          "poss": 4,
           "net": -200.0
         },
         "behind": {
-          "poss": 18,
-          "net": -11.4
+          "poss": 20,
+          "net": 4.9
         }
       },
       "lineups": [
@@ -14880,23 +14991,23 @@
       "team": "UNC Greensboro",
       "crit": {
         "poss": 46,
-        "off_poss": 45,
+        "off_poss": 46,
         "def_poss": 46,
-        "off": 126.7,
+        "off": 132.6,
         "def": 139.1,
-        "net": -15.4,
+        "net": -6.5,
         "ahead": 20,
         "tied": 4,
         "behind": 22
       },
       "noncrit": {
-        "poss": 682,
-        "net": -13.8
+        "poss": 746,
+        "net": -12.1
       },
       "states": {
         "ahead": {
           "poss": 20,
-          "net": -82.1
+          "net": -60.0
         },
         "tied": {
           "poss": 4,
@@ -15052,19 +15163,19 @@
     {
       "team": "USC",
       "crit": {
-        "poss": 46,
-        "off_poss": 50,
-        "def_poss": 42,
-        "off": 128.0,
-        "def": 81.0,
-        "net": 65.2,
+        "poss": 55,
+        "off_poss": 58,
+        "def_poss": 52,
+        "off": 129.3,
+        "def": 98.1,
+        "net": 43.6,
         "ahead": 32,
         "tied": 0,
-        "behind": 14
+        "behind": 23
       },
       "noncrit": {
-        "poss": 942,
-        "net": 27.1
+        "poss": 1000,
+        "net": 25.6
       },
       "states": {
         "ahead": {
@@ -15076,8 +15187,8 @@
           "net": null
         },
         "behind": {
-          "poss": 14,
-          "net": 42.9
+          "poss": 23,
+          "net": 0.0
         }
       },
       "lineups": []
@@ -15450,8 +15561,8 @@
         "behind": 26
       },
       "noncrit": {
-        "poss": 826,
-        "net": 22.8
+        "poss": 894,
+        "net": 19.5
       },
       "states": {
         "ahead": {
@@ -15509,19 +15620,19 @@
     {
       "team": "VMI",
       "crit": {
-        "poss": 76,
-        "off_poss": 73,
-        "def_poss": 78,
-        "off": 111.0,
-        "def": 107.7,
-        "net": -4.0,
+        "poss": 77,
+        "off_poss": 74,
+        "def_poss": 80,
+        "off": 109.5,
+        "def": 110.0,
+        "net": -9.1,
         "ahead": 28,
         "tied": 10,
-        "behind": 38
+        "behind": 39
       },
       "noncrit": {
-        "poss": 628,
-        "net": -5.3
+        "poss": 692,
+        "net": -4.9
       },
       "states": {
         "ahead": {
@@ -15533,8 +15644,8 @@
           "net": 0.0
         },
         "behind": {
-          "poss": 38,
-          "net": 56.0
+          "poss": 39,
+          "net": 43.6
         }
       },
       "lineups": [
@@ -15782,19 +15893,19 @@
     {
       "team": "Virginia Tech",
       "crit": {
-        "poss": 19,
-        "off_poss": 18,
-        "def_poss": 20,
-        "off": 77.8,
-        "def": 140.0,
-        "net": -73.7,
+        "poss": 30,
+        "off_poss": 29,
+        "def_poss": 30,
+        "off": 82.8,
+        "def": 136.7,
+        "net": -57.6,
         "ahead": 8,
-        "tied": 0,
-        "behind": 10
+        "tied": 2,
+        "behind": 20
       },
       "noncrit": {
-        "poss": 846,
-        "net": 23.3
+        "poss": 908,
+        "net": 21.6
       },
       "states": {
         "ahead": {
@@ -15802,12 +15913,12 @@
           "net": -87.5
         },
         "tied": {
-          "poss": 0,
-          "net": null
+          "poss": 2,
+          "net": -200.0
         },
         "behind": {
-          "poss": 10,
-          "net": -85.7
+          "poss": 20,
+          "net": -35.0
         }
       },
       "lineups": []
@@ -16117,24 +16228,24 @@
     {
       "team": "Western Carolina",
       "crit": {
-        "poss": 14,
-        "off_poss": 14,
-        "def_poss": 15,
-        "off": 78.6,
-        "def": 140.0,
-        "net": -69.0,
-        "ahead": 2,
+        "poss": 24,
+        "off_poss": 23,
+        "def_poss": 24,
+        "off": 78.3,
+        "def": 120.8,
+        "net": -46.8,
+        "ahead": 11,
         "tied": 1,
         "behind": 12
       },
       "noncrit": {
-        "poss": 653,
-        "net": -12.1
+        "poss": 712,
+        "net": -10.8
       },
       "states": {
         "ahead": {
-          "poss": 2,
-          "net": 200.0
+          "poss": 11,
+          "net": 27.3
         },
         "tied": {
           "poss": 1,
@@ -16424,24 +16535,24 @@
     {
       "team": "Wisconsin",
       "crit": {
-        "poss": 16,
-        "off_poss": 13,
-        "def_poss": 19,
-        "off": 84.6,
-        "def": 126.3,
-        "net": -81.2,
-        "ahead": 0,
+        "poss": 21,
+        "off_poss": 19,
+        "def_poss": 23,
+        "off": 110.5,
+        "def": 130.4,
+        "net": -42.9,
+        "ahead": 5,
         "tied": 0,
         "behind": 16
       },
       "noncrit": {
-        "poss": 848,
-        "net": 12.9
+        "poss": 904,
+        "net": 12.5
       },
       "states": {
         "ahead": {
-          "poss": 0,
-          "net": null
+          "poss": 5,
+          "net": 80.0
         },
         "tied": {
           "poss": 0,
@@ -16457,32 +16568,32 @@
     {
       "team": "Wofford",
       "crit": {
-        "poss": 52,
-        "off_poss": 49,
-        "def_poss": 55,
-        "off": 138.8,
-        "def": 143.6,
-        "net": -21.2,
-        "ahead": 16,
-        "tied": 4,
-        "behind": 32
+        "poss": 60,
+        "off_poss": 57,
+        "def_poss": 63,
+        "off": 140.4,
+        "def": 146.0,
+        "net": -20.0,
+        "ahead": 17,
+        "tied": 5,
+        "behind": 38
       },
       "noncrit": {
-        "poss": 787,
-        "net": -10.0
+        "poss": 845,
+        "net": -9.5
       },
       "states": {
         "ahead": {
-          "poss": 16,
-          "net": 31.2
+          "poss": 17,
+          "net": 5.9
         },
         "tied": {
-          "poss": 4,
-          "net": -125.0
+          "poss": 5,
+          "net": -180.0
         },
         "behind": {
-          "poss": 32,
-          "net": -34.4
+          "poss": 38,
+          "net": -10.5
         }
       },
       "lineups": []
@@ -16501,8 +16612,8 @@
         "behind": 32
       },
       "noncrit": {
-        "poss": 762,
-        "net": 15.5
+        "poss": 832,
+        "net": 18.3
       },
       "states": {
         "ahead": {
@@ -16630,32 +16741,32 @@
     {
       "team": "Xavier",
       "crit": {
-        "poss": 24,
-        "off_poss": 27,
-        "def_poss": 21,
-        "off": 129.6,
-        "def": 71.4,
-        "net": 83.3,
+        "poss": 32,
+        "off_poss": 34,
+        "def_poss": 29,
+        "off": 129.4,
+        "def": 82.8,
+        "net": 63.5,
         "ahead": 24,
-        "tied": 0,
-        "behind": 0
+        "tied": 1,
+        "behind": 6
       },
       "noncrit": {
-        "poss": 1004,
-        "net": 15.0
+        "poss": 1065,
+        "net": 14.0
       },
       "states": {
         "ahead": {
           "poss": 24,
-          "net": 80.9
+          "net": 66.7
         },
         "tied": {
-          "poss": 0,
-          "net": null
+          "poss": 1,
+          "net": -100.0
         },
         "behind": {
-          "poss": 0,
-          "net": null
+          "poss": 6,
+          "net": 76.9
         }
       },
       "lineups": [
@@ -16752,19 +16863,19 @@
     {
       "team": "Youngstown St.",
       "crit": {
-        "poss": 25,
-        "off_poss": 25,
-        "def_poss": 25,
-        "off": 112.0,
-        "def": 100.0,
-        "net": 12.0,
+        "poss": 31,
+        "off_poss": 30,
+        "def_poss": 32,
+        "off": 120.0,
+        "def": 121.9,
+        "net": -9.7,
         "ahead": 17,
         "tied": 6,
-        "behind": 2
+        "behind": 8
       },
       "noncrit": {
-        "poss": 675,
-        "net": -15.3
+        "poss": 730,
+        "net": -13.7
       },
       "states": {
         "ahead": {
@@ -16776,8 +16887,8 @@
           "net": 30.8
         },
         "behind": {
-          "poss": 2,
-          "net": -133.3
+          "poss": 8,
+          "net": -106.7
         }
       },
       "lineups": [
@@ -16789,15 +16900,15 @@
             "Jaiden Haynes",
             "Linus Holmstrom"
           ],
-          "poss": 16,
-          "off_poss": 16,
-          "def_poss": 17,
-          "off": 125.0,
-          "def": 100.0,
-          "net": 18.2,
+          "poss": 19,
+          "off_poss": 18,
+          "def_poss": 20,
+          "off": 127.8,
+          "def": 130.0,
+          "net": -15.8,
           "ahead": 10,
           "tied": 5,
-          "behind": 2
+          "behind": 4
         }
       ]
     }
