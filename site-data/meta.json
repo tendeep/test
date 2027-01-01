@@ -1,8 +1,8 @@
 {
   "season": "2026-27",
-  "coverage_through": "2026-12-30",
-  "games_included": 2343,
+  "coverage_through": "2026-12-31",
+  "games_included": 2384,
   "teams": 365,
-  "players": 5229,
-  "generated_at": "2027-01-01T05:00:22-06:00"
+  "players": 5237,
+  "generated_at": "2027-01-01T10:59:31-06:00"
 }
